@@ -1,4 +1,4 @@
-const VERSION_CACHE = '4.296.043';
+const VERSION_CACHE = '4.296.044';
 // Bump this only when Biblia/Catena/Agustin JSON files change.
 const VERSION_CACHE_DATA = '2026-05-14.1';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
@@ -252,13 +252,30 @@ self.addEventListener('fetch', evento => {
 
   if (request.mode === 'navigate') {
     evento.respondWith((async () => {
+      const url = new URL(request.url);
+      const esPortada = url.origin === self.location.origin
+        && (url.pathname === new URL('./', self.location.href).pathname
+          || url.pathname === new URL(APP_SHELL, self.location.href).pathname);
+      const claveCache = esPortada ? APP_SHELL : request;
       try {
         const respuestaRed = await fetch(request);
-        await guardarRespuesta(CACHE_SHELL, APP_SHELL, respuestaRed.clone());
+        if (respuestaRed.ok) {
+          try {
+            await guardarRespuesta(CACHE_SHELL, claveCache, respuestaRed);
+          } catch (error) {
+            console.warn('Lumina no pudo guardar la navegación:', error);
+          }
+          return respuestaRed;
+        }
+        if (esPortada && respuestaRed.status >= 500) {
+          return (await obtenerShellOffline()) || respuestaRed;
+        }
         return respuestaRed;
       } catch (error) {
-        const shellOffline = await obtenerShellOffline();
-        return shellOffline || crearRespuestaOfflineFallback();
+        const respuestaCache = esPortada
+          ? await obtenerShellOffline()
+          : await caches.match(request, { ignoreSearch: true });
+        return respuestaCache || crearRespuestaOfflineFallback();
       }
     })());
     return;

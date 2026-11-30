@@ -1666,6 +1666,37 @@ async function irAVersiculo(libro, capitulo, versiculo, origen = '', terminoBusq
 // --------------------------------------------------------------
 let comentariosDB = { __ranges: [] };
 let datosComentariosCargados = false;
+const fuentesTradicionCargadas = { catena: false, agustin: false };
+let cacheComentariosConsultada = false;
+
+function fuenteTradicionParaLibro(libro) {
+    if (EVANGELIOS_CELEBRACION.includes(libro)) return 'catena';
+    if (libro === 'Salmos') return 'agustin';
+    return null;
+}
+
+function comentariosDisponiblesParaLibro(libro) {
+    const fuente = fuenteTradicionParaLibro(libro);
+    return fuente ? fuentesTradicionCargadas[fuente] : true;
+}
+
+function perteneceFuenteTradicion(clave, fuente) {
+    return fuente === 'catena'
+        ? EVANGELIOS_CELEBRACION.some(libro => clave.startsWith(libro + '_'))
+        : clave.startsWith('Salmos_');
+}
+
+function hayDatosFuenteTradicion(db, fuente) {
+    return Object.keys(db || {}).some(clave =>
+        perteneceFuenteTradicion(clave, fuente) && Array.isArray(db[clave]) && db[clave].length > 0);
+}
+
+function limpiarFuenteTradicion(fuente) {
+    for (const clave of Object.keys(comentariosDB)) {
+        if (perteneceFuenteTradicion(clave, fuente)) delete comentariosDB[clave];
+    }
+    comentariosDB.__ranges = comentariosDB.__ranges.filter(rango => !perteneceFuenteTradicion(rango.key, fuente));
+}
 let secuenciaComentariosDB = 0;
 
 function reiniciarComentariosTradicion() {
@@ -1679,7 +1710,9 @@ function esComentariosNormalizadosValidos(value) {
         && typeof value === 'object'
         && !!value.comentariosDB
         && typeof value.comentariosDB === 'object'
-        && Array.isArray(value.comentariosDB.__ranges);
+        && Array.isArray(value.comentariosDB.__ranges)
+        && hayDatosFuenteTradicion(value.comentariosDB, 'catena')
+        && hayDatosFuenteTradicion(value.comentariosDB, 'agustin');
 }
 
 function obtenerSiguienteOrdenComentarios(comentarios) {
@@ -1703,7 +1736,9 @@ function aplicarComentariosNormalizados(value) {
     secuenciaComentariosDB = Number.isInteger(value.secuenciaComentariosDB)
         ? value.secuenciaComentariosDB
         : obtenerSiguienteOrdenComentarios(comentariosDB);
-    datosComentariosCargados = Object.keys(comentariosDB).some(clave => clave !== '__ranges');
+    fuentesTradicionCargadas.catena = hayDatosFuenteTradicion(comentariosDB, 'catena');
+    fuentesTradicionCargadas.agustin = hayDatosFuenteTradicion(comentariosDB, 'agustin');
+    datosComentariosCargados = fuentesTradicionCargadas.catena && fuentesTradicionCargadas.agustin;
 }
 
 function normalizarEspaciadoComentarioTradicion(texto) {
@@ -1992,22 +2027,29 @@ async function cargarComentariosAgustinSalmosJSON() {
 }
 
 async function cargarComentariosJSON() {
-    reiniciarComentariosTradicion();
-
-    const contenidoCacheado = await leerContenidoNormalizadoLumina(CLAVE_CONTENIDO_COMENTARIOS_LUMINA);
-    if (esComentariosNormalizadosValidos(contenidoCacheado)) {
-        aplicarComentariosNormalizados(contenidoCacheado);
-        return;
+    if (!cacheComentariosConsultada) {
+        cacheComentariosConsultada = true;
+        const contenidoCacheado = await leerContenidoNormalizadoLumina(CLAVE_CONTENIDO_COMENTARIOS_LUMINA);
+        if (esComentariosNormalizadosValidos(contenidoCacheado)) {
+            aplicarComentariosNormalizados(contenidoCacheado);
+            return;
+        }
     }
 
-    const resultados = await Promise.all([
-        cargarComentariosCatenaJSON(),
-        cargarComentariosAgustinSalmosJSON()
+    const cargarFuente = async (fuente, cargar) => {
+        if (fuentesTradicionCargadas[fuente]) return;
+        limpiarFuenteTradicion(fuente);
+        const correcta = await cargar();
+        fuentesTradicionCargadas[fuente] = correcta && hayDatosFuenteTradicion(comentariosDB, fuente);
+        if (!fuentesTradicionCargadas[fuente]) limpiarFuenteTradicion(fuente);
+    };
+
+    await Promise.all([
+        cargarFuente('catena', cargarComentariosCatenaJSON),
+        cargarFuente('agustin', cargarComentariosAgustinSalmosJSON)
     ]);
-
-    datosComentariosCargados = resultados.some(Boolean);
-
-    if (resultados.every(Boolean) && datosComentariosCargados) {
+    datosComentariosCargados = fuentesTradicionCargadas.catena && fuentesTradicionCargadas.agustin;
+    if (datosComentariosCargados) {
         guardarContenidoNormalizadoLumina(CLAVE_CONTENIDO_COMENTARIOS_LUMINA, {
             comentariosDB,
             secuenciaComentariosDB
@@ -2015,8 +2057,9 @@ async function cargarComentariosJSON() {
     }
 }
 
-async function asegurarComentariosCargados({ silencioso = false } = {}) {
-    if (datosComentariosCargados) return true;
+async function asegurarComentariosCargados({ silencioso = false, libro = null } = {}) {
+    const disponible = () => libro ? comentariosDisponiblesParaLibro(libro) : datosComentariosCargados;
+    if (disponible()) return true;
 
     if (!promesaCargaComentariosLumina) {
         if (!silencioso) lanzarToast('Cargando comentarios de la Tradición...');
@@ -2025,9 +2068,8 @@ async function asegurarComentariosCargados({ silencioso = false } = {}) {
                 promesaCargaComentariosLumina = null;
             });
     }
-
     await promesaCargaComentariosLumina;
-    return datosComentariosCargados;
+    return disponible();
 }
 
 function obtenerComentarios(libro, capitulo, versiculo) {
@@ -14129,7 +14171,7 @@ function poblarSelectoresRapidos() {
 
 async function abrirPrefacio(libro, capitulo = 0, opciones = null) {
     const capituloPrefacio = obtenerCapituloPrefacio(libro, capitulo);
-    if (!datosComentariosCargados) {
+    if (!comentariosDisponiblesParaLibro(libro)) {
         const referenciaCarga = formatearReferenciaPrefacio(libro, capituloPrefacio);
         document.getElementById('titulo-panel-versiculo').innerHTML = referenciaCarga;
         document.getElementById('cita-panel-sticky').innerHTML = '';
@@ -14139,7 +14181,7 @@ async function abrirPrefacio(libro, capitulo = 0, opciones = null) {
             </div>
         `;
         abrirPanelLateral('panel-comentarios');
-        await asegurarComentariosCargados({ silencioso: true });
+        await asegurarComentariosCargados({ silencioso: true, libro });
     }
 
     const comentarios = obtenerComentariosPrefacio(libro, capituloPrefacio);
@@ -14157,7 +14199,7 @@ async function abrirPrefacio(libro, capitulo = 0, opciones = null) {
             : `Comentarios introductorios de los Padres y Doctores sobre ${libro}.`}</p>
         </div>
         <div class="text-xs font-sans text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fas fa-feather-alt"></i> ${esPrefacioSalmo ? 'Tradición sobre el salmo' : 'Tradición sobre el Evangelio'}</div>
-    ` + (comentarios.length === 0 ? `<div class="text-gray-600 dark:text-gray-400 italic font-sans text-center py-10">Comentarios del prefacio en preparación.</div>` : comentarios.map((c, idx) => {
+    ` + (comentarios.length === 0 ? `<div class="text-gray-600 dark:text-gray-400 italic font-sans text-center py-10">${comentariosDisponiblesParaLibro(libro) ? 'Comentarios del prefacio en preparación.' : 'No se pudieron cargar los comentarios. Volvé a intentarlo con conexión.'}</div>` : comentarios.map((c, idx) => {
                 const esFav = esFavoritoComentario(libro, capituloPrefacio, 0, 'tradicion', idx);
                 const accionFavorito = esFav ? 'Quitar de favoritos' : 'Agregar a favoritos';
                 const identificadorFavorito = obtenerIdentificadorFavoritoComentario(libro, capituloPrefacio, 0, 'tradicion', idx);
@@ -14468,6 +14510,22 @@ function construirAccionesVersiculoHtml(libro, capitulo, versiculo, textoOrigina
     `;
 }
 
+function actualizarGruposTradicionLectura(libro, capitulo) {
+    if (libroActual !== libro || Number(capituloActual) !== Number(capitulo)
+        || !estaVistaVisible('vista-lectura')) return;
+    const grupos = obtenerGruposTradicionCompartidaCapitulo(libro, capitulo);
+    const versiculos = Object.keys(bibleContent[libro]?.[capitulo] || {}).map(Number);
+    for (const versiculo of versiculos) {
+        const tarjeta = document.getElementById(`verse_${libro}_${capitulo}_${versiculo}`);
+        if (!tarjeta || !tarjeta.classList.contains('verse-card')) continue;
+        const anteriores = Array.from(tarjeta.classList).filter(clase => clase.startsWith('verse-card-tradicion-'));
+        if (anteriores.length) tarjeta.classList.remove(...anteriores);
+        const clases = construirMarcadorTradicionCompartidaHtml(grupos, versiculo).clasesCard;
+        if (clases) tarjeta.classList.add(...clases.split(' '));
+    }
+    actualizarBotonPrefacioLectura(libro, capitulo);
+}
+
 async function abrirLectura(capitulo) {
     capituloActual = capitulo;
     document.getElementById('titulo-lectura').innerText = libroActual;
@@ -14635,6 +14693,15 @@ async function abrirLectura(capitulo) {
     }
     actualizarBotonesReproduccionListas();
     actualizarBotonesLeidoVistaLectura();
+
+    const libroTradicion = libroActual;
+    if (fuenteTradicionParaLibro(libroTradicion) && !comentariosDisponiblesParaLibro(libroTradicion)) {
+        asegurarComentariosCargados({ silencioso: true, libro: libroTradicion })
+            .then(disponible => {
+                if (disponible) actualizarGruposTradicionLectura(libroTradicion, capitulo);
+            })
+            .catch(error => console.warn('Lumina no pudo actualizar los grupos de la Tradición:', error));
+    }
 }
 
 function llevarLecturaAlInicio() {
@@ -14867,7 +14934,7 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
         </div>
     `;
 
-    if (!datosComentariosCargados) {
+    if (!comentariosDisponiblesParaLibro(libro)) {
         document.getElementById('contenido-panel-tradicion').innerHTML = `
             <div class="text-xs font-sans text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-3">
                 <i class="fas fa-feather-alt" aria-hidden="true"></i> Tradición de los Padres y Doctores
@@ -14879,7 +14946,7 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
         document.getElementById('contenido-panel-relacionadas').innerHTML = renderizarReferenciasRelacionadasHtml(libro, capitulo, versiculo, textoVersiculo);
         mostrarNotasPersonales(libro, capitulo, versiculo, terminoBusqueda);
         abrirPanelLateral('panel-comentarios');
-        await asegurarComentariosCargados({ silencioso: true });
+        await asegurarComentariosCargados({ silencioso: true, libro });
     }
 
     const comentarios = obtenerComentarios(libro, capitulo, versiculo);
@@ -14887,7 +14954,7 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
     let tradicionHtml = `<div class="text-xs font-sans text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-3"><i class="fas fa-feather-alt"></i> Tradición de los Padres y Doctores</div>`;
 
     if (comentarios.length === 0) {
-        tradicionHtml += `<div class="text-gray-600 dark:text-gray-400 italic font-sans text-center py-10">Aún no se han cargado comentarios de la Tradición para este pasaje.<br> Recemos para que un alma caritativa me los haga llegar.</div>`;
+        tradicionHtml += `<div class="text-gray-600 dark:text-gray-400 italic font-sans text-center py-10">${comentariosDisponiblesParaLibro(libro) ? 'Aún no se han cargado comentarios de la Tradición para este pasaje.<br> Recemos para que un alma caritativa me los haga llegar.' : 'No se pudieron cargar los comentarios. Volvé a intentarlo con conexión.'}</div>`;
     } else {
         tradicionHtml += comentarios.map((c, idx) => {
             const esFav = esFavoritoComentario(libro, capitulo, versiculo, 'tradicion', idx);
@@ -16318,11 +16385,13 @@ const RECURSOS_OFFLINE_APP_SHELL = [
 ];
 const RECURSOS_OFFLINE_APP_NUCLEO = [
     './lumina.css',
-    './style.css',
+    './style.min.css',
     './script.js'
 ];
 const RECURSOS_OFFLINE_APP_COMPLEMENTARIOS = [
-    './assets/vendor/fontawesome/css/all.min.css'
+    './assets/vendor/fontawesome/css/lumina-icons.css',
+    './assets/vendor/fontawesome/webfonts/lumina-icons-solid.woff2',
+    './assets/vendor/fontawesome/webfonts/lumina-icons-brands.woff2'
 ];
 const RECURSOS_OFFLINE_BIBLIOTECA = [
     './Biblia_Catolica_Completa.json',
