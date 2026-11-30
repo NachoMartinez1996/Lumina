@@ -1,4 +1,4 @@
-const VERSION_CACHE = '4.296.043';
+const VERSION_CACHE = '4.296.046';
 // Bump this only when Biblia/Catena/Agustin JSON files change.
 const VERSION_CACHE_DATA = '2026-05-14.1';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
@@ -125,29 +125,14 @@ async function obtenerShellOffline() {
   );
 }
 
-async function migrarDatosCacheDesdeVersionesAnteriores(nombresCache) {
-  const cacheDatos = await caches.open(CACHE_DATA);
-
-  await Promise.all(archivosDatos.map(async recurso => {
-    const existente = await cacheDatos.match(recurso, { ignoreSearch: true });
-    if (existente) return;
-
-    const recursoAbsoluto = new URL(recurso, self.location.href).href;
-
-    for (const nombre of nombresCache) {
-      if (nombre === CACHE_DATA) continue;
-
-      const cache = await caches.open(nombre);
-      const respuesta =
-        await cache.match(recurso, { ignoreSearch: true }) ||
-        await cache.match(recursoAbsoluto, { ignoreSearch: true });
-
-      if (respuesta) {
-        await cacheDatos.put(recurso, respuesta.clone());
-        return;
-      }
-    }
-  }));
+async function prepararNuevaVersionDatosLumina() {
+  const nombres = await caches.keys();
+  const hayVersionAnterior = nombres.some(nombre => nombre.startsWith('lumina-data-') && nombre !== CACHE_DATA);
+  if (!hayVersionAnterior) return;
+  const cache = await caches.open(CACHE_DATA);
+  // Una nueva versión nunca se rellena con textos de la versión anterior.
+  // Si falla la descarga, el service worker anterior continúa activo.
+  await cache.addAll(archivosDatos.map(ruta => new Request(new URL(ruta, self.location.href), { cache: 'reload' })));
 }
 
 function crearRespuestaOfflineFallback() {
@@ -214,6 +199,7 @@ self.addEventListener('install', evento => {
           archivosShellComplementarios.map(recurso => cache.add(recurso))
         );
       })
+      .then(() => prepararNuevaVersionDatosLumina())
       .then(() => self.skipWaiting())
   );
 });
@@ -228,8 +214,6 @@ self.addEventListener('activate', evento => {
   evento.waitUntil(
     caches.keys()
       .then(async nombres => {
-        await migrarDatosCacheDesdeVersionesAnteriores(nombres);
-
         await Promise.all(nombres.map(nombre => {
           const esCacheLumina = nombre.startsWith('lumina-');
           const esCacheActual = nombre === CACHE_SHELL || nombre === CACHE_RUNTIME || nombre === CACHE_DATA;
@@ -250,15 +234,36 @@ self.addEventListener('fetch', evento => {
     return;
   }
 
+  const urlSolicitud = new URL(request.url);
+  if (urlSolicitud.origin !== self.location.origin
+      && !['script', 'style', 'font', 'image'].includes(request.destination)) return;
+
   if (request.mode === 'navigate') {
     evento.respondWith((async () => {
+      const url = new URL(request.url);
+      const esPortada = url.origin === self.location.origin
+        && (url.pathname === new URL('./', self.location.href).pathname
+          || url.pathname === new URL(APP_SHELL, self.location.href).pathname);
+      const claveCache = esPortada ? APP_SHELL : request;
       try {
         const respuestaRed = await fetch(request);
-        await guardarRespuesta(CACHE_SHELL, APP_SHELL, respuestaRed.clone());
+        if (respuestaRed.ok) {
+          try {
+            await guardarRespuesta(CACHE_SHELL, claveCache, respuestaRed);
+          } catch (error) {
+            console.warn('Lumina no pudo guardar la navegación:', error);
+          }
+          return respuestaRed;
+        }
+        if (esPortada && respuestaRed.status >= 500) {
+          return (await obtenerShellOffline()) || respuestaRed;
+        }
         return respuestaRed;
       } catch (error) {
-        const shellOffline = await obtenerShellOffline();
-        return shellOffline || crearRespuestaOfflineFallback();
+        const respuestaCache = esPortada
+          ? await obtenerShellOffline()
+          : await caches.match(request, { ignoreSearch: true });
+        return respuestaCache || crearRespuestaOfflineFallback();
       }
     })());
     return;
@@ -270,13 +275,16 @@ self.addEventListener('fetch', evento => {
 
   evento.respondWith((async () => {
     if (esRecursoDatos(request)) {
-      const respuestaCache = await caches.match(request, { ignoreSearch: true });
-      if (respuestaCache) {
-        return respuestaCache;
-      }
+      const cacheDatos = await caches.open(CACHE_DATA);
+      const respuestaCache = await cacheDatos.match(request, { ignoreSearch: true });
+      if (respuestaCache) return respuestaCache;
 
       const respuestaRed = await fetch(request);
-      await guardarRespuesta(CACHE_DATA, request, respuestaRed.clone());
+      try {
+        await guardarRespuesta(CACHE_DATA, request, respuestaRed);
+      } catch (error) {
+        console.warn('Lumina: no se pudo guardar el recurso de biblioteca:', error);
+      }
       return respuestaRed;
     }
 
@@ -300,7 +308,8 @@ self.addEventListener('fetch', evento => {
     await guardarRespuesta(CACHE_RUNTIME, request, respuestaRed.clone());
     return respuestaRed;
   })().catch(async () => {
-    const respuestaCache = await caches.match(request, { ignoreSearch: true });
+    const cache = esRecursoDatos(request) ? await caches.open(CACHE_DATA) : caches;
+    const respuestaCache = await cache.match(request, { ignoreSearch: true });
     return respuestaCache || Response.error();
   }));
 });

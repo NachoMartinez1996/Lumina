@@ -1666,6 +1666,37 @@ async function irAVersiculo(libro, capitulo, versiculo, origen = '', terminoBusq
 // --------------------------------------------------------------
 let comentariosDB = { __ranges: [] };
 let datosComentariosCargados = false;
+const fuentesTradicionCargadas = { catena: false, agustin: false };
+let cacheComentariosConsultada = false;
+
+function fuenteTradicionParaLibro(libro) {
+    if (EVANGELIOS_CELEBRACION.includes(libro)) return 'catena';
+    if (libro === 'Salmos') return 'agustin';
+    return null;
+}
+
+function comentariosDisponiblesParaLibro(libro) {
+    const fuente = fuenteTradicionParaLibro(libro);
+    return fuente ? fuentesTradicionCargadas[fuente] : true;
+}
+
+function perteneceFuenteTradicion(clave, fuente) {
+    return fuente === 'catena'
+        ? EVANGELIOS_CELEBRACION.some(libro => clave.startsWith(libro + '_'))
+        : clave.startsWith('Salmos_');
+}
+
+function hayDatosFuenteTradicion(db, fuente) {
+    return Object.keys(db || {}).some(clave =>
+        perteneceFuenteTradicion(clave, fuente) && Array.isArray(db[clave]) && db[clave].length > 0);
+}
+
+function limpiarFuenteTradicion(fuente) {
+    for (const clave of Object.keys(comentariosDB)) {
+        if (perteneceFuenteTradicion(clave, fuente)) delete comentariosDB[clave];
+    }
+    comentariosDB.__ranges = comentariosDB.__ranges.filter(rango => !perteneceFuenteTradicion(rango.key, fuente));
+}
 let secuenciaComentariosDB = 0;
 
 function reiniciarComentariosTradicion() {
@@ -1679,7 +1710,9 @@ function esComentariosNormalizadosValidos(value) {
         && typeof value === 'object'
         && !!value.comentariosDB
         && typeof value.comentariosDB === 'object'
-        && Array.isArray(value.comentariosDB.__ranges);
+        && Array.isArray(value.comentariosDB.__ranges)
+        && hayDatosFuenteTradicion(value.comentariosDB, 'catena')
+        && hayDatosFuenteTradicion(value.comentariosDB, 'agustin');
 }
 
 function obtenerSiguienteOrdenComentarios(comentarios) {
@@ -1703,7 +1736,9 @@ function aplicarComentariosNormalizados(value) {
     secuenciaComentariosDB = Number.isInteger(value.secuenciaComentariosDB)
         ? value.secuenciaComentariosDB
         : obtenerSiguienteOrdenComentarios(comentariosDB);
-    datosComentariosCargados = Object.keys(comentariosDB).some(clave => clave !== '__ranges');
+    fuentesTradicionCargadas.catena = hayDatosFuenteTradicion(comentariosDB, 'catena');
+    fuentesTradicionCargadas.agustin = hayDatosFuenteTradicion(comentariosDB, 'agustin');
+    datosComentariosCargados = fuentesTradicionCargadas.catena && fuentesTradicionCargadas.agustin;
 }
 
 function normalizarEspaciadoComentarioTradicion(texto) {
@@ -1992,22 +2027,29 @@ async function cargarComentariosAgustinSalmosJSON() {
 }
 
 async function cargarComentariosJSON() {
-    reiniciarComentariosTradicion();
-
-    const contenidoCacheado = await leerContenidoNormalizadoLumina(CLAVE_CONTENIDO_COMENTARIOS_LUMINA);
-    if (esComentariosNormalizadosValidos(contenidoCacheado)) {
-        aplicarComentariosNormalizados(contenidoCacheado);
-        return;
+    if (!cacheComentariosConsultada) {
+        cacheComentariosConsultada = true;
+        const contenidoCacheado = await leerContenidoNormalizadoLumina(CLAVE_CONTENIDO_COMENTARIOS_LUMINA);
+        if (esComentariosNormalizadosValidos(contenidoCacheado)) {
+            aplicarComentariosNormalizados(contenidoCacheado);
+            return;
+        }
     }
 
-    const resultados = await Promise.all([
-        cargarComentariosCatenaJSON(),
-        cargarComentariosAgustinSalmosJSON()
+    const cargarFuente = async (fuente, cargar) => {
+        if (fuentesTradicionCargadas[fuente]) return;
+        limpiarFuenteTradicion(fuente);
+        const correcta = await cargar();
+        fuentesTradicionCargadas[fuente] = correcta && hayDatosFuenteTradicion(comentariosDB, fuente);
+        if (!fuentesTradicionCargadas[fuente]) limpiarFuenteTradicion(fuente);
+    };
+
+    await Promise.all([
+        cargarFuente('catena', cargarComentariosCatenaJSON),
+        cargarFuente('agustin', cargarComentariosAgustinSalmosJSON)
     ]);
-
-    datosComentariosCargados = resultados.some(Boolean);
-
-    if (resultados.every(Boolean) && datosComentariosCargados) {
+    datosComentariosCargados = fuentesTradicionCargadas.catena && fuentesTradicionCargadas.agustin;
+    if (datosComentariosCargados) {
         guardarContenidoNormalizadoLumina(CLAVE_CONTENIDO_COMENTARIOS_LUMINA, {
             comentariosDB,
             secuenciaComentariosDB
@@ -2015,8 +2057,9 @@ async function cargarComentariosJSON() {
     }
 }
 
-async function asegurarComentariosCargados({ silencioso = false } = {}) {
-    if (datosComentariosCargados) return true;
+async function asegurarComentariosCargados({ silencioso = false, libro = null } = {}) {
+    const disponible = () => libro ? comentariosDisponiblesParaLibro(libro) : datosComentariosCargados;
+    if (disponible()) return true;
 
     if (!promesaCargaComentariosLumina) {
         if (!silencioso) lanzarToast('Cargando comentarios de la Tradición...');
@@ -2025,9 +2068,8 @@ async function asegurarComentariosCargados({ silencioso = false } = {}) {
                 promesaCargaComentariosLumina = null;
             });
     }
-
     await promesaCargaComentariosLumina;
-    return datosComentariosCargados;
+    return disponible();
 }
 
 function obtenerComentarios(libro, capitulo, versiculo) {
@@ -2691,13 +2733,23 @@ async function vaciarPersistenciaLuminaCompleta() {
 }
 
 function cargarNotasPersonales() {
-    const stored = leerPersistencia(CLAVE_NOTAS);
-    if (stored) notasPersonales = JSON.parse(stored);
+    try {
+        const datos = JSON.parse(leerPersistencia(CLAVE_NOTAS, '{}'));
+        notasPersonales = datos && typeof datos === 'object' && !Array.isArray(datos) ? datos : {};
+    } catch (error) {
+        console.warn('Lumina: las notas almacenadas no se pudieron interpretar.', error);
+        notasPersonales = {};
+    }
 }
 
 function cargarLeidos() {
-    const stored = leerPersistencia(CLAVE_LEIDOS);
-    if (stored) leidos = new Set(JSON.parse(stored));
+    try {
+        const datos = JSON.parse(leerPersistencia(CLAVE_LEIDOS, '[]'));
+        leidos = new Set(Array.isArray(datos) ? datos.filter(item => typeof item === 'string') : []);
+    } catch (error) {
+        console.warn('Lumina: el progreso almacenado no se pudo interpretar.', error);
+        leidos = new Set();
+    }
     limpiarMarcasLeidoNoLeibles();
 }
 
@@ -3980,8 +4032,13 @@ function mostrarNotasPersonales(libro, capitulo, versiculo, terminoBusqueda = ''
 }
 
 function cargarFavoritos() {
-    let stored = leerPersistencia(CLAVE_FAVORITOS);
-    if (stored) favoritos = new Set(JSON.parse(stored));
+    try {
+        const datos = JSON.parse(leerPersistencia(CLAVE_FAVORITOS, '[]'));
+        favoritos = new Set(Array.isArray(datos) ? datos.filter(item => typeof item === 'string') : []);
+    } catch (error) {
+        console.warn('Lumina: los favoritos almacenados no se pudieron interpretar.', error);
+        favoritos = new Set();
+    }
 }
 function guardarFavoritos() {
     escribirPersistencia(CLAVE_FAVORITOS, JSON.stringify(Array.from(favoritos)));
@@ -12031,7 +12088,7 @@ function seleccionarVozEspanol(voces) {
     }
 
     // Fallback: la primera que aparezca si todo lo anterior falla
-    console.warn('No se encontró variante preferida, usando:', voces[0].lang);
+    console.warn('No se encontró variante preferida, usando:', voces[0]?.lang || 'es');
     return voces.length > 0 ? voces[0] : null;
 }
 
@@ -12063,6 +12120,14 @@ function obtenerVozEspanol() {
         return null;
     }
 
+    // Sin conexión, preferir una voz española instalada en el dispositivo.
+    if (navigator.onLine === false) {
+        const locales = voces.filter(v => v.localService === true && v.lang?.toLowerCase().startsWith('es'));
+        if (locales.length) {
+            const guardada = buscarVozPorClave(locales, leerPersistencia(CLAVE_VOZ_SELECCIONADA));
+            return guardada || seleccionarVozEspanol(locales);
+        }
+    }
     const vozGuardadaURI = leerPersistencia(CLAVE_VOZ_SELECCIONADA);
     if (vozGuardadaURI) {
         const vozGuardada = buscarVozPorClave(voces, vozGuardadaURI);
@@ -12276,20 +12341,24 @@ function crearUtteranceLectura(texto) {
     return utterance;
 }
 
-function desbloquearSpeechSynthesis() {
-    if (speechSynthesisDesbloqueada || !navegadorSoportaLectura()) return;
+function iniciarPrimerFragmentoLumina(reproducir) {
+    const motor = window.speechSynthesis;
+    // No encolar ni cancelar una locución silenciosa al iniciar en un origen nuevo.
+    if (motor.speaking || motor.pending) motor.cancel();
+    if (motor.paused) motor.resume();
+    reproducir();
+}
 
-    try {
-        const utteranceSilenciosa = new SpeechSynthesisUtterance(' ');
-        utteranceSilenciosa.volume = 0;
-        utteranceSilenciosa.rate = 1;
-        utteranceSilenciosa.pitch = 1;
-        utteranceSilenciosa.lang = 'es';
-        window.speechSynthesis.speak(utteranceSilenciosa);
-        window.speechSynthesis.cancel();
-        speechSynthesisDesbloqueada = true;
-    } catch (error) {
-        console.warn('No se pudo desbloquear speechSynthesis:', error);
+function avisarErrorSintesisLumina(error) {
+    const codigo = error?.error || error?.name || '';
+    if (codigo === 'canceled' || codigo === 'interrupted') return;
+    console.warn('Lumina: error de lectura en voz alta:', codigo || error);
+    if (codigo === 'not-allowed') {
+        lanzarToast('El navegador bloqueó la voz. Volvé a tocar el botón de reproducción.');
+    } else if (codigo === 'voice-unavailable' || codigo === 'language-unavailable' || codigo === 'network') {
+        lanzarToast('La voz no está disponible. Probá otra voz en Ajustes.');
+    } else {
+        lanzarToast('No se pudo reproducir la lectura en voz alta.');
     }
 }
 
@@ -12418,7 +12487,7 @@ function reproducirUtterance(utterance) {
 
         fragmento.onerror = (event) => {
             if (token !== tokenLecturaActiva) return;
-            console.error('TTS error:', event?.error || event);
+            avisarErrorSintesisLumina(event);
             if (typeof utterance.onerror === 'function') {
                 utterance.onerror(event);
             }
@@ -12457,10 +12526,8 @@ function reproducirUtterance(utterance) {
     };
 
     try {
-        // En varios navegadores móviles, hablar justo después de un cancel() falla.
-        desbloquearSpeechSynthesis();
-        window.speechSynthesis.cancel();
-        timeoutLecturaActiva = setTimeout(hablarSiguiente, 80);
+        // El primer speak debe ejecutarse dentro del gesto del usuario.
+        iniciarPrimerFragmentoLumina(hablarSiguiente);
         programarTemporizadorLecturaSiCorresponde();
         return true;
     } catch (error) {
@@ -12616,6 +12683,7 @@ function reproducirSecuenciaVersiculos(secuencia, opciones = {}) {
             if (token !== tokenLecturaActiva) return;
 
             timeoutLecturaActiva = null;
+            avisarErrorSintesisLumina(event);
             if (typeof onError === 'function') {
                 onError(event);
             }
@@ -12635,9 +12703,7 @@ function reproducirSecuenciaVersiculos(secuencia, opciones = {}) {
     };
 
     try {
-        desbloquearSpeechSynthesis();
-        window.speechSynthesis.cancel();
-        timeoutLecturaActiva = setTimeout(reproducirSiguiente, 80);
+        iniciarPrimerFragmentoLumina(reproducirSiguiente);
         programarTemporizadorLecturaSiCorresponde();
         return true;
     } catch (error) {
@@ -14127,9 +14193,12 @@ function poblarSelectoresRapidos() {
     });
 }
 
+let solicitudPanelTradicionLumina = 0;
+
 async function abrirPrefacio(libro, capitulo = 0, opciones = null) {
+    const solicitud = ++solicitudPanelTradicionLumina;
     const capituloPrefacio = obtenerCapituloPrefacio(libro, capitulo);
-    if (!datosComentariosCargados) {
+    if (!comentariosDisponiblesParaLibro(libro)) {
         const referenciaCarga = formatearReferenciaPrefacio(libro, capituloPrefacio);
         document.getElementById('titulo-panel-versiculo').innerHTML = referenciaCarga;
         document.getElementById('cita-panel-sticky').innerHTML = '';
@@ -14139,7 +14208,8 @@ async function abrirPrefacio(libro, capitulo = 0, opciones = null) {
             </div>
         `;
         abrirPanelLateral('panel-comentarios');
-        await asegurarComentariosCargados({ silencioso: true });
+        await asegurarComentariosCargados({ silencioso: true, libro });
+        if (solicitud !== solicitudPanelTradicionLumina) return;
     }
 
     const comentarios = obtenerComentariosPrefacio(libro, capituloPrefacio);
@@ -14157,7 +14227,7 @@ async function abrirPrefacio(libro, capitulo = 0, opciones = null) {
             : `Comentarios introductorios de los Padres y Doctores sobre ${libro}.`}</p>
         </div>
         <div class="text-xs font-sans text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fas fa-feather-alt"></i> ${esPrefacioSalmo ? 'Tradición sobre el salmo' : 'Tradición sobre el Evangelio'}</div>
-    ` + (comentarios.length === 0 ? `<div class="text-gray-600 dark:text-gray-400 italic font-sans text-center py-10">Comentarios del prefacio en preparación.</div>` : comentarios.map((c, idx) => {
+    ` + (comentarios.length === 0 ? `<div class="text-gray-600 dark:text-gray-400 italic font-sans text-center py-10">${comentariosDisponiblesParaLibro(libro) ? 'Comentarios del prefacio en preparación.' : 'No se pudieron cargar los comentarios. Volvé a intentarlo con conexión.'}</div>` : comentarios.map((c, idx) => {
                 const esFav = esFavoritoComentario(libro, capituloPrefacio, 0, 'tradicion', idx);
                 const accionFavorito = esFav ? 'Quitar de favoritos' : 'Agregar a favoritos';
                 const identificadorFavorito = obtenerIdentificadorFavoritoComentario(libro, capituloPrefacio, 0, 'tradicion', idx);
@@ -14468,6 +14538,22 @@ function construirAccionesVersiculoHtml(libro, capitulo, versiculo, textoOrigina
     `;
 }
 
+function actualizarGruposTradicionLectura(libro, capitulo) {
+    if (libroActual !== libro || Number(capituloActual) !== Number(capitulo)
+        || !estaVistaVisible('vista-lectura')) return;
+    const grupos = obtenerGruposTradicionCompartidaCapitulo(libro, capitulo);
+    const versiculos = Object.keys(bibleContent[libro]?.[capitulo] || {}).map(Number);
+    for (const versiculo of versiculos) {
+        const tarjeta = document.getElementById(`verse_${libro}_${capitulo}_${versiculo}`);
+        if (!tarjeta || !tarjeta.classList.contains('verse-card')) continue;
+        const anteriores = Array.from(tarjeta.classList).filter(clase => clase.startsWith('verse-card-tradicion-'));
+        if (anteriores.length) tarjeta.classList.remove(...anteriores);
+        const clases = construirMarcadorTradicionCompartidaHtml(grupos, versiculo).clasesCard;
+        if (clases) tarjeta.classList.add(...clases.split(' '));
+    }
+    actualizarBotonPrefacioLectura(libro, capitulo);
+}
+
 async function abrirLectura(capitulo) {
     capituloActual = capitulo;
     document.getElementById('titulo-lectura').innerText = libroActual;
@@ -14635,6 +14721,15 @@ async function abrirLectura(capitulo) {
     }
     actualizarBotonesReproduccionListas();
     actualizarBotonesLeidoVistaLectura();
+
+    const libroTradicion = libroActual;
+    if (fuenteTradicionParaLibro(libroTradicion) && !comentariosDisponiblesParaLibro(libroTradicion)) {
+        asegurarComentariosCargados({ silencioso: true, libro: libroTradicion })
+            .then(disponible => {
+                if (disponible) actualizarGruposTradicionLectura(libroTradicion, capitulo);
+            })
+            .catch(error => console.warn('Lumina no pudo actualizar los grupos de la Tradición:', error));
+    }
 }
 
 function llevarLecturaAlInicio() {
@@ -14851,6 +14946,7 @@ function abrirTutorialAjustesLumina() {
 }
 
 async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones = null) {
+    const solicitud = ++solicitudPanelTradicionLumina;
     const terminoBusqueda = obtenerTerminoBusquedaLlegada(libro, capitulo, versiculo, opciones?.terminoBusqueda || '');
 
     const usaAcotacionesEspeciales = libroUsaAcotacionesEspeciales(libro);
@@ -14867,7 +14963,7 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
         </div>
     `;
 
-    if (!datosComentariosCargados) {
+    if (!comentariosDisponiblesParaLibro(libro)) {
         document.getElementById('contenido-panel-tradicion').innerHTML = `
             <div class="text-xs font-sans text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-3">
                 <i class="fas fa-feather-alt" aria-hidden="true"></i> Tradición de los Padres y Doctores
@@ -14879,7 +14975,8 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
         document.getElementById('contenido-panel-relacionadas').innerHTML = renderizarReferenciasRelacionadasHtml(libro, capitulo, versiculo, textoVersiculo);
         mostrarNotasPersonales(libro, capitulo, versiculo, terminoBusqueda);
         abrirPanelLateral('panel-comentarios');
-        await asegurarComentariosCargados({ silencioso: true });
+        await asegurarComentariosCargados({ silencioso: true, libro });
+        if (solicitud !== solicitudPanelTradicionLumina) return;
     }
 
     const comentarios = obtenerComentarios(libro, capitulo, versiculo);
@@ -14887,7 +14984,7 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
     let tradicionHtml = `<div class="text-xs font-sans text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-3"><i class="fas fa-feather-alt"></i> Tradición de los Padres y Doctores</div>`;
 
     if (comentarios.length === 0) {
-        tradicionHtml += `<div class="text-gray-600 dark:text-gray-400 italic font-sans text-center py-10">Aún no se han cargado comentarios de la Tradición para este pasaje.<br> Recemos para que un alma caritativa me los haga llegar.</div>`;
+        tradicionHtml += `<div class="text-gray-600 dark:text-gray-400 italic font-sans text-center py-10">${comentariosDisponiblesParaLibro(libro) ? 'Aún no se han cargado comentarios de la Tradición para este pasaje.<br> Recemos para que un alma caritativa me los haga llegar.' : 'No se pudieron cargar los comentarios. Volvé a intentarlo con conexión.'}</div>`;
     } else {
         tradicionHtml += comentarios.map((c, idx) => {
             const esFav = esFavoritoComentario(libro, capitulo, versiculo, 'tradicion', idx);
@@ -15024,6 +15121,7 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
 }
 
 function cerrarPanel(id) {
+    if (id === 'panel-comentarios') solicitudPanelTradicionLumina += 1;
     const panel = document.getElementById(id);
     if (!panel) return;
 
@@ -16318,11 +16416,13 @@ const RECURSOS_OFFLINE_APP_SHELL = [
 ];
 const RECURSOS_OFFLINE_APP_NUCLEO = [
     './lumina.css',
-    './style.css',
+    './style.min.css',
     './script.js'
 ];
 const RECURSOS_OFFLINE_APP_COMPLEMENTARIOS = [
-    './assets/vendor/fontawesome/css/all.min.css'
+    './assets/vendor/fontawesome/css/lumina-icons.css',
+    './assets/vendor/fontawesome/webfonts/lumina-icons-solid.woff2',
+    './assets/vendor/fontawesome/webfonts/lumina-icons-brands.woff2'
 ];
 const RECURSOS_OFFLINE_BIBLIOTECA = [
     './Biblia_Catolica_Completa.json',
@@ -16774,7 +16874,7 @@ async function iniciarLumina() {
     const diferirInicio = (tarea) => setTimeout(tarea, 6000);
 
     // Registramos Service Worker para modo sin conexión después de pintar la vista inicial.
-    diferirInicio(() => registrarServiceWorker());
+    registrarServiceWorker().catch(error => console.warn('Lumina: registro offline:', error));
     diferirInicio(() => actualizarIndicadorConexion());
 
     initSettingsMenu();
