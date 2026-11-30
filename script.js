@@ -15702,8 +15702,6 @@ async function cerrarSesionGoogleLumina() {
     if (!firebaseLumina?.signOutGoogle) return;
 
     try {
-        sincronizacionNubeLuminaEnCurso = false;
-        aplicandoDatosNubeLumina = false;
         clearTimeout(temporizadorSincronizacionNubeLumina);
         actualizarUINubeLumina();
         await firebaseLumina.signOutGoogle();
@@ -16144,12 +16142,13 @@ function fusionarEntradasPersistenciaLumina(local, nube) {
             return crearEntradaFusionada(local.key, null, maxFechaPersistencia(local.updatedAtLocal, nube.updatedAtLocal));
         }
 
-        if (local.deleted) {
-            return { ...nube };
-        }
-
-        if (nube.deleted) {
-            return { ...local };
+        if (local.deleted || nube.deleted) {
+            // Una ausencia sin fecha (dispositivo nuevo) no es una eliminación.
+            // Una eliminación explícita más reciente sí debe prevalecer.
+            const borrada = local.deleted ? local : nube;
+            const activa = local.deleted ? nube : local;
+            return compararFechasPersistencia(borrada.updatedAtLocal, activa.updatedAtLocal) > 0
+                ? { ...borrada } : { ...activa };
         }
 
         const valorFusionado = fusionarValorPersistenciaLumina(local.key, local.value, nube.value);
@@ -16267,17 +16266,15 @@ async function restablecerProgresoLecturaEnNubeLumina() {
         clearTimeout(temporizadorSincronizacionNubeLumina);
 
         const resetAt = obtenerMarcaTiempoPersistencia();
-        const entradasReset = await registrarResetProgresoLecturaLumina(resetAt);
+        await registrarResetProgresoLecturaLumina(resetAt);
         refrescarVistaTrasResetProgresoLecturaLumina(false);
-        await esperarOperacionNubeLumina(
-            firebase.guardarEntradasLumina(usuario.uid, entradasReset),
-            'El reinicio del progreso de lectura tardó demasiado',
-            TIMEOUT_ESCRITURA_NUBE_LUMINA
-        );
-        entradasReset.forEach(entrada => cambiosPendientesNubeLumina.delete(entrada.key));
-        actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.sincronizado);
-
-        lanzarToast('Progreso de lectura restablecido en la nube');
+        if (usuarioFirebaseLumina?.uid !== usuario.uid) return;
+        // El reset usa la misma cola que las demás escrituras. No puede adelantar
+        // otra escritura ni borrar cambios más nuevos de la cola.
+        const subido = await subirCambiosPendientesNubeLumina();
+        if (!subido) programarSubidaNubeLumina();
+        lanzarToast(subido ? 'Progreso de lectura restablecido en la nube'
+            : 'Progreso restablecido en este dispositivo; sincronización pendiente');
     } catch (error) {
         console.error('No se pudo restablecer el progreso de lectura en la nube:', error);
         lanzarToast('No se pudo restablecer el progreso de lectura');
@@ -16285,7 +16282,7 @@ async function restablecerProgresoLecturaEnNubeLumina() {
 }
 
 function encolarCambioNubeLumina(entrada) {
-    if (aplicandoDatosNubeLumina || !usuarioFirebaseLumina || !firebaseLumina?.guardarEntradasLumina) return;
+    if (!usuarioFirebaseLumina || !firebaseLumina?.guardarEntradasLumina) return;
 
     cambiosPendientesNubeLumina.set(entrada.key, {
         ...entrada,
@@ -16362,6 +16359,7 @@ async function sincronizarLuminaConNube({ manual = false } = {}) {
         const resetLecturaAt = obtenerMarcaResetLecturaFusion(entradasNube);
 
         const subidas = [];
+        const escriturasLocales = [];
         const clavesVisitadas = new Set();
 
         for (const entradaNubeRaw of entradasNube.values()) {
@@ -16373,12 +16371,19 @@ async function sincronizarLuminaConNube({ manual = false } = {}) {
 
             if (!entradasNubeEquivalentes(entradaFusionada, entradaLocalRaw)) {
                 if (entradaFusionada.deleted) {
-                    await eliminarEntradaPersistenciaDesdeNube(entradaFusionada);
+                    escriturasLocales.push(eliminarEntradaPersistenciaDesdeNube(entradaFusionada));
                 } else {
-                    await guardarEntradaPersistenciaDesdeNube(entradaFusionada);
+                    escriturasLocales.push(guardarEntradaPersistenciaDesdeNube(entradaFusionada));
                 }
             }
 
+            // El valor fusionado incorpora los cambios locales ya encolados.
+            // Reemplazar esa entrada, no una edición que llegue después.
+            if (cambiosPendientesNubeLumina.has(entradaNube.key)) {
+                cambiosPendientesNubeLumina.set(entradaNube.key, {
+                    ...entradaFusionada, deviceId: dispositivoNubeLuminaId
+                });
+            }
             if (!entradasNubeEquivalentes(entradaFusionada, entradaNubeRaw)) {
                 subidas.push({
                     ...entradaFusionada,
@@ -16393,20 +16398,30 @@ async function sincronizarLuminaConNube({ manual = false } = {}) {
             subidas.push({ ...entradaLocal, deviceId: dispositivoNubeLuminaId });
         });
 
-        if (subidas.length > 0) {
-            await esperarOperacionNubeLumina(
-                firebaseLumina.guardarEntradasLumina(uidSincronizacion, subidas),
-                'La escritura en la nube tardó demasiado',
-                TIMEOUT_ESCRITURA_NUBE_LUMINA
-            );
+        // Todas las modificaciones en memoria se aplicaron sin ceder el control.
+        // Actualizar la UI antes de esperar IndexedDB para no editar datos obsoletos.
+        recargarEstadoDesdePersistenciaLumina();
+        await Promise.all(escriturasLocales);
+        if (usuarioFirebaseLumina?.uid !== uidSincronizacion) return;
+
+        const vigentes = subidas.filter(entrada =>
+            entradasNubeEquivalentes(entrada, obtenerEntradaLocalNubeLumina(entrada.key)));
+        if (vigentes.length > 0) {
+            // Un timeout no cancela una escritura remota: evitar que llegue tarde
+            // y sobrescriba otra escritura posterior del mismo cliente.
+            await firebaseLumina.guardarEntradasLumina(uidSincronizacion, vigentes);
             if (usuarioFirebaseLumina?.uid !== uidSincronizacion) return;
+            vigentes.forEach(entrada => {
+                if (entradasNubeEquivalentes(entrada, cambiosPendientesNubeLumina.get(entrada.key))) {
+                    cambiosPendientesNubeLumina.delete(entrada.key);
+                }
+            });
         }
 
         aplicandoDatosNubeLumina = false;
-        recargarEstadoDesdePersistenciaLumina();
         actualizarEstadoNubeLumina(cambiosPendientesNubeLumina.size
             ? ESTADO_NUBE_LUMINA.pendiente : ESTADO_NUBE_LUMINA.sincronizado);
-        if (manual) lanzarToast('Lumina sincronizada con la nube');
+        if (manual) lanzarToast(cambiosPendientesNubeLumina.size ? 'Sincronización realizada; quedan cambios pendientes' : 'Lumina sincronizada con la nube');
     } catch (error) {
         console.error('No se pudo sincronizar Lumina con la nube:', error);
         const mensaje = obtenerMensajeErrorNubeLumina(error);
