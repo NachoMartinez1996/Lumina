@@ -2336,6 +2336,13 @@ const TIPOS_COMPARTIDOS_LUMINA = {
     lectio: 'lectio'
 };
 const cambiosPendientesNubeLumina = new Map();
+let subidaNubeLuminaEnCurso = false;
+
+function reincorporarCambiosFallidosLumina(entradas, pendientes) {
+    for (const entrada of entradas) {
+        if (!pendientes.has(entrada.key)) pendientes.set(entrada.key, entrada);
+    }
+}
 const dispositivoNubeLuminaId = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
     ? crypto.randomUUID()
     : `lumina-${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -12073,7 +12080,7 @@ function seleccionarVozEspanol(voces) {
     }
 
     // Fallback: la primera que aparezca si todo lo anterior falla
-    console.warn('No se encontró variante preferida, usando:', voces[0].lang);
+    console.warn('No se encontró variante preferida, usando:', voces[0]?.lang || 'es');
     return voces.length > 0 ? voces[0] : null;
 }
 
@@ -12105,6 +12112,14 @@ function obtenerVozEspanol() {
         return null;
     }
 
+    // Sin conexión, preferir una voz española instalada en el dispositivo.
+    if (navigator.onLine === false) {
+        const locales = voces.filter(v => v.localService === true && v.lang?.toLowerCase().startsWith('es'));
+        if (locales.length) {
+            const guardada = buscarVozPorClave(locales, leerPersistencia(CLAVE_VOZ_SELECCIONADA));
+            return guardada || seleccionarVozEspanol(locales);
+        }
+    }
     const vozGuardadaURI = leerPersistencia(CLAVE_VOZ_SELECCIONADA);
     if (vozGuardadaURI) {
         const vozGuardada = buscarVozPorClave(voces, vozGuardadaURI);
@@ -12318,20 +12333,24 @@ function crearUtteranceLectura(texto) {
     return utterance;
 }
 
-function desbloquearSpeechSynthesis() {
-    if (speechSynthesisDesbloqueada || !navegadorSoportaLectura()) return;
+function iniciarPrimerFragmentoLumina(reproducir) {
+    const motor = window.speechSynthesis;
+    // No encolar ni cancelar una locución silenciosa al iniciar en un origen nuevo.
+    if (motor.speaking || motor.pending) motor.cancel();
+    if (motor.paused) motor.resume();
+    reproducir();
+}
 
-    try {
-        const utteranceSilenciosa = new SpeechSynthesisUtterance(' ');
-        utteranceSilenciosa.volume = 0;
-        utteranceSilenciosa.rate = 1;
-        utteranceSilenciosa.pitch = 1;
-        utteranceSilenciosa.lang = 'es';
-        window.speechSynthesis.speak(utteranceSilenciosa);
-        window.speechSynthesis.cancel();
-        speechSynthesisDesbloqueada = true;
-    } catch (error) {
-        console.warn('No se pudo desbloquear speechSynthesis:', error);
+function avisarErrorSintesisLumina(error) {
+    const codigo = error?.error || error?.name || '';
+    if (codigo === 'canceled' || codigo === 'interrupted') return;
+    console.warn('Lumina: error de lectura en voz alta:', codigo || error);
+    if (codigo === 'not-allowed') {
+        lanzarToast('El navegador bloqueó la voz. Volvé a tocar el botón de reproducción.');
+    } else if (codigo === 'voice-unavailable' || codigo === 'language-unavailable' || codigo === 'network') {
+        lanzarToast('La voz no está disponible. Probá otra voz en Ajustes.');
+    } else {
+        lanzarToast('No se pudo reproducir la lectura en voz alta.');
     }
 }
 
@@ -12460,7 +12479,7 @@ function reproducirUtterance(utterance) {
 
         fragmento.onerror = (event) => {
             if (token !== tokenLecturaActiva) return;
-            console.error('TTS error:', event?.error || event);
+            avisarErrorSintesisLumina(event);
             if (typeof utterance.onerror === 'function') {
                 utterance.onerror(event);
             }
@@ -12499,10 +12518,8 @@ function reproducirUtterance(utterance) {
     };
 
     try {
-        // En varios navegadores móviles, hablar justo después de un cancel() falla.
-        desbloquearSpeechSynthesis();
-        window.speechSynthesis.cancel();
-        timeoutLecturaActiva = setTimeout(hablarSiguiente, 80);
+        // El primer speak debe ejecutarse dentro del gesto del usuario.
+        iniciarPrimerFragmentoLumina(hablarSiguiente);
         programarTemporizadorLecturaSiCorresponde();
         return true;
     } catch (error) {
@@ -12658,6 +12675,7 @@ function reproducirSecuenciaVersiculos(secuencia, opciones = {}) {
             if (token !== tokenLecturaActiva) return;
 
             timeoutLecturaActiva = null;
+            avisarErrorSintesisLumina(event);
             if (typeof onError === 'function') {
                 onError(event);
             }
@@ -12677,9 +12695,7 @@ function reproducirSecuenciaVersiculos(secuencia, opciones = {}) {
     };
 
     try {
-        desbloquearSpeechSynthesis();
-        window.speechSynthesis.cancel();
-        timeoutLecturaActiva = setTimeout(reproducirSiguiente, 80);
+        iniciarPrimerFragmentoLumina(reproducirSiguiente);
         programarTemporizadorLecturaSiCorresponde();
         return true;
     } catch (error) {
@@ -14169,7 +14185,10 @@ function poblarSelectoresRapidos() {
     });
 }
 
+let solicitudPanelTradicionLumina = 0;
+
 async function abrirPrefacio(libro, capitulo = 0, opciones = null) {
+    const solicitud = ++solicitudPanelTradicionLumina;
     const capituloPrefacio = obtenerCapituloPrefacio(libro, capitulo);
     if (!comentariosDisponiblesParaLibro(libro)) {
         const referenciaCarga = formatearReferenciaPrefacio(libro, capituloPrefacio);
@@ -14182,6 +14201,7 @@ async function abrirPrefacio(libro, capitulo = 0, opciones = null) {
         `;
         abrirPanelLateral('panel-comentarios');
         await asegurarComentariosCargados({ silencioso: true, libro });
+        if (solicitud !== solicitudPanelTradicionLumina) return;
     }
 
     const comentarios = obtenerComentariosPrefacio(libro, capituloPrefacio);
@@ -14918,6 +14938,7 @@ function abrirTutorialAjustesLumina() {
 }
 
 async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones = null) {
+    const solicitud = ++solicitudPanelTradicionLumina;
     const terminoBusqueda = obtenerTerminoBusquedaLlegada(libro, capitulo, versiculo, opciones?.terminoBusqueda || '');
 
     const usaAcotacionesEspeciales = libroUsaAcotacionesEspeciales(libro);
@@ -14947,6 +14968,7 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
         mostrarNotasPersonales(libro, capitulo, versiculo, terminoBusqueda);
         abrirPanelLateral('panel-comentarios');
         await asegurarComentariosCargados({ silencioso: true, libro });
+        if (solicitud !== solicitudPanelTradicionLumina) return;
     }
 
     const comentarios = obtenerComentarios(libro, capitulo, versiculo);
@@ -15091,6 +15113,7 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
 }
 
 function cerrarPanel(id) {
+    if (id === 'panel-comentarios') solicitudPanelTradicionLumina += 1;
     const panel = document.getElementById(id);
     if (!panel) return;
 
@@ -15457,6 +15480,9 @@ function inicializarAuthNubeLumina(firebase) {
     if (!firebase || unsubscribeAuthLumina || typeof firebase.observeAuth !== 'function') return;
 
     unsubscribeAuthLumina = firebase.observeAuth(async user => {
+        if (usuarioFirebaseLumina?.uid && usuarioFirebaseLumina.uid !== user?.uid) {
+            cambiosPendientesNubeLumina.clear();
+        }
         usuarioFirebaseLumina = user || null;
         actualizarUINubeLumina();
 
@@ -16262,31 +16288,42 @@ function programarSubidaNubeLumina(delay = 1200) {
 }
 
 async function subirCambiosPendientesNubeLumina() {
-    if (!usuarioFirebaseLumina || !firebaseLumina?.guardarEntradasLumina || cambiosPendientesNubeLumina.size === 0) return;
+    if (subidaNubeLuminaEnCurso || sincronizacionNubeLuminaEnCurso
+        || !usuarioFirebaseLumina || !firebaseLumina?.guardarEntradasLumina
+        || cambiosPendientesNubeLumina.size === 0) return false;
 
     const uidSubida = usuarioFirebaseLumina.uid;
     const entradas = [...cambiosPendientesNubeLumina.values()];
     cambiosPendientesNubeLumina.clear();
+    subidaNubeLuminaEnCurso = true;
+    let fallo = false;
 
     try {
-        await esperarOperacionNubeLumina(
-            firebaseLumina.guardarEntradasLumina(uidSubida, entradas),
-            'La subida de cambios a la nube tardó demasiado',
-            TIMEOUT_ESCRITURA_NUBE_LUMINA
-        );
-        if (usuarioFirebaseLumina?.uid !== uidSubida) return;
-        if (!sincronizacionNubeLuminaEnCurso) {
-            actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.sincronizado);
-        }
+        // Esperar la escritura real: un timeout no cancela la operación de Firestore.
+        await firebaseLumina.guardarEntradasLumina(uidSubida, entradas);
+        if (usuarioFirebaseLumina?.uid !== uidSubida) return false;
+        actualizarEstadoNubeLumina(cambiosPendientesNubeLumina.size
+            ? ESTADO_NUBE_LUMINA.pendiente : ESTADO_NUBE_LUMINA.sincronizado);
+        return true;
     } catch (error) {
+        fallo = true;
         console.error('No se pudieron subir cambios a la nube:', error);
-        entradas.forEach(entrada => cambiosPendientesNubeLumina.set(entrada.key, entrada));
-        actualizarEstadoNubeLumina(obtenerMensajeErrorNubeLumina(error));
-        programarSubidaNubeLumina(8000);
+        if (usuarioFirebaseLumina?.uid === uidSubida) {
+            reincorporarCambiosFallidosLumina(entradas, cambiosPendientesNubeLumina);
+            actualizarEstadoNubeLumina(obtenerMensajeErrorNubeLumina(error));
+        }
+        return false;
+    } finally {
+        subidaNubeLuminaEnCurso = false;
+        if (usuarioFirebaseLumina && cambiosPendientesNubeLumina.size) programarSubidaNubeLumina(fallo ? 8000 : 1200);
     }
 }
 
 async function sincronizarLuminaConNube({ manual = false } = {}) {
+    if (subidaNubeLuminaEnCurso) {
+        if (manual) lanzarToast('Hay cambios que todavía se están subiendo. Volvé a intentar la sincronización.');
+        return;
+    }
     if (!usuarioFirebaseLumina || !firebaseLumina?.cargarEntradasLumina || !firebaseLumina?.guardarEntradasLumina || sincronizacionNubeLuminaEnCurso) {
         return;
     }
@@ -16352,8 +16389,8 @@ async function sincronizarLuminaConNube({ manual = false } = {}) {
 
         aplicandoDatosNubeLumina = false;
         recargarEstadoDesdePersistenciaLumina();
-        await subirCambiosPendientesNubeLumina();
-        actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.sincronizado);
+        actualizarEstadoNubeLumina(cambiosPendientesNubeLumina.size
+            ? ESTADO_NUBE_LUMINA.pendiente : ESTADO_NUBE_LUMINA.sincronizado);
         if (manual) lanzarToast('Lumina sincronizada con la nube');
     } catch (error) {
         console.error('No se pudo sincronizar Lumina con la nube:', error);
@@ -16363,6 +16400,7 @@ async function sincronizarLuminaConNube({ manual = false } = {}) {
     } finally {
         aplicandoDatosNubeLumina = false;
         sincronizacionNubeLuminaEnCurso = false;
+        if (cambiosPendientesNubeLumina.size) programarSubidaNubeLumina();
         actualizarUINubeLumina();
     }
 }
@@ -16843,7 +16881,7 @@ async function iniciarLumina() {
     const diferirInicio = (tarea) => setTimeout(tarea, 6000);
 
     // Registramos Service Worker para modo sin conexión después de pintar la vista inicial.
-    diferirInicio(() => registrarServiceWorker());
+    registrarServiceWorker().catch(error => console.warn('Lumina: registro offline:', error));
     diferirInicio(() => actualizarIndicadorConexion());
 
     initSettingsMenu();
