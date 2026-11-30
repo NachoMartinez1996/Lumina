@@ -2740,13 +2740,23 @@ async function vaciarPersistenciaLuminaCompleta() {
 }
 
 function cargarNotasPersonales() {
-    const stored = leerPersistencia(CLAVE_NOTAS);
-    if (stored) notasPersonales = JSON.parse(stored);
+    try {
+        const datos = JSON.parse(leerPersistencia(CLAVE_NOTAS, '{}'));
+        notasPersonales = datos && typeof datos === 'object' && !Array.isArray(datos) ? datos : {};
+    } catch (error) {
+        console.warn('Lumina: las notas almacenadas no se pudieron interpretar.', error);
+        notasPersonales = {};
+    }
 }
 
 function cargarLeidos() {
-    const stored = leerPersistencia(CLAVE_LEIDOS);
-    if (stored) leidos = new Set(JSON.parse(stored));
+    try {
+        const datos = JSON.parse(leerPersistencia(CLAVE_LEIDOS, '[]'));
+        leidos = new Set(Array.isArray(datos) ? datos.filter(item => typeof item === 'string') : []);
+    } catch (error) {
+        console.warn('Lumina: el progreso almacenado no se pudo interpretar.', error);
+        leidos = new Set();
+    }
     limpiarMarcasLeidoNoLeibles();
 }
 
@@ -4029,8 +4039,13 @@ function mostrarNotasPersonales(libro, capitulo, versiculo, terminoBusqueda = ''
 }
 
 function cargarFavoritos() {
-    let stored = leerPersistencia(CLAVE_FAVORITOS);
-    if (stored) favoritos = new Set(JSON.parse(stored));
+    try {
+        const datos = JSON.parse(leerPersistencia(CLAVE_FAVORITOS, '[]'));
+        favoritos = new Set(Array.isArray(datos) ? datos.filter(item => typeof item === 'string') : []);
+    } catch (error) {
+        console.warn('Lumina: los favoritos almacenados no se pudieron interpretar.', error);
+        favoritos = new Set();
+    }
 }
 function guardarFavoritos() {
     escribirPersistencia(CLAVE_FAVORITOS, JSON.stringify(Array.from(favoritos)));
