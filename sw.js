@@ -1,4 +1,4 @@
-const VERSION_CACHE = '4.296.078';
+const VERSION_CACHE = '4.296.079';
 // Actualizar cuando cambien los JSON de la Biblia o la Tradición.
 const VERSION_CACHE_DATA = '2026-12-01.9';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
@@ -14,7 +14,7 @@ const archivosShellCore = [
   './',
   './index.html',
   './lumina.css?v=1',
-  './style.min.css?v=9',
+  './style.min.css?v=10',
   './script.js?v=35',
   './estudio.js?v=18',
   './lecturas-liturgicas.json',
@@ -300,6 +300,15 @@ self.addEventListener('fetch', evento => {
       if (guardada && request.cache !== 'reload') return guardada;
       const respuesta = await fetch(request);
       try { await guardarRespuesta(CACHE_TRADUCCIONES, clave, respuesta); } catch (error) { console.warn(error); }
+      return respuesta;
+    }
+    if (urlSolicitud.origin === self.location.origin &&
+        urlSolicitud.pathname.startsWith(new URL('./assets/vendor/fonts/v1/files/', self.location.href).pathname)) {
+      const cacheFuentes = await caches.open(CACHE_FUENTES);
+      const guardada = await cacheFuentes.match(request, { ignoreSearch: true });
+      if (guardada?.ok) return guardada;
+      const respuesta = await fetch(request);
+      try { await guardarRespuesta(CACHE_FUENTES, request, respuesta); } catch (error) { console.warn(error); }
       return respuesta;
     }
     if (esRecursoDatos(request)) {
