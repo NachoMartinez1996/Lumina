@@ -6,7 +6,7 @@ const sw = fs.readFileSync('sw.js','utf8');
 const core = script.slice(script.indexOf('let comentariosDB ='),script.indexOf('function formatearReferenciaRangoTradicion'));
 const data = JSON.parse(fs.readFileSync('tradicion/hechos.json','utf8'));
 const book = data.libro;
-assert.ok(data.comentarios.length >= 201);
+assert.ok(data.comentarios.length >= 247);
 assert.equal(new Set(data.comentarios.map(c=>c.id)).size,data.comentarios.length);
 assert.ok(sw.includes("'./tradicion/hechos.json'"));
 const version = script.match(/VERSION_CONTENIDO_NORMALIZADO_LUMINA = '([^']+)'/)[1];
@@ -38,6 +38,9 @@ assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',13,11).some(c => c.
 assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',15,28).some(c => c.id === 'crisostomo-hch-33-6')"));
 assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',15,39).some(c => c.id === 'crisostomo-hch-34-4')"));
 assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',16,34).some(c => c.id === 'crisostomo-hch-36-4')"));
+assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',17,11).some(c => c.id === 'crisostomo-hch-37-6')"));
+assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',17,28).some(c => c.id === 'crisostomo-hch-38-6')"));
+assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',20,28).some(c => c.id === 'crisostomo-hch-44-5')"));
 for (const c of data.comentarios) {
     for (let v = c.desde; v <= c.hasta; v++) {
         assert.ok(run(`obtenerComentarios(${JSON.stringify(book)},${c.capitulo},${v}).some(c => c.id === ${JSON.stringify(c.id)})`), c.id);
