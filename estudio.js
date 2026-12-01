@@ -43,8 +43,1797 @@
     ];
     autoresAdicionales.forEach(([nombre,...alias])=>[nombre,...alias].forEach(a=>identidades.set(norm(a),nombre)));
     const aliasOrdenados=[...identidades].sort((a,b)=>b[0].length-a[0].length);
+    // Revisión editorial de etiquetas reales de la Catena. Se conserva siempre c.autor.
+    // Índices: https://gloss-e.irht.cnrs.fr/php/page.php?id=82 y https://www.ecatholic2000.com/catena/untitled-05.shtml
+    const atribucionesRevisadas = new Map(Object.entries({
+    "abad isidoro, ad atribium presbiterum, epist. 41,2": {
+        "nombre": "San Isidoro de Pelusio",
+        "reconocido": true
+    },
+    "actas del concilio de efeso": {
+        "nombre": "Concilio de Éfeso",
+        "reconocido": true
+    },
+    "alcuino y beda": {
+        "nombre": "Alcuino y Beda (atribución conjunta)",
+        "reconocido": true
+    },
+    "alli mismo, cap. 11": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "ambrosiaster, comentario a las epistolas paulinas, 1 cor 11, 26": {
+        "nombre": "Ambrosiaster",
+        "reconocido": true
+    },
+    "ambrosiaster, comm. in tim 4,8": {
+        "nombre": "Ambrosiaster",
+        "reconocido": true
+    },
+    "ambrosiaster, commentario de 1 cor 12,3": {
+        "nombre": "Ambrosiaster",
+        "reconocido": true
+    },
+    "ambrosiaster, quaestiones novi et veteri testamenti, q. 45": {
+        "nombre": "Ambrosiaster",
+        "reconocido": true
+    },
+    "ambrosiaster, quaestiones novi et veteri testamenti, q. 49": {
+        "nombre": "Ambrosiaster",
+        "reconocido": true
+    },
+    "ambrosiaster, quaestiones novi et veteri testamenti, q. 52": {
+        "nombre": "Ambrosiaster",
+        "reconocido": true
+    },
+    "ambrosiaster, quaestiones novi et veteri testamenti, q. 62": {
+        "nombre": "Ambrosiaster",
+        "reconocido": true
+    },
+    "ambrosiaster, quaestiones novi et veteri testamenti, q. 63": {
+        "nombre": "Ambrosiaster",
+        "reconocido": true
+    },
+    "ambrosiaster, quaestiones novi et veteri testamenti, q. 85": {
+        "nombre": "Ambrosiaster",
+        "reconocido": true
+    },
+    "an gregorio magno, moralia, 10, 30": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "bed": {
+        "nombre": "San Beda el Venerable",
+        "reconocido": true
+    },
+    "bed, cap.9": {
+        "nombre": "San Beda el Venerable",
+        "reconocido": true
+    },
+    "bed, super lucam, cap. 4": {
+        "nombre": "San Beda el Venerable",
+        "reconocido": true
+    },
+    "chris., in cat. graec. patr., ex-homiliis in joannem.": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "cirilo": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "cirilo, thesaurus de sancta et consubstantiali trinitate": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "concilio de efeso, c. 6": {
+        "nombre": "Concilio de Éfeso",
+        "reconocido": true
+    },
+    "criostomo": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "crisologo salmo 75": {
+        "nombre": "San Pedro Crisólogo",
+        "reconocido": true
+    },
+    "crisologo, sermon 50": {
+        "nombre": "San Pedro Crisólogo",
+        "reconocido": true
+    },
+    "crisologo, sermon 74": {
+        "nombre": "San Pedro Crisólogo",
+        "reconocido": true
+    },
+    "crisologo, sermon 75": {
+        "nombre": "San Pedro Crisólogo",
+        "reconocido": true
+    },
+    "crisologo, sermon 76": {
+        "nombre": "San Pedro Crisólogo",
+        "reconocido": true
+    },
+    "crisologo, sermon 77": {
+        "nombre": "San Pedro Crisólogo",
+        "reconocido": true
+    },
+    "crisologo, sermon 77 y 74": {
+        "nombre": "San Pedro Crisólogo",
+        "reconocido": true
+    },
+    "crisologus, serm. 102": {
+        "nombre": "San Pedro Crisólogo",
+        "reconocido": true
+    },
+    "crisosostomo, in ioannem, hom. 81": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "crisostomo homil. 82, in joan": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "crisostomo homil. in acta": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "crisostomo iterum ut supra.": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "crisostomo ut sup": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "crisostomo ut supra": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "crisostomo ut supra.": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "crisostomos": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "damascenus in homil. de sabato sancto post medium": {
+        "nombre": "San Juan Damasceno",
+        "reconocido": true
+    },
+    "de lo ocurrido en el concilio de efeso": {
+        "nombre": "Concilio de Éfeso",
+        "reconocido": true
+    },
+    "dionisio, de caelesti hierarchia, 4": {
+        "nombre": "Pseudo-Dionisio Areopagita",
+        "reconocido": true
+    },
+    "dionisio, de divinis nominibus, 1": {
+        "nombre": "Pseudo-Dionisio Areopagita",
+        "reconocido": true
+    },
+    "dionisio, epistola, 7": {
+        "nombre": "Pseudo-Dionisio Areopagita",
+        "reconocido": true
+    },
+    "eda, in marcum, 3,27": {
+        "nombre": "San Beda el Venerable",
+        "reconocido": true
+    },
+    "euseb., hist. eccl., lib. 2, cap. 15": {
+        "nombre": "Eusebio de Cesarea",
+        "reconocido": true
+    },
+    "eusebio": {
+        "nombre": "Eusebio (identidad no precisada)",
+        "reconocido": false
+    },
+    "eusebio in lucam 1, 5 praefat": {
+        "nombre": "Eusebio (identidad no precisada)",
+        "reconocido": false
+    },
+    "eusebio, hist. eccl., lib. 7, cap. 14": {
+        "nombre": "Eusebio de Cesarea",
+        "reconocido": true
+    },
+    "eusebio, in cat. graec. patr": {
+        "nombre": "Eusebio (identidad no precisada)",
+        "reconocido": false
+    },
+    "eutimio": {
+        "nombre": "Eutimio (identidad no precisada)",
+        "reconocido": false
+    },
+    "ex sententiis constantin. concilii, syn. 5": {
+        "nombre": "Concilio de Constantinopla (V ecuménico)",
+        "reconocido": true
+    },
+    "expositor griego": {
+        "nombre": "Expositor griego (anónimo)",
+        "reconocido": true
+    },
+    "flavio josefo, antiquitates iudaias, 17,2; de bello iudaeorum, 1,18": {
+        "nombre": "Flavio Josefo",
+        "reconocido": true
+    },
+    "genadio, de ecclesia dogma, 71": {
+        "nombre": "Genadio de Marsella",
+        "reconocido": true
+    },
+    "genadio, de ecclesiasticis dogmatibus, 10,2": {
+        "nombre": "Genadio de Marsella",
+        "reconocido": true
+    },
+    "glosa ordin": {
+        "nombre": "Glosa ordinaria",
+        "reconocido": true
+    },
+    "glosa, ordin": {
+        "nombre": "Glosa ordinaria",
+        "reconocido": true
+    },
+    "graec., vel geometer, in cat. graec. patr": {
+        "nombre": "Expositor griego o Geómetra (atribución alternativa)",
+        "reconocido": false
+    },
+    "grec. vel severus in cat. graec": {
+        "nombre": "Expositor griego o Severo (atribución alternativa)",
+        "reconocido": false
+    },
+    "greek, ex": {
+        "nombre": "Expositor griego (anónimo)",
+        "reconocido": true
+    },
+    "greg., ut sup.": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "gregorio nacianceno orat. in sanct. lavcr": {
+        "nombre": "San Gregorio Nacianceno",
+        "reconocido": true
+    },
+    "gregorio niceno": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "grieg": {
+        "nombre": "Expositor griego (anónimo)",
+        "reconocido": true
+    },
+    "griego": {
+        "nombre": "Expositor griego (anónimo)",
+        "reconocido": true
+    },
+    "griego o asterio, in cat. graec. patr": {
+        "nombre": "Expositor griego o Asterio (atribución alternativa)",
+        "reconocido": false
+    },
+    "griego, id est, servus antiochenus, in cat. graec. patr": {
+        "nombre": "Expositor griego (anónimo)",
+        "reconocido": true
+    },
+    "griego, id est, severus antiochenus, in cat. graec. patr": {
+        "nombre": "Expositor griego (anónimo)",
+        "reconocido": true
+    },
+    "griego, in cat. graec. patr": {
+        "nombre": "Expositor griego (anónimo)",
+        "reconocido": true
+    },
+    "griego, in cat. graec. patrum": {
+        "nombre": "Expositor griego (anónimo)",
+        "reconocido": true
+    },
+    "griego, in cat., graec. patr": {
+        "nombre": "Expositor griego (anónimo)",
+        "reconocido": true
+    },
+    "griego, o geometra": {
+        "nombre": "Expositor griego o Geómetra (atribución alternativa)",
+        "reconocido": false
+    },
+    "griego.": {
+        "nombre": "Expositor griego (anónimo)",
+        "reconocido": true
+    },
+    "haymo": {
+        "nombre": "Haymo (atribución de la Catena)",
+        "reconocido": true
+    },
+    "hilar., de la trin., lib. 2 ante medium.": {
+        "nombre": "San Hilario de Poitiers",
+        "reconocido": true
+    },
+    "introduccion general": {
+        "nombre": "Introducción general de la Catena Aurea",
+        "reconocido": true
+    },
+    "isidoro abad": {
+        "nombre": "San Isidoro de Pelusio",
+        "reconocido": true
+    },
+    "isidoro, abad": {
+        "nombre": "San Isidoro de Pelusio",
+        "reconocido": true
+    },
+    "juan episcopo": {
+        "nombre": "Juan Epíscopo (identidad no precisada)",
+        "reconocido": false
+    },
+    "judas": {
+        "nombre": "Judas (etiqueta de origen dudosa)",
+        "reconocido": false
+    },
+    "la glosa": {
+        "nombre": "Glosa",
+        "reconocido": true
+    },
+    "la glosa interlineal, sobre el cap. 40 de isaias": {
+        "nombre": "Glosa interlineal",
+        "reconocido": true
+    },
+    "la glosa ordinaria": {
+        "nombre": "Glosa ordinaria",
+        "reconocido": true
+    },
+    "la glosa, sobre el cap. 1 de ezequiel": {
+        "nombre": "Glosa",
+        "reconocido": true
+    },
+    "maximo": {
+        "nombre": "Máximo (identidad no precisada)",
+        "reconocido": false
+    },
+    "maximo, in cat. graec. patr": {
+        "nombre": "Máximo (identidad no precisada)",
+        "reconocido": false
+    },
+    "maximus, ut sup": {
+        "nombre": "Máximo (identidad no precisada)",
+        "reconocido": false
+    },
+    "origenes ut sup": {
+        "nombre": "Orígenes",
+        "reconocido": true
+    },
+    "origenes ut supra": {
+        "nombre": "Orígenes",
+        "reconocido": true
+    },
+    "origenes ut supra.": {
+        "nombre": "Orígenes",
+        "reconocido": true
+    },
+    "origines, in matthaeum, 12, 39": {
+        "nombre": "Orígenes",
+        "reconocido": true
+    },
+    "origines, in matthaeum, 3": {
+        "nombre": "Orígenes",
+        "reconocido": true
+    },
+    "pedro alfonso, in dialogo contra iudaeos": {
+        "nombre": "Pedro Alfonso",
+        "reconocido": true
+    },
+    "prospero, ad agustinum hipponensem, epistolas, 318": {
+        "nombre": "Próspero (atribución de la Catena)",
+        "reconocido": true
+    },
+    "pseudo - agustin, de quoest. nov. et vet. test. cap. 65": {
+        "nombre": "Pseudo-Agustín",
+        "reconocido": true
+    },
+    "pseudo - crisostomo": {
+        "nombre": "Pseudo-Crisóstomo",
+        "reconocido": true
+    },
+    "pseudo - dionisio, de diuinis nominibus, 2": {
+        "nombre": "Pseudo-Dionisio Areopagita",
+        "reconocido": true
+    },
+    "pseudo - jeronimo": {
+        "nombre": "Pseudo-Jerónimo",
+        "reconocido": true
+    },
+    "pseudo crisostomo vict. ant. e cat in marc": {
+        "nombre": "Pseudo-Crisóstomo / Víctor de Antioquía (atribución compuesta)",
+        "reconocido": false
+    },
+    "pseudo- crisostomo": {
+        "nombre": "Pseudo-Crisóstomo",
+        "reconocido": true
+    },
+    "pseudo-crisostomo cat. in marc. oxon": {
+        "nombre": "Pseudo-Crisóstomo",
+        "reconocido": true
+    },
+    "pseudo-crosostomo, opus imperfectum super matthaeum, hom. 9": {
+        "nombre": "Pseudo-Crisóstomo",
+        "reconocido": true
+    },
+    "pseudo-origenes, hom. 7": {
+        "nombre": "Pseudo-Orígenes",
+        "reconocido": true
+    },
+    "pseudo-origenes, hom. in liv. 5": {
+        "nombre": "Pseudo-Orígenes",
+        "reconocido": true
+    },
+    "s. agustin, sermones, 373,3": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "s. jeronimo": {
+        "nombre": "San Jerónimo",
+        "reconocido": true
+    },
+    "sam juan crisostomo, homiliae in matthaeum, hom. 19,1": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "san agustin 69.": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "san agustin contra arianos cap. 11.": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "san agustin contra arianos cap. 13.": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "san agustin contra arianos cap. 19.": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "san agustin contra arianos cap.19": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "san agustin contra faustum 16, 9": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "san agustin contra faustum, 19, 25": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "san agustin contra serm. arian, cap. 14": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "san agustin hypognosticon lib. 3": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "san agustin lip 83 quaest qu 65.": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "san agustin ut sup": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "san agustin ut supra": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "san agustin ut supra.": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "san agustinde sermone domini, 2,3": {
+        "nombre": "San Agustín de Hipona",
+        "reconocido": true
+    },
+    "san ambrosio sal. 5": {
+        "nombre": "San Ambrosio de Milán",
+        "reconocido": true
+    },
+    "san anselmo": {
+        "nombre": "San Anselmo de Canterbury",
+        "reconocido": true
+    },
+    "san atanasio orat in pasionem vel in crucem domini": {
+        "nombre": "San Atanasio",
+        "reconocido": true
+    },
+    "san atanasio ut supra": {
+        "nombre": "San Atanasio",
+        "reconocido": true
+    },
+    "san basilio ex illius ethicis": {
+        "nombre": "San Basilio Magno",
+        "reconocido": true
+    },
+    "san basilio ubi sup": {
+        "nombre": "San Basilio Magno",
+        "reconocido": true
+    },
+    "san basilio ut sup": {
+        "nombre": "San Basilio Magno",
+        "reconocido": true
+    },
+    "san basilio ut sup, ad interrog. 8": {
+        "nombre": "San Basilio Magno",
+        "reconocido": true
+    },
+    "san cirilo": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo in cat. graec patr": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo in cat. graec. patr": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo in tesauro, lib. 12 cap 14": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo in thesauro lib. 2. cap. 4": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo in thesauro, lib. 12, cap. 14": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo in thesaurus ut sup": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo in thesaurus, ut sup": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo vel anonimus in cat. graec": {
+        "nombre": "Cirilo o autor anónimo (atribución alternativa)",
+        "reconocido": false
+    },
+    "san cirilo vel anonymus in cat. graec": {
+        "nombre": "Cirilo o autor anónimo (atribución alternativa)",
+        "reconocido": false
+    },
+    "san cirilo, ad nestorium, epist. 8": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, contra juliano, 8": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, de fidei ad theod": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, de incarnationis unigenitis, 1": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, epistula ad joannem antiochenum, 28": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, ex thesauri, lib. 12, cap. 14": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, homilia 17": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, homilia, 17": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, in cat graec": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, in cat graec. patr": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, in cat. grac. patr": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, in cat. graec": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, in cat. graec. patr": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, in cat. graec. patr. et contra julianum": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, in cat. graec. patrum": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, in cat. graec. ubi sup": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, in eadem cat. graec": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, in eadem cat. graec. patr": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, in joan, lib. 10, cap. 11": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, in joan., cap. 10, libro 6": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, in thesauro": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, in thesauro, lib. 13, cap. 2": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, lib. 3, in isai. 40": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, lib. 3, in isai., 40": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, sicut supra v.2": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, ubi sup": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, ubi supr": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, ubi supra": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo, ut sup": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo.": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo. in oratione catechetica.": {
+        "nombre": "San Cirilo de Jerusalén",
+        "reconocido": true
+    },
+    "san cirilo. incat. grace. patr": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san cirilo., in cat. graec. patr.": {
+        "nombre": "San Cirilo de Alejandría",
+        "reconocido": true
+    },
+    "san dionisio ad policarpum epist. 7": {
+        "nombre": "Pseudo-Dionisio Areopagita",
+        "reconocido": true
+    },
+    "san dionisio alejandrino. in cat. graec. patr": {
+        "nombre": "San Dionisio de Alejandría",
+        "reconocido": true
+    },
+    "san dionisio, de ecclesiastica hierarchia 3": {
+        "nombre": "Pseudo-Dionisio Areopagita",
+        "reconocido": true
+    },
+    "san dionisio, in epist. 9 ad titum": {
+        "nombre": "Pseudo-Dionisio Areopagita",
+        "reconocido": true
+    },
+    "san epifanio": {
+        "nombre": "San Epifanio de Salamina",
+        "reconocido": true
+    },
+    "san epifanio, adversus haereses, 30": {
+        "nombre": "San Epifanio de Salamina",
+        "reconocido": true
+    },
+    "san epifanio, contra haer. lib. 1, haer. 30": {
+        "nombre": "San Epifanio de Salamina",
+        "reconocido": true
+    },
+    "san epifanio, contra haer., lib. 2, haer. 30": {
+        "nombre": "San Epifanio de Salamina",
+        "reconocido": true
+    },
+    "san epifanio. contra haeres. i, 30. num. 22": {
+        "nombre": "San Epifanio de Salamina",
+        "reconocido": true
+    },
+    "san eusebio": {
+        "nombre": "Eusebio (identidad no precisada)",
+        "reconocido": false
+    },
+    "san eusebio cesarea, historia ecclesiastica, 1,6": {
+        "nombre": "Eusebio de Cesarea",
+        "reconocido": true
+    },
+    "san eusebio in cat. graec. patr": {
+        "nombre": "Eusebio (identidad no precisada)",
+        "reconocido": false
+    },
+    "san eusebio,": {
+        "nombre": "Eusebio (identidad no precisada)",
+        "reconocido": false
+    },
+    "san eusebio, eccles. hist. 3, 24": {
+        "nombre": "Eusebio de Cesarea",
+        "reconocido": true
+    },
+    "san eusebio, hist. ecl., lib. 3, cap. 4": {
+        "nombre": "Eusebio de Cesarea",
+        "reconocido": true
+    },
+    "san eusebio, hist. ecl., ut sup": {
+        "nombre": "Eusebio de Cesarea",
+        "reconocido": true
+    },
+    "san eusebio, in cat. graec. patr": {
+        "nombre": "Eusebio (identidad no precisada)",
+        "reconocido": false
+    },
+    "san eusebio, ut sup": {
+        "nombre": "Eusebio (identidad no precisada)",
+        "reconocido": false
+    },
+    "san eusebio. in cat graec. patr": {
+        "nombre": "Eusebio (identidad no precisada)",
+        "reconocido": false
+    },
+    "san eusebio., in cat. graec. patr.": {
+        "nombre": "Eusebio (identidad no precisada)",
+        "reconocido": false
+    },
+    "san gregorio": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio in evang hom 27.": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio in evang hom. 27.": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio in evang hom. 30.": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio in evang. hom 30.": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio in evang. hom. 15": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio in evang. hom. 17": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio in evang. hom. 22": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio in evang. hom. 23": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio in evang. hom. 3": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio in evang. hom. 32": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio in evang. hom. 33": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio in homil. 31, in evang": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio in homil. pentec": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio in matthaeu, in evang hom. 40": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio in moral. 25. cap. 13": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralia, 1, 10": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 10, 30": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 12, 4": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 12, 7": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 13.": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 15, 1 super iob 34,19": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 15, 2": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 18, 25": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 2, 2": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 22, 12, super iob 31,24": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 22, 16": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 23, 26": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 25, 26": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 27, 12": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 28, 13 vel 6, super iob 38,5": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 28, 2": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 3, 12": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 3, 14 super job 2, 9": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 3, 17": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 35, 24": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 4, 29": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 4, 41": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 5, 20": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralium 6, 13": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moraluim 27, 26": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio moralyum 13, 51": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio nac., orat. in sanct. lavacr.": {
+        "nombre": "San Gregorio Nacianceno",
+        "reconocido": true
+    },
+    "san gregorio nacianceno orat. 1": {
+        "nombre": "San Gregorio Nacianceno",
+        "reconocido": true
+    },
+    "san gregorio naz., or. 28.": {
+        "nombre": "San Gregorio Nacianceno",
+        "reconocido": true
+    },
+    "san gregorio niceno": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno de homini opificio": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno ex homilis in cant": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno hom. de muliere peccatrice": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno in orat. dom. serm. 1": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno orat 1 de resurrexit": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno orat 1, de resurect. christ": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno orat catequetica magna, cap. 23": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno orat. 1 de resurrect. prope finem": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno tract. de anima et resurrectione, post medim": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno ubi sup": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, de beatitudinibus, orat. 4": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, de opificio hominis, 1, 4, 6, 7": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, de proposito secundum deum, sive de scopo christiani": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, de virg. cap. 18": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, de virginitate, 6": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, hom. 7, in cant. 1": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, homiliae in canticum, 3": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, in cat. graec. patr": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, in cat. graec. patr., ex illius orat., vel. hom. 11, in cant": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, in ecclesiastem, hom. 5": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, in orat. dom. serm. 1": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, in orat. dom., serm 5": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, in orat. dom., serm. 2": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, in orat. dom., serm. 4": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, lib. de hominis creat., cap. 8": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, orat de abraham": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, orat. 1 contra usurarios": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, orat. 1, in resur. christi": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno, ubi sup": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno. orat. in diem natalem christi": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niceno. vel isidorus in cat. graec. patr": {
+        "nombre": "Gregorio de Nisa o Isidoro (atribución alternativa)",
+        "reconocido": false
+    },
+    "san gregorio niceno., orat. de baptismo vel in baptismum chisti.": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niseno": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niseno,": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niseno, in diem nat. christi": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niseno, in homilia de occursu domini": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niseno, lib. de vita moysis": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niseno, orat. in christi nativit": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niseno, orat. in diem nat. christi": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio niseno, orat. in diem nat. domini": {
+        "nombre": "San Gregorio de Nisa",
+        "reconocido": true
+    },
+    "san gregorio reg. pastor part. 3, cap. 26": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio super ezech hom 16.": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio super ezech hom. 9.": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio ut sup": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio ut supra": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio ut supra.": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, , in evang hom. 13, ut sup": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, , in evang hom. 31, in evang": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, 1, moral, praefat., cap. 2, job": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, 11, moral., cap. 28. super iob 14,2": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, 19 moral., cap. 18": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, 2,4 moral., super iob 1,7": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, 20, moral., cap. 8 super job 29, 25": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, 31 mor., cap. 19, super job 39, 20": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, 6 moral., cap. 28": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, dialog. 4,44": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, dialogorum libri, 4,34": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, hom 1": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, hom. 15, in evang": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, hom. 17, in evang": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, hom. 33, in evang": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, hom. 6, in evang": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, hom. 7, sobre el evang": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, homil. 33, in evang": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, homil. 37, in evang": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, homilia in evangelia 20": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, homilia in evangelia, 8": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, homiliae in evangelia, 11": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, homiliae in evangelia, 11,2": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, homiliae in evangelia, 11,4": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, homiliae in evangelia, 12": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, homiliae in evangelia, 21": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, homiliae in evangelia, 3,2": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, homiliae in evangelia, 34,3": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, homiliae in evangelia. 12": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, homiliae in hiezechihelem prophetam, 17": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, homiliae in hiezechihelem prophetam, 9": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, homiliae in hiezechihelem prophetam, hom. 7,4": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang hom 14": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang hom, 13": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang hom. 13": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang hom. 2": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang hom. 21": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang hom. 34": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang hom. 36": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang hom. 37": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang hom. 40": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom 14": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom 7": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom. 1": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom. 15": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom. 17": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom. 18": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom. 22": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom. 24": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom. 25": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom. 26": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom. 33": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom. 35": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom. 39": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom. 6": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom. 7": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in evang. hom., 28": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in hom. 36, in evang": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in homil. 13, in evang": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in homil. 13, ut sup": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in homil. 31": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in homil. 31, ut sup": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, in matthaeum, 17,4": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, magno, homiliae in evangelia, 20": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moral. 1, 3": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moral. 14,1 super iob 18,9": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralia 14, 31": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralia 18, 34": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralia, 1,4": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralia, 21, 2": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralia, 8, 30": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 1, 2": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 1, super iob 1,5": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 1,22": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 14, 15": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 18, 37": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 18,11 super iob 27,19": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 19, 20": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 19,17, super iob 29,14": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 2, 3": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 21,24": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 23,7": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 24, 7 super job 32, 8": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 26, 24": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 27, 1": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 27, 8": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 30, 8": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 6, 17 super job 5, 26": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium 8, 21": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium praef. c. 5": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium, 11, 3": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium, 13, 31": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium, 18, 20": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium, 18, 38": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium, 2, 41": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium, 25, 20": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium, 26, 11": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium, 28, 4": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium, 3, 9": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium, 4, 42": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium, 8, 17": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moralium, 8, 32": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, moraluim 5,14": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, registrum epistularum": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, regula pastoralis, 1, 2": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, sup. ezech., hom. 12": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, super ez. hom. 10": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, super ezech. hom 13": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, super ezech. hom 9": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, ut sup": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio, ut supra": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregorio., 24 moral., cap. 17.": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san gregoriomagno, homiliae in evangelia, 19,1": {
+        "nombre": "San Gregorio Magno",
+        "reconocido": true
+    },
+    "san hilari, in matthaeum, 19": {
+        "nombre": "San Hilario de Poitiers",
+        "reconocido": true
+    },
+    "san hilario ut supra.": {
+        "nombre": "San Hilario de Poitiers",
+        "reconocido": true
+    },
+    "san hilarioin matthaeum. 4": {
+        "nombre": "San Hilario de Poitiers",
+        "reconocido": true
+    },
+    "san isidoro": {
+        "nombre": "Isidoro (identidad no precisada)",
+        "reconocido": false
+    },
+    "san isidoro in cat. graec. patr": {
+        "nombre": "Isidoro (identidad no precisada)",
+        "reconocido": false
+    },
+    "san isidoro, etymilogia, 10": {
+        "nombre": "San Isidoro de Sevilla",
+        "reconocido": true
+    },
+    "san isidoro, lib. syn, 2,10": {
+        "nombre": "San Isidoro de Sevilla",
+        "reconocido": true
+    },
+    "san juan crisostom, homiliae in matthaeum, hom. 55,1": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "san juan crisostom, homiliae in matthaeum, hom. 58,1": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "san juan crisostomo homiliae in matthaeum, hom. 20,1": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "san juan crisostomo homiliae in matthaeum, hom. 20,3": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "san juan crisostomo homiliae in matthaeum, hom. 65, 2": {
+        "nombre": "San Juan Crisóstomo",
+        "reconocido": true
+    },
+    "san juan damasceno orat. de tranfigur. ut sup": {
+        "nombre": "San Juan Damasceno",
+        "reconocido": true
+    },
+    "san juan damasceno orat. de transfig": {
+        "nombre": "San Juan Damasceno",
+        "reconocido": true
+    },
+    "san juan damasceno orat. de transfig. ut sup": {
+        "nombre": "San Juan Damasceno",
+        "reconocido": true
+    },
+    "san juan damasceno orat. jam. notata": {
+        "nombre": "San Juan Damasceno",
+        "reconocido": true
+    },
+    "san juan damasceno ut sup": {
+        "nombre": "San Juan Damasceno",
+        "reconocido": true
+    },
+    "san leonmagno, in sermone 4 de epiphania, 5": {
+        "nombre": "San León Magno",
+        "reconocido": true
+    },
+    "san maximino, in sermone nativitatis, 4": {
+        "nombre": "San Maximino (identidad no precisada)",
+        "reconocido": false
+    },
+    "san maximo": {
+        "nombre": "Máximo (identidad no precisada)",
+        "reconocido": false
+    },
+    "san maximo de turin, hom. in ioannem baptistam, nat. 1": {
+        "nombre": "San Máximo de Turín",
+        "reconocido": true
+    },
+    "san maximo, in cat. graec. patr": {
+        "nombre": "Máximo (identidad no precisada)",
+        "reconocido": false
+    },
+    "san severo": {
+        "nombre": "Severo (identidad no precisada)",
+        "reconocido": false
+    },
+    "san teofilacto": {
+        "nombre": "Teofilacto",
+        "reconocido": true
+    },
+    "san tito bostrense, in matth": {
+        "nombre": "Tito de Bostra",
+        "reconocido": true
+    },
+    "seudo-jeronimo": {
+        "nombre": "Pseudo-Jerónimo",
+        "reconocido": true
+    },
+    "severo de antioquia": {
+        "nombre": "Severo de Antioquía",
+        "reconocido": true
+    },
+    "teodoreto, homilia 1 in concilio ephesino": {
+        "nombre": "Teodoreto de Ciro",
+        "reconocido": true
+    },
+    "teodoreto, homiliae 1 et 2 in concilio ephesino": {
+        "nombre": "Teodoreto de Ciro",
+        "reconocido": true
+    },
+    "teodoto": {
+        "nombre": "Teodoto de Ancira",
+        "reconocido": true
+    },
+    "teof": {
+        "nombre": "Teofilacto",
+        "reconocido": true
+    },
+    "teofiactus": {
+        "nombre": "Teofilacto",
+        "reconocido": true
+    },
+    "teofiactus, super cavete a fermento pharisaeorum": {
+        "nombre": "Teofilacto",
+        "reconocido": true
+    },
+    "teofiactus, super misit. duos discipulos": {
+        "nombre": "Teofilacto",
+        "reconocido": true
+    },
+    "teofil": {
+        "nombre": "Teofilacto",
+        "reconocido": true
+    },
+    "teofil super regina austri": {
+        "nombre": "Teofilacto",
+        "reconocido": true
+    },
+    "teofil.": {
+        "nombre": "Teofilacto",
+        "reconocido": true
+    },
+    "teofil. super nisi ionae prophetae": {
+        "nombre": "Teofilacto",
+        "reconocido": true
+    },
+    "teofilactus": {
+        "nombre": "Teofilacto",
+        "reconocido": true
+    },
+    "teofilato": {
+        "nombre": "Teofilacto",
+        "reconocido": true
+    },
+    "teofilato in ps. 146": {
+        "nombre": "Teofilacto",
+        "reconocido": true
+    },
+    "teofilatus": {
+        "nombre": "Teofilacto",
+        "reconocido": true
+    },
+    "teofilo": {
+        "nombre": "Teófilo (identidad no precisada)",
+        "reconocido": false
+    },
+    "teolifacto": {
+        "nombre": "Teofilacto",
+        "reconocido": true
+    },
+    "tito": {
+        "nombre": "Tito de Bostra",
+        "reconocido": true
+    },
+    "tito bostr": {
+        "nombre": "Tito de Bostra",
+        "reconocido": true
+    },
+    "tito, bostrense": {
+        "nombre": "Tito de Bostra",
+        "reconocido": true
+    },
+    "tito, ut sup": {
+        "nombre": "Tito de Bostra",
+        "reconocido": true
+    },
+    "victor antiqueno": {
+        "nombre": "Víctor de Antioquía",
+        "reconocido": true
+    }
+}));
     function separarAtribucion(a) {
         const original=String(a||'Tradición').trim(), texto=norm(original);
+        if(atribucionesRevisadas.has(texto))return atribucionesRevisadas.get(texto);
         if(identidades.has(texto))return {nombre:identidades.get(texto),reconocido:true};
         // Solo aceptar un alias seguido por puntuación bibliográfica o un marcador explícito de obra.
         for(const [alias,nombre] of aliasOrdenados){
@@ -60,7 +1849,7 @@
         return {nombre:original,reconocido:false};
     }
     const claveAutor=a=>separarAtribucion(a).nombre;
-    const clasificar=a=>/^(pseudo|ps[.-])|anonim|atribu/i.test(norm(a))?'Atribución anónima o discutida':/^(glosa|glossa|actas|concilio|tradicion)/i.test(norm(a))?'Fuente o atribución colectiva':'Autor o atribución sin ficha biográfica';
+    const clasificar=a=>/^(pseudo|ps[.-])|anonim|atribuci[oó]n alternativa|identidad no precisada|origen dudosa|atribuci[oó]n compuesta/i.test(norm(a))?'Atribución anónima o discutida':/^(glosa|glossa|actas|concilio|tradicion|introduccion general)|atribuci[oó]n conjunta/i.test(norm(a))?'Fuente o atribución colectiva':'Autor o atribución sin ficha biográfica';
     const evangelios = ['Mateo','Marcos','Lucas','Juan'].map(n => 'Evangelio según San '+n);
     const paralelos = [
         ['Bautismo de Jesús',[[0,3,13,17],[1,1,9,11],[2,3,21,22]],'Juan 1,29-34 contiene el testimonio del Bautista, no una narración directa del bautismo.'],
