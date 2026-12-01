@@ -1,0 +1,6 @@
+SBL Greek New Testament © 2010 Society of Biblical Literature and Logos Bible Software. Edited by Michael W. Holmes. Licensed CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.
+Source: https://github.com/Faithlife/SBLGNT/tree/d7f35adca9ec410e1d1499c63b4dd989d76c8d4d/data/sblgnt/text
+Conversion: verse identifiers to JSON, whitespace trimmed; critical symbols retained.
+Clementine Vulgate Project (Michael Tweedale and collaborators), public domain.
+Source: https://github.com/jrichter/ClementineVulgateConverter/tree/38292f3f91e874d3db9e7e9bf7abd23da3217054/latin
+Conversion: verse identifiers to JSON; slash/backslash and square-bracket layout markers removed; spaces normalized. Original source and license notices: https://github.com/jrichter/ClementineVulgateConverter/blob/38292f3f91e874d3db9e7e9bf7abd23da3217054/README.md
