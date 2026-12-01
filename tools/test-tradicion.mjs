@@ -6,10 +6,11 @@ const sw = fs.readFileSync('sw.js','utf8');
 const core = script.slice(script.indexOf('let comentariosDB ='),script.indexOf('function formatearReferenciaRangoTradicion'));
 const data = JSON.parse(fs.readFileSync('tradicion/hechos.json','utf8'));
 const book = data.libro;
-assert.equal(data.comentarios.length,18);
-assert.equal(new Set(data.comentarios.map(c=>c.id)).size,18);
+assert.ok(data.comentarios.length >= 18);
+assert.equal(new Set(data.comentarios.map(c=>c.id)).size,data.comentarios.length);
 assert.ok(sw.includes("'./tradicion/hechos.json'"));
-assert.ok(sw.includes("2026-12-01.1"));
+const version = script.match(/VERSION_CONTENIDO_NORMALIZADO_LUMINA = '([^']+)'/)[1];
+assert.ok(sw.includes("VERSION_CACHE_DATA = '" + version + "'"));
 const ctx = vm.createContext({
     console,
     EVANGELIOS_CELEBRACION:['Evangelio según San Mateo','Evangelio según San Marcos','Evangelio según San Lucas','Evangelio según San Juan'],
@@ -26,6 +27,13 @@ assert.equal(run("obtenerComentarios('Hechos de los Apóstoles',1,1).length"),2)
 assert.equal(run("obtenerComentarios('Hechos de los Apóstoles',1,2).length"),2);
 assert.equal(run("obtenerComentarios('Hechos de los Apóstoles',2,4).length"),2);
 assert.equal(run("obtenerComentarios('Hechos de los Apóstoles',28,1).length"),0);
+assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',4,32).some(c => c.id === 'crisostomo-hch-11-5')"));
+assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',2,42).some(c => c.id === 'crisostomo-hch-7-4')"));
+for (const c of data.comentarios) {
+    for (let v = c.desde; v <= c.hasta; v++) {
+        assert.ok(run(`obtenerComentarios(${JSON.stringify(book)},${c.capitulo},${v}).some(c => c.id === ${JSON.stringify(c.id)})`), c.id);
+    }
+}
 assert.equal(run("obtenerComentarios('Hechos de los Apóstoles',1,1)[0].autor"),'San Juan Crisóstomo');
 assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',1,1)[0].id"));
 run("agregarComentarioTradicion('Salmos_1_1','San Agustín','Prueba'); agregarComentarioTradicion('Evangelio según San Mateo_1_1','Glosa','Prueba');");
