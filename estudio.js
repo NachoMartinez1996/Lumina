@@ -2337,22 +2337,4459 @@
     const claveAutor=a=>separarAtribucion(a).nombre;
     const clasificar=a=>/^(pseudo|ps[.-])|anonim|atribuci[oó]n alternativa|identidad no precisada|origen dudosa|atribuci[oó]n compuesta/i.test(norm(a))?'Atribución anónima o discutida':/^(glosa|glossa|actas|concilio|tradicion|introduccion general)|atribuci[oó]n conjunta/i.test(norm(a))?'Fuente o atribución colectiva':'Autor o atribución sin ficha biográfica';
     const evangelios = ['Mateo','Marcos','Lucas','Juan'].map(n => 'Evangelio según San '+n);
+    // Selección editorial original de referencias bíblicas. No reproduce la numeración de una sinopsis impresa.
     const paralelos = [
-        ['Bautismo de Jesús',[[0,3,13,17],[1,1,9,11],[2,3,21,22]],'Juan 1,29-34 contiene el testimonio del Bautista, no una narración directa del bautismo.'],
-        ['Tentaciones en el desierto',[[0,4,1,11],[1,1,12,13],[2,4,1,13]]],
-        ['Llamada de los primeros discípulos',[[0,4,18,22],[1,1,16,20],[2,5,1,11]],'Lucas presenta la llamada en el contexto de la pesca milagrosa.'],
-        ['Curación de la suegra de Pedro',[[0,8,14,15],[1,1,29,31],[2,4,38,39]]],
-        ['Curación del paralítico',[[0,9,1,8],[1,2,1,12],[2,5,17,26]]],
-        ['Parábola del sembrador',[[0,13,1,9],[1,4,1,9],[2,8,4,8]]],
-        ['La tempestad calmada',[[0,8,23,27],[1,4,35,41],[2,8,22,25]]],
-        ['Multiplicación de los cinco panes',[[0,14,13,21],[1,6,30,44],[2,9,10,17],[3,6,1,15]]],
-        ['Jesús camina sobre el agua',[[0,14,22,33],[1,6,45,52],[3,6,16,21]]],
-        ['Confesión de Pedro',[[0,16,13,20],[1,8,27,30],[2,9,18,21]]],
-        ['Transfiguración',[[0,17,1,8],[1,9,2,8],[2,9,28,36]]],
-        ['Entrada en Jerusalén',[[0,21,1,11],[1,11,1,11],[2,19,28,40],[3,12,12,19]]],
-        ['La crucifixión y muerte de Jesús',[[0,27,32,56],[1,15,21,41],[2,23,26,49],[3,19,17,37]]],
-        ['El sepulcro vacío',[[0,28,1,10],[1,16,1,8],[2,24,1,12],[3,20,1,10]],'Cada evangelista organiza el testimonio pascual de modo propio; la selección no pretende armonizar sus diferencias.']
-    ];
+  {
+    "titulo": "Los comienzos de los Evangelios",
+    "categoria": "Infancia y presentación de Jesús",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        1,
+        4
+      ],
+      [
+        3,
+        1,
+        1,
+        18
+      ]
+    ],
+    "nota": "Cada evangelista introduce su obra de manera diferente."
+  },
+  {
+    "titulo": "Genealogías de Jesús",
+    "categoria": "Infancia y presentación de Jesús",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        1,
+        1,
+        17
+      ],
+      [
+        2,
+        3,
+        23,
+        38
+      ]
+    ],
+    "nota": "Las genealogías difieren en estructura y nombres; no se propone una conciliación artificial."
+  },
+  {
+    "titulo": "Nacimiento de Jesús",
+    "categoria": "Infancia y presentación de Jesús",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        1,
+        18,
+        25
+      ],
+      [
+        2,
+        2,
+        1,
+        7
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Los primeros testigos del nacimiento",
+    "categoria": "Infancia y presentación de Jesús",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        2,
+        1,
+        12
+      ],
+      [
+        2,
+        2,
+        8,
+        20
+      ]
+    ],
+    "nota": "Los magos y los pastores son episodios distintos."
+  },
+  {
+    "titulo": "Jesús crece en Nazaret",
+    "categoria": "Infancia y presentación de Jesús",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        2,
+        19,
+        23
+      ],
+      [
+        2,
+        2,
+        39,
+        40
+      ]
+    ],
+    "nota": "Los relatos presentan itinerarios diferentes antes del asentamiento en Nazaret."
+  },
+  {
+    "titulo": "La misión de Juan el Bautista",
+    "categoria": "Juan el Bautista y comienzo del ministerio",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        3,
+        1,
+        6
+      ],
+      [
+        1,
+        1,
+        2,
+        6
+      ],
+      [
+        2,
+        3,
+        1,
+        6
+      ],
+      [
+        3,
+        1,
+        19,
+        23
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Frutos de la conversión",
+    "categoria": "Juan el Bautista y comienzo del ministerio",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        3,
+        7,
+        10
+      ],
+      [
+        2,
+        3,
+        7,
+        9
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El que viene después de Juan",
+    "categoria": "Juan el Bautista y comienzo del ministerio",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        3,
+        11,
+        12
+      ],
+      [
+        1,
+        1,
+        7,
+        8
+      ],
+      [
+        2,
+        3,
+        15,
+        18
+      ],
+      [
+        3,
+        1,
+        24,
+        28
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Bautismo de Jesús",
+    "categoria": "Juan el Bautista y comienzo del ministerio",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        3,
+        13,
+        17
+      ],
+      [
+        1,
+        1,
+        9,
+        11
+      ],
+      [
+        2,
+        3,
+        21,
+        22
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El Espíritu desciende sobre Jesús",
+    "categoria": "Juan el Bautista y comienzo del ministerio",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        3,
+        16,
+        17
+      ],
+      [
+        1,
+        1,
+        10,
+        11
+      ],
+      [
+        2,
+        3,
+        21,
+        22
+      ],
+      [
+        3,
+        1,
+        29,
+        34
+      ]
+    ],
+    "nota": "Juan transmite el testimonio del Bautista, no una narración directa del bautismo."
+  },
+  {
+    "titulo": "Tentaciones en el desierto",
+    "categoria": "Juan el Bautista y comienzo del ministerio",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        4,
+        1,
+        11
+      ],
+      [
+        1,
+        1,
+        12,
+        13
+      ],
+      [
+        2,
+        4,
+        1,
+        13
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Prisión del Bautista",
+    "categoria": "Juan el Bautista y comienzo del ministerio",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        14,
+        3,
+        4
+      ],
+      [
+        1,
+        6,
+        17,
+        18
+      ],
+      [
+        2,
+        3,
+        19,
+        20
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Comienzo de la predicación en Galilea",
+    "categoria": "Juan el Bautista y comienzo del ministerio",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        4,
+        12,
+        17
+      ],
+      [
+        1,
+        1,
+        14,
+        15
+      ],
+      [
+        2,
+        4,
+        14,
+        15
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Rechazo de Jesús en su tierra",
+    "categoria": "Juan el Bautista y comienzo del ministerio",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        13,
+        53,
+        58
+      ],
+      [
+        1,
+        6,
+        1,
+        6
+      ],
+      [
+        2,
+        4,
+        16,
+        30
+      ]
+    ],
+    "nota": "Lucas sitúa la escena de Nazaret al inicio del ministerio."
+  },
+  {
+    "titulo": "La autoridad de Jesús al enseñar",
+    "categoria": "Juan el Bautista y comienzo del ministerio",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        1,
+        1,
+        21,
+        22
+      ],
+      [
+        2,
+        4,
+        31,
+        32
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Jesús recorre Galilea",
+    "categoria": "Juan el Bautista y comienzo del ministerio",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        4,
+        23,
+        25
+      ],
+      [
+        1,
+        1,
+        35,
+        39
+      ],
+      [
+        2,
+        4,
+        42,
+        44
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El testimonio sobre Juan",
+    "categoria": "Juan el Bautista y comienzo del ministerio",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        11,
+        2,
+        19
+      ],
+      [
+        2,
+        7,
+        18,
+        35
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Muerte de Juan el Bautista",
+    "categoria": "Juan el Bautista y comienzo del ministerio",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        14,
+        3,
+        12
+      ],
+      [
+        1,
+        6,
+        17,
+        29
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Herodes oye hablar de Jesús",
+    "categoria": "Juan el Bautista y comienzo del ministerio",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        14,
+        1,
+        2
+      ],
+      [
+        1,
+        6,
+        14,
+        16
+      ],
+      [
+        2,
+        9,
+        7,
+        9
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Llamada de los primeros discípulos",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        4,
+        18,
+        22
+      ],
+      [
+        1,
+        1,
+        16,
+        20
+      ],
+      [
+        2,
+        5,
+        1,
+        11
+      ]
+    ],
+    "nota": "Lucas presenta la llamada en el contexto de una pesca milagrosa."
+  },
+  {
+    "titulo": "Los primeros discípulos y su encuentro con Jesús",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        4,
+        18,
+        22
+      ],
+      [
+        1,
+        1,
+        16,
+        20
+      ],
+      [
+        2,
+        5,
+        1,
+        11
+      ],
+      [
+        3,
+        1,
+        35,
+        51
+      ]
+    ],
+    "nota": "Juan narra encuentros propios, sin identificarlos necesariamente con la llamada junto al lago."
+  },
+  {
+    "titulo": "Llamada de Mateo o Leví",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        9,
+        9,
+        13
+      ],
+      [
+        1,
+        2,
+        13,
+        17
+      ],
+      [
+        2,
+        5,
+        27,
+        32
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Elección de los Doce",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        10,
+        1,
+        4
+      ],
+      [
+        1,
+        3,
+        13,
+        19
+      ],
+      [
+        2,
+        6,
+        12,
+        16
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Envío de los Doce",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        10,
+        5,
+        15
+      ],
+      [
+        1,
+        6,
+        7,
+        13
+      ],
+      [
+        2,
+        9,
+        1,
+        6
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La cosecha y los trabajadores",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        9,
+        35,
+        38
+      ],
+      [
+        2,
+        10,
+        1,
+        3
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Instrucciones a los enviados",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        10,
+        9,
+        15
+      ],
+      [
+        2,
+        10,
+        4,
+        12
+      ]
+    ],
+    "nota": "Lucas dirige estas palabras a un grupo distinto del de los Doce."
+  },
+  {
+    "titulo": "Exigencias del seguimiento",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        8,
+        18,
+        22
+      ],
+      [
+        2,
+        9,
+        57,
+        62
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Tomar la cruz y seguir a Jesús",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        16,
+        24,
+        28
+      ],
+      [
+        1,
+        8,
+        34,
+        38
+      ],
+      [
+        1,
+        9,
+        1,
+        1
+      ],
+      [
+        2,
+        9,
+        23,
+        27
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Dejar todo por Jesús",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        19,
+        27,
+        30
+      ],
+      [
+        1,
+        10,
+        28,
+        31
+      ],
+      [
+        2,
+        18,
+        28,
+        30
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Confesión de Pedro",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        16,
+        13,
+        20
+      ],
+      [
+        1,
+        8,
+        27,
+        30
+      ],
+      [
+        2,
+        9,
+        18,
+        21
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Pedro confiesa su fe en Jesús",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        16,
+        13,
+        20
+      ],
+      [
+        3,
+        6,
+        66,
+        69
+      ]
+    ],
+    "nota": "Son confesiones de fe en contextos narrativos diferentes."
+  },
+  {
+    "titulo": "Primer anuncio de la pasión",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        16,
+        21,
+        23
+      ],
+      [
+        1,
+        8,
+        31,
+        33
+      ],
+      [
+        2,
+        9,
+        22,
+        22
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Segundo anuncio de la pasión",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        17,
+        22,
+        23
+      ],
+      [
+        1,
+        9,
+        30,
+        32
+      ],
+      [
+        2,
+        9,
+        43,
+        45
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Tercer anuncio de la pasión",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        20,
+        17,
+        19
+      ],
+      [
+        1,
+        10,
+        32,
+        34
+      ],
+      [
+        2,
+        18,
+        31,
+        34
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Transfiguración",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        17,
+        1,
+        8
+      ],
+      [
+        1,
+        9,
+        2,
+        8
+      ],
+      [
+        2,
+        9,
+        28,
+        36
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La venida de Elías",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        17,
+        9,
+        13
+      ],
+      [
+        1,
+        9,
+        9,
+        13
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Quién es el mayor",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        18,
+        1,
+        5
+      ],
+      [
+        1,
+        9,
+        33,
+        37
+      ],
+      [
+        2,
+        9,
+        46,
+        48
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Quien no está contra nosotros",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        1,
+        9,
+        38,
+        41
+      ],
+      [
+        2,
+        9,
+        49,
+        50
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Recibir a los enviados de Jesús",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        10,
+        40,
+        42
+      ],
+      [
+        2,
+        10,
+        16,
+        16
+      ],
+      [
+        3,
+        13,
+        20,
+        20
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Servir en lugar de dominar",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        20,
+        25,
+        28
+      ],
+      [
+        1,
+        10,
+        42,
+        45
+      ],
+      [
+        2,
+        22,
+        24,
+        27
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Jesús enseña el servicio",
+    "categoria": "Discípulos y seguimiento",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        20,
+        25,
+        28
+      ],
+      [
+        1,
+        10,
+        42,
+        45
+      ],
+      [
+        2,
+        22,
+        24,
+        27
+      ],
+      [
+        3,
+        13,
+        1,
+        17
+      ]
+    ],
+    "nota": "El lavatorio de los pies es un gesto propio de Juan."
+  },
+  {
+    "titulo": "Las bienaventuranzas",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        5,
+        3,
+        12
+      ],
+      [
+        2,
+        6,
+        20,
+        23
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La sal y su sabor",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        5,
+        13,
+        13
+      ],
+      [
+        1,
+        9,
+        50,
+        50
+      ],
+      [
+        2,
+        14,
+        34,
+        35
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La luz y la lámpara",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        5,
+        14,
+        16
+      ],
+      [
+        1,
+        4,
+        21,
+        21
+      ],
+      [
+        2,
+        8,
+        16,
+        16
+      ],
+      [
+        2,
+        11,
+        33,
+        33
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La Ley y su cumplimiento",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        5,
+        17,
+        20
+      ],
+      [
+        2,
+        16,
+        16,
+        17
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Reconciliarse antes del juicio",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        5,
+        25,
+        26
+      ],
+      [
+        2,
+        12,
+        57,
+        59
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Amar a los enemigos",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        5,
+        38,
+        48
+      ],
+      [
+        2,
+        6,
+        27,
+        36
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El Padrenuestro",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        6,
+        9,
+        13
+      ],
+      [
+        2,
+        11,
+        2,
+        4
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Perdonar para ser perdonados",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        6,
+        14,
+        15
+      ],
+      [
+        1,
+        11,
+        25,
+        25
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Tesoros que no perecen",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        6,
+        19,
+        21
+      ],
+      [
+        2,
+        12,
+        33,
+        34
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El ojo como lámpara del cuerpo",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        6,
+        22,
+        23
+      ],
+      [
+        2,
+        11,
+        34,
+        36
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "No se puede servir a dos señores",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        6,
+        24,
+        24
+      ],
+      [
+        2,
+        16,
+        13,
+        13
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Confiar en la providencia",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        6,
+        25,
+        34
+      ],
+      [
+        2,
+        12,
+        22,
+        32
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "No juzgar al prójimo",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        7,
+        1,
+        5
+      ],
+      [
+        2,
+        6,
+        37,
+        42
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Pedir, buscar y llamar",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        7,
+        7,
+        11
+      ],
+      [
+        2,
+        11,
+        9,
+        13
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La regla de oro",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        7,
+        12,
+        12
+      ],
+      [
+        2,
+        6,
+        31,
+        31
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La puerta estrecha",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        7,
+        13,
+        14
+      ],
+      [
+        2,
+        13,
+        23,
+        24
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El árbol y sus frutos",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        7,
+        15,
+        20
+      ],
+      [
+        2,
+        6,
+        43,
+        45
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Escuchar y poner en práctica",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        7,
+        21,
+        27
+      ],
+      [
+        2,
+        6,
+        46,
+        49
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Nada oculto quedará sin manifestarse",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        10,
+        26,
+        26
+      ],
+      [
+        1,
+        4,
+        22,
+        22
+      ],
+      [
+        2,
+        8,
+        17,
+        17
+      ],
+      [
+        2,
+        12,
+        2,
+        3
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "No temer a quienes matan el cuerpo",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        10,
+        28,
+        31
+      ],
+      [
+        2,
+        12,
+        4,
+        7
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Confesar a Jesús ante los demás",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        10,
+        32,
+        33
+      ],
+      [
+        2,
+        12,
+        8,
+        9
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El Espíritu inspira la defensa",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        10,
+        19,
+        20
+      ],
+      [
+        1,
+        13,
+        11,
+        11
+      ],
+      [
+        2,
+        12,
+        11,
+        12
+      ],
+      [
+        2,
+        21,
+        14,
+        15
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Jesús y las divisiones familiares",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        10,
+        34,
+        36
+      ],
+      [
+        2,
+        12,
+        51,
+        53
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Preferir a Jesús por encima de todo",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        10,
+        37,
+        39
+      ],
+      [
+        2,
+        14,
+        26,
+        27
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Perder la vida para encontrarla",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        10,
+        39,
+        39
+      ],
+      [
+        0,
+        16,
+        25,
+        25
+      ],
+      [
+        1,
+        8,
+        35,
+        35
+      ],
+      [
+        2,
+        9,
+        24,
+        24
+      ],
+      [
+        2,
+        17,
+        33,
+        33
+      ],
+      [
+        3,
+        12,
+        25,
+        25
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El Padre se revela a los pequeños",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        11,
+        25,
+        27
+      ],
+      [
+        2,
+        10,
+        21,
+        22
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Los verdaderos familiares de Jesús",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        12,
+        46,
+        50
+      ],
+      [
+        1,
+        3,
+        31,
+        35
+      ],
+      [
+        2,
+        8,
+        19,
+        21
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La blasfemia contra el Espíritu Santo",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        12,
+        31,
+        32
+      ],
+      [
+        1,
+        3,
+        28,
+        30
+      ],
+      [
+        2,
+        12,
+        10,
+        10
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El signo de Jonás",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        12,
+        38,
+        42
+      ],
+      [
+        2,
+        11,
+        29,
+        32
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El regreso del espíritu impuro",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        12,
+        43,
+        45
+      ],
+      [
+        2,
+        11,
+        24,
+        26
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La responsabilidad de escuchar",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        13,
+        10,
+        17
+      ],
+      [
+        1,
+        4,
+        10,
+        12
+      ],
+      [
+        2,
+        8,
+        9,
+        10
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La medida con que medimos",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        7,
+        2,
+        2
+      ],
+      [
+        1,
+        4,
+        24,
+        25
+      ],
+      [
+        2,
+        6,
+        38,
+        38
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Evitar el escándalo de los pequeños",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        18,
+        6,
+        9
+      ],
+      [
+        1,
+        9,
+        42,
+        48
+      ],
+      [
+        2,
+        17,
+        1,
+        2
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Perdonar repetidamente",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        18,
+        21,
+        22
+      ],
+      [
+        2,
+        17,
+        3,
+        4
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La fuerza de la fe",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        17,
+        20,
+        20
+      ],
+      [
+        0,
+        21,
+        21,
+        22
+      ],
+      [
+        1,
+        11,
+        22,
+        24
+      ],
+      [
+        2,
+        17,
+        5,
+        6
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Jesús acoge a los niños",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        19,
+        13,
+        15
+      ],
+      [
+        1,
+        10,
+        13,
+        16
+      ],
+      [
+        2,
+        18,
+        15,
+        17
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La riqueza y la entrada en el Reino",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        19,
+        23,
+        26
+      ],
+      [
+        1,
+        10,
+        23,
+        27
+      ],
+      [
+        2,
+        18,
+        24,
+        27
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El mandamiento del amor al prójimo",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        22,
+        34,
+        40
+      ],
+      [
+        1,
+        12,
+        28,
+        34
+      ],
+      [
+        2,
+        10,
+        25,
+        28
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Amor al prójimo y mandamiento nuevo",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        22,
+        37,
+        40
+      ],
+      [
+        1,
+        12,
+        29,
+        31
+      ],
+      [
+        3,
+        13,
+        34,
+        35
+      ],
+      [
+        3,
+        15,
+        12,
+        17
+      ]
+    ],
+    "nota": "El mandamiento nuevo de Juan se formula a partir del amor de Jesús a sus discípulos."
+  },
+  {
+    "titulo": "No buscar los primeros puestos",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        23,
+        5,
+        12
+      ],
+      [
+        1,
+        12,
+        38,
+        40
+      ],
+      [
+        2,
+        20,
+        45,
+        47
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Jerusalén, que mata a los profetas",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        23,
+        37,
+        39
+      ],
+      [
+        2,
+        13,
+        34,
+        35
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Los signos del tiempo",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        16,
+        1,
+        4
+      ],
+      [
+        2,
+        12,
+        54,
+        56
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El agua y la vida que da Dios",
+    "categoria": "Enseñanzas y discursos",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        3,
+        4,
+        7,
+        15
+      ],
+      [
+        3,
+        7,
+        37,
+        39
+      ],
+      [
+        2,
+        11,
+        9,
+        13
+      ]
+    ],
+    "nota": "Afinidad espiritual; Lucas habla del don del Espíritu en el contexto de la oración."
+  },
+  {
+    "titulo": "Parábola del sembrador",
+    "categoria": "Parábolas e imágenes",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        13,
+        1,
+        9
+      ],
+      [
+        1,
+        4,
+        1,
+        9
+      ],
+      [
+        2,
+        8,
+        4,
+        8
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Explicación del sembrador",
+    "categoria": "Parábolas e imágenes",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        13,
+        18,
+        23
+      ],
+      [
+        1,
+        4,
+        13,
+        20
+      ],
+      [
+        2,
+        8,
+        11,
+        15
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El grano de mostaza",
+    "categoria": "Parábolas e imágenes",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        13,
+        31,
+        32
+      ],
+      [
+        1,
+        4,
+        30,
+        32
+      ],
+      [
+        2,
+        13,
+        18,
+        19
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La levadura",
+    "categoria": "Parábolas e imágenes",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        13,
+        33,
+        33
+      ],
+      [
+        2,
+        13,
+        20,
+        21
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La oveja perdida",
+    "categoria": "Parábolas e imágenes",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        18,
+        12,
+        14
+      ],
+      [
+        2,
+        15,
+        3,
+        7
+      ]
+    ],
+    "nota": "Los evangelistas sitúan la parábola en contextos diferentes."
+  },
+  {
+    "titulo": "El banquete y los invitados",
+    "categoria": "Parábolas e imágenes",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        22,
+        1,
+        14
+      ],
+      [
+        2,
+        14,
+        15,
+        24
+      ]
+    ],
+    "nota": "Los relatos presentan diferencias notables de personajes y desarrollo."
+  },
+  {
+    "titulo": "Los talentos y las minas",
+    "categoria": "Parábolas e imágenes",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        25,
+        14,
+        30
+      ],
+      [
+        2,
+        19,
+        11,
+        27
+      ]
+    ],
+    "nota": "Dos narraciones parabólicas afines, no idénticas."
+  },
+  {
+    "titulo": "Los viñadores homicidas",
+    "categoria": "Parábolas e imágenes",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        21,
+        33,
+        46
+      ],
+      [
+        1,
+        12,
+        1,
+        12
+      ],
+      [
+        2,
+        20,
+        9,
+        19
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El ladrón y la vigilancia",
+    "categoria": "Parábolas e imágenes",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        24,
+        43,
+        44
+      ],
+      [
+        2,
+        12,
+        39,
+        40
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El servidor fiel",
+    "categoria": "Parábolas e imágenes",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        24,
+        45,
+        51
+      ],
+      [
+        2,
+        12,
+        41,
+        48
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La espera del señor que regresa",
+    "categoria": "Parábolas e imágenes",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        25,
+        1,
+        13
+      ],
+      [
+        1,
+        13,
+        33,
+        37
+      ],
+      [
+        2,
+        12,
+        35,
+        38
+      ]
+    ],
+    "nota": "Imágenes distintas de la vigilancia."
+  },
+  {
+    "titulo": "El pastor y las ovejas",
+    "categoria": "Parábolas e imágenes",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        18,
+        12,
+        14
+      ],
+      [
+        2,
+        15,
+        3,
+        7
+      ],
+      [
+        3,
+        10,
+        1,
+        18
+      ]
+    ],
+    "nota": "Juan desarrolla un discurso propio sobre el buen pastor."
+  },
+  {
+    "titulo": "La semilla y el fruto",
+    "categoria": "Parábolas e imágenes",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        1,
+        4,
+        26,
+        29
+      ],
+      [
+        3,
+        12,
+        24,
+        24
+      ]
+    ],
+    "nota": "Imágenes agrícolas con funciones diferentes."
+  },
+  {
+    "titulo": "Liberación en la sinagoga de Cafarnaúm",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        1,
+        1,
+        23,
+        28
+      ],
+      [
+        2,
+        4,
+        33,
+        37
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Curación de la suegra de Pedro",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        8,
+        14,
+        15
+      ],
+      [
+        1,
+        1,
+        29,
+        31
+      ],
+      [
+        2,
+        4,
+        38,
+        39
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Curaciones al atardecer",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        8,
+        16,
+        17
+      ],
+      [
+        1,
+        1,
+        32,
+        34
+      ],
+      [
+        2,
+        4,
+        40,
+        41
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Curación del leproso",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        8,
+        1,
+        4
+      ],
+      [
+        1,
+        1,
+        40,
+        45
+      ],
+      [
+        2,
+        5,
+        12,
+        16
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Curación del paralítico",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        9,
+        1,
+        8
+      ],
+      [
+        1,
+        2,
+        1,
+        12
+      ],
+      [
+        2,
+        5,
+        17,
+        26
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Sanación de personas impedidas de caminar",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        9,
+        1,
+        8
+      ],
+      [
+        1,
+        2,
+        1,
+        12
+      ],
+      [
+        2,
+        5,
+        17,
+        26
+      ],
+      [
+        3,
+        5,
+        1,
+        9
+      ]
+    ],
+    "nota": "El enfermo de la piscina de Betesda pertenece a otro relato."
+  },
+  {
+    "titulo": "El servidor del centurión",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        8,
+        5,
+        13
+      ],
+      [
+        2,
+        7,
+        1,
+        10
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Curación a distancia",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        8,
+        5,
+        13
+      ],
+      [
+        2,
+        7,
+        1,
+        10
+      ],
+      [
+        3,
+        4,
+        46,
+        54
+      ]
+    ],
+    "nota": "El funcionario real de Juan y el centurión de los sinópticos no se identifican aquí."
+  },
+  {
+    "titulo": "La tempestad calmada",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        8,
+        23,
+        27
+      ],
+      [
+        1,
+        4,
+        35,
+        41
+      ],
+      [
+        2,
+        8,
+        22,
+        25
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Liberación en la región de los gerasenos",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        8,
+        28,
+        34
+      ],
+      [
+        1,
+        5,
+        1,
+        20
+      ],
+      [
+        2,
+        8,
+        26,
+        39
+      ]
+    ],
+    "nota": "Hay diferencias de topónimo y número de personas."
+  },
+  {
+    "titulo": "La hija de Jairo y la mujer con hemorragias",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        9,
+        18,
+        26
+      ],
+      [
+        1,
+        5,
+        21,
+        43
+      ],
+      [
+        2,
+        8,
+        40,
+        56
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Curación de la mano paralizada",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        12,
+        9,
+        14
+      ],
+      [
+        1,
+        3,
+        1,
+        6
+      ],
+      [
+        2,
+        6,
+        6,
+        11
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Multiplicación de los cinco panes",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        14,
+        13,
+        21
+      ],
+      [
+        1,
+        6,
+        30,
+        44
+      ],
+      [
+        2,
+        9,
+        10,
+        17
+      ],
+      [
+        3,
+        6,
+        1,
+        15
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Jesús camina sobre el agua",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        14,
+        22,
+        33
+      ],
+      [
+        1,
+        6,
+        45,
+        52
+      ],
+      [
+        3,
+        6,
+        16,
+        21
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Curaciones en Genesaret",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        14,
+        34,
+        36
+      ],
+      [
+        1,
+        6,
+        53,
+        56
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La mujer cananea o sirofenicia",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        15,
+        21,
+        28
+      ],
+      [
+        1,
+        7,
+        24,
+        30
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Multiplicación de los siete panes",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        15,
+        32,
+        39
+      ],
+      [
+        1,
+        8,
+        1,
+        10
+      ]
+    ],
+    "nota": "No se mezcla con el relato de los cinco panes."
+  },
+  {
+    "titulo": "Curación del muchacho atormentado",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        17,
+        14,
+        21
+      ],
+      [
+        1,
+        9,
+        14,
+        29
+      ],
+      [
+        2,
+        9,
+        37,
+        43
+      ]
+    ],
+    "nota": "Algunas ediciones no numeran Mt 17,21 en el texto principal."
+  },
+  {
+    "titulo": "Curación de los ciegos cerca de Jericó",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        20,
+        29,
+        34
+      ],
+      [
+        1,
+        10,
+        46,
+        52
+      ],
+      [
+        2,
+        18,
+        35,
+        43
+      ]
+    ],
+    "nota": "Varían el número de ciegos y la localización respecto de la ciudad."
+  },
+  {
+    "titulo": "Las pescas extraordinarias",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        2,
+        5,
+        1,
+        11
+      ],
+      [
+        3,
+        21,
+        1,
+        14
+      ]
+    ],
+    "nota": "Son relatos distintos: uno durante el ministerio y otro después de la resurrección."
+  },
+  {
+    "titulo": "Jesús devuelve la vida",
+    "categoria": "Milagros y curaciones",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        1,
+        5,
+        35,
+        43
+      ],
+      [
+        2,
+        7,
+        11,
+        17
+      ],
+      [
+        3,
+        11,
+        38,
+        44
+      ]
+    ],
+    "nota": "Jairo, el hijo de la viuda de Naín y Lázaro son episodios diferentes."
+  },
+  {
+    "titulo": "La cuestión del ayuno",
+    "categoria": "Controversias religiosas",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        9,
+        14,
+        17
+      ],
+      [
+        1,
+        2,
+        18,
+        22
+      ],
+      [
+        2,
+        5,
+        33,
+        39
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Las espigas arrancadas en sábado",
+    "categoria": "Controversias religiosas",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        12,
+        1,
+        8
+      ],
+      [
+        1,
+        2,
+        23,
+        28
+      ],
+      [
+        2,
+        6,
+        1,
+        5
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Acusación de actuar por Beelzebul",
+    "categoria": "Controversias religiosas",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        12,
+        22,
+        30
+      ],
+      [
+        1,
+        3,
+        22,
+        27
+      ],
+      [
+        2,
+        11,
+        14,
+        23
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Tradiciones sobre la pureza",
+    "categoria": "Controversias religiosas",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        15,
+        1,
+        20
+      ],
+      [
+        1,
+        7,
+        1,
+        23
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La petición de un signo",
+    "categoria": "Controversias religiosas",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        16,
+        1,
+        4
+      ],
+      [
+        1,
+        8,
+        11,
+        13
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La levadura de los fariseos",
+    "categoria": "Controversias religiosas",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        16,
+        5,
+        12
+      ],
+      [
+        1,
+        8,
+        14,
+        21
+      ],
+      [
+        2,
+        12,
+        1,
+        1
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La cuestión del divorcio",
+    "categoria": "Controversias religiosas",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        19,
+        3,
+        12
+      ],
+      [
+        1,
+        10,
+        2,
+        12
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Enseñanza sobre el divorcio",
+    "categoria": "Controversias religiosas",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        5,
+        31,
+        32
+      ],
+      [
+        1,
+        10,
+        11,
+        12
+      ],
+      [
+        2,
+        16,
+        18,
+        18
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El joven rico",
+    "categoria": "Controversias religiosas",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        19,
+        16,
+        30
+      ],
+      [
+        1,
+        10,
+        17,
+        31
+      ],
+      [
+        2,
+        18,
+        18,
+        30
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Autoridad de Jesús cuestionada",
+    "categoria": "Controversias religiosas",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        21,
+        23,
+        27
+      ],
+      [
+        1,
+        11,
+        27,
+        33
+      ],
+      [
+        2,
+        20,
+        1,
+        8
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El tributo al César",
+    "categoria": "Controversias religiosas",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        22,
+        15,
+        22
+      ],
+      [
+        1,
+        12,
+        13,
+        17
+      ],
+      [
+        2,
+        20,
+        20,
+        26
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Los saduceos y la resurrección",
+    "categoria": "Controversias religiosas",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        22,
+        23,
+        33
+      ],
+      [
+        1,
+        12,
+        18,
+        27
+      ],
+      [
+        2,
+        20,
+        27,
+        40
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El Mesías y el hijo de David",
+    "categoria": "Controversias religiosas",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        22,
+        41,
+        46
+      ],
+      [
+        1,
+        12,
+        35,
+        37
+      ],
+      [
+        2,
+        20,
+        41,
+        44
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Reproches a escribas y fariseos",
+    "categoria": "Controversias religiosas",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        23,
+        13,
+        36
+      ],
+      [
+        2,
+        11,
+        37,
+        54
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La ofrenda de la viuda",
+    "categoria": "Controversias religiosas",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        1,
+        12,
+        41,
+        44
+      ],
+      [
+        2,
+        21,
+        1,
+        4
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La verdadera adoración y el templo",
+    "categoria": "Controversias religiosas",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        21,
+        12,
+        13
+      ],
+      [
+        3,
+        2,
+        13,
+        22
+      ],
+      [
+        3,
+        4,
+        19,
+        24
+      ]
+    ],
+    "nota": "Juan desarrolla el sentido del templo y del culto en contextos propios."
+  },
+  {
+    "titulo": "Entrada en Jerusalén",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        21,
+        1,
+        11
+      ],
+      [
+        1,
+        11,
+        1,
+        11
+      ],
+      [
+        2,
+        19,
+        28,
+        40
+      ],
+      [
+        3,
+        12,
+        12,
+        19
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Expulsión de los vendedores del templo",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        21,
+        12,
+        17
+      ],
+      [
+        1,
+        11,
+        15,
+        19
+      ],
+      [
+        2,
+        19,
+        45,
+        48
+      ],
+      [
+        3,
+        2,
+        13,
+        22
+      ]
+    ],
+    "nota": "Los sinópticos sitúan la escena cerca de la pasión; Juan al comienzo del ministerio. Su identidad histórica es discutida."
+  },
+  {
+    "titulo": "La higuera sin fruto",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        21,
+        18,
+        22
+      ],
+      [
+        1,
+        11,
+        12,
+        14
+      ],
+      [
+        1,
+        11,
+        20,
+        25
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Anuncio de la destrucción del templo",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        24,
+        1,
+        2
+      ],
+      [
+        1,
+        13,
+        1,
+        2
+      ],
+      [
+        2,
+        21,
+        5,
+        6
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Guerras, terremotos y persecuciones",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        24,
+        3,
+        14
+      ],
+      [
+        1,
+        13,
+        3,
+        13
+      ],
+      [
+        2,
+        21,
+        7,
+        19
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La gran tribulación",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        24,
+        15,
+        28
+      ],
+      [
+        1,
+        13,
+        14,
+        23
+      ],
+      [
+        2,
+        21,
+        20,
+        24
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La venida del Hijo del hombre",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        24,
+        29,
+        31
+      ],
+      [
+        1,
+        13,
+        24,
+        27
+      ],
+      [
+        2,
+        21,
+        25,
+        28
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La lección de la higuera",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        24,
+        32,
+        35
+      ],
+      [
+        1,
+        13,
+        28,
+        31
+      ],
+      [
+        2,
+        21,
+        29,
+        33
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Vigilancia ante la venida del Señor",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Enseñanza equivalente",
+    "pasajes": [
+      [
+        0,
+        24,
+        36,
+        44
+      ],
+      [
+        1,
+        13,
+        32,
+        37
+      ],
+      [
+        2,
+        21,
+        34,
+        36
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Conspiración contra Jesús",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        26,
+        1,
+        5
+      ],
+      [
+        1,
+        14,
+        1,
+        2
+      ],
+      [
+        2,
+        22,
+        1,
+        2
+      ],
+      [
+        3,
+        11,
+        45,
+        53
+      ]
+    ],
+    "nota": "Juan relata una decisión del consejo en un momento anterior."
+  },
+  {
+    "titulo": "Unción en Betania",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        26,
+        6,
+        13
+      ],
+      [
+        1,
+        14,
+        3,
+        9
+      ],
+      [
+        3,
+        12,
+        1,
+        8
+      ]
+    ],
+    "nota": "Las circunstancias y la identificación de la mujer difieren entre los relatos."
+  },
+  {
+    "titulo": "Mujeres que ungen a Jesús",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        2,
+        7,
+        36,
+        50
+      ],
+      [
+        0,
+        26,
+        6,
+        13
+      ],
+      [
+        1,
+        14,
+        3,
+        9
+      ],
+      [
+        3,
+        12,
+        1,
+        8
+      ]
+    ],
+    "nota": "La escena de Lucas tiene un contexto y un sentido propios; no se identifica a las mujeres entre sí."
+  },
+  {
+    "titulo": "Judas acuerda entregar a Jesús",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        26,
+        14,
+        16
+      ],
+      [
+        1,
+        14,
+        10,
+        11
+      ],
+      [
+        2,
+        22,
+        3,
+        6
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Preparación de la cena pascual",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        26,
+        17,
+        19
+      ],
+      [
+        1,
+        14,
+        12,
+        16
+      ],
+      [
+        2,
+        22,
+        7,
+        13
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Anuncio de la traición",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        26,
+        20,
+        25
+      ],
+      [
+        1,
+        14,
+        17,
+        21
+      ],
+      [
+        2,
+        22,
+        21,
+        23
+      ],
+      [
+        3,
+        13,
+        21,
+        30
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Institución de la Eucaristía",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        26,
+        26,
+        29
+      ],
+      [
+        1,
+        14,
+        22,
+        25
+      ],
+      [
+        2,
+        22,
+        14,
+        20
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La Eucaristía y el Pan de Vida",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        26,
+        26,
+        29
+      ],
+      [
+        1,
+        14,
+        22,
+        25
+      ],
+      [
+        2,
+        22,
+        14,
+        20
+      ],
+      [
+        3,
+        6,
+        48,
+        58
+      ]
+    ],
+    "nota": "Juan sitúa el discurso del Pan de Vida antes de la pasión; no relata las palabras de institución en la última cena."
+  },
+  {
+    "titulo": "Anuncio de las negaciones de Pedro",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        26,
+        31,
+        35
+      ],
+      [
+        1,
+        14,
+        27,
+        31
+      ],
+      [
+        2,
+        22,
+        31,
+        34
+      ],
+      [
+        3,
+        13,
+        36,
+        38
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Oración de Jesús en Getsemaní",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        26,
+        36,
+        46
+      ],
+      [
+        1,
+        14,
+        32,
+        42
+      ],
+      [
+        2,
+        22,
+        39,
+        46
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La aceptación de la hora de Jesús",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        26,
+        36,
+        46
+      ],
+      [
+        1,
+        14,
+        32,
+        42
+      ],
+      [
+        2,
+        22,
+        39,
+        46
+      ],
+      [
+        3,
+        12,
+        27,
+        28
+      ],
+      [
+        3,
+        18,
+        11,
+        11
+      ]
+    ],
+    "nota": "Juan no relata la oración del huerto del mismo modo."
+  },
+  {
+    "titulo": "Prendimiento de Jesús",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        26,
+        47,
+        56
+      ],
+      [
+        1,
+        14,
+        43,
+        52
+      ],
+      [
+        2,
+        22,
+        47,
+        53
+      ],
+      [
+        3,
+        18,
+        1,
+        12
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Jesús ante las autoridades judías",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        26,
+        57,
+        68
+      ],
+      [
+        1,
+        14,
+        53,
+        65
+      ],
+      [
+        2,
+        22,
+        63,
+        71
+      ],
+      [
+        3,
+        18,
+        12,
+        14
+      ],
+      [
+        3,
+        18,
+        19,
+        24
+      ]
+    ],
+    "nota": "Los interrogatorios y su orden difieren en cada relato."
+  },
+  {
+    "titulo": "Negaciones de Pedro",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        26,
+        69,
+        75
+      ],
+      [
+        1,
+        14,
+        66,
+        72
+      ],
+      [
+        2,
+        22,
+        54,
+        62
+      ],
+      [
+        3,
+        18,
+        15,
+        18
+      ],
+      [
+        3,
+        18,
+        25,
+        27
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Jesús ante Pilato y la condena",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        27,
+        11,
+        26
+      ],
+      [
+        1,
+        15,
+        1,
+        15
+      ],
+      [
+        2,
+        23,
+        1,
+        25
+      ],
+      [
+        3,
+        18,
+        28,
+        40
+      ],
+      [
+        3,
+        19,
+        1,
+        16
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Barrabás y Jesús",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        27,
+        15,
+        26
+      ],
+      [
+        1,
+        15,
+        6,
+        15
+      ],
+      [
+        2,
+        23,
+        18,
+        25
+      ],
+      [
+        3,
+        18,
+        39,
+        40
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Burlas de los soldados",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        27,
+        27,
+        31
+      ],
+      [
+        1,
+        15,
+        16,
+        20
+      ],
+      [
+        3,
+        19,
+        1,
+        3
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Camino al Gólgota",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        27,
+        31,
+        33
+      ],
+      [
+        1,
+        15,
+        20,
+        22
+      ],
+      [
+        2,
+        23,
+        26,
+        32
+      ],
+      [
+        3,
+        19,
+        16,
+        17
+      ]
+    ],
+    "nota": "Juan presenta a Jesús llevando su cruz; los sinópticos mencionan a Simón de Cirene."
+  },
+  {
+    "titulo": "Crucifixión y muerte de Jesús",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        27,
+        32,
+        56
+      ],
+      [
+        1,
+        15,
+        21,
+        41
+      ],
+      [
+        2,
+        23,
+        26,
+        49
+      ],
+      [
+        3,
+        19,
+        17,
+        37
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "La inscripción sobre la cruz",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        27,
+        37,
+        37
+      ],
+      [
+        1,
+        15,
+        26,
+        26
+      ],
+      [
+        2,
+        23,
+        38,
+        38
+      ],
+      [
+        3,
+        19,
+        19,
+        22
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Reparto de las vestiduras",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        27,
+        35,
+        35
+      ],
+      [
+        1,
+        15,
+        24,
+        24
+      ],
+      [
+        2,
+        23,
+        34,
+        34
+      ],
+      [
+        3,
+        19,
+        23,
+        24
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "Testigos de la muerte de Jesús",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        27,
+        54,
+        56
+      ],
+      [
+        1,
+        15,
+        39,
+        41
+      ],
+      [
+        2,
+        23,
+        47,
+        49
+      ],
+      [
+        3,
+        19,
+        25,
+        27
+      ],
+      [
+        3,
+        19,
+        35,
+        35
+      ]
+    ],
+    "nota": "Las personas y su posición en la escena difieren."
+  },
+  {
+    "titulo": "Las palabras de Jesús en la cruz",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        27,
+        46,
+        46
+      ],
+      [
+        0,
+        27,
+        50,
+        50
+      ],
+      [
+        1,
+        15,
+        34,
+        34
+      ],
+      [
+        1,
+        15,
+        37,
+        37
+      ],
+      [
+        2,
+        23,
+        34,
+        34
+      ],
+      [
+        2,
+        23,
+        43,
+        43
+      ],
+      [
+        2,
+        23,
+        46,
+        46
+      ],
+      [
+        3,
+        19,
+        26,
+        28
+      ],
+      [
+        3,
+        19,
+        30,
+        30
+      ]
+    ],
+    "nota": "Se comparan las expresiones conservadas por cada evangelista, sin reconstruir un orden común."
+  },
+  {
+    "titulo": "Sepultura de Jesús",
+    "categoria": "Jerusalén, pasión y muerte",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        27,
+        57,
+        61
+      ],
+      [
+        1,
+        15,
+        42,
+        47
+      ],
+      [
+        2,
+        23,
+        50,
+        56
+      ],
+      [
+        3,
+        19,
+        38,
+        42
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "El sepulcro vacío",
+    "categoria": "Resurrección y apariciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        28,
+        1,
+        10
+      ],
+      [
+        1,
+        16,
+        1,
+        8
+      ],
+      [
+        2,
+        24,
+        1,
+        12
+      ],
+      [
+        3,
+        20,
+        1,
+        10
+      ]
+    ],
+    "nota": "Cada evangelista organiza el testimonio pascual de modo propio."
+  },
+  {
+    "titulo": "El anuncio pascual a las mujeres",
+    "categoria": "Resurrección y apariciones",
+    "tipo": "Relato paralelo",
+    "pasajes": [
+      [
+        0,
+        28,
+        5,
+        8
+      ],
+      [
+        1,
+        16,
+        5,
+        8
+      ],
+      [
+        2,
+        24,
+        4,
+        10
+      ]
+    ],
+    "nota": ""
+  },
+  {
+    "titulo": "María Magdalena y el Resucitado",
+    "categoria": "Resurrección y apariciones",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        28,
+        8,
+        10
+      ],
+      [
+        3,
+        20,
+        11,
+        18
+      ],
+      [
+        1,
+        16,
+        9,
+        11
+      ]
+    ],
+    "nota": "Mateo presenta a las mujeres juntas; Juan desarrolla el encuentro con María. Mc 16,9-20 pertenece al final largo."
+  },
+  {
+    "titulo": "Los discípulos encuentran al Resucitado",
+    "categoria": "Resurrección y apariciones",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        28,
+        16,
+        20
+      ],
+      [
+        2,
+        24,
+        36,
+        49
+      ],
+      [
+        3,
+        20,
+        19,
+        23
+      ],
+      [
+        1,
+        16,
+        14,
+        18
+      ]
+    ],
+    "nota": "Son relatos de apariciones y encargos con contextos propios. Marcos incluye aquí su final largo."
+  },
+  {
+    "titulo": "El envío misionero pascual",
+    "categoria": "Resurrección y apariciones",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        0,
+        28,
+        18,
+        20
+      ],
+      [
+        1,
+        16,
+        15,
+        18
+      ],
+      [
+        2,
+        24,
+        46,
+        49
+      ],
+      [
+        3,
+        20,
+        21,
+        23
+      ]
+    ],
+    "nota": "Las formulaciones y situaciones narrativas no son idénticas."
+  },
+  {
+    "titulo": "La ascensión y la glorificación",
+    "categoria": "Resurrección y apariciones",
+    "tipo": "Afinidad temática",
+    "pasajes": [
+      [
+        2,
+        24,
+        50,
+        53
+      ],
+      [
+        1,
+        16,
+        19,
+        20
+      ],
+      [
+        3,
+        20,
+        17,
+        17
+      ]
+    ],
+    "nota": "Juan alude a la subida al Padre; no describe una escena de ascensión. Marcos ofrece el final largo."
+  }
+];
     const historia = [
         ['Creación y orígenes','La creación, la libertad humana, el pecado y la promesa de Dios. Estos relatos fundacionales no constituyen una cronología histórica verificable.',[['Génesis',1,1],['Génesis',3,1],['Génesis',9,8]]],
         ['Patriarcas y promesa','La llamada de Abraham, la alianza y el camino de sus descendientes.',[['Génesis',12,1],['Génesis',15,1],['Génesis',28,10],['Génesis',45,1]]],
@@ -2529,29 +6966,79 @@
             await abrirPanel(e.libro,e.cap,v,obtenerTextoReferenciaBiblica(e.libro,e.cap,v),{tipoLlegada:'tradicion',idxLlegada:idx});
         }catch(err){console.error(err);lanzarToast('No se pudo abrir el comentario.');}
     }
+    const estadoParalelos={busqueda:'',categoria:'',tipo:'',evangelio:'',cantidad:'',pagina:0};
+    const nombresEvangelios=['Mateo','Marcos','Lucas','Juan'];
+    function agruparPasajes(p){
+        const grupos=new Map();
+        for(const [e,c,d,h] of p.pasajes){if(!grupos.has(e))grupos.set(e,[]);grupos.get(e).push([c,d,h]);}
+        return [...grupos].sort((a,b)=>a[0]-b[0]);
+    }
+    const refBreve=([c,d,h])=>c+','+d+(d===h?'':'-'+h);
+    function refsParalelo(p){return agruparPasajes(p).map(([e,rs])=>nombresEvangelios[e]+' '+rs.map(refBreve).join('; ')).join(' · ');}
+    function coincidenciasParalelos(f){
+        const q=norm(f.busqueda).replace(/[:,]/g,',').split(/\s+/).filter(Boolean);
+        return paralelos.map((p,i)=>({p,i})).filter(({p})=>{
+            const grupos=agruparPasajes(p);
+            const texto=norm(p.titulo+' '+p.categoria+' '+p.tipo+' '+p.nota+' '+refsParalelo(p)+' '+grupos.map(([e,rs])=>['Mt','Mc','Lc','Jn'][e]+' '+rs.map(refBreve).join(' ')).join(' '));
+            return q.every(w=>texto.includes(w))&&(!f.categoria||p.categoria===f.categoria)&&(!f.tipo||p.tipo===f.tipo)&& (f.evangelio===''||grupos.some(([e])=>e===Number(f.evangelio)))&&(!f.cantidad||grupos.length===Number(f.cantidad));
+        });
+    }
     function mostrarParalelos(guardar=true) {
         pantalla('paralelos','Evangelios en paralelo',guardar);
-        body.append(nodo('p','Selección inicial de relatos correspondientes. No se presupone que todas las narraciones sean idénticas.','estudio-muted'));
-        const grid=nodo('div',null,'estudio-grid');paralelos.forEach((p,i)=>{const b=boton('',()=>mostrarParalelo(i),'estudio-card');b.append(nodo('strong',p[0]),nodo('span',p[1].map(r=>evangelios[r[0]].split(' ').pop()+' '+r[1]+','+r[2]+'-'+r[3]).join(' · '),'estudio-muted'));grid.append(b);});body.append(grid);
+        body.append(nodo('p','Sinopsis de lectura comparada: relatos, enseñanzas y afinidades temáticas. No establece una cronología única ni supone que todas las escenas semejantes sean el mismo acontecimiento.','estudio-muted'));
+        const info=nodo('details',null,'estudio-entry');
+        info.append(nodo('summary','Cómo leer esta sinopsis'),nodo('p','Relato paralelo: narraciones correspondientes, aunque difieran en sus detalles. Enseñanza equivalente: dichos, parábolas o discursos con contenidos cercanos. Afinidad temática: textos relacionados por un tema, sin afirmar identidad narrativa. La selección editorial se inspira en la tradición de las concordancias evangélicas; no reproduce íntegramente los cánones de Eusebio ni una sinopsis académica.'));
+        info.append(enlace('Los cánones de Eusebio: Center for the Study of New Testament Manuscripts','https://www.csntm.org/2019/10/07/from-the-library-eusebian-canons-in-greek-new-testament-manuscripts/'),document.createTextNode(' '),enlace('Bibliografía de sinopsis: Universidad de Toronto','https://guides.library.utoronto.ca/c.php?g=251490&p=1674267'));
+        body.append(info);
+        const label=nodo('label','Buscar acontecimiento, enseñanza o referencia','estudio-field'),input=nodo('input');input.type='search';input.placeholder='Ej. Padrenuestro, Juan 6, Mt 14';input.value=estadoParalelos.busqueda;label.append(input);body.append(label);
+        const filtros=nodo('div',null,'estudio-filter');
+        function campo(t,k,opts){const l=nodo('label',t,'estudio-field'),sel=nodo('select');for(const [v,txt] of opts){const o=nodo('option',txt);o.value=v;sel.append(o);}sel.value=estadoParalelos[k];l.append(sel);filtros.append(l);sel.addEventListener('change',()=>{estadoParalelos[k]=sel.value;estadoParalelos.pagina=0;render();});return sel;}
+        const cat=campo('Temática','categoria',[['','Todas'],...[...new Set(paralelos.map(p=>p.categoria))].map(c=>[c,c])]);
+        const tipo=campo('Tipo de relación','tipo',[['','Todos'],...['Relato paralelo','Enseñanza equivalente','Afinidad temática'].map(t=>[t,t])]);
+        const ev=campo('Evangelista presente','evangelio',[['','Cualquiera'],...nombresEvangelios.map((n,i)=>[String(i),n])]);
+        const cant=campo('Cantidad de Evangelios','cantidad',[['','Cualquiera'],['2','Dos'],['3','Tres'],['4','Los cuatro']]);body.append(filtros);
+        const reset=boton('Limpiar filtros',()=>{Object.assign(estadoParalelos,{busqueda:'',categoria:'',tipo:'',evangelio:'',cantidad:'',pagina:0});input.value=cat.value=tipo.value=ev.value=cant.value='';render();});
+        const contador=nodo('p',null,'estudio-muted');contador.setAttribute('aria-live','polite');const tools=nodo('div',null,'estudio-filter');tools.append(contador,reset);body.append(tools);
+        const lista=nodo('div',null,'estudio-body');lista.style.padding='0';const nav=nodo('div',null,'estudio-filter');body.append(lista,nav);
+        const PAGE=24;
+        function render(){
+            const items=coincidenciasParalelos(estadoParalelos),total=Math.max(1,Math.ceil(items.length/PAGE));estadoParalelos.pagina=Math.min(Math.max(0,estadoParalelos.pagina),total-1);contador.textContent=items.length+' de '+paralelos.length+' paralelos';lista.replaceChildren();nav.replaceChildren();
+            let anterior='',grid;
+            for(const {p,i} of items.slice(estadoParalelos.pagina*PAGE,(estadoParalelos.pagina+1)*PAGE)){
+                if(p.categoria!==anterior){lista.append(nodo('h3',p.categoria));grid=nodo('div',null,'estudio-grid');lista.append(grid);anterior=p.categoria;}
+                const b=boton('',()=>mostrarParalelo(i),'estudio-card');b.append(nodo('strong',p.titulo),nodo('span',p.tipo+' · '+agruparPasajes(p).length+' Evangelios','estudio-muted'),nodo('span',refsParalelo(p),'estudio-muted'));grid.append(b);
+            }
+            if(!items.length)lista.append(nodo('p','No se encontraron paralelos con estos filtros.','estudio-muted'));
+            if(total>1){const ant=boton('Anterior',()=>{estadoParalelos.pagina--;render();lista.scrollIntoView({block:'start'});});ant.disabled=estadoParalelos.pagina===0;const sig=boton('Siguiente',()=>{estadoParalelos.pagina++;render();lista.scrollIntoView({block:'start'});});sig.disabled=estadoParalelos.pagina===total-1;nav.append(ant,nodo('span',(estadoParalelos.pagina+1)+' / '+total,'estudio-muted'),sig);}
+        }
+        input.addEventListener('input',()=>{estadoParalelos.busqueda=input.value;estadoParalelos.pagina=0;render();});render();
     }
     async function mostrarParalelo(i) {
-        const p=paralelos[i];pantalla('paralelo',p[0]);const id=++ticket;
+        const p=paralelos[i];pantalla('paralelo',p.titulo);const id=++ticket;
         body.append(nodo('p','Cargando los textos bíblicos…','estudio-muted'));
         let ok=false;try{ok=await asegurarBibliaCargada({mostrar:false});}catch(e){console.error(e);}
         if(id!==ticket||!dialog.open)return;body.replaceChildren();
         if(!ok){body.append(nodo('p','No se pudo cargar la Biblia. Volvé a intentar con conexión.'));return;}
-        if(p[2])body.append(nodo('p',p[2],'estudio-muted'));
-        const grid=nodo('div',null,'estudio-pasajes');for(const [e,c,d,h] of p[1]){
-            const l=evangelios[e], card=nodo('article',null,'estudio-entry');card.append(nodo('h3',formatearReferenciaRangoTradicion(l,c,d,h)));
-            const versos=obtenerPasajeLectio(l,c,d,h);for(const v of versos){const row=nodo('p');row.append(nodo('sup',String(v.versiculo)+' '),document.createTextNode(v.texto));row.append(document.createTextNode(' '),boton('Tradición',()=>abrirPasaje(l,c,v.versiculo,true)));card.append(row);}
-            if(!versos.length)card.append(nodo('p','Pasaje no disponible.','estudio-muted'));else card.append(boton('Ir al pasaje',()=>abrirPasaje(l,c,versos[0].versiculo,false)));
+        body.append(nodo('p',p.categoria+' · '+p.tipo,'estudio-muted'));
+        if(p.nota)body.append(nodo('p',p.nota,'estudio-muted'));
+        if(p.pasajes.some(([e,c,d,h])=>e===1&&c===16&&h>=9)&&!p.nota.includes('final largo'))body.append(nodo('p','Mc 16,9-20 corresponde al final largo transmitido en la tradición textual y recibido en el canon católico.','estudio-muted'));
+        const grid=nodo('div',null,'estudio-pasajes');
+        for(const [e,rs] of agruparPasajes(p)){
+            const l=evangelios[e],card=nodo('article',null,'estudio-entry');card.append(nodo('h3',nombresEvangelios[e]));
+            for(const [c,d,h] of rs){
+                const ref=nodo('p',refBreve([c,d,h]),'estudio-muted');card.append(ref);
+                const versos=obtenerPasajeLectio(l,c,d,h);
+                for(const v of versos){const row=nodo('p');row.append(nodo('sup',String(v.versiculo)+' '),document.createTextNode(v.texto));const trad=boton('Tradición',()=>abrirPasaje(l,c,v.versiculo,true));trad.setAttribute('aria-label','Tradición de '+nombresEvangelios[e]+' '+c+','+v.versiculo);row.append(document.createTextNode(' '),trad);card.append(row);}
+                if(!versos.length)card.append(nodo('p','Pasaje no disponible en esta edición.','estudio-muted'));else card.append(boton('Ir a '+nombresEvangelios[e]+' '+c+','+versos[0].versiculo,()=>abrirPasaje(l,c,versos[0].versiculo,false)));
+            }
             grid.append(card);
-        }body.append(grid);
+        }
+        body.append(grid);
     }
     async function abrirPasaje(l,c,v,tradicion=false){dialog.close();try{if(!await asegurarBibliaCargada({mostrar:false})||!referenciaBiblicaDisponible(l,c,v)){lanzarToast('Pasaje no disponible.');return;}await irAVersiculo(l,c,v);if(tradicion)await abrirPanel(l,c,v,obtenerTextoReferenciaBiblica(l,c,v));}catch(e){console.error(e);lanzarToast('No se pudo abrir el pasaje.');}}
     function mostrarHistoria(){pantalla('historia','Historia de la salvación');body.append(nodo('p','Itinerario teológico y narrativo de la Biblia, no una cronología arqueológica. Las referencias son puntos de entrada a cada episodio.','estudio-muted'));for(const [t,desc,refs] of historia){const card=nodo('article',null,'estudio-entry');card.append(nodo('h3',t),nodo('p',desc));const r=nodo('div',null,'estudio-filter');refs.forEach(([l,c,v])=>r.append(boton(l+' '+c+','+v,()=>abrirPasaje(l,c,v))));card.append(r);body.append(card);}}
     window.abrirEstudioLumina=()=>{abrir();inicio();};
     document.addEventListener('click',event=>{const b=event.target.closest?.('.estudio-autor-enlace');if(!b)return;const nombre=b.textContent;abrir();mostrarFicha(claveAutor(nombre));});
     // Pure indexing is exposed only for the test harness when there is no real browser.
-    if(typeof window.__luminaEstudioTest==='function')window.__luminaEstudioTest({indexar,claveAutor,separarAtribucion,paralelos,historia,perfiles});
+    if(typeof window.__luminaEstudioTest==='function')window.__luminaEstudioTest({indexar,claveAutor,separarAtribucion,paralelos,historia,perfiles,agruparPasajes,coincidenciasParalelos});
 })();
