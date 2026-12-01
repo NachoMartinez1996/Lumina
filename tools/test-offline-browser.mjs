@@ -30,6 +30,12 @@ let browser;
 try {
     browser = await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox']});
     const context = await browser.newContext({viewport:{width:393,height:851},isMobile:true,hasTouch:true,deviceScaleFactor:2,reducedMotion:'reduce'});
+    // Desactivar la restauración real de Auth en cada navegación de este
+    // contexto. El service worker puede manejar solicitudes sin que
+    // Playwright las intercepte; las cuentas de esta prueba son ficticias.
+    await context.addInitScript(() => {
+        try { localStorage.setItem('lumina_nube_sesion_v1','false'); } catch (_) {}
+    });
     // Simula una instalación que no depende de Google Fonts ni de Firebase.
     await context.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
     let page = await context.newPage();
@@ -156,7 +162,11 @@ try {
     assert.equal(await page.evaluate(()=>sincronizarLuminaConNube()),false);
     assert.equal(await page.evaluate(()=>window.__llamadasNubePrueba.length),0);
     await page.locator('.dialogo-lumina-confirmar').click();
-    await page.evaluate(()=>window.__sesionA);
+    const resultadoA=await page.evaluate(()=>window.__sesionA);
+    assert.equal(resultadoA?.uid,'cuenta-a', JSON.stringify(await page.evaluate(()=>({
+        propietario:propietarioPerfilLumina,perfil:perfilLocalLumina,uid:firebaseLumina?.auth?.currentUser?.uid,
+        usuario:usuarioFirebaseLumina?.uid,estado:ultimoEstadoNubeLumina,revision:revisionSesionNubeLumina
+    }))));
     await page.waitForFunction(()=>!sincronizacionNubeLuminaEnCurso && puedeSincronizarPerfilLumina('cuenta-a'));
     assert.ok(await page.evaluate(()=>window.__llamadasNubePrueba.some(x=>x[0]==='write'&&x[1]==='cuenta-a')));
     await page.evaluate(()=>{
