@@ -1,7 +1,7 @@
 {
   "version": 1,
   "libro": "Hechos de los Apóstoles",
-  "estado": "Primera selección de las 55 homilías (I–LV); no es una edición íntegra.",
+  "estado": "55 homilías representadas; homilía I íntegra en traducción de trabajo; II–LV mediante selecciones.",
   "comentarios": [
     {
       "id": "crisostomo-hch-1-1",
@@ -10,9 +10,14 @@
       "hasta": 1,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía I sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "¿Por qué le recuerda el Evangelio? Para mostrar cuánta confianza merece. Al haber acreditado su relato anterior, no necesita presentar de nuevo sus credenciales para este tratado."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exégesis · traducción de trabajo",
+      "texto": "«El primer relato lo compuse, oh Teófilo, acerca de todo cuanto Jesús comenzó a hacer y a enseñar» (Hch 1,1). ¿Por qué le recuerda el Evangelio? Para indicar hasta qué punto se puede confiar en él. Pues al principio de la obra anterior dice: «También a mí me pareció bien, después de haber investigado cuidadosamente todo desde el principio, escribírtelo por orden» (Lc 1,3). Y no se contenta con su propio testimonio, sino que remite todo el asunto a los apóstoles al decir: «Tal como nos lo transmitieron los que desde el principio fueron testigos oculares y servidores de la palabra» (Lc 1,2). Así pues, habiendo acreditado su relato en el caso anterior, no tiene necesidad de presentar de nuevo sus credenciales para este tratado, puesto que su discípulo ha quedado satisfecho de una vez para siempre y, al mencionar aquella primera obra, le ha recordado la plena confianza que puede depositar en él en cuanto a la verdad.\n\nPorque, si una persona ha demostrado ser competente y digna de confianza para escribir acerca de cosas que ha oído, y además ha obtenido nuestra confianza, mucho más tendrá derecho a nuestra confianza cuando haya compuesto un relato, no de cosas que ha recibido de otros, sino de cosas que ha visto y oído. Pues recibiste lo referente a Cristo; mucho más recibirás lo referente a los apóstoles.",
+      "homilia": 1,
+      "ordenHomilia": 4,
+      "parrafosFuente": [
+        "7"
+      ]
     },
     {
       "id": "crisostomo-hch-1-2",
@@ -21,9 +26,14 @@
       "hasta": 2,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía I sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "Considera cómo Cristo confirmó sus palabras con sus obras. Mandó amar a los enemigos y enseñó esa misma lección en la cruz, cuando oró por quienes lo crucificaban."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exégesis · traducción de trabajo",
+      "texto": "Pero considera cómo Cristo acreditó sus palabras con sus obras. Así dice: «Aprended de mí, que soy manso y humilde de corazón» (Mt 11,29). Enseñó a los hombres a ser pobres y lo mostró mediante sus acciones: «El Hijo del Hombre —dice— no tiene dónde reclinar la cabeza» (Mt 8,20). Asimismo, mandó a los hombres amar a sus enemigos y enseñó la misma lección en la cruz, cuando oró por quienes lo crucificaban. Dijo: «Si alguno quiere llevarte a juicio y quitarte la túnica, déjale también el manto» (Mt 5,40); ahora bien, él no solo entregó sus vestidos, sino incluso su sangre. De este modo mandó enseñar a los demás. Por eso también Pablo dijo: «Así como nos tenéis por ejemplo» (Flp 3,17).\n\nPues nada es más frío que un maestro que muestra su sabiduría únicamente con palabras: esto es desempeñar el papel no de un maestro, sino de un hipócrita. Por eso los apóstoles enseñaron primero con su conducta y después con sus palabras; más aún, no tenían necesidad de palabras cuando sus obras hablaban tan alto. Ni es incorrecto hablar de la pasión de Cristo como una acción, pues, al padecerlo todo, realizó aquella grande y admirable obra por la que destruyó la muerte y llevó a cabo todo lo demás que hizo por nosotros.",
+      "homilia": 1,
+      "ordenHomilia": 8,
+      "parrafosFuente": [
+        "11"
+      ]
     },
     {
       "id": "crisostomo-hch-1-3",
@@ -32,9 +42,14 @@
       "hasta": 2,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía I sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "¡Qué gran elogio de los apóstoles, que se les confiara semejante encargo: la salvación del mundo! Son palabras llenas del Espíritu."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exégesis · traducción de trabajo",
+      "texto": "«Hasta el día en que fue elevado, después de haber dado mandatos por el Espíritu Santo a los apóstoles que había elegido. Después de haber dado mandatos por el Espíritu» (Hch 1,2); es decir, eran palabras espirituales las que les dirigió, nada humano; o bien este es el sentido, o bien fue por el Espíritu como les dio mandatos. ¿Adviertes en qué términos todavía humildes habla de Cristo, tal como en efecto había hablado Cristo de sí mismo? «Pero si yo expulso los demonios por el Espíritu de Dios» (Mt 12,28); pues ciertamente el Espíritu Santo obraba en aquel templo.\n\nBien, ¿qué mandó? «Id, pues —dice—, haced discípulos de todas las naciones, bautizándolas en el nombre del Padre y del Hijo y del Espíritu Santo; enseñándoles a observar todo cuanto os he mandado» (Mt 28,19-20). ¡Un elevado elogio de los apóstoles, el que se les haya confiado semejante encargo, me refiero a la salvación del mundo! ¡Palabras llenas del Espíritu! Y esto lo insinúa el escritor en la expresión «por el Espíritu Santo» —y «las palabras que os he hablado —dice el Señor— son espíritu» (Jn 6,63)—, llevando así al oyente al deseo de conocer cuáles eran los mandatos, y estableciendo la autoridad de los apóstoles, puesto que son las palabras del Espíritu las que van a pronunciar y los mandatos de Cristo.\n\n«Después de haber dado mandatos —dice—, fue elevado». No dice «ascendió»; habla todavía como acerca de un hombre. Resulta, pues, que también enseñó a los discípulos después de su resurrección, pero de este espacio de tiempo nadie nos ha relatado todos los detalles. San Juan, en verdad, al igual que el presente escritor, se detiene más en este asunto que los demás; pero ninguno lo ha relatado todo claramente (pues se apresuraban hacia otro asunto). Sin embargo, hemos aprendido estas cosas por medio de los apóstoles, pues lo que oyeron, eso contaron.",
+      "homilia": 1,
+      "ordenHomilia": 9,
+      "parrafosFuente": [
+        "12a"
+      ]
     },
     {
       "id": "crisostomo-hch-1-4",
@@ -43,9 +58,14 @@
       "hasta": 3,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía I sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "El escritor no dice «cuarenta días», sino «durante cuarenta días». Venía y volvía a desaparecer, conduciéndolos así a una comprensión más elevada."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exégesis · traducción de trabajo",
+      "texto": "«Dejándose ver de ellos durante cuarenta días». Ahora no estaba siempre con ellos, como antes de la resurrección. Pues el escritor no dice «cuarenta días», sino «durante cuarenta días». Venía y volvía a desaparecer; de este modo los conducía a concepciones más elevadas, y ya no les permitía estar dispuestos hacia él de la misma manera que antes, sino que tomaba medidas eficaces para asegurar ambos resultados: que se creyera el hecho de su resurrección y que de allí en adelante se lo comprendiera como superior al hombre. Al mismo tiempo, estas eran dos cosas opuestas; pues para la fe en su resurrección era necesario hacer muchas cosas de carácter humano, y para el otro objetivo, precisamente lo contrario. Sin embargo, ambos resultados se han alcanzado, cada uno cuando llegó el tiempo conveniente.",
+      "homilia": 1,
+      "ordenHomilia": 11,
+      "parrafosFuente": [
+        "13"
+      ]
     },
     {
       "id": "crisostomo-hch-1-5",
@@ -54,9 +74,14 @@
       "hasta": 4,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía I sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "Cristo no permitió que salieran al campo antes de la venida del Espíritu, para que no fueran fácilmente vencidos y hechos prisioneros por la multitud."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exégesis · traducción de trabajo",
+      "texto": "«Les mandó que no se apartaran de Jerusalén, sino que esperaran la promesa del Padre». Primero los condujo a Galilea, temerosos y temblorosos, para que escucharan sus palabras con seguridad. Después, cuando lo habían escuchado y habían pasado cuarenta días con él, «les mandó que no se apartaran de Jerusalén». ¿Por qué? Así como, cuando los soldados han de atacar a una multitud, nadie piensa en dejarlos salir hasta que se hayan armado, o como no se permite a los caballos salir de la barrera hasta que tengan su auriga, así Cristo no permitió que estos salieran al campo antes del descenso del Espíritu, para que no estuviesen en condiciones de ser fácilmente vencidos y hechos prisioneros por la multitud.\n\nY esta no era la única razón, sino también que había muchos en Jerusalén que habían de creer. Y, además, para que no se dijera que, dejando a sus propios conocidos, habían ido a hacer ostentación entre extraños, por eso, entre aquellos mismos hombres que habían dado muerte a Cristo, manifiestan las pruebas de su resurrección; entre aquellos que lo habían crucificado y sepultado, en la misma ciudad en la que se había perpetrado la acción inicua, cerrando así la boca a todos los objetores de fuera. Pues cuando incluso aquellos que lo habían crucificado aparecen como creyentes, claramente esto probaba tanto el hecho de la crucifixión como la iniquidad de la acción, y proporcionaba una poderosa evidencia de la resurrección.\n\nAdemás, para que los apóstoles no dijeran: «¿Cómo nos será posible vivir entre hombres malvados y sanguinarios, siendo ellos tan numerosos y nosotros tan pocos y despreciables?», observa cómo disipa su temor y aflicción por medio de estas palabras: «Sino esperad la promesa del Padre, que habéis oído de mí» (Hch 1,4). Dirás: ¿cuándo habían oído esto? Cuando dijo: «Os conviene que yo me vaya; pues si no me voy, no vendrá a vosotros el Paráclito» (Jn 16,7). Y también: «Yo rogaré al Padre, y él os enviará otro Paráclito, para que permanezca con vosotros» (Jn 14,16).",
+      "homilia": 1,
+      "ordenHomilia": 14,
+      "parrafosFuente": [
+        "15b"
+      ]
     },
     {
       "id": "crisostomo-hch-2-1",
@@ -3536,6 +3561,329 @@
       "tipo": "Fragmento · traducción de trabajo",
       "texto": "Muestra la libertad que tenía ahora: sin impedimento en Roma aquel a quien habían impedido en Judea; y permaneció enseñando allí durante dos años.",
       "localizadorEditorial": "https://www.newadvent.org/fathers/210155.htm"
+    },
+    {
+      "id": "crisostomo-hch-1-integral-4",
+      "capitulo": 0,
+      "desde": 0,
+      "hasta": 0,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Introducción de la homilía · traducción de trabajo",
+      "texto": "«El primer relato lo compuse, oh Teófilo, acerca de todo cuanto Jesús comenzó a hacer y a enseñar, hasta el día en que, después de haber dado instrucciones por el Espíritu Santo a los apóstoles que había elegido, fue elevado» (Hch 1,1-2).\n\nA muchas personas les resultan tan poco conocidos este libro y su autor que ni siquiera saben que existe semejante libro. Por esta razón, principalmente, he tomado esta narración como tema de mi discurso: para atraer hacia ella a quienes no la conocen y no permitir que semejante tesoro permanezca oculto a la vista.\n\nPues, en verdad, puede aprovechar tanto como los mismos Evangelios; tan lleno está de sabiduría cristiana y de sana doctrina, especialmente en cuanto se dice acerca del Espíritu Santo. No lo pasemos, pues, apresuradamente por alto, sino examinémoslo detenidamente.\n\nAsí, las predicciones que Cristo pronuncia en los Evangelios podemos verlas aquí cumplidas efectivamente; y advertir, en los mismos hechos, la luminosa evidencia de la verdad que resplandece en ellos, y la gran transformación que se produce en los discípulos ahora que el Espíritu ha descendido sobre ellos. Por ejemplo, oyeron decir a Cristo: «El que cree en mí hará también las obras que yo hago, y hará obras mayores que estas» (Jn 14,12); y también, cuando predijo a los discípulos que serían llevados ante gobernantes y reyes, que los azotarían en sus sinagogas, que padecerían cosas graves y lo vencerían todo (Mt 10,18), y que el Evangelio sería predicado en todo el mundo (Mt 24,14). Ahora bien, cómo sucedió todo esto exactamente según se había dicho puede verse en este libro, y muchas otras cosas que les anunció cuando todavía estaba con ellos.\n\nAquí, de nuevo, verás a los mismos apóstoles recorrer como sobre alas la tierra y el mar; y a aquellos mismos hombres, antes tan temerosos y faltos de inteligencia, convertirse de repente en hombres completamente distintos: hombres que desprecian las riquezas, elevados por encima de la gloria, de las pasiones y de la concupiscencia, en suma, de todos esos afectos. ¡Y qué unanimidad hay ahora entre ellos! En ninguna parte aparece la envidia de antes ni el antiguo afán de ocupar el primer puesto, sino que toda virtud ha llegado en ellos a su plenitud, y sobre todas resplandece con extraordinario esplendor aquella caridad acerca de la cual el Señor había dado tantos mandatos al decir: «En esto conocerán todos que sois mis discípulos: si os amáis unos a otros» (Jn 13,35). Además, se encuentran aquí doctrinas que no habríamos conocido tan ciertamente como ahora si este libro no hubiera existido; más aún, habría permanecido oculto el mismo coronamiento de nuestra salvación, tanto en lo relativo a la vida práctica como a la doctrina.",
+      "homilia": 1,
+      "ordenHomilia": 1,
+      "parrafosFuente": [
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "crisostomo-hch-1-integral-5",
+      "capitulo": 0,
+      "desde": 0,
+      "hasta": 0,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Introducción de la homilía · traducción de trabajo",
+      "texto": "La mayor parte de esta obra, sin embargo, está ocupada por los hechos de Pablo, quien «trabajó más que todos ellos» (1 Cor 15,10). Y la razón es que el autor de este libro, es decir, el bienaventurado Lucas, era su compañero: un hombre cuyas elevadas cualidades, suficientemente visibles en muchos otros casos, se manifiestan especialmente en su firme adhesión a su maestro, al que seguía constantemente.\n\nAsí, en un tiempo en que todos lo habían abandonado, uno marchándose a Galacia y otro a Dalmacia, escucha lo que dice de este discípulo: «Solo Lucas está conmigo» (2 Tim 4,10). Y al encomendarlo a los corintios, dice: «Cuya alabanza en el Evangelio se extiende por todas las Iglesias» (2 Cor 8,18). Asimismo, cuando dice: «Se apareció a Cefas, después a los Doce», y «según el Evangelio que recibisteis» (1 Cor 15,5 y 15,1), se refiere al Evangelio de este Lucas. De modo que no puede haber error al atribuirle esta obra; y cuando digo a él, quiero decir a Cristo.\n\n¿Por qué, entonces, no relató todo, si estuvo con Pablo hasta el final? Podemos responder que lo que aquí está escrito era suficiente para quienes quisieran prestar atención, y que los escritores sagrados se ocupaban siempre del asunto de importancia inmediata, cualquiera que fuera en aquel momento: no tenían por objeto ser escritores de libros. En efecto, hay muchas cosas que transmitieron por tradición no escrita.\n\nAunque todo cuanto se contiene en este libro es digno de admiración, lo es especialmente la manera en que los apóstoles descienden a las necesidades de sus oyentes: una acomodación inspirada por el Espíritu, que lo dispuso de tal modo que el asunto en el que principalmente se detienen es el que concierne a Cristo en cuanto hombre. Pues así sucede que, aunque hablan tanto de Cristo, han hablado poco acerca de su divinidad; han hablado principalmente de su humanidad, de la pasión, de la resurrección y de la ascensión. Lo que se requería en primer lugar era que se creyera que había resucitado y ascendido al cielo.\n\nAsí como el punto en el que más insistía el mismo Cristo era que se supiera que había venido del Padre, también el principal objeto de este escritor es declarar que Cristo resucitó de entre los muertos, fue recibido en el cielo, fue a Dios y vino de Dios. Porque, si no se creía primeramente el hecho de que había venido de Dios, mucho más, al añadirle la resurrección y la ascensión, habrían encontrado los judíos increíble toda la doctrina. Por eso los conduce suavemente y por grados hacia verdades más elevadas. Es más, en Atenas Pablo lo llama simplemente hombre, sin decir nada más (Hch 17,31). Pues si, cuando Cristo mismo hablaba de su igualdad con el Padre, a menudo intentaban apedrearlo y lo llamaban blasfemo por esta razón, poco podía esperarse que recibieran esta doctrina de los pescadores, y eso teniendo ante sí la cruz.",
+      "homilia": 1,
+      "ordenHomilia": 2,
+      "parrafosFuente": [
+        "5"
+      ]
+    },
+    {
+      "id": "crisostomo-hch-1-integral-6",
+      "capitulo": 0,
+      "desde": 0,
+      "hasta": 0,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Introducción de la homilía · traducción de trabajo",
+      "texto": "Pero ¿por qué hablar de los judíos, cuando hasta los discípulos mismos, al oír las doctrinas más sublimes, se turbaban y escandalizaban frecuentemente? Por eso también les dijo: «Tengo muchas cosas que deciros, pero ahora no podéis soportarlas» (Jn 16,12). Si no podían aquellos que habían estado tanto tiempo con él, habían sido admitidos a tantos secretos y habían visto tantas maravillas, ¿cómo podía esperarse que hombres recién apartados de altares, ídolos, sacrificios, gatos y cocodrilos —pues tales cosas adoraban los gentiles—, y de sus restantes malos hábitos, recibieran de una sola vez los asuntos más sublimes de la doctrina?\n\nY, en particular, ¿cómo podían los judíos, que oían todos los días de su vida y tenían resonando constantemente en sus oídos: «El Señor tu Dios es un solo Señor, y fuera de él no hay otro» (Dt 6,4), que lo habían visto pendiente, clavado en la cruz —más aún, que lo habían crucificado y sepultado, sin haberlo visto siquiera resucitado—, al oír que esta misma persona era Dios e igual al Padre, dejar de escandalizarse y rebelarse, más que todos los demás hombres? Por eso los conducen suavemente y poco a poco, acomodándose con mucha consideración y paciencia a sus limitados alcances, mientras ellos mismos gozan en medida más abundante de la gracia del Espíritu y realizan en nombre de Cristo obras mayores que las que Cristo mismo realizó, para elevarlos a la vez de sus bajas concepciones y confirmar la afirmación de que Cristo resucitó de entre los muertos.\n\nPues en esto consiste, en realidad, este libro: es una demostración de la resurrección. Una vez creído esto, lo demás vendría a su debido tiempo. El asunto y todo el propósito de este libro es, en lo fundamental, precisamente lo que he dicho. Escuchemos ahora el mismo comienzo.",
+      "homilia": 1,
+      "ordenHomilia": 3,
+      "parrafosFuente": [
+        "6"
+      ],
+      "notaEditorial": "Contexto histórico: la retórica polémica de esta homilía no autoriza atribuir colectivamente a los judíos la responsabilidad por la muerte de Jesús (Nostra aetate, 4; Catecismo, 597)."
+    },
+    {
+      "id": "crisostomo-hch-1-integral-8",
+      "capitulo": 1,
+      "desde": 1,
+      "hasta": 1,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exégesis · traducción de trabajo",
+      "texto": "¿Qué, pues —podría preguntarse—, se trata únicamente de historia, con la cual nada tiene que ver el Espíritu Santo? No es así. Pues si «nos lo transmitieron los que desde el principio fueron testigos oculares y servidores de la palabra», lo que dice es de ellos. ¿Y por qué no dijo: «Tal como nos lo transmitieron los que fueron considerados dignos del Espíritu Santo», sino «los que fueron testigos oculares»? Porque, en materia de fe, aquello mismo que da a uno derecho a ser creído es el haber aprendido de testigos oculares; mientras que lo otro les parece a las personas necias mera ostentación y pretensión.\n\nPor eso también Juan habla así: «Yo he visto y he dado testimonio de que este es el Hijo de Dios» (Jn 1,34). Y Cristo se expresa de igual modo ante Nicodemo, cuando este era lento para comprender: «Hablamos de lo que sabemos y damos testimonio de lo que hemos visto, y nadie recibe nuestro testimonio» (Jn 3,11). Por consiguiente, les permitió fundar su testimonio en muchos particulares sobre el hecho de haberlos visto, cuando dijo: «También vosotros daréis testimonio de mí, porque estáis conmigo desde el principio» (Jn 15,27). Los mismos apóstoles hablan a menudo de modo semejante: «Nosotros somos testigos, y también el Espíritu Santo que Dios ha dado a los que le obedecen» (Hch 5,32); y en una ocasión posterior, Pedro, dando todavía certeza de la resurrección, dijo: «Nosotros que comimos y bebimos con él» (Hch 10,41). Pues recibían con mayor facilidad el testimonio de las personas que habían sido sus compañeros, porque la noción del Espíritu estaba todavía muy por encima de sus alcances.\n\nPor eso también Juan, en aquel tiempo, al hablar en su Evangelio de la sangre y del agua, dijo que él mismo lo había visto, haciendo para ellos del hecho de haberlo visto el equivalente del más alto testimonio, aunque el testimonio del Espíritu es más cierto que la evidencia de la vista; pero no para los incrédulos.\n\nAhora bien, que Lucas participaba del Espíritu queda abundantemente claro tanto por los milagros que todavía hoy se realizan como por el hecho de que en aquellos tiempos incluso personas corrientes estaban dotadas del Espíritu Santo; y también por el testimonio de Pablo, en estas palabras: «Cuya alabanza está en el Evangelio» (2 Cor 8,18), y por el encargo para el que fue elegido; porque, después de decir esto, añade el Apóstol: «También fue designado por las Iglesias para viajar con nosotros en esta obra de gracia que administramos».",
+      "homilia": 1,
+      "ordenHomilia": 5,
+      "parrafosFuente": [
+        "8"
+      ]
+    },
+    {
+      "id": "crisostomo-hch-1-integral-9",
+      "capitulo": 1,
+      "desde": 1,
+      "hasta": 2,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exégesis · traducción de trabajo",
+      "texto": "Observa ahora cuán modesto es. No dice: «El primer Evangelio que prediqué», sino: «El primer relato lo compuse», considerando el título de Evangelio demasiado grande para él, aunque por esto mismo el Apóstol lo honra: «Cuya alabanza —dice— está en el Evangelio». Pero él mismo dice modestamente: «El primer relato lo compuse, oh Teófilo, acerca de todo cuanto Jesús comenzó a hacer y a enseñar»: no simplemente «acerca de todo», sino desde el principio hasta el final: «hasta el día —dice— en que fue elevado».\n\nY, sin embargo, Juan dice que no era posible escribirlo todo, pues «si se escribieran, pienso —dice— que ni el mundo mismo podría contener los libros escritos» (Jn 21,25). ¿Cómo, entonces, dice aquí el evangelista «acerca de todo»? No dice «todo», sino «acerca de todo», como si dijera «de modo resumido y en conjunto», y «acerca de todo lo principal y de inmediata importancia». Después nos dice en qué sentido dice todo, cuando añade: «Lo que Jesús comenzó a hacer y a enseñar», refiriéndose a sus milagros y a su enseñanza; y no solo eso, sino dando a entender que su mismo obrar era también una enseñanza.",
+      "homilia": 1,
+      "ordenHomilia": 6,
+      "parrafosFuente": [
+        "9"
+      ]
+    },
+    {
+      "id": "crisostomo-hch-1-integral-10",
+      "capitulo": 1,
+      "desde": 1,
+      "hasta": 1,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exégesis · traducción de trabajo",
+      "texto": "Considera ahora los sentimientos benévolos y apostólicos del escritor: que por causa de un solo individuo se tomó tanto trabajo como para escribirle un Evangelio entero. «Para que conozcas —dice— la certeza de las cosas en que has sido instruido» (Lc 1,4). En verdad, había oído decir a Cristo: «No es voluntad de mi Padre que se pierda uno de estos pequeños» (Mt 18,14). ¿Y por qué no hizo de ello un solo libro, para enviarlo a un solo hombre, Teófilo, sino que lo dividió en dos asuntos? Por claridad y para dar al hermano una pausa de descanso. Además, los dos tratados son distintos en cuanto a su materia.",
+      "homilia": 1,
+      "ordenHomilia": 7,
+      "parrafosFuente": [
+        "10"
+      ]
+    },
+    {
+      "id": "crisostomo-hch-1-integral-12b",
+      "capitulo": 1,
+      "desde": 3,
+      "hasta": 3,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exégesis · traducción de trabajo",
+      "texto": "«A quienes también se manifestó vivo». Habiendo hablado primero de la ascensión, pasa a la resurrección; pues como se te ha dicho que «fue elevado», para que no supongas que fue elevado por otros, añade: «A quienes se manifestó vivo». Porque, si se manifestó a sí mismo en lo mayor, ciertamente lo hizo también en la circunstancia menor. ¿Ves cómo de paso y sin que se advierta va dejando caer las semillas de estas grandes doctrinas?",
+      "homilia": 1,
+      "ordenHomilia": 10,
+      "parrafosFuente": [
+        "12b"
+      ]
+    },
+    {
+      "id": "crisostomo-hch-1-integral-14",
+      "capitulo": 1,
+      "desde": 3,
+      "hasta": 4,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exégesis · traducción de trabajo",
+      "texto": "Pero ¿por qué no se apareció a todos, sino únicamente a los apóstoles? Porque a la multitud le habría parecido una mera aparición, por cuanto no comprendía el secreto del misterio. Pues si los mismos discípulos al principio eran incrédulos y se turbaban, y necesitaban la evidencia del contacto real con la mano y de que comiera con ellos, ¿qué habría ocurrido probablemente con la multitud? Por esta razón, mediante los milagros realizados por los apóstoles, hace inequívoca la evidencia de su resurrección, para que no solo los hombres de aquellos tiempos —que es lo que resultaría de la prueba ocular—, sino también todos los hombres posteriores tuvieran certeza del hecho de que había resucitado.\n\nSobre esta base argumentamos también con los incrédulos. Pues si no resucitó, sino que permanece muerto, ¿cómo realizaron los apóstoles milagros en su nombre? Pero no realizaron milagros, dices. ¿Cómo se constituyó entonces nuestro pueblo? Pues ciertamente no discutirán esto ni impugnarán lo que vemos con nuestros ojos; de modo que cuando dicen que no se realizaron milagros, se asestan a sí mismos una herida aún peor. Porque este sería el mayor de los milagros: que sin milagro alguno el mundo entero hubiera acudido ávidamente a dejarse coger en las redes de doce hombres pobres e iletrados. Pues no prevalecieron los pescadores por abundancia de dinero, ni por sabiduría de palabras, ni por ninguna otra cosa semejante; de modo que los objetores tienen que reconocer, incluso contra su voluntad, que había en estos hombres un poder divino, pues ninguna fuerza humana habría podido realizar jamás tan grandes resultados.\n\nPor esto permaneció entonces cuarenta días sobre la tierra, proporcionando durante ese espacio de tiempo la evidencia segura de que lo veían en su propia persona, para que no supusieran que lo que veían era un fantasma. Y, no contento con esto, añadió también la evidencia de comer con ellos a su mesa; para indicar esto, añade el escritor: «Y estando a la mesa con ellos, les mandó» (Hch 1,4). Y esta circunstancia la presentan siempre los mismos apóstoles como señal infalible de la resurrección, como cuando dicen: «Los que comimos y bebimos con él» (Hch 10,41).",
+      "homilia": 1,
+      "ordenHomilia": 12,
+      "parrafosFuente": [
+        "14"
+      ]
+    },
+    {
+      "id": "crisostomo-hch-1-integral-15a",
+      "capitulo": 1,
+      "desde": 3,
+      "hasta": 3,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exégesis · traducción de trabajo",
+      "texto": "¿Y qué hacía, cuando se les aparecía durante aquellos cuarenta días? Pues conversaba con ellos, dice el escritor, «acerca del Reino de Dios» (Hch 1,3). Porque, como los discípulos habían estado afligidos y turbados por las cosas que ya habían sucedido y estaban a punto de salir al encuentro de grandes dificultades, los reanimaba mediante sus discursos acerca de lo futuro.",
+      "homilia": 1,
+      "ordenHomilia": 13,
+      "parrafosFuente": [
+        "15a"
+      ]
+    },
+    {
+      "id": "crisostomo-hch-1-integral-16",
+      "capitulo": 1,
+      "desde": 4,
+      "hasta": 5,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exégesis · traducción de trabajo",
+      "texto": "Pero ¿por qué vino a ellos el Espíritu Santo, no mientras Cristo estaba presente, ni siquiera inmediatamente después de su partida, sino que, habiendo ascendido Cristo el cuadragésimo día, el Espíritu descendió cuando «se cumplió el día de Pentecostés», es decir, el quincuagésimo (Hch 2,1)? ¿Y cómo, si el Espíritu aún no había venido, dijo: «Recibid el Espíritu Santo» (Jn 20,22)? Para hacerlos capaces y aptos para recibirlo. Pues si Daniel desfalleció a la vista de un ángel (Dn 8,17), mucho más les sucedería a estos cuando estaban a punto de recibir tan gran gracia. O bien se ha de decir esto, o bien que Cristo habló de lo que había de venir como si ya hubiera llegado; como cuando dijo: «Pisad serpientes y escorpiones, y todo el poder del diablo» (Lc 10,19).\n\nPero ¿por qué no había venido todavía el Espíritu Santo? Convenía que primero llegaran a tener un ardiente deseo de aquel acontecimiento y que así recibieran la gracia. Por esta razón se marchó el mismo Cristo, y después descendió el Espíritu. Pues, si él mismo hubiera estado allí, no habrían esperado al Espíritu tan ardientemente como lo hicieron. Por esta razón tampoco vino inmediatamente después de la ascensión de Cristo, sino después de ocho o nueve días. Lo mismo sucede también con nosotros: nuestros deseos hacia Dios se avivan más cuando estamos necesitados. Por consiguiente, Juan escogió para enviar a sus discípulos a Cristo el momento en que era probable que sintieran necesidad de Jesús, durante su propio encarcelamiento.\n\nAdemás, convenía que nuestra naturaleza fuera vista en el cielo, que la reconciliación se consumara y que después viniera el Espíritu, y la alegría no tuviera mezcla alguna. Porque, si el Espíritu hubiera venido ya y Cristo se hubiera marchado entonces, permaneciendo el Espíritu, el consuelo no habría sido tan grande como lo fue. Pues, en efecto, estaban apegados a él y no podían soportar separarse de él; por eso también, para consolarlos, dijo: «Os conviene que yo me vaya» (Jn 16,7). Por esta razón espera también durante aquellos días intermedios, para que primero se abatieran por algún tiempo y se vieran llevados, como dije, a sentir su necesidad de él, y después recogieran una alegría plena y sin mezcla.\n\nPero si el Espíritu fuera inferior al Hijo, el consuelo no habría sido suficiente; y ¿cómo habría podido decir: «Os conviene»? Por esta razón las materias más elevadas de la enseñanza fueron reservadas al Espíritu, para que los discípulos no lo imaginaran inferior.",
+      "homilia": 1,
+      "ordenHomilia": 15,
+      "parrafosFuente": [
+        "16"
+      ]
+    },
+    {
+      "id": "crisostomo-hch-1-integral-17",
+      "capitulo": 1,
+      "desde": 4,
+      "hasta": 5,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exégesis · traducción de trabajo",
+      "texto": "Considera también cuán necesario les hizo permanecer en Jerusalén, al prometerles que se les concedería el Espíritu. Pues, para que no huyeran de nuevo después de su ascensión, mediante esta esperanza, como mediante un vínculo, los mantiene en aquel lugar. Pero, habiendo dicho: «Esperad la promesa del Padre, que habéis oído de mí», añade entonces: «Porque Juan ciertamente bautizó con agua, pero vosotros seréis bautizados con el Espíritu Santo dentro de no muchos días» (Hch 1,4-5).\n\nPues ahora, en verdad, les hace ver claramente la diferencia que había entre él y Juan, y no como antes mediante oscuras insinuaciones; pues, en efecto, había hablado muy oscuramente cuando dijo: «Sin embargo, el más pequeño en el Reino de los cielos es mayor que él» (Mt 11,11); pero ahora dice claramente: «Juan bautizó con agua, pero vosotros seréis bautizados con el Espíritu Santo». Y ya no utiliza el testimonio, sino que se limita a recordar la persona de Juan, haciendo recordar a los discípulos lo que había dicho, y les muestra que ahora han llegado a ser mayores que Juan, puesto que también ellos han de bautizar con el Espíritu.\n\nAsimismo, no dijo: «Yo os bautizo con el Espíritu Santo», sino: «Seréis bautizados», enseñándonos la humildad. Pues esto estaba suficientemente claro por el testimonio de Juan: que era el mismo Cristo quien había de bautizar: «Él es quien os bautizará con el Espíritu Santo y con fuego» (Lc 3,16); por eso también hizo mención de Juan.",
+      "homilia": 1,
+      "ordenHomilia": 16,
+      "parrafosFuente": [
+        "17"
+      ]
+    },
+    {
+      "id": "crisostomo-hch-1-integral-18",
+      "capitulo": 1,
+      "desde": 5,
+      "hasta": 5,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exégesis · traducción de trabajo",
+      "texto": "Los Evangelios, pues, son una historia de lo que Cristo hizo y dijo; pero Hechos, de lo que aquel «otro Paráclito» dijo e hizo. No que el Espíritu no haya hecho muchas cosas también en los Evangelios, así como Cristo obra todavía aquí en Hechos en los hombres, como lo hacía en los Evangelios; solo que entonces el Espíritu obraba por medio del templo, ahora por medio de los apóstoles; entonces vino al seno de la Virgen y formó el templo; ahora, a las almas apostólicas; entonces, en figura de paloma; ahora, en figura de fuego. ¿Y por qué? Mostrando allí la mansedumbre del Señor, pero aquí también su acción vengadora, les recuerda ahora asimismo el juicio. Pues, cuando era preciso perdonar, era necesaria allí mucha mansedumbre; pero ahora que hemos obtenido el don, de aquí en adelante es tiempo de juicio y examen.",
+      "homilia": 1,
+      "ordenHomilia": 17,
+      "parrafosFuente": [
+        "18"
+      ]
+    },
+    {
+      "id": "crisostomo-hch-1-integral-19",
+      "capitulo": 1,
+      "desde": 5,
+      "hasta": 5,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exégesis · traducción de trabajo",
+      "texto": "Pero ¿por qué dice Cristo: «Seréis bautizados», cuando en realidad no había agua en el cenáculo? Porque la parte más esencial del bautismo es el Espíritu, por medio del cual, en verdad, el agua tiene su eficacia; de igual modo se dice también que nuestro Señor fue ungido, no porque hubiera sido ungido alguna vez con aceite, sino porque había recibido el Espíritu. Además, encontramos en efecto que recibieron un bautismo con agua y un bautismo con el Espíritu, y estos en momentos diferentes. En nuestro caso ambos tienen lugar en un solo acto, pero entonces estaban separados. Pues al principio fueron bautizados por Juan, ya que, si las prostitutas y los publicanos acudían a aquel bautismo, mucho más lo harían aquellos que después habían de ser bautizados por el Espíritu Santo.\n\nDespués, para que los apóstoles no dijeran que siempre se les ofrecía en promesas (Jn 14,15-16) —pues en verdad Cristo ya les había hablado mucho acerca del Espíritu, para que no lo imaginaran una energía u operación impersonal (ἐνέργειαν ἀνυπόστατον)—, para que no dijeran esto, añade entonces: «Dentro de no muchos días». Y no explicó cuándo, para que vigilaran siempre; pero les dijo que sucedería pronto, para que no desfallecieran; con todo, se abstuvo de añadir el momento exacto, para que permanecieran siempre vigilantes. Y no los asegura solo mediante esto, quiero decir, mediante la brevedad del tiempo, sino además diciendo: «La promesa que habéis oído de mí». Pues esta no es —dice— la única vez que os lo he dicho, sino que ya he prometido lo que ciertamente cumpliré. ¿Qué hay de extraño, entonces, en que no indique el día de la consumación final, cuando no quiso revelar este día que estaba tan cercano? Y con razón: para que estén siempre despiertos, en estado de expectación y de diligente atención.",
+      "homilia": 1,
+      "ordenHomilia": 18,
+      "parrafosFuente": [
+        "19"
+      ]
+    },
+    {
+      "id": "crisostomo-hch-1-integral-20",
+      "capitulo": 1,
+      "desde": 5,
+      "hasta": 5,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exhortación pastoral · traducción de trabajo",
+      "texto": "Porque no es posible, no es posible que un hombre disfrute del beneficio de la gracia si no vigila. ¿No ves lo que dice Elías a su discípulo? «Si me ves cuando sea elevado» (2 Re 2,10), se te concederá esto que pides. También Cristo acostumbraba decir a los que acudían a él: «¿Crees?». Pues, si no nos disponemos y nos entregamos a aquello que se nos da, tampoco sentimos en gran medida su beneficio. Así sucedió también en el caso de Pablo: la gracia no vino a él inmediatamente, sino que transcurrieron tres días, durante los cuales estuvo ciego, siendo entre tanto purificado y preparado por el temor. Pues, así como los que tiñen de púrpura preparan primero con otros ingredientes el tejido que ha de recibir el tinte, para que el brillo no sea pasajero, así también en este caso Dios dispone primero que el alma esté enteramente entregada, y luego derrama su gracia.\n\nPor esta razón tampoco envió inmediatamente al Espíritu, sino el día quincuagésimo. Ahora bien, si alguno pregunta por qué tampoco nosotros bautizamos en aquel tiempo de Pentecostés, podemos responder que la gracia es ahora la misma que entonces, pero que la mente se eleva más ahora al ser preparada por el ayuno. Y también el tiempo de Pentecostés ofrece una razón que no es improbable. ¿Cuál puede ser? Nuestros padres consideraban el bautismo precisamente como el freno apropiado para la mala concupiscencia y como una poderosa enseñanza para aprender a vivir con sobriedad incluso en tiempo de deleites.",
+      "homilia": 1,
+      "ordenHomilia": 19,
+      "parrafosFuente": [
+        "20"
+      ]
+    },
+    {
+      "id": "crisostomo-hch-1-integral-21",
+      "capitulo": 1,
+      "desde": 5,
+      "hasta": 5,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exhortación pastoral · traducción de trabajo",
+      "texto": "Como si, pues, estuviéramos en un banquete con el mismo Cristo y participáramos de su mesa, no hagamos nada al azar, sino pasemos nuestro tiempo en ayunos, oraciones y mucha sobriedad de espíritu. Pues si un hombre destinado a entrar en algún gobierno temporal se prepara durante toda su vida y, para obtener alguna dignidad, gasta su dinero, consume su tiempo y se somete a innumerables trabajos, ¿qué mereceremos nosotros, que nos acercamos al Reino de los cielos con tanta negligencia, y no mostramos diligencia antes de haber recibido y, después de haber recibido, volvemos a ser negligentes? Más aún, esta es precisamente la razón por la que somos negligentes después de haber recibido: porque no vigilamos antes de haber recibido.\n\nPor eso muchos, después de haber recibido, volvieron inmediatamente a su anterior vómito, se hicieron más malvados y atrajeron sobre sí un castigo más severo; pues, habiendo sido liberados de sus pecados anteriores, provocaron más gravemente al Juez en esto: que, habiendo sido liberados de tan gran enfermedad, todavía no aprendieron la sobriedad, sino que les sucedió lo que Cristo amenazó al paralítico, diciendo: «Mira, has sido sanado; no peques más, para que no te ocurra algo peor» (Jn 5,14); y lo que también predijo acerca de los judíos, que «el estado último será peor que el primero» (Mt 12,45).\n\nPues si —dice, mostrando que por su ingratitud atraerían sobre sí los peores males— «si yo no hubiera venido y les hubiera hablado, no tendrían pecado» (Jn 15,22), de modo que la culpa de los pecados cometidos después de estos beneficios se duplica y cuadruplica, porque, después del honor que se nos ha concedido, nos mostramos ingratos y malvados. Y el lavatorio del bautismo no nos ayuda en absoluto a obtener un castigo más leve. Considera: un hombre ha contraído graves pecados al cometer homicidio, adulterio o algún otro delito: estos fueron perdonados por el bautismo. Pues no hay pecado ni impiedad que no ceda y deje lugar a este don; porque la gracia es divina.\n\nUn hombre ha vuelto a cometer adulterio y homicidio; el adulterio anterior ha sido ciertamente borrado, el homicidio perdonado, y no vuelve a serle imputado, pues «los dones y el llamamiento de Dios son irrevocables» (Rom 11,29); pero por los cometidos después del bautismo sufre un castigo tan grande como si ambos pecados anteriores volvieran a serle imputados, y muchos peores que estos. Pues la culpa ya no es simplemente igual, sino duplicada y triplicada. Mira: como prueba de que la pena de estos pecados es mayor, escucha lo que dice san Pablo: «El que despreciaba la Ley de Moisés moría sin misericordia, por el testimonio de dos o tres testigos; ¿cuánto más severo castigo pensáis que merecerá el que ha pisoteado al Hijo de Dios, ha tenido por profana la sangre de la alianza y ha ultrajado al Espíritu de la gracia?» (Heb 10,28-29).",
+      "homilia": 1,
+      "ordenHomilia": 20,
+      "parrafosFuente": [
+        "21"
+      ]
+    },
+    {
+      "id": "crisostomo-hch-1-integral-22",
+      "capitulo": 1,
+      "desde": 5,
+      "hasta": 5,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exhortación pastoral · traducción de trabajo",
+      "texto": "Quizá ahora hemos disuadido a muchos de recibir el bautismo. Sin embargo, no hemos hablado así con esta intención, sino con el propósito de que, habiéndolo recibido, perseveren en la templanza y mucha moderación. «Pero tengo miedo», dice uno. Si tuvieras miedo, lo habrías recibido y guardado. «No —dice—, sino que esta es precisamente la razón por la que no lo recibo: que estoy asustado». ¿Y no tienes miedo de partir de esta manera? «Dios es misericordioso», dice. Recibe entonces el bautismo, porque es misericordioso y está dispuesto a ayudar. Pero tú, donde se requiere actuar con diligencia, no alegas esta misericordia; solo piensas en ella cuando tienes ganas de hacerlo.\n\nY, sin embargo, aquel era el momento de recurrir a la misericordia de Dios, y entonces estaremos más seguros de obtenerla, cuando hagamos nuestra parte. Pues el que ha confiado todo el asunto a Dios y, después de su bautismo, peca, como es probable que pueda hacerlo por ser hombre, y se arrepiente, obtendrá misericordia; mientras que aquel que procede deslealmente con la misericordia de Dios y parte de esta vida sin participar de aquella gracia tendrá su castigo sin que pueda decirse una palabra en su defensa. «Pero ¿qué sucede si parte —decís— después de que se le ha concedido la gracia?». Partirá de nuevo vacío de toda buena obra. Pues es imposible, sí, es en mi opinión imposible, que el hombre que, fundado en semejantes esperanzas, ha demorado el bautismo haya realizado algo generoso y bueno.\n\n¿Y por qué albergas semejante temor y presumes de la incierta posibilidad del futuro? ¿Por qué no conviertes este temor en trabajo y diligencia, y serás grande y admirable? ¿Qué es mejor: temer o trabajar? Supón que alguien te hubiera colocado, sin tener nada que hacer, en una casa que amenaza ruina, diciéndote: «Espera que el techo deteriorado caiga sobre tu cabeza, pues quizá caiga, quizá no; pero, si prefieres que no suceda, entonces trabaja y habita la estancia más segura». ¿Cuál habrías escogido antes: aquella condición ociosa acompañada de temor, o este trabajo con confianza? ¿Por qué entonces no obras ahora de igual modo? Pues el futuro incierto es semejante a una casa deteriorada que siempre amenaza caer; pero este trabajo, aunque laborioso, garantiza la seguridad.",
+      "homilia": 1,
+      "ordenHomilia": 21,
+      "parrafosFuente": [
+        "22"
+      ]
+    },
+    {
+      "id": "crisostomo-hch-1-integral-23",
+      "capitulo": 1,
+      "desde": 5,
+      "hasta": 5,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exhortación pastoral · traducción de trabajo",
+      "texto": "Dios no permita ahora que nos suceda caer en tan grandes estrecheces como pecar después del bautismo. Sin embargo, aun si aconteciera algo semejante, Dios es misericordioso y nos ha dado muchos caminos para obtener el perdón incluso después de esto. Pero así como los que pecan después del bautismo son castigados por esta razón más severamente que los catecúmenos, así también aquellos que saben que hay remedios en el arrepentimiento y, sin embargo, no quieren servirse de ellos sufrirán un castigo más grave. Pues cuanto más se amplía la misericordia de Dios, tanto más aumenta el castigo si no nos aprovechamos debidamente de aquella misericordia.\n\n¿Qué dices, oh hombre? Cuando estabas lleno de tan graves males y entregado a ellos, de repente te convertiste en amigo y fuiste elevado al más alto honor, no por tus propios trabajos, sino por el don de Dios. Volviste de nuevo a tu mala conducta anterior; y aunque merecías ser castigado severamente, sin embargo Dios no se apartó, sino que te dio innumerables oportunidades de salvación por las cuales puedes todavía volver a ser amigo; y a pesar de todo esto, no tienes voluntad de trabajar. ¿Qué perdón puedes merecer de aquí en adelante? ¿No se burlarán con razón los gentiles de ti como de un zángano inútil? Pues, si hay poder en esa doctrina vuestra —dicen—, ¿qué significa esta multitud de personas no iniciadas?\n\nSi los misterios son excelentes y deseables, que nadie reciba el bautismo en su último suspiro. Pues ese no es el tiempo de conferir los misterios, sino de hacer testamento; el tiempo de los misterios es el de la salud de la mente y la integridad del alma. Porque, si un hombre no preferiría hacer su testamento en semejante condición, y si lo hace así da pie a litigios posteriores —y esta es la razón por la que los testadores anteponen estas palabras: «Vivo, en posesión de mis facultades y en salud, hago esta disposición de mis bienes»—, ¿cómo será posible que una persona que ya no es dueña de sus sentidos recorra debidamente el camino de preparación para los sagrados misterios?\n\nPues si, en los asuntos de esta vida, las leyes del mundo no permitirían que un hombre que no estuviera perfectamente sano de mente hiciera testamento, aunque fuese en sus propios asuntos donde habría de establecer la ley, ¿cómo, cuando estás recibiendo instrucción acerca del Reino de los cielos y de las riquezas indecibles de aquel mundo, te será posible aprenderlo todo claramente, cuando muy probablemente también estás fuera de ti por la violencia de tu enfermedad? ¿Y cuándo dirás aquellas palabras a Cristo, en el acto de ser sepultado con él, cuando estés a punto de partir de aquí? Pues, en efecto, tanto por las obras como por las palabras debemos mostrar nuestra buena voluntad hacia él (Rom 6,4).\n\nAhora bien, lo que haces es lo mismo que si un hombre quisiera alistarse como soldado cuando la guerra está a punto de terminar, o despojarse de sus vestidos para el certamen en la arena precisamente cuando los espectadores se han levantado de sus asientos. Pues se te han dado tus armas, no para que partas inmediatamente de aquí, sino para que, equipado con ellas, levantes un trofeo sobre el enemigo. Que nadie piense que es inoportuno hablar de este asunto porque ahora no es Cuaresma. No; esto es lo que me aflige: que atendáis a un tiempo determinado en semejantes asuntos. Mientras que aquel eunuco, aunque bárbaro y de viaje, sí, en pleno camino, no buscó un tiempo determinado (Hch 8,27); tampoco el carcelero, aunque estaba en medio de un grupo de prisioneros y el maestro que veía ante sí era un hombre azotado y encadenado, al que aún había de tener bajo su custodia (Hch 16,29). Pero aquí, sin estar encerrados en una cárcel ni de viaje, muchos están aplazando su bautismo hasta su último aliento.",
+      "homilia": 1,
+      "ordenHomilia": 22,
+      "parrafosFuente": [
+        "23"
+      ],
+      "notaEditorial": "Crisóstomo exhorta a catecúmenos que aplazaban deliberadamente su bautismo. No prohíbe el bautismo en peligro de muerte ni pretende juzgar a toda persona fallecida sin bautizar (Catecismo, 1257-1261)."
+    },
+    {
+      "id": "crisostomo-hch-1-integral-24",
+      "capitulo": 1,
+      "desde": 5,
+      "hasta": 5,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), trad. J. Walker, J. Sheppard y H. Browne; revisión de G. B. Stevens; traducción propia de trabajo desde el inglés.",
+      "tipo": "Exhortación pastoral · traducción de trabajo",
+      "texto": "Ahora bien, si todavía dudas de que Cristo sea Dios, mantente apartado de la Iglesia; no estés aquí ni siquiera como oyente de la palabra divina y como uno de los catecúmenos. Pero si estás seguro de esto y conoces claramente esta verdad, ¿por qué demoras? ¿Por qué retrocedes y vacilas? Por temor, decís, a que peque. ¿Pero no temes lo que es peor, partir hacia el otro mundo con tan pesada carga? Porque no es igualmente excusable no haber obtenido una gracia puesta delante de ti y haber fracasado al intentar vivir rectamente. Si se te pide cuenta: «¿Por qué no acudiste a recibirla?», ¿qué responderás? En el otro caso puedes alegar el peso de tus pasiones y la dificultad de una vida virtuosa; pero nada semejante aquí. Pues aquí está la gracia, que comunica gratuitamente la libertad.\n\n¿Pero temes pecar? Sea este tu lenguaje después del bautismo; y alberga entonces este temor, a fin de retener firmemente la libertad que has recibido; no ahora, para impedirte recibir semejante don. Mientras que ahora eres precavido antes del bautismo y negligente después de él. Pero estás esperando la Cuaresma: ¿y por qué? ¿Tiene aquel tiempo alguna ventaja? No, pues no fue en la Pascua cuando los apóstoles recibieron la gracia, sino en otro tiempo; y entonces fueron bautizados tres mil —dice Lucas— y cinco mil, y también Cornelio (Hch 2,41; 4,4; 10). No esperemos, pues, un tiempo determinado, para que, vacilando y aplazando, no partamos vacíos y privados de tan grandes dones.\n\n¿Cuál suponéis que es mi angustia cuando oigo que alguna persona ha sido arrebatada sin haber recibido el bautismo, mientras reflexiono sobre los intolerables castigos de aquella vida y la sentencia inexorable? Asimismo, ¡cuánto me aflige ver a otros acercarse a su último suspiro y no recobrar su juicio ni siquiera entonces! De aquí también que ocurran escenas completamente indignas de este don. Pues, mientras debería haber alegría, danzas, regocijo y coronas cuando otro es bautizado, apenas ha oído la esposa del enfermo que el médico ha ordenado esto, queda vencida por la aflicción como si se tratara de alguna terrible calamidad; prorrumpe en el mayor lamento, y en toda la casa no se oye sino llanto y gemidos, tal como sucede cuando los criminales condenados son conducidos a su suplicio. El mismo enfermo, a su vez, está entonces más profundamente afligido; y si se recupera de su enfermedad, se disgusta como si se le hubiera hecho algún gran mal. Pues, como no había sido preparado para una vida virtuosa, no tiene ánimo para los combates que han de seguir y retrocede ante su sola idea.\n\n¿Veis qué artificios maquina el diablo, qué vergüenza, qué ridículo? Librémonos de esta deshonra; vivamos como Cristo nos ha mandado. Nos dio el bautismo, no para que lo recibiéramos y partiéramos, sino para que mostrásemos sus frutos en nuestra vida posterior. ¿Cómo puede decirse a quien está partiendo y está quebrantado: «Da fruto»? ¿No has oído que «el fruto del Espíritu es amor, alegría, paz» (Gál 5,22)? ¿Cómo sucede entonces aquí precisamente lo contrario? Pues allí está la esposa lamentándose, cuando debería regocijarse; los hijos llorando, cuando deberían alegrarse juntos; el mismo enfermo yace allí en tinieblas, rodeado de ruido y tumulto, cuando debería estar celebrando una gran fiesta; lleno de extraordinario abatimiento al pensar en dejar huérfanos a sus hijos, viuda a su esposa y desolada su casa.\n\n¿Es este un estado en el que acercarse a los misterios? Respóndeme: ¿es este un estado en el que acercarse a la mesa sagrada? ¿Se han de tolerar semejantes escenas? Si el emperador enviara cartas y pusiera en libertad a los presos de las cárceles, habría alegría y regocijo; Dios envía desde el cielo al Espíritu Santo para perdonar no deudas de dinero, sino toda una multitud de pecados, ¿y vosotros todos lloráis y os lamentáis? ¡Cuán manifiestamente inadecuado es esto! Por no mencionar que algunas veces se ha derramado el agua sobre los muertos y se han arrojado los santos misterios al suelo. Sin embargo, no somos nosotros los culpables de esto, sino los hombres que son tan obstinados.\n\nOs exhorto, pues, a dejarlo todo y volveros y acercaros al bautismo con toda prontitud, para que, habiendo dado prueba de gran diligencia en el tiempo presente, obtengamos confianza para lo que ha de venir. Que todos alcancemos esto por la gracia y misericordia de nuestro Señor Jesucristo, a quien sea la gloria y el poder por los siglos de los siglos. Amén.",
+      "homilia": 1,
+      "ordenHomilia": 23,
+      "parrafosFuente": [
+        "24"
+      ]
     }
-  ]
+  ],
+  "homiliasIntegras": {
+    "1": {
+      "estado": "Cuerpo íntegro de la edición histórica inglesa; traducción de trabajo pendiente de cotejo griego.",
+      "pasaje": "Hch 1,1-5",
+      "orden": [
+        "crisostomo-hch-1-integral-4",
+        "crisostomo-hch-1-integral-5",
+        "crisostomo-hch-1-integral-6",
+        "crisostomo-hch-1-1",
+        "crisostomo-hch-1-integral-8",
+        "crisostomo-hch-1-integral-9",
+        "crisostomo-hch-1-integral-10",
+        "crisostomo-hch-1-2",
+        "crisostomo-hch-1-3",
+        "crisostomo-hch-1-integral-12b",
+        "crisostomo-hch-1-4",
+        "crisostomo-hch-1-integral-14",
+        "crisostomo-hch-1-integral-15a",
+        "crisostomo-hch-1-5",
+        "crisostomo-hch-1-integral-16",
+        "crisostomo-hch-1-integral-17",
+        "crisostomo-hch-1-integral-18",
+        "crisostomo-hch-1-integral-19",
+        "crisostomo-hch-1-integral-20",
+        "crisostomo-hch-1-integral-21",
+        "crisostomo-hch-1-integral-22",
+        "crisostomo-hch-1-integral-23",
+        "crisostomo-hch-1-integral-24"
+      ],
+      "fuenteEditorial": "tradicion/edicion/hechos-homilia-I.json"
+    }
+  }
 }

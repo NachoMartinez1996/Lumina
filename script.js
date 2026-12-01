@@ -471,7 +471,7 @@ let promesaCargaQrLumina = null;
 const NOMBRE_BD_CONTENIDO_LUMINA = 'lumina_contenido';
 const VERSION_BD_CONTENIDO_LUMINA = 1;
 const STORE_BD_CONTENIDO_LUMINA = 'recursos_normalizados';
-const VERSION_CONTENIDO_NORMALIZADO_LUMINA = '2026-12-01.7';
+const VERSION_CONTENIDO_NORMALIZADO_LUMINA = '2026-12-01.8';
 const CLAVE_CONTENIDO_BIBLIA_LUMINA = 'biblia-normalizada';
 const CLAVE_CONTENIDO_COMENTARIOS_LUMINA = 'comentarios-normalizados';
 let baseContenidoLumina = null;
@@ -2066,15 +2066,20 @@ async function cargarComentariosLibroTradicionJSON(fuente) {
         for (const c of data.comentarios) {
             const capituloValido = Number.isInteger(c.capitulo) && c.capitulo > 0 &&
                 (Array.isArray(canon.caps) ? canon.caps.includes(c.capitulo) : c.capitulo <= canon.caps);
-            if (!capituloValido || !Number.isInteger(c.desde) || !Number.isInteger(c.hasta) ||
-                c.desde < 1 || c.hasta < c.desde ||
+            const esPrefacio = c.capitulo === 0 && c.desde === 0 && c.hasta === 0;
+            if ((!esPrefacio && (!capituloValido || !Number.isInteger(c.desde) || !Number.isInteger(c.hasta) ||
+                c.desde < 1 || c.hasta < c.desde)) ||
                 !['id','autor','obra','texto','edicion','tipo'].every(k => typeof c[k] === 'string' && c[k].trim()) ||
                 ids.has(c.id)) throw new Error('Comentario inválido: ' + (c.id || fuente.ruta));
             ids.add(c.id);
         }
         for (const c of data.comentarios) {
-            const meta = { id: c.id, obra: c.obra, edicion: c.edicion, tipo: c.tipo };
-            if (c.desde === c.hasta) {
+            const meta = { id: c.id, obra: c.obra, edicion: c.edicion, tipo: c.tipo,
+                ...(c.homilia ? { homilia: c.homilia, ordenHomilia: c.ordenHomilia } : {}),
+                ...(typeof c.notaEditorial === 'string' ? { notaEditorial: c.notaEditorial } : {}) };
+            if (c.capitulo === 0 && c.desde === 0 && c.hasta === 0) {
+                agregarComentarioTradicion(obtenerClavePrefacio(fuente.libro), c.autor, c.texto, meta);
+            } else if (c.desde === c.hasta) {
                 agregarComentarioTradicion(`${fuente.libro}_${c.capitulo}_${c.desde}`, c.autor, c.texto, meta);
             } else {
                 registrarComentarioTradicionEnRango(fuente.libro, c.capitulo, c.desde, c.hasta, c.autor, c.texto, meta);
@@ -14296,7 +14301,7 @@ async function abrirPrefacio(libro, capitulo = 0, opciones = null) {
             ? `Antes de entrar versículo por versículo, acá queda lo que San Agustín comenta en general sobre ${libro} ${capituloPrefacio}.`
             : `Comentarios introductorios de los Padres y Doctores sobre ${libro}.`}</p>
         </div>
-        <div class="text-xs font-sans text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fas fa-feather-alt"></i> ${esPrefacioSalmo ? 'Tradición sobre el salmo' : 'Tradición sobre el Evangelio'}</div>
+        <div class="text-xs font-sans text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fas fa-feather-alt"></i> ${esPrefacioSalmo ? 'Tradición sobre el salmo' : EVANGELIOS_CELEBRACION.includes(libro) ? 'Tradición sobre el Evangelio' : 'Tradición sobre el libro'}</div>
     ` + (comentarios.length === 0 ? `<div class="text-gray-600 dark:text-gray-400 italic font-sans text-center py-10">${comentariosDisponiblesParaLibro(libro) ? 'Comentarios del prefacio en preparación.' : 'No se pudieron cargar los comentarios. Volvé a intentarlo con conexión.'}</div>` : comentarios.map((c, idx) => {
                 const esFav = esFavoritoComentario(libro, capituloPrefacio, 0, 'tradicion', idx);
                 const accionFavorito = esFav ? 'Quitar de favoritos' : 'Agregar a favoritos';
@@ -14313,7 +14318,10 @@ async function abrirPrefacio(libro, capitulo = 0, opciones = null) {
                         aria-label="${accionFavorito} comentario de ${escapeHtml(referenciaPrefacio)}"
                         aria-pressed="${esFav ? 'true' : 'false'}"><i class="fas fa-star"></i></button>
             </div>
+            ${c.obra ? `<div class="text-xs text-gray-600 dark:text-gray-400 mt-1">${escapeHtml(c.obra)}${c.tipo ? ` · ${escapeHtml(c.tipo)}` : ""}</div>` : ""}
             <p class="text-gray-700 dark:text-gray-300 text-sm mt-2">${renderizarTextoComentarioHtml(c.texto, terminoBusqueda)}</p>
+            ${c.notaEditorial ? `<p class="text-xs text-gray-600 dark:text-gray-400 mt-2"><strong>Nota editorial:</strong> ${escapeHtml(c.notaEditorial)}</p>` : ""}
+
             <button class="btn-compartir-comentario mt-2 text-xs text-oro hover:underline flex items-center gap-1"
                     data-libro="${libro.replace(/"/g, '&quot;')}"
                     data-capitulo="${capituloPrefacio}"
@@ -15090,6 +15098,8 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
                 </div>
                 ${c.obra ? `<div class="text-xs text-gray-600 dark:text-gray-400 mt-1">${escapeHtml(c.obra)}${c.tipo ? ` · ${escapeHtml(c.tipo)}` : ""}</div>` : ""}
                 <p class="text-gray-700 dark:text-gray-300 text-sm mt-2">${renderizarTextoComentarioHtml(c.texto, terminoBusqueda)}</p>
+            ${c.notaEditorial ? `<p class="text-xs text-gray-600 dark:text-gray-400 mt-2"><strong>Nota editorial:</strong> ${escapeHtml(c.notaEditorial)}</p>` : ""}
+
                 <button class="btn-compartir-comentario mt-2 text-xs text-oro hover:underline flex items-center gap-1"
                         data-libro="${libro.replace(/"/g, '&quot;')}"
                         data-capitulo="${capitulo}"
