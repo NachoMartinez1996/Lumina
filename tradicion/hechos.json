@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "libro": "Hechos de los Apóstoles",
+  "estado": "Selección inicial; no es una edición íntegra.",
+  "comentarios": [
+    {
+      "id": "crisostomo-hch-1-1",
+      "capitulo": 1,
+      "desde": 1,
+      "hasta": 1,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "¿Por qué le recuerda el Evangelio? Para mostrar cuánta confianza merece. Al haber acreditado su relato anterior, no necesita presentar de nuevo sus credenciales para este tratado."
+    },
+    {
+      "id": "crisostomo-hch-1-2",
+      "capitulo": 1,
+      "desde": 1,
+      "hasta": 2,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "Considera cómo Cristo confirmó sus palabras con sus obras. Mandó amar a los enemigos y enseñó esa misma lección en la cruz, cuando oró por quienes lo crucificaban."
+    },
+    {
+      "id": "crisostomo-hch-1-3",
+      "capitulo": 1,
+      "desde": 2,
+      "hasta": 2,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "¡Qué gran elogio de los apóstoles, que se les confiara semejante encargo: la salvación del mundo! Son palabras llenas del Espíritu."
+    },
+    {
+      "id": "crisostomo-hch-1-4",
+      "capitulo": 1,
+      "desde": 3,
+      "hasta": 3,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "El escritor no dice «cuarenta días», sino «durante cuarenta días». Venía y volvía a desaparecer, conduciéndolos así a una comprensión más elevada."
+    },
+    {
+      "id": "crisostomo-hch-1-5",
+      "capitulo": 1,
+      "desde": 4,
+      "hasta": 4,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía I sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "Cristo no permitió que salieran al campo antes de la venida del Espíritu, para que no fueran fácilmente vencidos y hechos prisioneros por la multitud."
+    },
+    {
+      "id": "crisostomo-hch-2-1",
+      "capitulo": 1,
+      "desde": 6,
+      "hasta": 6,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía II sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "Me parece que todavía no tenían una idea clara de la naturaleza de aquel reino, pues el Espíritu aún no los había instruido."
+    },
+    {
+      "id": "crisostomo-hch-2-2",
+      "capitulo": 1,
+      "desde": 7,
+      "hasta": 8,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía II sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "Es propio del maestro enseñar no lo que el discípulo quiere, sino lo que le conviene aprender."
+    },
+    {
+      "id": "crisostomo-hch-2-3",
+      "capitulo": 1,
+      "desde": 8,
+      "hasta": 8,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía II sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "En el mismo lugar donde tenéis miedo, es decir, en Jerusalén, predicad primero, y después hasta los confines de la tierra."
+    },
+    {
+      "id": "crisostomo-hch-2-4",
+      "capitulo": 1,
+      "desde": 9,
+      "hasta": 11,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía II sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "En la resurrección vieron el final, pero no el comienzo; en la ascensión vieron el comienzo, pero no el final. Los mismos ángeles les informan de que ha sido elevado al cielo."
+    },
+    {
+      "id": "crisostomo-hch-3-1",
+      "capitulo": 1,
+      "desde": 13,
+      "hasta": 13,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "Ha hecho bien en mencionar a los discípulos: puesto que uno había traicionado a Cristo y otro había sido incrédulo, muestra así que, excepto el primero, todos se habían conservado."
+    },
+    {
+      "id": "crisostomo-hch-3-2",
+      "capitulo": 1,
+      "desde": 14,
+      "hasta": 14,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "¿Ves cuán vigilantes estaban? Perseveraban en la oración y unánimemente, como si tuvieran una sola alma. Dos rasgos que se refieren en su alabanza."
+    },
+    {
+      "id": "crisostomo-hch-3-3",
+      "capitulo": 1,
+      "desde": 16,
+      "hasta": 16,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "Siempre los consuela mediante las profecías. Así lo hace también Cristo en todas las ocasiones. No dice que habló David, sino el Espíritu por medio de él."
+    },
+    {
+      "id": "crisostomo-hch-3-4",
+      "capitulo": 1,
+      "desde": 21,
+      "hasta": 23,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "Confía la decisión a toda la comunidad, haciendo así que los elegidos sean respetados y evitando él mismo suscitar envidia entre los demás."
+    },
+    {
+      "id": "crisostomo-hch-3-5",
+      "capitulo": 1,
+      "desde": 24,
+      "hasta": 26,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "Hacen bien en mencionar la falta de Judas, mostrando así que piden un testigo: no aumentan el número, sino que no permiten que disminuya."
+    },
+    {
+      "id": "crisostomo-hch-4-1",
+      "capitulo": 2,
+      "desde": 1,
+      "hasta": 2,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía IV sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "¿Percibes la figura? ¿Qué es Pentecostés? El tiempo de aplicar la hoz a la mies y recoger la cosecha. Mira ahora la realidad: cuando llegó el momento de aplicar la hoz de la palabra, descendió el Espíritu."
+    },
+    {
+      "id": "crisostomo-hch-4-2",
+      "capitulo": 2,
+      "desde": 3,
+      "hasta": 4,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía IV sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "Observa cómo, cuando se persevera en la oración y se vive en la caridad, se acerca el Espíritu. También les recordaba otra visión: pues apareció como fuego en la zarza."
+    },
+    {
+      "id": "crisostomo-hch-4-3",
+      "capitulo": 2,
+      "desde": 4,
+      "hasta": 4,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía IV sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "No dice simplemente que recibieron la gracia del Espíritu, sino que fueron llenos. No se habría dicho «todos» si los demás no hubieran participado también."
+    },
+    {
+      "id": "crisostomo-hch-4-4",
+      "capitulo": 2,
+      "desde": 5,
+      "hasta": 6,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía IV sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
+      "tipo": "Fragmento · traducción de trabajo",
+      "texto": "Era señal de piedad que, procedentes de tantas naciones, hubieran dejado su patria, su casa y sus parientes para residir allí."
+    }
+  ]
+}

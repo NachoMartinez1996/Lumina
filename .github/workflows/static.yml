@@ -28,6 +28,11 @@ jobs:
         uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Validate Tradition engine
+        run: |
+          node --check script.js
+          node --check sw.js
+          node tools/test-tradicion.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Generate Spanish comparison texts

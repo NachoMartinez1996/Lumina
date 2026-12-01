@@ -1,6 +1,6 @@
-const VERSION_CACHE = '4.296.065';
-// Bump this only when Biblia/Catena/Agustin JSON files change.
-const VERSION_CACHE_DATA = '2026-05-14.1';
+const VERSION_CACHE = '4.296.066';
+// Actualizar cuando cambien los JSON de la Biblia o la Tradición.
+const VERSION_CACHE_DATA = '2026-12-01.1';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
 const CACHE_RUNTIME = `lumina-runtime-${VERSION_CACHE}`;
 const CACHE_DATA = `lumina-data-${VERSION_CACHE_DATA}`;
@@ -43,7 +43,8 @@ const archivosShell = [
 const archivosDatos = [
   './Biblia_Catolica_Completa.json',
   './Catena_Aurea_Completa.json',
-  './agustin_salmos.json'
+  './agustin_salmos.json',
+  './tradicion/hechos.json'
 ];
 
 function obtenerPathRecurso(request) {
@@ -55,7 +56,8 @@ function esRutaDatos(path) {
   return (
     path.endsWith('/biblia_catolica_completa.json') ||
     path.endsWith('/catena_aurea_completa.json') ||
-    path.endsWith('/agustin_salmos.json')
+    path.endsWith('/agustin_salmos.json') ||
+    /\/tradicion\/[^/]+\.json$/.test(path)
   );
 }
 

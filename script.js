@@ -471,7 +471,7 @@ let promesaCargaQrLumina = null;
 const NOMBRE_BD_CONTENIDO_LUMINA = 'lumina_contenido';
 const VERSION_BD_CONTENIDO_LUMINA = 1;
 const STORE_BD_CONTENIDO_LUMINA = 'recursos_normalizados';
-const VERSION_CONTENIDO_NORMALIZADO_LUMINA = '2026-05-14.1';
+const VERSION_CONTENIDO_NORMALIZADO_LUMINA = '2026-12-01.1';
 const CLAVE_CONTENIDO_BIBLIA_LUMINA = 'biblia-normalizada';
 const CLAVE_CONTENIDO_COMENTARIOS_LUMINA = 'comentarios-normalizados';
 let baseContenidoLumina = null;
@@ -1672,13 +1672,28 @@ async function irAVersiculo(libro, capitulo, versiculo, origen = '', terminoBusq
 // --------------------------------------------------------------
 let comentariosDB = { __ranges: [] };
 let datosComentariosCargados = false;
-const fuentesTradicionCargadas = { catena: false, agustin: false };
+// Cada archivo adicional contiene los comentarios de un libro; añadir aquí el
+// libro canónico y su ruta, y registrar el archivo en la biblioteca offline.
+const FUENTES_TRADICION_ADICIONALES = {
+    hechos: { libro: 'Hechos de los Apóstoles', ruta: './tradicion/hechos.json' }
+};
+const LIBROS_POR_FUENTE_TRADICION = {
+    catena: EVANGELIOS_CELEBRACION,
+    agustin: ['Salmos'],
+    ...Object.fromEntries(Object.entries(FUENTES_TRADICION_ADICIONALES)
+        .map(([id, fuente]) => [id, [fuente.libro]]))
+};
+const fuentesTradicionCargadas = Object.fromEntries(
+    Object.keys(LIBROS_POR_FUENTE_TRADICION).map(id => [id, false])
+);
+function todasFuentesTradicionCargadas() {
+    return Object.values(fuentesTradicionCargadas).every(Boolean);
+}
 let cacheComentariosConsultada = false;
 
 function fuenteTradicionParaLibro(libro) {
-    if (EVANGELIOS_CELEBRACION.includes(libro)) return 'catena';
-    if (libro === 'Salmos') return 'agustin';
-    return null;
+    return Object.keys(LIBROS_POR_FUENTE_TRADICION)
+        .find(id => LIBROS_POR_FUENTE_TRADICION[id].includes(libro)) || null;
 }
 
 function comentariosDisponiblesParaLibro(libro) {
@@ -1687,9 +1702,8 @@ function comentariosDisponiblesParaLibro(libro) {
 }
 
 function perteneceFuenteTradicion(clave, fuente) {
-    return fuente === 'catena'
-        ? EVANGELIOS_CELEBRACION.some(libro => clave.startsWith(libro + '_'))
-        : clave.startsWith('Salmos_');
+    return (LIBROS_POR_FUENTE_TRADICION[fuente] || [])
+        .some(libro => clave.startsWith(libro + '_'));
 }
 
 function hayDatosFuenteTradicion(db, fuente) {
@@ -1709,6 +1723,8 @@ function reiniciarComentariosTradicion() {
     comentariosDB = { __ranges: [] };
     secuenciaComentariosDB = 0;
     datosComentariosCargados = false;
+    Object.keys(fuentesTradicionCargadas).forEach(id => { fuentesTradicionCargadas[id] = false; });
+    cacheComentariosConsultada = false;
 }
 
 function esComentariosNormalizadosValidos(value) {
@@ -1717,8 +1733,8 @@ function esComentariosNormalizadosValidos(value) {
         && !!value.comentariosDB
         && typeof value.comentariosDB === 'object'
         && Array.isArray(value.comentariosDB.__ranges)
-        && hayDatosFuenteTradicion(value.comentariosDB, 'catena')
-        && hayDatosFuenteTradicion(value.comentariosDB, 'agustin');
+        && Object.keys(fuentesTradicionCargadas)
+            .every(id => hayDatosFuenteTradicion(value.comentariosDB, id));
 }
 
 function obtenerSiguienteOrdenComentarios(comentarios) {
@@ -1742,9 +1758,10 @@ function aplicarComentariosNormalizados(value) {
     secuenciaComentariosDB = Number.isInteger(value.secuenciaComentariosDB)
         ? value.secuenciaComentariosDB
         : obtenerSiguienteOrdenComentarios(comentariosDB);
-    fuentesTradicionCargadas.catena = hayDatosFuenteTradicion(comentariosDB, 'catena');
-    fuentesTradicionCargadas.agustin = hayDatosFuenteTradicion(comentariosDB, 'agustin');
-    datosComentariosCargados = fuentesTradicionCargadas.catena && fuentesTradicionCargadas.agustin;
+    Object.keys(fuentesTradicionCargadas).forEach(id => {
+        fuentesTradicionCargadas[id] = hayDatosFuenteTradicion(comentariosDB, id);
+    });
+    datosComentariosCargados = todasFuentesTradicionCargadas();
 }
 
 function normalizarEspaciadoComentarioTradicion(texto) {
@@ -1780,30 +1797,31 @@ function normalizarTextosComentariosDB(db) {
     return comentarios;
 }
 
-function crearComentarioTradicion(autor, texto) {
+function crearComentarioTradicion(autor, texto, metadatos = {}) {
     const textoLimpio = limpiarTextoComentarioTradicion(texto);
     if (!textoLimpio) return null;
 
     return {
+        ...metadatos,
         autor: autor || 'Tradición',
         texto: textoLimpio,
         orden: secuenciaComentariosDB++
     };
 }
 
-function agregarComentarioTradicion(key, autor, texto) {
-    const comentario = crearComentarioTradicion(autor, texto);
+function agregarComentarioTradicion(key, autor, texto, metadatos = {}) {
+    const comentario = crearComentarioTradicion(autor, texto, metadatos);
     if (!comentario) return;
 
     if (!comentariosDB[key]) comentariosDB[key] = [];
     comentariosDB[key].push(comentario);
 }
 
-function registrarComentarioTradicionEnRango(libro, capitulo, desde, hasta, autor, texto) {
+function registrarComentarioTradicionEnRango(libro, capitulo, desde, hasta, autor, texto, metadatos = {}) {
     const rangeKey = `${libro}_${capitulo}_${desde}-${hasta}`;
     const esNuevoRango = !comentariosDB[rangeKey];
 
-    agregarComentarioTradicion(rangeKey, autor, texto);
+    agregarComentarioTradicion(rangeKey, autor, texto, metadatos);
 
     if (esNuevoRango) {
         comentariosDB.__ranges.push({
@@ -2032,6 +2050,43 @@ async function cargarComentariosAgustinSalmosJSON() {
     }
 }
 
+// Formato común para cualquier libro del canon (incluidos los suplementos).
+// Se valida el documento completo antes de modificar el índice.
+async function cargarComentariosLibroTradicionJSON(fuente) {
+    try {
+        const response = await fetch(fuente.ruta);
+        if (!response.ok) throw new Error('No se encontró ' + fuente.ruta);
+        const data = await response.json();
+        const canon = Object.values(canonBiblico).flat().find(l => l.nombre === fuente.libro);
+        if (!canon || data.version !== 1 || data.libro !== fuente.libro ||
+            !Array.isArray(data.comentarios) || !data.comentarios.length) {
+            throw new Error('Formato de Tradición no válido: ' + fuente.ruta);
+        }
+        const ids = new Set();
+        for (const c of data.comentarios) {
+            const capituloValido = Number.isInteger(c.capitulo) && c.capitulo > 0 &&
+                (Array.isArray(canon.caps) ? canon.caps.includes(c.capitulo) : c.capitulo <= canon.caps);
+            if (!capituloValido || !Number.isInteger(c.desde) || !Number.isInteger(c.hasta) ||
+                c.desde < 1 || c.hasta < c.desde ||
+                !['id','autor','obra','texto','edicion','tipo'].every(k => typeof c[k] === 'string' && c[k].trim()) ||
+                ids.has(c.id)) throw new Error('Comentario inválido: ' + (c.id || fuente.ruta));
+            ids.add(c.id);
+        }
+        for (const c of data.comentarios) {
+            const meta = { id: c.id, obra: c.obra, edicion: c.edicion, tipo: c.tipo };
+            if (c.desde === c.hasta) {
+                agregarComentarioTradicion(`${fuente.libro}_${c.capitulo}_${c.desde}`, c.autor, c.texto, meta);
+            } else {
+                registrarComentarioTradicionEnRango(fuente.libro, c.capitulo, c.desde, c.hasta, c.autor, c.texto, meta);
+            }
+        }
+        return true;
+    } catch (err) {
+        console.error('Aviso: no se pudo cargar la Tradición de ' + fuente.libro, err);
+        return false;
+    }
+}
+
 async function cargarComentariosJSON() {
     if (!cacheComentariosConsultada) {
         cacheComentariosConsultada = true;
@@ -2052,9 +2107,11 @@ async function cargarComentariosJSON() {
 
     await Promise.all([
         cargarFuente('catena', cargarComentariosCatenaJSON),
-        cargarFuente('agustin', cargarComentariosAgustinSalmosJSON)
+        cargarFuente('agustin', cargarComentariosAgustinSalmosJSON),
+        ...Object.entries(FUENTES_TRADICION_ADICIONALES)
+            .map(([id, fuente]) => cargarFuente(id, () => cargarComentariosLibroTradicionJSON(fuente)))
     ]);
-    datosComentariosCargados = fuentesTradicionCargadas.catena && fuentesTradicionCargadas.agustin;
+    datosComentariosCargados = todasFuentesTradicionCargadas();
     if (datosComentariosCargados) {
         guardarContenidoNormalizadoLumina(CLAVE_CONTENIDO_COMENTARIOS_LUMINA, {
             comentariosDB,
@@ -15031,6 +15088,7 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
                         </button>
                     </div>
                 </div>
+                ${c.obra ? `<div class="text-xs text-gray-600 dark:text-gray-400 mt-1">${escapeHtml(c.obra)}${c.tipo ? ` · ${escapeHtml(c.tipo)}` : ""}</div>` : ""}
                 <p class="text-gray-700 dark:text-gray-300 text-sm mt-2">${renderizarTextoComentarioHtml(c.texto, terminoBusqueda)}</p>
                 <button class="btn-compartir-comentario mt-2 text-xs text-oro hover:underline flex items-center gap-1"
                         data-libro="${libro.replace(/"/g, '&quot;')}"
@@ -16446,7 +16504,8 @@ const RECURSOS_OFFLINE_APP_COMPLEMENTARIOS = [
 const RECURSOS_OFFLINE_BIBLIOTECA = [
     './Biblia_Catolica_Completa.json',
     './Catena_Aurea_Completa.json',
-    './agustin_salmos.json'
+    './agustin_salmos.json',
+    ...Object.values(FUENTES_TRADICION_ADICIONALES).map(fuente => fuente.ruta)
 ];
 let inventarioCacheLuminaMemo = null;
 let inventarioCacheLuminaMemoAt = 0;
