@@ -57,7 +57,8 @@ jobs:
                 [.artifacts[] | select(.name == $name and .expired == false)] |
                 length == 1 and (.[0].id | tostring) == $id
               ' > /dev/null; then
-              echo "Pages artifact metadata is available."
+              echo "Pages artifact metadata is available; allowing propagation to Pages."
+              sleep 15
               exit 0
             fi
             echo "Waiting for Pages artifact metadata (attempt $attempt/12)..."

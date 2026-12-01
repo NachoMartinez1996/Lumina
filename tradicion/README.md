@@ -4,7 +4,7 @@ Los archivos contienen selecciones exegéticas en formato común (versión 1). E
 
 ## Hechos de los Apóstoles
 
-Selección progresiva de 247 fragmentos de las homilías I–XLIV de san Juan Crisóstomo. Traducción de trabajo al castellano desde la edición histórica inglesa de 1889, Nicene and Post-Nicene Fathers, primera serie, volumen XI, editada por Philip Schaff (dominio público por antigüedad de la edición). No es una traducción directa del griego ni una edición integral; se requiere revisión filológica antes de considerarla definitiva. Los fragmentos de una misma homilía no necesariamente son consecutivos. Las referencias se han asignado al pasaje que explica el fragmento, no a todas las alusiones bíblicas que contiene.
+Primera selección de 296 fragmentos de las 55 homilías (I–LV) de san Juan Crisóstomo. Traducción de trabajo al castellano desde la edición histórica inglesa de 1889, Nicene and Post-Nicene Fathers, primera serie, volumen XI, editada por Philip Schaff (dominio público por antigüedad de la edición). No es una traducción directa del griego ni una edición integral; se requiere revisión filológica antes de considerarla definitiva. Los fragmentos de una misma homilía no necesariamente son consecutivos. Las referencias se han asignado al pasaje que explica el fragmento, no a todas las alusiones bíblicas que contiene.
 
 Localizadores de cotejo editorial (no se incorporan a la interfaz):
 - Homilía I: https://www.newadvent.org/fathers/210101.htm
@@ -51,9 +51,20 @@ Localizadores de cotejo editorial (no se incorporan a la interfaz):
 - Homilía XLII: https://www.newadvent.org/fathers/210142.htm
 - Homilía XLIII: https://www.newadvent.org/fathers/210143.htm
 - Homilía XLIV: https://www.newadvent.org/fathers/210144.htm
+- Homilía XLV: https://www.newadvent.org/fathers/210145.htm
+- Homilía XLVI: https://www.newadvent.org/fathers/210146.htm
+- Homilía XLVII: https://www.newadvent.org/fathers/210147.htm
+- Homilía XLVIII: https://www.newadvent.org/fathers/210148.htm
+- Homilía XLIX: https://www.newadvent.org/fathers/210149.htm
+- Homilía L: https://www.newadvent.org/fathers/210150.htm
+- Homilía LI: https://www.newadvent.org/fathers/210151.htm
+- Homilía LII: https://www.newadvent.org/fathers/210152.htm
+- Homilía LIII: https://www.newadvent.org/fathers/210153.htm
+- Homilía LIV: https://www.newadvent.org/fathers/210154.htm
+- Homilía LV: https://www.newadvent.org/fathers/210155.htm
 - Edición: https://ccel.org/ccel/schaff/npnf111/npnf111.toc.html
 
-Pendiente: completar las homilías I–XLIV, incorporar las XLV–LV, cotejo con el griego y revisión exhaustiva de versificación y traducción. No completar las lagunas con comentarios inventados.
+Pendiente: completar las homilías I–LV y las lagunas de versificación, cotejo con el griego y revisión exhaustiva de versificación y traducción. No completar las lagunas con comentarios inventados.
 
 Segunda entrega: cotejo de los nuevos fragmentos con el texto inglés de las homilías IV–XII. Los signos [...] indican omisiones dentro de una selección. Se mantienen los identificadores de la primera entrega para no desplazar los favoritos de los pasajes ya publicados.
 
@@ -64,3 +75,5 @@ Cuarta entrega: selección de las homilías XXI–XXVIII, traducida del texto in
 Quinta entrega: selecciones de las homilías XXIX–XXXVI. Se cotejó cada nuevo fragmento con la edición histórica inglesa digitalizada en New Advent; las omisiones se señalan con [...]. Se mantienen los identificadores anteriores. La interpretación de la separación entre Pablo y Bernabé corresponde a Crisóstomo, no a una afirmación histórica independiente.
 
 Sexta entrega: selecciones de las homilías XXXVII–XLIV, traducidas tras consultar cada homilía en New Advent. Las omisiones internas se indican con [...]. Se conservan los identificadores anteriores. En Hch 17,19 se selecciona el primer comentario; en la recapitulación Crisóstomo contempla también una intención de intimidación.
+
+Séptima entrega: selección de las homilías XLV–LV, cotejada con la edición inglesa de New Advent. Las 55 homilías están representadas, no traducidas íntegramente. Los identificadores anteriores se conservan. Las selecciones no reproducen todas las afirmaciones de las homilías ni equivalen a una edición crítica.

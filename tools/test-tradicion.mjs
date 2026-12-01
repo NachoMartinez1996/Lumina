@@ -6,7 +6,8 @@ const sw = fs.readFileSync('sw.js','utf8');
 const core = script.slice(script.indexOf('let comentariosDB ='),script.indexOf('function formatearReferenciaRangoTradicion'));
 const data = JSON.parse(fs.readFileSync('tradicion/hechos.json','utf8'));
 const book = data.libro;
-assert.ok(data.comentarios.length >= 247);
+assert.ok(data.comentarios.length >= 296);
+assert.equal(new Set(data.comentarios.map(c=>c.obra)).size,55);
 assert.equal(new Set(data.comentarios.map(c=>c.id)).size,data.comentarios.length);
 assert.ok(sw.includes("'./tradicion/hechos.json'"));
 const version = script.match(/VERSION_CONTENIDO_NORMALIZADO_LUMINA = '([^']+)'/)[1];
@@ -26,7 +27,8 @@ assert.equal(await run("cargarComentariosLibroTradicionJSON(FUENTES_TRADICION_AD
 assert.equal(run("obtenerComentarios('Hechos de los Apóstoles',1,1).length"),2);
 assert.equal(run("obtenerComentarios('Hechos de los Apóstoles',1,2).length"),2);
 assert.equal(run("obtenerComentarios('Hechos de los Apóstoles',2,4).length"),2);
-assert.equal(run("obtenerComentarios('Hechos de los Apóstoles',28,1).length"),0);
+assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',28,1).some(c => c.id === 'crisostomo-hch-54-1')"));
+assert.equal(run("obtenerComentarios('Hechos de los Apóstoles',28,999).length"),0);
 assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',4,32).some(c => c.id === 'crisostomo-hch-11-5')"));
 assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',2,42).some(c => c.id === 'crisostomo-hch-7-4')"));
 assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',7,60).some(c => c.id === 'crisostomo-hch-18-3')"));
@@ -41,6 +43,9 @@ assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',16,34).some(c => c.
 assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',17,11).some(c => c.id === 'crisostomo-hch-37-6')"));
 assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',17,28).some(c => c.id === 'crisostomo-hch-38-6')"));
 assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',20,28).some(c => c.id === 'crisostomo-hch-44-5')"));
+assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',23,11).some(c => c.id === 'crisostomo-hch-49-3')"));
+assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',28,15).some(c => c.id === 'crisostomo-hch-54-5')"));
+assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',28,31).some(c => c.id === 'crisostomo-hch-55-5')"));
 for (const c of data.comentarios) {
     for (let v = c.desde; v <= c.hasta; v++) {
         assert.ok(run(`obtenerComentarios(${JSON.stringify(book)},${c.capitulo},${v}).some(c => c.id === ${JSON.stringify(c.id)})`), c.id);
