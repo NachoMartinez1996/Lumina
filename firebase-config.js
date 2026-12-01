@@ -181,10 +181,14 @@ function rearmarEntradaFragmentadaLumina(entrada, fragmentosPorClave) {
 
   const cantidadFragmentos = Number(entrada.chunkCount) || 0;
   const fragmentos = fragmentosPorClave.get(entrada.key) || [];
-  const compatibles = fragmentos.filter(f => entrada.revisionEscritura
-    ? f.revisionEscritura === entrada.revisionEscritura
-    : (!f.revisionEscritura && (!entrada.updatedAtLocal || f.updatedAtLocal === entrada.updatedAtLocal)
-      && (!entrada.deviceId || f.deviceId === entrada.deviceId)));
+  // Versiones previas usaban merge:true y podían conservar una revisión
+  // antigua. Solo exigir el nuevo sello si pertenece a esta escritura.
+  const revisionActual = typeof entrada.revisionEscritura === "string" &&
+    entrada.revisionEscritura.startsWith(String(entrada.updatedAtLocal) + "#");
+  const compatibles = fragmentos.filter(f =>
+    (!entrada.updatedAtLocal || f.updatedAtLocal === entrada.updatedAtLocal) &&
+    (!entrada.deviceId || f.deviceId === entrada.deviceId) &&
+    (!revisionActual || f.revisionEscritura === entrada.revisionEscritura));
   const porIndice = new Map(compatibles.map(fragmento => [fragmento.chunkIndex, fragmento.chunkValue]));
   const partes = [];
 
@@ -512,7 +516,7 @@ async function cargarEntradasLumina(uid) {
   try {
     console.info("[Lumina Firebase] Leyendo Cloud Firestore", { proyecto: firebaseConfig.projectId, ruta });
     const snapshot = await getDocs(obtenerColeccionEstado(uid));
-    const documentos = snapshot.docs.map(documento => ({ id: documento.id, ...documento.data() }));
+    const documentos = snapshot.docs.map(documento => ({ ...documento.data(), id: documento.id }));
     const fragmentosPorClave = new Map();
     const entradas = [];
 
@@ -565,7 +569,11 @@ async function guardarEntradasLumina(uid, entradas, revisionesEsperadas, clavesV
   const ruta = obtenerRutaColeccionEstado(uid);
   const revisionEscritura = typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
     ? crypto.randomUUID() : generarIdCompartidoLumina();
-  const operaciones = entradas.flatMap(entrada => crearOperacionesEntradaLumina(uid, {...entrada,revisionEscritura}));
+  const operaciones = entradas.flatMap(entrada => {
+    const updatedAtLocal = entrada.updatedAtLocal || new Date().toISOString();
+    return crearOperacionesEntradaLumina(uid, {...entrada,updatedAtLocal,
+      revisionEscritura: updatedAtLocal + "#" + revisionEscritura});
+  });
   if (operaciones.length === 0) return;
 
   try {

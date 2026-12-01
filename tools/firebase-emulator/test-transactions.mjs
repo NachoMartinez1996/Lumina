@@ -24,7 +24,7 @@ function adapter(name,uid) {
   const ctx=vm.createContext({...lite,db,TextEncoder,console:{info(){},error(){}},firebaseConfig:{projectId:'demo-lumina'},crypto:globalThis.crypto});
   vm.runInContext(region('const BYTES_MAXIMOS_VALOR_DIRECTO_LUMINA','async function signInWithGoogle')+
     region('function obtenerColeccionEstado(','function obtenerDocumentoCompartidoLumina(')+
-    region('function contarBytesTextoLumina(','function confirmarOperacionesLumina(')+
+    region('function contarBytesTextoLumina(','async function confirmarOperacionesLumina(')+
     region('async function cargarEntradasLumina(','const luminaFirebase ='),ctx);
   return {read:uid=>vm.runInContext('cargarEntradasLumina',ctx)(uid),
     write:(uid,entries,snapshot,keys)=>{ctx.entries=entries;ctx.snapshot=snapshot;ctx.keys=keys;ctx.uid=uid;
