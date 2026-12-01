@@ -3,6 +3,7 @@
     'use strict';
     const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g,' ').trim();
     const perfiles = [
+        {nombre:'Santo Tomás de Aquino', alias:['Tomás de Aquino','Santo Tomás','Tomás','Tomás de Aquino O.P.'], fechas:'1224/1225–1274', clase:'Doctor de la Iglesia · Compilador de la Catena Aurea', memoria:'28 de enero', compilador:true, bio:'Fraile dominico, sacerdote, maestro de teología y Doctor Angélico. Articuló la fe y la razón en diálogo con la filosofía de Aristóteles y la tradición cristiana. La Catena Aurea reúne y ordena testimonios de autores antiguos y medievales sobre los cuatro Evangelios: es fruto de su trabajo de selección, organización y transmisión de la Tradición, no una colección de comentarios escritos íntegramente por él.', obras:'Catena Aurea; Suma de teología; Suma contra los gentiles; comentarios a la Sagrada Escritura.', fuente:'20100602'},
         {nombre:'San Agustín de Hipona', alias:['San Agustín','Agustín','Agustín de Hipona'], fechas:'354–430', clase:'Padre y Doctor de la Iglesia', memoria:'28 de agosto', bio:'Obispo de Hipona, en el norte de África. Tras su conversión y bautismo en Milán, desarrolló una extensa labor pastoral y teológica. Su lectura de la Escritura subraya la gracia, la caridad y la unidad de Cristo con la Iglesia.', obras:'Confesiones; La ciudad de Dios; Tratados sobre el Evangelio de Juan; Comentarios a los Salmos.', fuente:'20080109'},
         {nombre:'San Juan Crisóstomo', alias:['Crisóstomo','Juan Crisóstomo','San Crisóstomo'], fechas:'c. 347–407', clase:'Padre y Doctor de la Iglesia', memoria:'13 de septiembre', bio:'Predicador de Antioquía y obispo de Constantinopla. Sus homilías atienden al sentido del texto y sus consecuencias morales, con especial preocupación por la vida cristiana y los pobres.', obras:'Homilías sobre Mateo; Homilías sobre Juan; Sobre el sacerdocio.', fuente:'20070919'},
         {nombre:'San Jerónimo', alias:['Jerónimo'], fechas:'c. 347–420', clase:'Padre y Doctor de la Iglesia', memoria:'30 de septiembre', bio:'Exegeta y traductor nacido en Estridón. Estudió las lenguas bíblicas y trabajó en Belén. Su labor de traducción y revisión de textos latinos contribuyó decisivamente a la Vulgata.', obras:'Comentarios bíblicos; Cartas; Sobre los hombres ilustres.', fuente:'20071107'},
@@ -16,8 +17,50 @@
     ];
     const mapaAlias = new Map();
     perfiles.forEach(p => [p.nombre,...p.alias].forEach(a => mapaAlias.set(norm(a), p)));
-    const claveAutor = a => mapaAlias.get(norm(a))?.nombre || String(a || 'Tradición').trim();
-    const clasificar = a => /^(pseudo|ps[.-])|anonim|atribu/i.test(norm(a)) ? 'Atribución anónima o discutida' : 'Identificación editorial pendiente';
+    // Las etiquetas del JSON mezclan nombres y referencias a obras. No son personas distintas.
+    const identidades = new Map([...mapaAlias].map(([a,p])=>[a,p.nombre]));
+    const autoresAdicionales = [
+        ['Alcuino','Alcuino de York'],['Teofilacto','Teofilacto de Bulgaria','Teofilacto de Ocrida'],
+        ['San Atanasio','Atanasio','Atanasio de Alejandría'],['San Basilio Magno','Basilio','San Basilio','Basilio Magno'],
+        ['San Gregorio Nacianceno','Gregorio Nacianceno'],['San Gregorio de Nisa','Gregorio de Nisa'],
+        ['San Cirilo de Jerusalén','Cirilo de Jerusalén'],['San Isidoro de Sevilla','Isidoro de Sevilla'],
+        ['San León Magno','León Magno','San León Papa','León Papa'],['San Juan Damasceno','Juan Damasceno','Damasceno'],
+        ['San Efrén de Siria','Efrén','San Efrén'],['San Ireneo de Lyon','Ireneo','San Ireneo'],
+        ['San Cipriano de Cartago','Cipriano','San Cipriano'],['Tertuliano'],['Eusebio de Cesarea','Eusebio Cesariense'],
+        ['Eusebio de Emesa'],['San Juan Casiano','Juan Casiano','Casiano'],['San Máximo el Confesor','Máximo el Confesor'],
+        ['San Pedro Crisólogo','Pedro Crisólogo'],['San Anselmo de Canterbury','Anselmo de Canterbury'],
+        ['San Bernardo de Claraval','Bernardo de Claraval','San Bernardo'],['San Remigio','Remigio'],
+        ['San Isidoro de Pelusio','Isidoro de Pelusio'],['Abad Isidoro'],
+        ['Apollinar de Laodicea','Apolinar de Laodicea','Apolinar'],['Dídimo el Ciego','Dídimo'],
+        ['Severiano de Gábala','Severiano'],['Tito de Bostra','Tito Bostrense'],
+        ['Víctor de Antioquía','Víctor Antioqueno'],['Ammonio','Amonio'],
+        ['San Fulgencio de Ruspe','Fulgencio de Ruspe'],['Hugo de San Víctor'],
+        ['Ricardo de San Víctor'],['Nicolás de Lira'],['Pedro Lombardo'],
+        ['Pseudo-Crisóstomo','Pseudo Crisóstomo','Pseudo Juan Crisóstomo','Pseudo San Juan Crisóstomo','Pseudo-Chrysostomus'],
+        ['Pseudo-Agustín','Pseudo Agustín','Pseudo San Agustín'],['Pseudo-Jerónimo','Pseudo Jerónimo','Pseudo San Jerónimo'],
+        ['Pseudo-Ambrosio','Pseudo Ambrosio'],['Glosa','Glossa'],['Glosa ordinaria','Glossa ordinaria'],
+        ['Glosa interlineal'],['Anónimo','Anónimo de la Catena']
+    ];
+    autoresAdicionales.forEach(([nombre,...alias])=>[nombre,...alias].forEach(a=>identidades.set(norm(a),nombre)));
+    const aliasOrdenados=[...identidades].sort((a,b)=>b[0].length-a[0].length);
+    function separarAtribucion(a) {
+        const original=String(a||'Tradición').trim(), texto=norm(original);
+        if(identidades.has(texto))return {nombre:identidades.get(texto),reconocido:true};
+        // Solo aceptar un alias seguido por puntuación bibliográfica o un marcador explícito de obra.
+        for(const [alias,nombre] of aliasOrdenados){
+            if(!texto.startsWith(alias))continue;
+            const resto=texto.slice(alias.length);
+            if(/^\s*[,;:.(]/.test(resto)||/^\s+(?:in|ad|de|super|sobre|hom(?:ilia)?|tract(?:atus)?|lib(?:ro)?|epist(?:ola)?|serm(?:on)?|cap(?:itulo)?|catena)\b/.test(resto))
+                return {nombre,reconocido:true};
+        }
+        // Para los nombres aún no catalogados, agrupar por encabezado explícito, sin identificar personas por conjetura.
+        const encabezado=original.split(/[,;:]/,1)[0].trim().replace(/\.$/,'');
+        if(encabezado && encabezado!==original && !/\d/.test(encabezado) && encabezado.length<=75)
+            return {nombre:identidades.get(norm(encabezado))||encabezado,reconocido:identidades.has(norm(encabezado))};
+        return {nombre:original,reconocido:false};
+    }
+    const claveAutor=a=>separarAtribucion(a).nombre;
+    const clasificar=a=>/^(pseudo|ps[.-])|anonim|atribu/i.test(norm(a))?'Atribución anónima o discutida':/^(glosa|glossa|actas|concilio|tradicion)/i.test(norm(a))?'Fuente o atribución colectiva':'Autor o atribución sin ficha biográfica';
     const evangelios = ['Mateo','Marcos','Lucas','Juan'].map(n => 'Evangelio según San '+n);
     const paralelos = [
         ['Bautismo de Jesús',[[0,3,13,17],[1,1,9,11],[2,3,21,22]],'Juan 1,29-34 contiene el testimonio del Bautista, no una narración directa del bautismo.'],
@@ -56,9 +99,10 @@
             if (!orden.has(libro)) continue;
             for (const c of items) {
                 if (!c || typeof c.texto !== 'string') continue;
-                const nombre = claveAutor(c.autor);
-                if (!grupos.has(nombre)) grupos.set(nombre, {nombre, alias:new Set(), entries:[]});
-                const grupo = grupos.get(nombre);
+                const {nombre,reconocido}=separarAtribucion(c.autor);
+                const clave=norm(nombre);
+                if (!grupos.has(clave)) grupos.set(clave,{nombre,reconocido,alias:new Set(),entries:[]});
+                const grupo=grupos.get(clave);
                 grupo.alias.add(String(c.autor || 'Tradición'));
                 grupo.entries.push({libro,cap,desde,hasta,comentario:c});
             }
@@ -133,25 +177,46 @@
         body.append(nodo('p','Incluye también otros autores eclesiásticos y atribuciones no identificadas. Los nombres de las fuentes se conservan.','estudio-muted'));
         const label=nodo('label','Buscar autor','estudio-field'), input=nodo('input');input.type='search';input.placeholder='Nombre o atribución';label.append(input);
         const contador=nodo('p',null,'estudio-muted'), grid=nodo('div',null,'estudio-grid');body.append(label,contador,grid);
-        function render(){const q=norm(input.value);const lista=catalogo.filter(g=>norm(g.nombre).includes(q)||[...g.alias].some(a=>norm(a).includes(q)));contador.textContent=lista.length+' autores o atribuciones';grid.replaceChildren();for(const g of lista){
-            const p=mapaAlias.get(norm(g.nombre));const b=boton('',()=>mostrarFicha(g.nombre),'estudio-card');
-            const icon=nodo('span',g.nombre.split(/\s+/).filter(x=>!/^san(ta)?$/i.test(x)).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'T','estudio-monograma');icon.setAttribute('aria-hidden','true');
-            b.append(icon,nodo('strong',g.nombre),nodo('span',p?.clase||clasificar(g.nombre),'estudio-muted'),nodo('span',g.entries.length+' comentarios','estudio-muted'));grid.append(b);
-        }if(!lista.length)grid.append(nodo('p','No se encontraron autores.','estudio-muted'));}
-        input.addEventListener('input',render);render();
+        let pagina=0, verOtros=false;
+        const nav=nodo('div',null,'estudio-filter'), extra=nodo('div');
+        body.append(nav,extra);
+        function tarjeta(g){
+            const p=mapaAlias.get(norm(g.nombre)), b=boton('',()=>mostrarFicha(g.nombre),'estudio-card');
+            const icon=nodo('span',g.nombre.split(/\s+/).filter(x=>!/^san(to|ta)?$/i.test(x)).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'T','estudio-monograma');icon.setAttribute('aria-hidden','true');
+            b.append(icon,nodo('strong',g.nombre),nodo('span',p?.clase||clasificar(g.nombre),'estudio-muted'));
+            b.append(nodo('span',p?.compilador?'Conocé al compilador de la Catena Aurea':g.entries.length+' '+(g.entries.length===1?'comentario':'comentarios'),'estudio-muted'));return b;
+        }
+        function render(){
+            const q=norm(input.value), coincide=g=>norm(g.nombre).includes(q)||[...g.alias].some(a=>norm(a).includes(q));
+            const compilador=perfiles.find(p=>p.compilador);
+            const tomas=catalogo.find(g=>norm(g.nombre)===norm(compilador.nombre))||{nombre:compilador.nombre,alias:new Set(compilador.alias),entries:[],reconocido:true};
+            const grupos=catalogo.filter(g=>norm(g.nombre)!==norm(compilador.nombre));
+            const principales=[tomas,...grupos.filter(g=>g.reconocido)].filter(coincide);
+            const restantes=grupos.filter(g=>!g.reconocido&&coincide(g));
+            const lista=verOtros?restantes:principales;
+            contador.textContent=principales.length+' fichas de autores y fuentes catalogadas'+(restantes.length?' · '+restantes.length+' agrupaciones pendientes de revisión':'');
+            grid.replaceChildren();nav.replaceChildren();extra.replaceChildren();
+            const total=Math.max(1,Math.ceil(lista.length/24));pagina=Math.min(pagina,total-1);
+            lista.slice(pagina*24,pagina*24+24).forEach(g=>grid.append(tarjeta(g)));
+            if(!lista.length)grid.append(nodo('p','No hay coincidencias en esta sección.','estudio-muted'));
+            if(total>1){const ant=boton('Anterior',()=>{pagina--;render();});ant.disabled=pagina===0;const sig=boton('Siguiente',()=>{pagina++;render();});sig.disabled=pagina===total-1;nav.append(ant,nodo('span',(pagina+1)+' / '+total,'estudio-muted'),sig);}
+            if(restantes.length||verOtros){extra.append(boton(verOtros?'Volver a los autores catalogados':'Ver otras atribuciones ('+restantes.length+')',()=>{verOtros=!verOtros;pagina=0;render();}));if(!verOtros)extra.append(nodo('p','Las atribuciones aún no identificadas se mantienen aparte para no confundir una referencia bibliográfica con una persona.','estudio-muted'));}
+        }
+        input.addEventListener('input',()=>{pagina=0;render();});render();
     }
     async function mostrarFicha(nombre) {
         pantalla('ficha',nombre);const id=++ticket;body.append(nodo('p','Cargando comentarios…','estudio-muted'));
         let completa=false;try{completa=await cargarIndice();}catch(e){console.error(e);}
         if(id!==ticket||!dialog.open)return;
-        const g=catalogo.find(x=>x.nombre===claveAutor(nombre));const p=mapaAlias.get(norm(claveAutor(nombre)));
+        const g=catalogo.find(x=>norm(x.nombre)===norm(claveAutor(nombre)));const p=mapaAlias.get(norm(claveAutor(nombre)));
         title.textContent=g?.nombre||claveAutor(nombre);body.replaceChildren();avisoIncompleto(completa);
         if(p){body.append(nodo('p',p.fechas+' · '+p.clase,'estudio-muted'),nodo('p',p.bio),nodo('h3','Obras principales'),nodo('p',p.obras));
             if(p.memoria)body.append(nodo('p','Memoria en el calendario romano general: '+p.memoria+' (según el rango litúrgico correspondiente).','estudio-muted'));
             const url='https://www.vatican.va/content/benedict-xvi/es/audiences/'+p.fuente.slice(0,4)+'/documents/hf_ben-xvi_aud_'+p.fuente+'.html';body.append(enlace('Fuente: catequesis de Benedicto XVI',url));
         }else{body.append(nodo('p',clasificar(nombre)+' · La ficha biográfica todavía no está documentada. Se conserva la atribución de la fuente, sin identificarla por conjetura.','estudio-muted'));}
+        if(p?.compilador){body.append(nodo('h3','Su legado en Lumina'),nodo('p','Los comentarios de la Catena Aurea se atribuyen a sus autores originales. Explorá su colección de testimonios desde la biblioteca patrística.'),boton('Explorar los autores de la Catena',()=>mostrarCatalogo()));if(!g)return;}
         if(!g){body.append(nodo('p','No hay comentarios disponibles para esta atribución.'));return;}
-        body.append(nodo('p','Atribuciones en las fuentes: '+[...g.alias].join(' · '),'estudio-muted'),nodo('h3','Sus comentarios en Lumina'),nodo('p',g.entries.length+' entradas, sin multiplicar los comentarios que abarcan varios versículos.','estudio-muted'));
+        body.append(nodo('h3','Sus comentarios en Lumina'),nodo('p',g.entries.length+' entradas, sin multiplicar los comentarios que abarcan varios versículos. La atribución original aparece en cada comentario.','estudio-muted'));
         const filtros=nodo('div',null,'estudio-filter');
         const campo=(t)=>{const l=nodo('label',t,'estudio-field'),s=nodo('select');l.append(s);filtros.append(l);return s;};
         const libroSel=campo('Libro'),capSel=campo('Capítulo'),lista=nodo('div',null,'estudio-body'), nav=nodo('div',null,'estudio-filter');lista.style.padding='0';
@@ -204,5 +269,5 @@
     window.abrirEstudioLumina=()=>{abrir();inicio();};
     document.addEventListener('click',event=>{const b=event.target.closest?.('.estudio-autor-enlace');if(!b)return;const nombre=b.textContent;abrir();mostrarFicha(claveAutor(nombre));});
     // Pure indexing is exposed only for the test harness when there is no real browser.
-    if(typeof window.__luminaEstudioTest==='function')window.__luminaEstudioTest({indexar,claveAutor,paralelos,historia,perfiles});
+    if(typeof window.__luminaEstudioTest==='function')window.__luminaEstudioTest({indexar,claveAutor,separarAtribucion,paralelos,historia,perfiles});
 })();
