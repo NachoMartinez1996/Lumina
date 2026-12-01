@@ -7163,6 +7163,15 @@
         }
         return pendientesComparacion.get(codigo);
     }
+    function buscarTextoPddpt(capitulo,versiculo){
+        const v=Number(versiculo), datos=capitulo||{};
+        if(typeof datos[v]==='string')return {texto:datos[v],referencia:String(v)};
+        const entradas=Object.entries(datos).filter(([k,t])=>{
+            const m=k.match(/^(\d+)[a-z]?(?:[-–](\d+)[a-z]?)?$/i);
+            return m&&typeof t==='string'&&v>=Number(m[1])&&v<=Number(m[2]||m[1]);
+        });
+        return entradas.length?{texto:entradas.map(x=>x[1]).join(' '),referencia:entradas.map(x=>x[0]).join(', ')}:null;
+    }
     async function mostrarComparacion(inicial=null){
         pantalla('comparacion','Comparación bíblica');const id=++ticket;
         body.append(nodo('p','Los cuatro Evangelios en dos versiones españolas, griego y latín. Palabra de Dios para ti es una traducción independiente; ayuda a comprender el sentido sin afirmar que corresponda exactamente a la edición griega. Los textos adicionales se descargan por libro al consultarlos.','estudio-muted'));
@@ -7204,7 +7213,11 @@
                 if(id!==ticket||rid!==renderId||!dialog.open)return;
             }
             for(const ed of elegidas){
-                const card=nodo('article',null,'estudio-entry'),txt=ed.id==='pddpt'?ayuda?.versiculos?.[c]?.[v]:datos[ed.id]?.[c]?.[v];card.append(nodo('h3',ed.nombre),nodo('p',ref+' · Numeración de esta edición','estudio-muted'));
+                const agrupado=ed.id==='pddpt'?buscarTextoPddpt(ayuda?.versiculos?.[c],v):null;
+                const card=nodo('article',null,'estudio-entry'),txt=ed.id==='pddpt'?agrupado?.texto:datos[ed.id]?.[c]?.[v];
+                const refEdicion=agrupado?nombresEvangelios[e]+' '+c+','+agrupado.referencia:ref;
+                card.append(nodo('h3',ed.nombre),nodo('p',refEdicion+' · Numeración de esta edición','estudio-muted'));
+                if(agrupado&&agrupado.referencia!==String(v))card.append(nodo('p','La edición presenta este texto como una unidad agrupada o subdividida. Se conserva su referencia original, sin repartir el contenido por conjetura.','estudio-muted'));
                 if(txt){const p=nodo('p',txt,'estudio-prosa');p.lang=ed.lang;p.dir='ltr';card.append(p);}
                 else if(ed.id==='pddpt'&&!ayuda)card.append(nodo('p','La traducción española todavía no está disponible en la caché. Conectate y volvé a intentar.','estudio-muted'),boton('Reintentar',render));
                 else card.append(nodo('p','No hay texto con este número en la edición. Puede corresponder a una variante textual o diferencia de versificación; no se sustituye por otro versículo.','estudio-muted'));

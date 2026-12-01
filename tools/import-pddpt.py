@@ -42,11 +42,12 @@ def read_book(book):
         if name == "v":
             flush()
             raw = node.get("id", "")
-            if not raw or not re.fullmatch(r"\d+", raw):
+            if not raw or not re.fullmatch(r"\d+[a-z]?(?:[-–]\d+[a-z]?)?", raw, re.IGNORECASE):
                 raise ValueError(f"Unsupported verse reference {raw!r}")
             if chapter is None:
                 raise ValueError("Verse before chapter")
-            verse = int(raw)
+            # Keep verse bridges and lettered subdivisions exactly as numbered.
+            verse = int(raw) if raw.isdigit() else raw
             add(node.text)
             return
         if name == "ve":
@@ -63,6 +64,10 @@ def read_book(book):
 def self_test():
     test = ET.fromstring('<book id="JHN"><c id="1"/><p><v id="1"/>En el <it>principio</it> estaba el Verbo.<f>nota</f><ve/><v id="2"/>Él estaba con Dios.<ve/></p><c id="2"/><p><v id="1"/>Otro texto.<ve/></p></book>')
     assert read_book(test) == {1: {1: "En el principio estaba el Verbo.", 2: "Él estaba con Dios."}, 2: {1: "Otro texto."}}
+    bridge = ET.fromstring('<book id="MRK"><c id="16"/><p><v id="8"/>Texto anterior.<ve/><v id="9-20"/>Texto agrupado.<f>nota</f><ve/></p></book>')
+    assert read_book(bridge) == {16: {8: "Texto anterior.", "9-20": "Texto agrupado."}}
+    parts = ET.fromstring('<book id="MAT"><c id="1"/><p><v id="1a"/>Primera parte.<ve/><v id="1b"/>Segunda parte.<ve/></p></book>')
+    assert read_book(parts) == {1: {"1a": "Primera parte.", "1b": "Segunda parte."}}
 
 def main():
     self_test()
