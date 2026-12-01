@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { TextEncoder } from 'node:util';
@@ -21,16 +20,20 @@ function adapter(name,uid) {
   lite.connectFirestoreEmulator(db,hostname,Number(port),{mockUserToken:{sub:uid,user_id:uid}});
   // Ejecutar el adaptador REAL con el SDK Lite de npm, no una reimplementación.
   // No se importa Firebase de producción ni se usa su configuración.
-  const ctx=vm.createContext({...lite,db,TextEncoder,console:{info(){},error(){}},firebaseConfig:{projectId:'demo-lumina'},crypto:globalThis.crypto});
-  vm.runInContext(region('const BYTES_MAXIMOS_VALOR_DIRECTO_LUMINA','async function signInWithGoogle')+
+  // El SDK verifica que los objetos sean planos y pertenezcan al mismo
+  // realm. new Function permite ejecutar el código real con dependencias
+  // inyectadas, sin cargar el módulo remoto ni usar un realm de vm distinto.
+  const bindings={...lite,db,TextEncoder,console:{info(){},error(){}},firebaseConfig:{projectId:'demo-lumina'},crypto:globalThis.crypto};
+  const source=region('const BYTES_MAXIMOS_VALOR_DIRECTO_LUMINA','async function signInWithGoogle')+
     region('function obtenerColeccionEstado(','function obtenerDocumentoCompartidoLumina(')+
     region('function contarBytesTextoLumina(','async function confirmarOperacionesLumina(')+
-    region('async function cargarEntradasLumina(','const luminaFirebase ='),ctx);
-  return {read:uid=>vm.runInContext('cargarEntradasLumina',ctx)(uid),
-    write:(uid,entries,snapshot,keys)=>{ctx.entries=entries;ctx.snapshot=snapshot;ctx.keys=keys;ctx.uid=uid;
-      // Map creado en el mismo contexto del adaptador; snapshots cruzan realms.
-      return vm.runInContext('guardarEntradasLumina(uid,entries,new Map(snapshot.revisionesLumina),keys)',ctx);
-    }};
+    region('async function cargarEntradasLumina(','const luminaFirebase =');
+  return new Function(...Object.keys(bindings),source+`
+    return {
+      read: cargarEntradasLumina,
+      write: (uid,entries,snapshot,keys)=>guardarEntradasLumina(uid,entries,snapshot.revisionesLumina,keys)
+    };
+  `)(...Object.values(bindings));
 }
 const A=adapter('device-a','txn-alice'),B=adapter('device-b','txn-alice');
 const uid='txn-alice',key='lumina_favoritos',events='lumina_eventos_elementos_nube_v1',notes='lumina_notas';
