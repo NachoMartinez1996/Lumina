@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <meta name="description"
-        content="Lumina: Biblia católica con Tradición, Catena Aurea, san Agustín, estudio bíblico, Evangelios en paralelo, lecturas litúrgicas, Lectio Divina y modo sin conexión.">
+        content="Lumina: Biblia católica con introducciones, Tradición, Catena Aurea, san Agustín y san Juan Crisóstomo, comparación de Evangelios, lecturas litúrgicas, Lectio Divina y modo sin conexión.">
     <title>Lumina - La Tradición Iluminando la Palabra</title>
     <link rel="icon" href="Favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="Favicon/favicon-32x32.png">
@@ -682,7 +682,7 @@
                         <article class="tutorial-step-card">
                             <span class="tutorial-step-number">1</span>
                             <h4>Leé un capítulo</h4>
-                            <p>La portada te lleva por los libros. En la vista de capítulos podés abrir una introducción opcional sobre autoría, contexto, género, estructura, teología y Tradición, o empezar a leer directamente. Dentro de cada capítulo podés avanzar, retroceder y marcar lectura.</p>
+                            <p>La portada te lleva por los libros. En la vista de capítulos podés abrir la introducción de cualquiera de los 73 libros, con autoría, contexto, género, estructura, teología y Tradición, o empezar a leer directamente. Dentro de cada capítulo podés avanzar, retroceder y marcar lectura.</p>
                             <button type="button" onclick="abrirTutorialLecturaBasica()">
                                 <i class="fas fa-book-open" aria-hidden="true"></i>
                                 Abrir ejemplo
@@ -694,7 +694,7 @@
                             <h4>Entrá en un versículo</h4>
                             <p>Al tocar el texto se abre el panel del versículo: Tradición, Referencias relacionadas y
                                 tus notas personales para ese pasaje. Tocá el nombre de un autor de la Tradición para
-                                conocer su ficha y recorrer sus comentarios.</p>
+                                conocer su ficha y recorrer sus comentarios. Si el versículo tiene notas tuyas, podés eliminar todas las de ese pasaje con confirmación.</p>
                             <button type="button" onclick="abrirTutorialComentariosLumina()">
                                 <i class="fas fa-comment-dots" aria-hidden="true"></i>
                                 Ver panel
@@ -760,7 +760,7 @@
                             <span class="tutorial-step-number">8</span>
                             <h4>Ubicá los ajustes</h4>
                             <p>La tuerca del header controla tema, voz, velocidad, temporizador y cola. En la pluma,
-                                Ajustes y Resguardo cuida nube, respaldos, caché para modo sin conexión y progreso.</p>
+                                Ajustes y Resguardo reúne nube, respaldos, caché y progreso. Si usás Google, la sesión se restaura cuando es posible y los cambios se sincronizan automáticamente.</p>
                             <button type="button" onclick="abrirTutorialAjustesLumina()">
                                 <i class="fas fa-cloud" aria-hidden="true"></i>
                                 Abrir resguardo
@@ -796,6 +796,14 @@
                             </button>
                         </article>
                         <article class="tutorial-step-card">
+                            <h4>Compará traducciones bíblicas</h4>
+                            <p>En Estudio bíblico, abrí Comparación bíblica, o tocá Comparar traducciones en el panel de un versículo de los Evangelios. Elegí las ediciones disponibles: Biblia de Lumina, Palabra de Dios para ti, texto griego (SBLGNT) y Vulgata Clementina en latín.</p>
+                            <p>Usá Descargar para usar sin conexión en esa sección si querés disponer de todas las ediciones sin internet. La descarga es opcional y no hace falta para leer la Biblia habitual.</p>
+                            <button type="button" onclick="abrirEstudioLumina()">
+                                <i class="fas fa-book-open" aria-hidden="true"></i> Abrir Estudio bíblico
+                            </button>
+                        </article>
+                        <article class="tutorial-step-card">
                             <h4>Recorré la historia de la salvación</h4>
                             <p>En Estudio bíblico encontrás ocho etapas con referencias navegables, desde la creación
                                 hasta la Iglesia apostólica. Es un itinerario teológico y narrativo, no una cronología
@@ -808,12 +816,33 @@
                             <h4>Encontrate con la Palabra de hoy</h4>
                             <p>En Modos y Oración, elegí La Palabra de hoy para consultar la celebración y las
                                 referencias de la misa. Cambiá de fecha y abrí las lecturas en la Biblia de Lumina;
-                                los Evangelios y Salmos te permiten acceder a sus comentarios.</p>
+                                cuando haya comentarios disponibles, podés acceder a ellos desde el versículo.</p>
                             <p>El calendario de referencia cubre 2026 y 2027, con ajustes argentinos y algunas
                                 particularidades locales pendientes. No sustituye al leccionario oficial.</p>
                             <button type="button" onclick="abrirLiturgiaLumina()">
                                 <i class="fas fa-book-open" aria-hidden="true"></i> Abrir La Palabra de hoy
                             </button>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="tutorial-section" aria-labelledby="tutorial-resguardo-titulo">
+                    <div class="tutorial-section-head">
+                        <p class="tutorial-kicker">Tu biblioteca, también sin internet</p>
+                        <h3 id="tutorial-resguardo-titulo">Continuá en cualquier dispositivo</h3>
+                    </div>
+                    <div class="tutorial-steps-grid">
+                        <article class="tutorial-step-card">
+                            <h4>Prepará Lumina sin conexión</h4>
+                            <p>Abrí Lumina con internet y dejá que se prepare el contenido esencial. Después podés leer, estudiar, rezar y guardar tus datos localmente. Consultá el indicador de conexión para conocer el estado de la descarga; las traducciones adicionales se preparan aparte. La escucha depende de las voces disponibles en tu dispositivo.</p>
+                        </article>
+                        <article class="tutorial-step-card">
+                            <h4>Entrá con Google si lo necesitás</h4>
+                            <p>En Ajustes y Resguardo podés iniciar sesión para continuar tu camino en otros dispositivos. Lumina intenta recuperar tu sesión y enviar los cambios pendientes al volver la conexión; Sincronizar ahora sigue disponible. Las eliminaciones de favoritos y colecciones también se sincronizan.</p>
+                        </article>
+                        <article class="tutorial-step-card">
+                            <h4>Cuidá tus perfiles y respaldos</h4>
+                            <p>Si cambiás de cuenta, cada perfil conserva sus propios datos. Los datos locales anteriores solo se vinculan con tu consentimiento; si quedan sin vincular, podés volver a ellos desde Ajustes y Resguardo cuando aparezca esa opción. Exportá un respaldo antes de restablecer Lumina.</p>
                         </article>
                     </div>
                 </section>
@@ -964,8 +993,7 @@
                         <p>Esta guía no intenta explicar todo de golpe: abre un recorrido práctico para leer un
                             capítulo, tocar un versículo, ver Tradición, Referencias y notas, escuchar con cola y
                             temporizador, guardar hallazgos, buscar, activar concordancias, rezar con Lectio y
-                            descubrir la biblioteca patrística, los Evangelios en paralelo, la historia de la salvación
-                            y las lecturas litúrgicas. También explica cómo compartir y cuidar los datos.</p>
+                            descubrir las introducciones bíblicas, la biblioteca patrística, los Evangelios en paralelo, la comparación de traducciones, la historia de la salvación y las lecturas litúrgicas. También explica cómo preparar la lectura sin conexión, sincronizar y cuidar tus datos.</p>
 
                         <div class="panel-lumina-herramientas">
                             <button type="button"
@@ -1088,7 +1116,7 @@
                                 <span class="panel-lumina-cta-icon" aria-hidden="true">📚</span>
                                 <span class="panel-lumina-cta-copy">
                                     <strong>Estudio bíblico</strong>
-                                    <span>Conocé a los Padres de la Iglesia, compará los Evangelios y recorré la historia de la salvación.</span>
+                                    <span>Conocé a los Padres de la Iglesia, explorá Evangelios en paralelo, compará traducciones y recorré la historia de la salvación.</span>
                                 </span>
                             </button>
 
@@ -1128,11 +1156,9 @@
                             texto, no reemplazarlo. En el panel del versículo conviven la Tradición, las Referencias
                             relacionadas y tus notas personales. Las concordancias permiten ver cómo una palabra, una
                             imagen o una promesa resuenan en otros pasajes. Los comentarios de la Tradición, especialmente la <em>Catena Aurea</em> de santo Tomás de
-                            Aquino para los cuatro Evangelios y los comentarios de san Agustín para los Salmos,
-                            ayudan a leer con compañía, con memoria y con Iglesia.
+                            Aquino para los cuatro Evangelios, los comentarios de san Agustín para los Salmos y las selecciones de san Juan Crisóstomo para los Hechos de los Apóstoles, ayudan a leer con compañía, con memoria y con Iglesia.
                         </p>
-                        <p>La Biblia está disponible en su totalidad, mientras que el acompañamiento de la Tradición
-                            se amplía progresivamente. Las atribuciones y referencias bibliográficas se conservan;
+                        <p>La Biblia está disponible en su totalidad, mientras que el acompañamiento de la Tradición se amplía progresivamente. En Hechos están representadas las 55 homilías de san Juan Crisóstomo mediante una selección en castellano, con la primera homilía íntegra según la edición histórica inglesa y una revisión exegética inicial de las homilías II–IV. No es aún una edición integral ni crítica del conjunto. Las atribuciones y la documentación bibliográfica se conservan;
                             cuando una identidad es discutida o desconocida, se presenta como tal. No todos los
                             autores citados son Padres de la Iglesia ni todos sus escritos tienen la misma autoridad
                             doctrinal.</p>
@@ -1149,12 +1175,12 @@
                             bíblico. También podés llegar a la ficha tocando el nombre del autor en un comentario.</p>
                         <p><strong>Evangelios en paralelo</strong> ofrece una sinopsis de relatos correspondientes,
                             enseñanzas equivalentes y afinidades temáticas, con búsqueda y filtros.
-                            La comparación respeta las particularidades de cada evangelista. <strong>Comparación bíblica</strong> permite consultar los cuatro Evangelios en español (Biblia de Lumina y Palabra de Dios para ti), griego (SBLGNT) y latín (Vulgata Clementina), desde Estudio bíblico o el panel de un versículo. Los datos adicionales se cargan por libro, al consultarlos.
+                            La comparación respeta las particularidades de cada evangelista. <strong>Comparación bíblica</strong> permite consultar los cuatro Evangelios en español (Biblia de Lumina y Palabra de Dios para ti), griego (SBLGNT) y latín (Vulgata Clementina), desde Estudio bíblico o el panel de un versículo. Los datos adicionales se cargan por libro al consultarlos; también podés descargar todas las ediciones disponibles desde Comparación bíblica para usarlas sin conexión. Por ahora, esta herramienta se limita a los cuatro Evangelios.
                             <strong>Historia de la salvación</strong> ofrece un itinerario por los grandes momentos de la
                             narración bíblica, con pasajes navegables, sin pretender fijar una cronología arqueológica.</p>
 
                         <h3>Comprender antes de leer, o mientras leés</h3>
-                        <p>Las introducciones bíblicas ofrecen una síntesis editorial breve para cada libro del canon católico, incluyendo fichas complementarias para los suplementos. Distinguen la atribución tradicional, los datos históricos y las hipótesis exegéticas, y recorren el género, la estructura, los temas teológicos y la recepción en la Tradición. Son opcionales, están disponibles sin conexión y la documentación de su revisión se conserva en el registro editorial del proyecto.</p>
+                        <p>Las introducciones bíblicas ofrecen una síntesis editorial breve para cada libro del canon católico, incluyendo fichas complementarias para los suplementos. Distinguen la atribución tradicional, los datos históricos y las hipótesis exegéticas, y recorren el género, la estructura, los temas teológicos y la recepción en la Tradición. Son opcionales, están disponibles sin conexión y la documentación de su revisión se conserva en el registro editorial del proyecto. El cotejo bibliográfico individual continúa; las fichas no pretenden ser una edición crítica definitiva.</p>
                         <h3>La Palabra celebrada</h3>
                         <p>La Palabra de hoy permite acercarte a las lecturas de la misa, consultar la celebración
                             y el tiempo litúrgico, cambiar de fecha y leer los pasajes desde la Biblia de Lumina.
@@ -1208,8 +1234,9 @@
                         <p>La experiencia principal vive en tu dispositivo mediante almacenamiento local, con modo sin
                             conexión cuando el contenido esencial ya fue preparado. Si iniciás sesión con Google,
                             <em>Lumina</em> puede sincronizar favoritos, notas, pasajes, colecciones, Lectio, búsquedas,
-                            preferencias, ajustes de audio y progreso de lectura entre tus dispositivos usando Firebase.
+                            preferencias compatibles y progreso de lectura entre tus dispositivos usando Firebase. La sesión se intenta restaurar automáticamente y los cambios pendientes se conservan para sincronizarlos cuando haya conexión. La voz seleccionada, las ediciones elegidas para comparar y la descarga de traducciones se mantienen en cada dispositivo.
                         </p>
+                        <p>La nube es opcional. Los perfiles de las cuentas se mantienen separados: Lumina solicita autorización antes de vincular datos locales anteriores y conserva las eliminaciones de favoritos y colecciones al sincronizar. Si preferís, podés usar la app sin cuenta y hacer respaldos manuales.</p>
                         <p>La tuerca del header reúne los ajustes inmediatos de experiencia: tema, voz, velocidad,
                             temporizador, cola y detener lectura. La pluma, en cambio, guarda los modos contemplativos,
                             la Palabra de bienvenida, Lectio Divina, Estudio bíblico, La Palabra de hoy y Ajustes y
@@ -1267,6 +1294,7 @@
                             <em>Lumina</em>.
                         </p>
                         <ul class="panel-lumina-glosario">
+                            <li><strong>Canon bíblico:</strong> Conjunto de libros reconocidos por la Iglesia como Sagrada Escritura. El canon católico comprende 73 libros.</li>
                             <li><strong>Catena Aurea:</strong> Es una "cadena de oro". Una obra donde Santo Tomás de
                                 Aquino seleccionó y entrelazó comentarios de los Padres y otros autores eclesiásticos
                                 sobre los cuatro Evangelios. Es compilador de la obra, no autor de todos los textos citados.</li>
@@ -1278,8 +1306,10 @@
                             <li><strong>Doctor de la Iglesia:</strong> Título que la Iglesia concede a determinados santos
                                 por el valor eminente de su enseñanza. Un Doctor no es necesariamente un Padre de la Iglesia:
                                 santo Tomás de Aquino, por ejemplo, pertenece a la Edad Media.</li>
+                            <li><strong>Exégesis:</strong> Interpretación del texto bíblico que atiende a su lenguaje, género literario, contexto y sentido. No se identifica sin más con una aplicación espiritual.</li>
                             <li><strong>Historia de la salvación:</strong> El itinerario de la acción salvífica de Dios
                                 que la Escritura testimonia y que culmina en Jesucristo.</li>
+                            <li><strong>Homilía:</strong> Predicación que explica la Escritura y la acerca a la vida de los oyentes. Lumina incorpora selecciones de las homilías de san Juan Crisóstomo sobre Hechos.</li>
                             <li><strong>Leccionario:</strong> Libro litúrgico que organiza las lecturas proclamadas en
                                 las celebraciones. La Palabra de hoy ofrece referencias para leerlas en Lumina,
                                 sin sustituir el libro litúrgico oficial.</li>
@@ -1294,6 +1324,7 @@
                             <li><strong>Sinopsis evangélica:</strong> Organización de pasajes para leerlos en paralelo y
                                 apreciar tanto sus coincidencias como sus diferencias. No implica que todas las escenas
                                 semejantes sean el mismo acontecimiento.</li>
+                            <li><strong>Vulgata:</strong> Traducción latina de la Biblia vinculada especialmente a san Jerónimo. La edición Clementina, promulgada en 1592, es la que se ofrece para comparar los Evangelios en Lumina.</li>
                         </ul>
                     </div>
 
@@ -1333,7 +1364,8 @@
                             robusta (<i>IndexedDB</i>).</p>
                         <p>Si iniciás sesión con Google, Lumina puede guardar una copia cifrada en tránsito dentro de tu
                             espacio de Firebase para sincronizar notas, favoritos, progreso, pasajes, colecciones, Lectio y
-                            preferencias entre tus dispositivos.</p>
+                            preferencias compatibles entre tus dispositivos. Si la sesión sigue disponible, Lumina intenta restaurarla al abrirse y sincroniza los cambios pendientes cuando hay conexión. Podés sincronizar manualmente si lo necesitás.</p>
+                        <p>Al cambiar de cuenta, los datos de cada perfil se mantienen separados. Si hay datos locales anteriores sin vincular, Lumina te pide autorización antes de asociarlos a una cuenta. Algunas preferencias, como la voz y las traducciones descargadas, son propias de cada dispositivo.</p>
 
                         <div class="panel-lumina-cloud-card" id="lumina-cloud-card">
                             <div class="panel-lumina-cloud-top">
@@ -1775,20 +1807,21 @@
                 <h3>Para empezar</h3>
                 <ul>
                     <li><strong>Leé con compañía:</strong> Recorré la Biblia católica y descubrí la
-                        <em>Catena Aurea</em> en los Evangelios y a san Agustín en los Salmos.
+                        <em>Catena Aurea</em> en los Evangelios, a san Agustín en los Salmos y a san Juan Crisóstomo en Hechos. Las introducciones de los 73 libros te ayudan a situar la lectura.
                     </li>
                     <li><strong>Entrá en el versículo:</strong> Tocá el texto para ver Tradición, Referencias
                         relacionadas y tus notas personales en un mismo panel.</li>
                     <li><strong>Profundizá:</strong> En Estudio bíblico conocé a los Padres y otros autores de la
-                        Tradición, compará los Evangelios y recorré la historia de la salvación.</li>
+                        Tradición, leé los Evangelios en paralelo, compará ediciones en español, griego y latín, y recorré la historia de la salvación.</li>
                     <li><strong>Rezá con la Iglesia:</strong> Consultá La Palabra de hoy o elegí un pasaje para
                         Lectio Divina.</li>
                     <li><strong>Escuchá a tu ritmo:</strong> Ajustá la voz y la velocidad, organizá tu cola
                         y retomá la escucha cuando quieras.</li>
                     <li><strong>Guardá y rezá:</strong> Conservá favoritos, notas, pasajes, colecciones, Lectios y progreso de lectura.</li>
                     <li><strong>Compartí y resguardá:</strong> Enviá textos, tarjetas, PDFs o enlaces importables, y
-                        respaldá tus datos cuando lo necesites.</li>
+                        respaldá tus datos cuando lo necesites. Si elegís entrar con Google, podés continuar tu camino en otros dispositivos mediante sincronización automática.</li>
                 </ul>
+                <p>Podés usar Lumina sin cuenta y, una vez preparado el contenido esencial, sin conexión. Las traducciones adicionales tienen una descarga opcional. Instalá la app desde tu navegador si querés tenerla siempre a mano.</p>
                 <p>La <strong>guía práctica</strong> te lleva paso a paso. <strong>Sobre Lumina</strong> explica el
                     espíritu del proyecto y cómo se ordenan sus herramientas.</p>
             </div>
