@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <meta name="description"
-        content="Lumina es una app de lectura biblica catolica con Tradicion, referencias, notas personales, Lectio Divina y guardados.">
+        content="Lumina: Biblia católica con Tradición, Catena Aurea, san Agustín, estudio bíblico, Evangelios en paralelo, lecturas litúrgicas, Lectio Divina y modo sin conexión.">
     <title>Lumina - La Tradición Iluminando la Palabra</title>
     <link rel="icon" href="Favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="Favicon/favicon-32x32.png">
@@ -632,9 +632,9 @@
                     <div class="tutorial-hero-copy">
                         <p class="tutorial-kicker">Primer recorrido</p>
                         <h2 id="tutorial-titulo" class="tutorial-title">Guía práctica de Lumina</h2>
-                        <p class="tutorial-lead">Un recorrido breve por lo esencial: leer un capítulo, entrar en un
-                            versículo, escuchar con calma, guardar hallazgos, buscar, rezar con Lectio, compartir y
-                            cuidar tus datos.</p>
+                        <p class="tutorial-lead">Un recorrido por lo esencial: leer, escuchar, descubrir la Tradición, guardar hallazgos,
+                            estudiar la Escritura y rezar con Lectio o con las lecturas de la misa. Empezá por donde
+                            quieras: no necesitás aprender todas las herramientas de una vez.</p>
                         <div class="tutorial-hero-actions">
                             <button type="button" class="tutorial-primary-button"
                                 onclick="abrirTutorialLecturaBasica()">
@@ -666,6 +666,10 @@
                             <span class="tutorial-map-icon"><i class="fas fa-feather-alt" aria-hidden="true"></i></span>
                             <span>Rezá el pasaje con Lectio</span>
                         </li>
+                        <li class="tutorial-map-row">
+                            <span class="tutorial-map-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span>
+                            <span>Descubrí Estudio bíblico y La Palabra de hoy</span>
+                        </li>
                     </ul>
                 </section>
 
@@ -690,7 +694,8 @@
                             <span class="tutorial-step-number">2</span>
                             <h4>Entrá en un versículo</h4>
                             <p>Al tocar el texto se abre el panel del versículo: Tradición, Referencias relacionadas y
-                                tus notas personales para ese pasaje.</p>
+                                tus notas personales para ese pasaje. Tocá el nombre de un autor de la Tradición para
+                                conocer su ficha y recorrer sus comentarios.</p>
                             <button type="button" onclick="abrirTutorialComentariosLumina()">
                                 <i class="fas fa-comment-dots" aria-hidden="true"></i>
                                 Ver panel
@@ -745,7 +750,7 @@
                             <span class="tutorial-step-number">7</span>
                             <h4>Ajustá el modo</h4>
                             <p>Desde la pluma podés usar modo desierto, texto corrido y Palabra de bienvenida para
-                                entrar con más foco.</p>
+                                entrar con más foco. En Modos y Oración también están el Estudio bíblico y La Palabra de hoy.</p>
                             <button type="button" onclick="abrirTutorialModosLumina()">
                                 <i class="fas fa-sliders" aria-hidden="true"></i>
                                 Ver modos
@@ -765,6 +770,55 @@
                     </div>
                 </section>
 
+                <section class="tutorial-section" aria-labelledby="tutorial-estudio-titulo">
+                    <div class="tutorial-section-head">
+                        <p class="tutorial-kicker">Para profundizar y rezar</p>
+                        <h3 id="tutorial-estudio-titulo">La Escritura, la Tradición y la liturgia</h3>
+                        <p>Entrá en la pluma y elegí Modos y Oración. Desde allí podés abrir estas herramientas sin modificar tu modo habitual de leer.</p>
+                    </div>
+                    <div class="tutorial-steps-grid">
+                        <article class="tutorial-step-card">
+                            <h4>Conocé a los Padres de la Iglesia</h4>
+                            <p>Entrá en Estudio bíblico y abrí la biblioteca de autores. Buscá un nombre,
+                                consultá su biografía o el contexto de la fuente y filtrá sus comentarios por libro y capítulo.
+                                Desde cada comentario podés ir al pasaje bíblico. Santo Tomás de Aquino tiene una ficha
+                                especial como compilador de la <em>Catena Aurea</em>.</p>
+                            <button type="button" onclick="abrirEstudioLumina()">
+                                <i class="fas fa-book-open" aria-hidden="true"></i> Abrir Estudio bíblico
+                            </button>
+                        </article>
+                        <article class="tutorial-step-card">
+                            <h4>Compará los Evangelios</h4>
+                            <p>Elegí Evangelios en paralelo dentro de Estudio bíblico. Buscá un acontecimiento,
+                                una enseñanza o una referencia, y combiná filtros de temática, tipo de relación,
+                                evangelista y cantidad de Evangelios. Leé los textos y accedé a la Tradición de cada versículo.</p>
+                            <button type="button" onclick="abrirEstudioLumina()">
+                                <i class="fas fa-link" aria-hidden="true"></i> Explorar los paralelos
+                            </button>
+                        </article>
+                        <article class="tutorial-step-card">
+                            <h4>Recorré la historia de la salvación</h4>
+                            <p>En Estudio bíblico encontrás ocho etapas con referencias navegables, desde la creación
+                                hasta la Iglesia apostólica. Es un itinerario teológico y narrativo, no una cronología
+                                histórica exhaustiva.</p>
+                            <button type="button" onclick="abrirEstudioLumina()">
+                                <i class="fas fa-route" aria-hidden="true"></i> Explorar el itinerario
+                            </button>
+                        </article>
+                        <article class="tutorial-step-card">
+                            <h4>Encontrate con la Palabra de hoy</h4>
+                            <p>En Modos y Oración, elegí La Palabra de hoy para consultar la celebración y las
+                                referencias de la misa. Cambiá de fecha y abrí las lecturas en la Biblia de Lumina;
+                                los Evangelios y Salmos te permiten acceder a sus comentarios.</p>
+                            <p>El calendario de referencia cubre 2026 y 2027, con ajustes argentinos y algunas
+                                particularidades locales pendientes. No sustituye al leccionario oficial.</p>
+                            <button type="button" onclick="abrirLiturgiaLumina()">
+                                <i class="fas fa-book-open" aria-hidden="true"></i> Abrir La Palabra de hoy
+                            </button>
+                        </article>
+                    </div>
+                </section>
+
                 <section class="tutorial-gestures" aria-labelledby="tutorial-gestos-titulo">
                     <div>
                         <p class="tutorial-kicker">Dónde tocar</p>
@@ -775,6 +829,16 @@
                             <span><i class="fas fa-comment-dots" aria-hidden="true"></i></span>
                             <strong>Texto del versículo</strong>
                             <p>Abre Tradición, Referencias relacionadas y tus notas personales.</p>
+                        </div>
+                        <div class="tutorial-gesture-item">
+                            <span><i class="fas fa-book-open" aria-hidden="true"></i></span>
+                            <strong>Nombre del autor</strong>
+                            <p>En los comentarios, abre la ficha del autor o de la atribución y su índice de textos.</p>
+                        </div>
+                        <div class="tutorial-gesture-item">
+                            <span><i class="fas fa-feather-alt" aria-hidden="true"></i></span>
+                            <strong>Pluma</strong>
+                            <p>Reúne la guía, Modos y Oración, Estudio bíblico, La Palabra de hoy y el resguardo de datos.</p>
                         </div>
                         <div class="tutorial-gesture-item">
                             <span><i class="fas fa-star" aria-hidden="true"></i></span>
@@ -804,8 +868,9 @@
                         <p class="tutorial-kicker">Para acompañar a alguien nuevo</p>
                         <h3>Un recorrido de cinco minutos</h3>
                         <p>Abrí un capítulo, tocá un versículo para mostrar Tradición, Referencias y notas; después
-                            mostrá favoritos, colecciones, cola de audio, búsqueda, Lectio Divina y una forma de
-                            compartir. Con eso la persona ya entiende el corazón de Lumina.</p>
+                            mostrá cómo conocer a un autor y guardar un hallazgo. Desde la pluma, abrí La Palabra de hoy
+                            o Estudio bíblico según lo que le interese. Con eso la persona ya entiende el corazón de Lumina;
+                            las demás herramientas pueden descubrirse a su ritmo.</p>
                     </div>
                     <button type="button" class="tutorial-primary-button" onclick="abrirTutorialComentariosLumina()">
                         <i class="fas fa-route" aria-hidden="true"></i>
@@ -899,8 +964,9 @@
                         </blockquote>
                         <p>Esta guía no intenta explicar todo de golpe: abre un recorrido práctico para leer un
                             capítulo, tocar un versículo, ver Tradición, Referencias y notas, escuchar con cola y
-                            temporizador, guardar hallazgos, buscar, activar concordancias, rezar con Lectio, compartir
-                            y cuidar los datos.</p>
+                            temporizador, guardar hallazgos, buscar, activar concordancias, rezar con Lectio y
+                            descubrir la biblioteca patrística, los Evangelios en paralelo, la historia de la salvación
+                            y las lecturas litúrgicas. También explica cómo compartir y cuidar los datos.</p>
 
                         <div class="panel-lumina-herramientas">
                             <button type="button"
@@ -934,6 +1000,8 @@
                                 <li><strong>Leé:</strong> elegí libro y capítulo desde la portada.</li>
                                 <li><strong>Explorá:</strong> tocá un versículo para abrir Tradición, Referencias y
                                     notas.</li>
+                                <li><strong>Estudiá y rezá:</strong> en Modos y Oración, explorá Estudio bíblico, La Palabra de hoy
+                                    y Lectio Divina.</li>
                                 <li><strong>Escuchá:</strong> usá la tuerca del header para voz, velocidad, cola,
                                     temporizador y detener cualquier lectura.</li>
                                 <li><strong>Guardá:</strong> usá estrella, pasajes, colecciones y Lectio para volver
@@ -950,7 +1018,8 @@
                         <blockquote>
                             A veces la Palabra pide estudio; otras, silencio, lentitud y respuesta del corazón.
                         </blockquote>
-                        <p>Acá reunimos los modos de lectura más contemplativos y la experiencia de oración.</p>
+                        <p>Acá reunimos los modos contemplativos, la oración y las herramientas de estudio bíblico.
+                            Elegí el camino que más te ayude hoy: silencio, lectura comparada, Tradición o liturgia.</p>
 
                         <div class="panel-lumina-bienvenida-card">
                             <div class="panel-lumina-bienvenida-top">
@@ -1013,14 +1082,14 @@
                                 <span class="panel-lumina-cta-icon" aria-hidden="true">📖</span>
                                 <span class="panel-lumina-cta-copy">
                                     <strong>La Palabra de hoy</strong>
-                                    <span>Lecturas de la misa, con la Escritura y la Tradición.</span>
+                                    <span>Consultá las referencias de la misa por fecha, leé la Biblia y profundizá con la Tradición.</span>
                                 </span>
                             </button>
                             <button type="button" class="panel-lumina-cta panel-lumina-cta-stack" onclick="abrirEstudioLumina()">
                                 <span class="panel-lumina-cta-icon" aria-hidden="true">📚</span>
                                 <span class="panel-lumina-cta-copy">
                                     <strong>Estudio bíblico</strong>
-                                    <span>Explorá la Tradición, compará los Evangelios y recorré la historia de la salvación.</span>
+                                    <span>Conocé a los Padres de la Iglesia, compará los Evangelios y recorré la historia de la salvación.</span>
                                 </span>
                             </button>
 
@@ -1050,23 +1119,49 @@
                             por santos, predicadores, maestros y comunidades. Por eso <em>Lumina</em> intenta unir lo
                             que a veces aparece separado: lectura, estudio, escucha, memoria personal, contemplación y
                             transmisión.</p>
-                        <p>Hoy <em>Lumina</em> ya no es solo un lector bíblico. Es un ecosistema espiritual y práctico:
-                            un lugar donde podés abrir un versículo y encontrar Tradición, Referencias y notas; buscar,
-                            escuchar, marcar, anotar, guardar, rezar, compartir y continuar tu camino, incluso retomando
-                            una lectura en voz alta desde donde la dejaste.</p>
+                        <p>Hoy <em>Lumina</em> reúne la Biblia católica, una biblioteca de la Tradición y herramientas
+                            para el estudio y la oración. Podés partir de un versículo, de un autor, de una enseñanza
+                            evangélica o de la celebración litúrgica del día, y volver siempre a la Escritura.
+                            También podés escuchar, anotar, guardar, compartir y continuar tu camino de lectura.</p>
 
                         <h3>Una Biblia acompañada por la Tradición</h3>
                         <p>El centro sigue siendo la Escritura. Alrededor de ella aparecen ayudas que buscan servir al
                             texto, no reemplazarlo. En el panel del versículo conviven la Tradición, las Referencias
                             relacionadas y tus notas personales. Las concordancias permiten ver cómo una palabra, una
-                            imagen o una promesa resuenan en otros pasajes. Los comentarios de la Tradición,
-                            especialmente la <em>Catena Aurea</em>, ayudan a leer con compañía, con memoria y con
-                            Iglesia.
+                            imagen o una promesa resuenan en otros pasajes. Los comentarios de la Tradición, especialmente la <em>Catena Aurea</em> de santo Tomás de
+                            Aquino para los cuatro Evangelios y los comentarios de san Agustín para los Salmos,
+                            ayudan a leer con compañía, con memoria y con Iglesia.
                         </p>
+                        <p>La Biblia está disponible en su totalidad, mientras que el acompañamiento de la Tradición
+                            se amplía progresivamente. Las atribuciones y referencias bibliográficas se conservan;
+                            cuando una identidad es discutida o desconocida, se presenta como tal. No todos los
+                            autores citados son Padres de la Iglesia ni todos sus escritos tienen la misma autoridad
+                            doctrinal.</p>
                         <p>La meta no es convertir la lectura bíblica en una experiencia cargada de distracciones, sino
                             darle profundidad cuando hace falta y silencio cuando el alma lo pide. Por eso Lumina
                             alterna herramientas de estudio con modos contemplativos, como el modo desierto y el texto
                             corrido.</p>
+
+                        <h3>La Escritura y la Tradición: dos puertas para un mismo encuentro</h3>
+                        <p>En <strong>Estudio bíblico</strong>, la sección Conocé a los Padres de la Iglesia permite
+                            recorrer fichas biográficas de autores y explicaciones de fuentes anónimas o colectivas.
+                            Santo Tomás de Aquino ocupa un lugar propio como compilador de la <em>Catena Aurea</em>.
+                            Podés leer los comentarios por autor, libro y capítulo, o volver desde ellos al versículo
+                            bíblico. También podés llegar a la ficha tocando el nombre del autor en un comentario.</p>
+                        <p><strong>Evangelios en paralelo</strong> ofrece una sinopsis de relatos correspondientes,
+                            enseñanzas equivalentes y afinidades temáticas, con búsqueda y filtros.
+                            La comparación respeta las particularidades de cada evangelista.
+                            <strong>Historia de la salvación</strong> ofrece un itinerario por los grandes momentos de la
+                            narración bíblica, con pasajes navegables, sin pretender fijar una cronología arqueológica.</p>
+
+                        <h3>La Palabra celebrada</h3>
+                        <p>La Palabra de hoy permite acercarte a las lecturas de la misa, consultar la celebración
+                            y el tiempo litúrgico, cambiar de fecha y leer los pasajes desde la Biblia de Lumina.
+                            Cuando hay comentarios disponibles, podés profundizar en ellos de la mano de la Tradición.
+                            Su calendario de referencia cubre 2026 y 2027, con ajustes argentinos. Los textos que se
+                            muestran son los de la Biblia de Lumina, no una transcripción del leccionario oficial;
+                            pueden faltar celebraciones propias, vigilias y variantes. La sección indica sus fuentes
+                            y su alcance, y está preparada para consultarse sin conexión.</p>
 
                         <h3>Herramientas para estudiar, rezar y volver</h3>
                         <ul>
@@ -1116,8 +1211,8 @@
                         </p>
                         <p>La tuerca del header reúne los ajustes inmediatos de experiencia: tema, voz, velocidad,
                             temporizador, cola y detener lectura. La pluma, en cambio, guarda los modos contemplativos,
-                            la Palabra de bienvenida y Ajustes y Resguardo: nube, exportación, restauración, caché y
-                            reinicio del progreso de lectura. La idea es que tu camino espiritual siga siendo tuyo:
+                            la Palabra de bienvenida, Lectio Divina, Estudio bíblico, La Palabra de hoy y Ajustes y
+                            Resguardo: nube, exportación, restauración, caché y reinicio del progreso de lectura. La idea es que tu camino espiritual siga siendo tuyo:
                             Lumina lo acompaña, lo resguarda y lo deja disponible para volver.</p>
 
                         <p>La Biblia no necesita volverse nueva; nosotros sí necesitamos nuevas puertas para entrar en
@@ -1172,17 +1267,32 @@
                         </p>
                         <ul class="panel-lumina-glosario">
                             <li><strong>Catena Aurea:</strong> Es una "cadena de oro". Una obra donde Santo Tomás de
-                                Aquino entrelazó las enseñanzas de los Padres para que podamos leer el Evangelio
-                                acompañados por los mejores guías de la historia.</li>
+                                Aquino seleccionó y entrelazó comentarios de los Padres y otros autores eclesiásticos
+                                sobre los cuatro Evangelios. Es compilador de la obra, no autor de todos los textos citados.</li>
                             <li><strong>Cf:</strong> Significa "confróntese" o "comparar con", una invitación a ver la
                                 armonía entre dos pasajes.</li>
                             <li><strong>Concordancias:</strong> Son los puentes entre versículos. Si un texto te remite
                                 a otro, <em>Lumina</em> te permite viajar entre ellos para descubrir cómo la Escritura
                                 se explica a sí misma.</li>
-                            <li><strong>Padres de la Iglesia:</strong> Son los grandes maestros y pastores de los
-                                primeros siglos. Sus comentarios en <em>Lumina</em> no son solo opiniones: son la <span
-                                    class="tradicion-viva">Tradición viva</span> que ha custodiado el sentido del
-                                Evangelio desde el principio.</li>
+                            <li><strong>Padres de la Iglesia:</strong> Son testigos y maestros de la Iglesia antigua, reconocidos por su contribución a la
+                                transmisión de la fe. Sus escritos permiten acercarse a la <span class="tradicion-viva">Tradición viva</span>.
+                                La biblioteca incluye también otros autores eclesiásticos, historiadores, fuentes
+                                colectivas y atribuciones discutidas.</li>
+                            <li><strong>Doctor de la Iglesia:</strong> Título que la Iglesia concede a determinados santos
+                                por el valor eminente de su enseñanza. Un Doctor no es necesariamente un Padre de la Iglesia:
+                                santo Tomás de Aquino, por ejemplo, pertenece a la Edad Media.</li>
+                            <li><strong>Pseudoepigrafía y glosas:</strong> Un nombre precedido por "Pseudo-" indica una
+                                atribución tradicional cuya autenticidad no se acepta o es discutida. Las glosas son
+                                explicaciones del texto bíblico, a menudo de transmisión colectiva. Lumina conserva las
+                                etiquetas originales sin inventar identidades.</li>
+                            <li><strong>Sinopsis evangélica:</strong> Organización de pasajes para leerlos en paralelo y
+                                apreciar tanto sus coincidencias como sus diferencias. No implica que todas las escenas
+                                semejantes sean el mismo acontecimiento.</li>
+                            <li><strong>Leccionario:</strong> Libro litúrgico que organiza las lecturas proclamadas en
+                                las celebraciones. La Palabra de hoy ofrece referencias para leerlas en Lumina,
+                                sin sustituir el libro litúrgico oficial.</li>
+                            <li><strong>Historia de la salvación:</strong> El itinerario de la acción salvífica de Dios
+                                que la Escritura testimonia y que culmina en Jesucristo.</li>
                         </ul>
                     </div>
 
@@ -1542,7 +1652,7 @@
                     </div>
                 </div>
                 <div class="space-y-5 text-gray-700 dark:text-gray-300 text-base md:text-lg leading-relaxed">
-                    <p>Has caminado de la mano de la Tradición desde el Génesis hasta el Amén final.</p>
+                    <p>Has recorrido la Escritura desde el Génesis hasta el Amén final. Que la Palabra siga iluminando tu camino.</p>
                     <p>Ahora, dejá que la Palabra baje de la pantalla al corazón. Reiniciá tu lectura, invocá al
                         Espíritu y dejate sorprender: Dios siempre tiene algo nuevo que decirte en el mismo versículo de
                         siempre.</p>
@@ -1645,22 +1755,25 @@
                     "La tecnología, al igual que la filosofía, también puede ser sierva de la teología."
                 </blockquote>
                 <p><em>Lumina</em> es una app web para entrar en la Sagrada Escritura en español con belleza,
-                    profundidad y sentido eclesial: Biblia, Tradición, oración, escucha y memoria personal en un mismo
-                    lugar.</p>
+                    profundidad y sentido eclesial: Biblia, Tradición, estudio, oración, escucha y memoria personal
+                    en un mismo lugar.</p>
                 <p>No hace falta conocer todas sus herramientas desde el primer día. Empezá leyendo un capítulo; cuando
-                    un versículo te llame, tocalo para abrir Tradición, Referencias y notas. Desde ahí podés escuchar,
-                    guardar, compartir, rezar con Lectio Divina y cuidar tus datos con respaldo en archivo o nube.</p>
+                    un versículo te llame, tocalo para abrir Tradición, Referencias y notas. O entrá en la pluma,
+                    elegí Modos y Oración y comenzá por La Palabra de hoy. La Escritura sigue siendo el centro.</p>
                 <h3>Para empezar</h3>
                 <ul>
-                    <li><strong>Leé con compañía:</strong> Recorré la Biblia con comentarios de la Tradición,
-                        <em>Catena Aurea</em>, concordancias y referencias relacionadas.
+                    <li><strong>Leé con compañía:</strong> Recorré la Biblia católica y descubrí la
+                        <em>Catena Aurea</em> en los Evangelios y a san Agustín en los Salmos.
                     </li>
                     <li><strong>Entrá en el versículo:</strong> Tocá el texto para ver Tradición, Referencias
                         relacionadas y tus notas personales en un mismo panel.</li>
-                    <li><strong>Escuchá a tu ritmo:</strong> Usá voz, velocidad, cola, temporizador y continuación desde
-                        el último versículo escuchado.</li>
-                    <li><strong>Guardá y rezá:</strong> Conservá favoritos, notas, pasajes, colecciones, Lectios,
-                        búsquedas recientes y progreso de lectura.</li>
+                    <li><strong>Profundizá:</strong> En Estudio bíblico conocé a los Padres y otros autores de la
+                        Tradición, compará los Evangelios y recorré la historia de la salvación.</li>
+                    <li><strong>Rezá con la Iglesia:</strong> Consultá La Palabra de hoy o elegí un pasaje para
+                        Lectio Divina.</li>
+                    <li><strong>Escuchá a tu ritmo:</strong> Ajustá la voz y la velocidad, organizá tu cola
+                        y retomá la escucha cuando quieras.</li>
+                    <li><strong>Guardá y rezá:</strong> Conservá favoritos, notas, pasajes, colecciones, Lectios y progreso de lectura.</li>
                     <li><strong>Compartí y resguardá:</strong> Enviá textos, tarjetas, PDFs o enlaces importables, y
                         respaldá tus datos cuando lo necesites.</li>
                 </ul>
