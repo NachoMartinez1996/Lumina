@@ -124,12 +124,26 @@ try {
     assert.deepEqual(notasVerificadas,[1,0]);
     // La base de datos de una cuenta no se debe usar para otra. Usar Auth
     // simulado y el IndexedDB real del navegador, sin datos de producción.
+    page.on('console', message => { if (message.type()==='error'||message.type()==='warning') console.log('Chromium perfiles:', message.text()); });
     await context.setOffline(false);
+    const esperarDialogoPerfil = async titulo => {
+        try {
+            await page.locator('.dialogo-lumina-titulo').filter({hasText:titulo}).waitFor({timeout:15000});
+        } catch (error) {
+            console.error('Estado del cambio de perfil:', await page.evaluate(()=>({
+                titulo:document.querySelector('.dialogo-lumina-titulo')?.textContent,
+                modal:document.querySelector('.dialogo-lumina-titulo')?.closest('[role="dialog"]')?.parentElement?.className,
+                perfil:perfilLocalLumina, propietario:propietarioPerfilLumina,
+                uid:firebaseLumina?.auth?.currentUser?.uid, usuario:usuarioFirebaseLumina?.uid,
+                enCurso:uidPerfilNubeEnCurso, cambiando:cambiandoPerfilLumina,
+                estado:ultimoEstadoNubeLumina, revision:revisionSesionNubeLumina,
+                llamadas:window.__llamadasNubePrueba?.map(x=>x.slice(0,2))
+            })));
+            throw error;
+        }
+    };
     await page.evaluate(async () => {
         await escribirPersistencia(CLAVE_NOTAS,JSON.stringify({'test_1_1':[{id:'privada-a',texto:'Solo A'}]}));
-        const db=await abrirBasePersistenciaLumina();
-        await propietarioEnBaseLumina(db,'cuenta-a');
-        propietarioPerfilLumina='cuenta-a';
         window.__llamadasNubePrueba=[];
         firebaseLumina={auth:{currentUser:{uid:'cuenta-a',email:'a@example.invalid'}},
             cargarEntradasLumina:async uid=>{window.__llamadasNubePrueba.push(['read',uid]);return [];},
@@ -138,6 +152,10 @@ try {
         };
         window.__sesionA=gestionarSesionPerfilLumina(firebaseLumina.auth.currentUser);
     });
+    await esperarDialogoPerfil('Vincular datos locales a Google');
+    assert.equal(await page.evaluate(()=>sincronizarLuminaConNube()),false);
+    assert.equal(await page.evaluate(()=>window.__llamadasNubePrueba.length),0);
+    await page.locator('.dialogo-lumina-confirmar').click();
     await page.evaluate(()=>window.__sesionA);
     await page.waitForFunction(()=>!sincronizacionNubeLuminaEnCurso && puedeSincronizarPerfilLumina('cuenta-a'));
     assert.ok(await page.evaluate(()=>window.__llamadasNubePrueba.some(x=>x[0]==='write'&&x[1]==='cuenta-a')));
@@ -145,7 +163,7 @@ try {
         firebaseLumina.auth.currentUser={uid:'cuenta-b',email:'b@example.invalid'};
         window.__sesionB=gestionarSesionPerfilLumina(firebaseLumina.auth.currentUser);
     });
-    await page.locator('.dialogo-lumina-titulo').filter({hasText:'Abrir un perfil independiente'}).waitFor();
+    await esperarDialogoPerfil('Abrir un perfil independiente');
     assert.equal(await page.evaluate(()=>sincronizarLuminaConNube()),false);
     assert.equal(await page.evaluate(()=>window.__llamadasNubePrueba.some(x=>x[1]==='cuenta-b')),false);
     await page.locator('.dialogo-lumina-cancelar').click();
@@ -156,7 +174,7 @@ try {
         firebaseLumina.auth.currentUser={uid:'cuenta-b',email:'b@example.invalid'};
         void gestionarSesionPerfilLumina(firebaseLumina.auth.currentUser);
     });
-    await page.locator('.dialogo-lumina-titulo').filter({hasText:'Abrir un perfil independiente'}).waitFor();
+    await esperarDialogoPerfil('Abrir un perfil independiente');
     await Promise.all([page.waitForEvent('load'),page.locator('.dialogo-lumina-confirmar').click()]);
     await page.evaluate(()=>window.luminaInicioPromise);
     assert.equal(await page.evaluate(()=>perfilLocalLumina),'cuenta:cuenta-b');
@@ -183,7 +201,7 @@ try {
         firebaseLumina.auth.currentUser={uid:'cuenta-a',email:'a@example.invalid'};
         void gestionarSesionPerfilLumina(firebaseLumina.auth.currentUser);
     });
-    await page.locator('.dialogo-lumina-titulo').filter({hasText:'Abrir un perfil independiente'}).waitFor();
+    await esperarDialogoPerfil('Abrir un perfil independiente');
     await Promise.all([page.waitForEvent('load'),page.locator('.dialogo-lumina-confirmar').click()]);
     await page.evaluate(()=>window.luminaInicioPromise);
     assert.equal(await page.evaluate(()=>perfilLocalLumina),'legado');
