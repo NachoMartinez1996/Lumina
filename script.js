@@ -16502,6 +16502,7 @@ const RECURSOS_OFFLINE_APP_SHELL = [
     './index.html'
 ];
 const RECURSOS_OFFLINE_APP_NUCLEO = [
+    './estudio.js',
     './lumina.css',
     './style.min.css',
     './script.js'
@@ -16511,6 +16512,113 @@ const RECURSOS_OFFLINE_APP_COMPLEMENTARIOS = [
     './assets/vendor/fontawesome/webfonts/lumina-icons-solid.woff2',
     './assets/vendor/fontawesome/webfonts/lumina-icons-brands.woff2'
 ];
+// La comparación debe sobrevivir al cierre de la app, no solo quedar en memoria.
+const CACHE_OFFLINE_TRADUCCIONES = 'lumina-traducciones-v2';
+const CAPITULOS_OFFLINE_TRADUCCIONES = { Matt: 28, Mark: 16, Luke: 24, John: 21 };
+const RECURSOS_OFFLINE_TRADUCCIONES = Object.keys(CAPITULOS_OFFLINE_TRADUCCIONES)
+    .flatMap(codigo => ['./traducciones/' + codigo + '.json', './traducciones/pddpt/' + codigo + '.json']);
+let preparacionTraduccionesOffline = null;
+let descargandoTraduccionesOffline = false;
+let revisionIndicadorOffline = 0;
+
+function urlTraduccionOffline(ruta) {
+    return new URL(ruta, registroServiceWorkerLumina?.scope || document.baseURI).href;
+}
+
+async function respuestaTraduccionOfflineValida(respuesta, ruta) {
+    if (!respuesta?.ok) return false;
+    try {
+        const codigo = ruta.split('/').pop().replace('.json', '');
+        const total = CAPITULOS_OFFLINE_TRADUCCIONES[codigo];
+        const datos = await respuesta.json();
+        if (!total || datos.libro !== codigo || datos.version !== 1) return false;
+        const colecciones = ruta.includes('/pddpt/') ? [datos.versiculos] : [datos.sblgnt, datos.vulgata];
+        return colecciones.every(libro => libro && Object.keys(libro).length === total &&
+            Array.from({ length: total }, (_, i) => i + 1).every(c => libro[c] && Object.keys(libro[c]).length > 0));
+    } catch (_) {
+        return false;
+    }
+}
+
+async function obtenerEstadoTraduccionesOfflineLumina() {
+    let faltantes = [...RECURSOS_OFFLINE_TRADUCCIONES];
+    if ('caches' in window) {
+        try {
+            const cache = await caches.open(CACHE_OFFLINE_TRADUCCIONES);
+            const estados = await Promise.all(RECURSOS_OFFLINE_TRADUCCIONES.map(async ruta =>
+                respuestaTraduccionOfflineValida(await cache.match(urlTraduccionOffline(ruta)), ruta)));
+            faltantes = RECURSOS_OFFLINE_TRADUCCIONES.filter((_, i) => !estados[i]);
+        } catch (error) {
+            console.warn('Lumina: no se pudo verificar la caché de traducciones.', error);
+        }
+    }
+    const total = Object.keys(CAPITULOS_OFFLINE_TRADUCCIONES).length;
+    const evangeliosListos = Object.keys(CAPITULOS_OFFLINE_TRADUCCIONES).filter(codigo =>
+        !faltantes.some(ruta => ruta.endsWith('/' + codigo + '.json'))).length;
+    return { disponible: faltantes.length === 0, faltantes, evangeliosListos, total };
+}
+
+function prepararTraduccionesOfflineLumina() {
+    if (!navigator.onLine || !('caches' in window) || !('serviceWorker' in navigator)) return Promise.resolve();
+    if (preparacionTraduccionesOffline) return preparacionTraduccionesOffline;
+    preparacionTraduccionesOffline = (async () => {
+        const estado = await obtenerEstadoTraduccionesOfflineLumina();
+        if (estado.disponible) return;
+        descargandoTraduccionesOffline = true;
+        void actualizarIndicadorConexion();
+        const cache = await caches.open(CACHE_OFFLINE_TRADUCCIONES);
+        for (let i = 0; i < estado.faltantes.length && navigator.onLine; i += 2) {
+            await Promise.allSettled(estado.faltantes.slice(i, i + 2).map(async ruta => {
+                const url = urlTraduccionOffline(ruta);
+                if (await respuestaTraduccionOfflineValida(await cache.match(url), ruta)) return;
+                await cache.delete(url);
+                const abortador = new AbortController();
+                const temporizador = setTimeout(() => abortador.abort(), 25000);
+                try {
+                    const respuesta = await fetch(url, { cache: 'reload', signal: abortador.signal });
+                    if (!await respuestaTraduccionOfflineValida(respuesta.clone(), ruta)) {
+                        await cache.delete(url);
+                        throw Error('Archivo de traducción inválido: ' + ruta);
+                    }
+                    // Guardar explícitamente aunque el primer documento todavía no esté controlado por el SW.
+                    await cache.put(url, respuesta);
+                } finally {
+                    clearTimeout(temporizador);
+                }
+            }));
+            void actualizarIndicadorConexion();
+        }
+        const final = await obtenerEstadoTraduccionesOfflineLumina();
+        if (final.disponible) lanzarToast('Las traducciones de los cuatro Evangelios ya están disponibles sin conexión.');
+    })().catch(error => console.warn('Lumina: preparación de traducciones offline:', error))
+        .finally(() => {
+            descargandoTraduccionesOffline = false;
+            preparacionTraduccionesOffline = null;
+            void actualizarIndicadorConexion();
+        });
+    return preparacionTraduccionesOffline;
+}
+
+function completarEstadoIndicadorTraducciones(detalle, disponibilidad) {
+    const traducciones = disponibilidad.traducciones;
+    const progreso = traducciones.evangeliosListos + '/' + traducciones.total;
+    const descripcion = traducciones.disponible
+        ? 'Comparación bíblica: los cuatro Evangelios y todas sus ediciones disponibles sin conexión.'
+        : 'Comparación bíblica: ' + progreso + ' Evangelios completos guardados (' +
+            (RECURSOS_OFFLINE_TRADUCCIONES.length - traducciones.faltantes.length) + '/' + RECURSOS_OFFLINE_TRADUCCIONES.length +
+            ' archivos). ' + (navigator.onLine
+                ? (descargandoTraduccionesOffline ? 'Descargando los archivos pendientes.' : 'Tocá el indicador para reintentar la descarga.')
+                : 'Conectate para completar la descarga.');
+    const resultado = { ...detalle, tooltip: detalle.tooltip + ' ' + descripcion, toast: detalle.toast + ' ' + descripcion };
+    if (disponibilidad.appLista && disponibilidad.bibliotecaLista && !traducciones.disponible) {
+        resultado.texto = navigator.onLine ? 'Comparación offline: ' + progreso : 'Sin conexión: comparación ' + progreso;
+        resultado.estado = navigator.onLine ? 'online-data-syncing' : 'offline-partial';
+        resultado.toast = 'Biblia y biblioteca disponibles sin conexión. ' + descripcion;
+        resultado.tooltip = resultado.toast;
+    }
+    return resultado;
+}
+
 const RECURSOS_OFFLINE_BIBLIOTECA = [
     './Biblia_Catolica_Completa.json',
     './Catena_Aurea_Completa.json',
@@ -16701,12 +16809,14 @@ async function obtenerEstadoBibliotecaOfflineLumina() {
 async function obtenerDisponibilidadOfflineLumina() {
     const app = await obtenerEstadoShellOfflineLumina();
     const biblioteca = await obtenerEstadoBibliotecaOfflineLumina();
+    const traducciones = await obtenerEstadoTraduccionesOfflineLumina();
 
     return {
         appLista: app.disponible,
         appParcial: app.parcial,
         bibliotecaLista: biblioteca.disponible,
-        listoParaOffline: app.disponible && biblioteca.disponible,
+        listoParaOffline: app.disponible && biblioteca.disponible && traducciones.disponible,
+        traducciones,
         app,
         biblioteca
     };
@@ -16838,12 +16948,15 @@ async function actualizarIndicadorConexion() {
     const iconoEl = badge.querySelector(".header-offline-icon i");
     if (!textoEl) return;
 
+    const revision = ++revisionIndicadorOffline;
     const disponibilidad = await obtenerDisponibilidadOfflineLumina();
-    const detalle = obtenerEstadoIndicadorConexion(disponibilidad);
+    if (revision !== revisionIndicadorOffline) return;
+    const detalle = completarEstadoIndicadorTraducciones(obtenerEstadoIndicadorConexion(disponibilidad), disponibilidad);
     const diagnosticoCache = obtenerDetalleDiagnosticoCache(disponibilidad);
 
     textoEl.textContent = detalle.texto;
     badge.dataset.offlineState = detalle.estado;
+    badge.dataset.traduccionesOffline = String(disponibilidad.traducciones.disponible);
     badge.dataset.toastMessage = detalle.toast;
     badge.dataset.cacheDetail = diagnosticoCache;
     badge.setAttribute("title", diagnosticoCache ? `${detalle.tooltip} ${diagnosticoCache}` : detalle.tooltip);
@@ -16864,6 +16977,7 @@ async function mostrarDetalleEstadoConexion() {
     const badge = document.getElementById("estado-offline");
     if (!badge) return;
 
+    if (navigator.onLine && badge.dataset.traduccionesOffline !== 'true') void prepararTraduccionesOfflineLumina();
     const mensaje = badge.dataset.toastMessage || badge.getAttribute("title");
     const diagnostico = badge.dataset.cacheDetail || '';
     if (mensaje) {
@@ -16904,16 +17018,28 @@ async function registrarServiceWorker() {
         });
 
         navigator.serviceWorker.addEventListener('controllerchange', () => {
-            if (!recargaPendientePorActualizacion) return;
+            if (!recargaPendientePorActualizacion) {
+                void prepararTraduccionesOfflineLumina();
+                void actualizarIndicadorConexion();
+                return;
+            }
             recargaPendientePorActualizacion = false;
             marcarNuevaVersionLuminaDisponible(false);
             window.location.reload();
         });
 
         await mostrarEstadoOfflineDisponible();
+        void prepararTraduccionesOfflineLumina();
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                void actualizarIndicadorConexion();
+                void prepararTraduccionesOfflineLumina();
+            }
+        });
 
         window.addEventListener('online', () => {
             console.log('Conexión restaurada.');
+            void prepararTraduccionesOfflineLumina();
             actualizarIndicadorConexion();
         });
 
@@ -17838,7 +17964,7 @@ async function limpiarCacheLumina() {
         const cachesLumina = await caches.keys();
         await Promise.all(
             cachesLumina
-                .filter(nombre => nombre.startsWith('lumina-') && !nombre.startsWith('lumina-data-'))
+                .filter(nombre => nombre.startsWith('lumina-') && !nombre.startsWith('lumina-data-') && nombre !== CACHE_OFFLINE_TRADUCCIONES)
                 .map(nombre => caches.delete(nombre))
         );
 

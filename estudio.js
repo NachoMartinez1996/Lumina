@@ -7172,7 +7172,7 @@
     }
     async function mostrarComparacion(inicial=null){
         pantalla('comparacion','Comparación bíblica');const id=++ticket;
-        body.append(nodo('p','Los cuatro Evangelios en dos versiones españolas, griego y latín. Palabra de Dios para ti es una traducción independiente; ayuda a comprender el sentido sin afirmar que corresponda exactamente a la edición griega. Los textos adicionales se descargan por libro al consultarlos.','estudio-muted'));
+        body.append(nodo('p','Los cuatro Evangelios en dos versiones españolas, griego y latín. Palabra de Dios para ti es una traducción independiente; ayuda a comprender el sentido sin afirmar que corresponda exactamente a la edición griega. Lumina guarda las ediciones adicionales de los cuatro Evangelios al conectarse. El indicador de conexión confirma cuándo están listas para usarlas sin internet.','estudio-muted'));
         let ok=false;try{ok=await asegurarBibliaCargada({mostrar:false});}catch(e){console.error(e);}
         if(id!==ticket||!dialog.open)return;
         if(!ok){body.append(nodo('p','No se pudo cargar la Biblia de Lumina.'));return;}
@@ -7204,21 +7204,22 @@
             const estado=nodo('p','Cargando las ediciones seleccionadas…','estudio-muted');resultados.append(estado);
             let datos;try{datos=await cargarComparacion(codigosComparacion[e]);}catch(err){console.error(err);}
             if(id!==ticket||rid!==renderId||!dialog.open)return;estado.remove();
-            if(!datos){resultados.append(nodo('p','Este libro todavía no está disponible. Abrilo con Internet para guardarlo en la caché.'),boton('Reintentar',render));return;}
+            // Cada edición puede estar disponible aunque otra descarga haya fallado.
             let ayuda=null;
             if(elegidas.some(ed=>ed.id==='pddpt')){
                 try{const r=await fetch('./traducciones/pddpt/'+codigosComparacion[e]+'.json');if(!r.ok)throw Error('Versión no disponible');ayuda=await r.json();}catch(err){console.error(err);}
                 if(id!==ticket||rid!==renderId||!dialog.open)return;
             }
+            if(typeof actualizarIndicadorConexion==='function')void actualizarIndicadorConexion();
             for(const ed of elegidas){
                 const agrupado=ed.id==='pddpt'?buscarTextoPddpt(ayuda?.versiculos?.[c],v):null;
-                const card=nodo('article',null,'estudio-entry'),txt=ed.id==='pddpt'?agrupado?.texto:datos[ed.id]?.[c]?.[v];
+                const card=nodo('article',null,'estudio-entry'),txt=ed.id==='pddpt'?agrupado?.texto:datos?.[ed.id]?.[c]?.[v];
                 const refEdicion=agrupado?nombresEvangelios[e]+' '+c+','+agrupado.referencia:ref;
                 card.append(nodo('h3',ed.nombre),nodo('p',refEdicion+' · Numeración de esta edición','estudio-muted'));
                 if(agrupado&&agrupado.referencia!==String(v))card.append(nodo('p','La edición presenta este texto como una unidad agrupada o subdividida. Se conserva su referencia original, sin repartir el contenido por conjetura.','estudio-muted'));
                 if(txt){const p=nodo('p',txt,'estudio-prosa');p.lang=ed.lang;p.dir='ltr';card.append(p);}
                 else if(agrupado?.vacio)card.append(nodo('p','La fuente digital registra esta referencia sin texto bíblico. No se ha añadido una traducción por conjetura.','estudio-muted'));
-                else if(ed.id==='pddpt'&&!ayuda)card.append(nodo('p','La traducción española todavía no está disponible en la caché. Conectate y volvé a intentar.','estudio-muted'),boton('Reintentar',render));
+                else if((ed.id==='pddpt'&&!ayuda)||(ed.id!=='pddpt'&&!datos))card.append(nodo('p','Esta edición todavía no está disponible en la caché. Conectate y volvé a intentar.','estudio-muted'),boton('Reintentar',render));
                 else card.append(nodo('p','No hay texto con este número en la edición. Puede corresponder a una variante textual o diferencia de versificación; no se sustituye por otro versículo.','estudio-muted'));
                 resultados.append(card);
             }

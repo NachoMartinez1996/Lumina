@@ -1,4 +1,4 @@
-const VERSION_CACHE = '4.296.074';
+const VERSION_CACHE = '4.296.075';
 // Actualizar cuando cambien los JSON de la Biblia o la Tradición.
 const VERSION_CACHE_DATA = '2026-12-01.9';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
@@ -282,10 +282,12 @@ self.addEventListener('fetch', evento => {
   evento.respondWith((async () => {
     if (urlSolicitud.origin === self.location.origin && /\/traducciones\/(?:pddpt\/)?(Matt|Mark|Luke|John)\.json$/.test(urlSolicitud.pathname)) {
       const cache = await caches.open(CACHE_TRADUCCIONES);
-      const guardada = await cache.match(request);
-      if (guardada) return guardada;
+      // Clave estable para las consultas con y sin parámetros de versión.
+      const clave = new URL(urlSolicitud.pathname, urlSolicitud.origin).href;
+      const guardada = await cache.match(clave);
+      if (guardada && request.cache !== 'reload') return guardada;
       const respuesta = await fetch(request);
-      try { await guardarRespuesta(CACHE_TRADUCCIONES, request, respuesta.clone()); } catch (error) { console.warn(error); }
+      try { await guardarRespuesta(CACHE_TRADUCCIONES, clave, respuesta); } catch (error) { console.warn(error); }
       return respuesta;
     }
     if (esRecursoDatos(request)) {
