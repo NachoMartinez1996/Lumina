@@ -4,7 +4,7 @@ Los archivos contienen selecciones exegéticas en formato común (versión 1). E
 
 ## Hechos de los Apóstoles
 
-Selección progresiva de 61 fragmentos de las homilías I–XII de san Juan Crisóstomo. Traducción de trabajo al castellano desde la edición histórica inglesa de 1889, Nicene and Post-Nicene Fathers, primera serie, volumen XI, editada por Philip Schaff (dominio público por antigüedad de la edición). No es una traducción directa del griego ni una edición integral; se requiere revisión filológica antes de considerarla definitiva. Los fragmentos de una misma homilía no necesariamente son consecutivos. Las referencias se han asignado al pasaje que explica el fragmento, no a todas las alusiones bíblicas que contiene.
+Selección progresiva de 113 fragmentos de las homilías I–XX de san Juan Crisóstomo. Traducción de trabajo al castellano desde la edición histórica inglesa de 1889, Nicene and Post-Nicene Fathers, primera serie, volumen XI, editada por Philip Schaff (dominio público por antigüedad de la edición). No es una traducción directa del griego ni una edición integral; se requiere revisión filológica antes de considerarla definitiva. Los fragmentos de una misma homilía no necesariamente son consecutivos. Las referencias se han asignado al pasaje que explica el fragmento, no a todas las alusiones bíblicas que contiene.
 
 Localizadores de cotejo editorial (no se incorporan a la interfaz):
 - Homilía I: https://www.newadvent.org/fathers/210101.htm
@@ -19,8 +19,18 @@ Localizadores de cotejo editorial (no se incorporan a la interfaz):
 - Homilía X: https://www.newadvent.org/fathers/210110.htm
 - Homilía XI: https://www.newadvent.org/fathers/210111.htm
 - Homilía XII: https://www.newadvent.org/fathers/210112.htm
+- Homilía XIII: https://www.newadvent.org/fathers/210113.htm
+- Homilía XIV: https://www.newadvent.org/fathers/210114.htm
+- Homilía XV: https://www.newadvent.org/fathers/210115.htm
+- Homilía XVI: https://www.newadvent.org/fathers/210116.htm
+- Homilía XVII: https://www.newadvent.org/fathers/210117.htm
+- Homilía XVIII: https://www.newadvent.org/fathers/210118.htm
+- Homilía XIX: https://www.newadvent.org/fathers/210119.htm
+- Homilía XX: https://www.newadvent.org/fathers/210120.htm
 - Edición: https://ccel.org/ccel/schaff/npnf111/npnf111.toc.html
 
-Pendiente: completar las homilías I–XII, incorporar las XIII–LV, cotejo con el griego y revisión exhaustiva de versificación y traducción. No completar las lagunas con comentarios inventados.
+Pendiente: completar las homilías I–XX, incorporar las XXI–LV, cotejo con el griego y revisión exhaustiva de versificación y traducción. No completar las lagunas con comentarios inventados.
 
 Segunda entrega: cotejo de los nuevos fragmentos con el texto inglés de las homilías IV–XII. Los signos [...] indican omisiones dentro de una selección. Se mantienen los identificadores de la primera entrega para no desplazar los favoritos de los pasajes ya publicados.
+
+Tercera entrega: selección de las homilías XIII–XX cotejada con el texto inglés digitalizado de la edición de 1889. Las traducciones se consideran de trabajo, no definitivas. Se mantienen los fragmentos y los identificadores anteriores.
