@@ -2418,11 +2418,29 @@ let ultimaSincronizacionNubeLumina = 0;
 let sincronizacionSolicitadaNubeLumina = false;
 // Esta preferencia solo indica si conviene restaurar Auth en este dispositivo.
 const CLAVE_RESTAURAR_SESION_NUBE = 'lumina_nube_sesion_v1';
+const CLAVE_PERFIL_ACTIVO_LUMINA = 'lumina_perfil_activo_v1';
+const CLAVE_PROPIETARIO_PERFIL_LUMINA = '__lumina_owner_v1';
+// Inmutable durante la vida de una pestaña: ninguna escritura pendiente
+// puede cambiar de base porque otra pestaña seleccionó otro perfil.
+const perfilLocalLumina = (() => {
+    try {
+        const p = localStorage.getItem(CLAVE_PERFIL_ACTIVO_LUMINA);
+        if (typeof p === 'string' && p.startsWith('cuenta:') && p.length > 7 && p.length <= 135) return p;
+    } catch (_) {}
+    return 'legado';
+})();
+let propietarioPerfilLumina = null;
+let perfilLuminaVerificado = false;
+let promesaPerfilNubeLumina = null;
+let uidPerfilNubeEnCurso = null;
+let cambiandoPerfilLumina = false;
+const operacionesPerfilLumina = new Set();
 const CLAVES_LOCALSTORAGE_DISPOSITIVO_LUMINA = new Set([
     'lumina_descarga_traducciones_offline_v1',
     'lumina_versiones_comparacion_v1',
     'lumina_versiones_comparacion_v2',
-    CLAVE_RESTAURAR_SESION_NUBE
+    CLAVE_RESTAURAR_SESION_NUBE,
+    CLAVE_PERFIL_ACTIVO_LUMINA
 ]);
 const CLAVES_SOLO_DISPOSITIVO_LUMINA = new Set([
     ...CLAVES_LOCALSTORAGE_DISPOSITIVO_LUMINA,
@@ -2466,14 +2484,30 @@ function compararFechasPersistencia(a, b) {
     return tiempoA - tiempoB;
 }
 
+function nombreBasePerfilLumina(perfil = perfilLocalLumina) {
+    return perfil === 'legado' ? NOMBRE_BD_PERSISTENCIA_LUMINA
+        : NOMBRE_BD_PERSISTENCIA_LUMINA + '_cuenta_' + encodeURIComponent(perfil.slice(7));
+}
+
+function prefijoFallbackPerfilLumina() {
+    return perfilLocalLumina === 'legado' ? '' : 'lumina-perfil:' + encodeURIComponent(perfilLocalLumina.slice(7)) + ':';
+}
+
+function claveFallbackPerfilLumina(clave) {
+    return prefijoFallbackPerfilLumina() + clave;
+}
+
 function obtenerEntradasLuminaLegadasLocalStorage() {
     const entradas = [];
 
     try {
         for (let i = 0; i < localStorage.length; i++) {
-            const clave = localStorage.key(i);
+            const fisica = localStorage.key(i);
+            const prefijo = prefijoFallbackPerfilLumina();
+            if (!fisica || !fisica.startsWith(prefijo)) continue;
+            const clave = fisica.slice(prefijo.length);
             if (!esClaveLuminaPersistible(clave)) continue;
-            const valor = localStorage.getItem(clave);
+            const valor = localStorage.getItem(fisica);
             if (valor !== null) {
                 entradas.push([clave, valor]);
             }
@@ -2492,7 +2526,7 @@ function limpiarEntradasLocalStorageLumina(claves = null) {
 
     clavesObjetivo.forEach(clave => {
         try {
-            localStorage.removeItem(clave);
+            localStorage.removeItem(claveFallbackPerfilLumina(clave));
         } catch (_) {
             // Si el navegador bloquea localStorage, ya estamos usando caché en memoria.
         }
@@ -2526,34 +2560,66 @@ function obtenerCategoriasRespaldoPresentesEnMapa(mapa, categoriasExplicitas = [
         .map(categoria => categoria.id);
 }
 
-async function abrirBasePersistenciaLumina() {
-    if (persistenciaLuminaUsaFallbackLocal) {
-        throw new Error('Lumina está usando localStorage como respaldo de compatibilidad');
-    }
-
-    if (basePersistenciaLumina) {
-        return basePersistenciaLumina;
-    }
-
-    if (!('indexedDB' in window)) {
-        throw new Error('IndexedDB no está disponible en este navegador');
-    }
-
-    basePersistenciaLumina = await new Promise((resolve, reject) => {
-        const solicitud = indexedDB.open(NOMBRE_BD_PERSISTENCIA_LUMINA, VERSION_BD_PERSISTENCIA_LUMINA);
-
+function abrirBasePerfilLumina(nombre) {
+    return new Promise((resolve, reject) => {
+        const solicitud = indexedDB.open(nombre, VERSION_BD_PERSISTENCIA_LUMINA);
         solicitud.onupgradeneeded = () => {
             const db = solicitud.result;
             if (!db.objectStoreNames.contains(STORE_BD_PERSISTENCIA_LUMINA)) {
                 db.createObjectStore(STORE_BD_PERSISTENCIA_LUMINA, { keyPath: 'key' });
             }
         };
-
         solicitud.onsuccess = () => resolve(solicitud.result);
         solicitud.onerror = () => reject(solicitud.error || new Error('No se pudo abrir IndexedDB'));
     });
+}
 
-    return basePersistenciaLumina;
+let promesaBasePerfilLumina = null;
+async function abrirBasePersistenciaLumina() {
+    if (persistenciaLuminaUsaFallbackLocal || !('indexedDB' in window)) {
+        throw new Error('IndexedDB no está disponible para este perfil');
+    }
+    if (basePersistenciaLumina) return basePersistenciaLumina;
+    if (!promesaBasePerfilLumina) {
+        promesaBasePerfilLumina = abrirBasePerfilLumina(nombreBasePerfilLumina())
+            .then(db => { basePersistenciaLumina = db; return db; })
+            .finally(() => { promesaBasePerfilLumina = null; });
+    }
+    return promesaBasePerfilLumina;
+}
+
+// La vinculación del perfil legado se resuelve dentro de una transacción
+// readwrite: dos pestañas nunca pueden reclamarlo para distintos UIDs.
+function propietarioEnBaseLumina(db, reclamarUid = null) {
+    return new Promise((resolve,reject) => {
+        const tx = db.transaction(STORE_BD_PERSISTENCIA_LUMINA, reclamarUid ? 'readwrite' : 'readonly');
+        const store = tx.objectStore(STORE_BD_PERSISTENCIA_LUMINA);
+        const req = store.get(CLAVE_PROPIETARIO_PERFIL_LUMINA);
+        let propietario = null;
+        req.onsuccess = () => {
+            propietario = req.result?.value || null;
+            if (!propietario && reclamarUid) {
+                propietario = reclamarUid;
+                store.put({key:CLAVE_PROPIETARIO_PERFIL_LUMINA,value:propietario});
+            }
+        };
+        tx.oncomplete = () => resolve(propietario);
+        tx.onerror = tx.onabort = () => reject(tx.error || new Error('No se pudo verificar el propietario local'));
+    });
+}
+
+async function destinoPerfilCuentaLumina(uid) {
+    if (perfilLocalLumina === 'legado') return 'cuenta:' + uid;
+    const db = await abrirBasePerfilLumina(NOMBRE_BD_PERSISTENCIA_LUMINA);
+    try {
+        return await propietarioEnBaseLumina(db) === uid ? 'legado' : 'cuenta:' + uid;
+    } finally { db.close(); }
+}
+
+function seguirOperacionPerfilLumina(promesa) {
+    operacionesPerfilLumina.add(promesa);
+    promesa.then(() => operacionesPerfilLumina.delete(promesa), () => operacionesPerfilLumina.delete(promesa));
+    return promesa;
 }
 
 async function obtenerEntradasPersistenciaLuminaDB() {
@@ -2573,7 +2639,11 @@ async function obtenerEntradasPersistenciaLuminaDB() {
     });
 }
 
-async function guardarEntradasPersistenciaLuminaDB(registros) {
+function guardarEntradasPersistenciaLuminaDB(registros) {
+    return seguirOperacionPerfilLumina(guardarEntradasPerfilLuminaDB(registros));
+}
+
+async function guardarEntradasPerfilLuminaDB(registros) {
     if (!Array.isArray(registros) || registros.length === 0) return;
 
     const db = await abrirBasePersistenciaLumina();
@@ -2597,7 +2667,11 @@ async function guardarEntradasPersistenciaLuminaDB(registros) {
     });
 }
 
-async function eliminarClavesPersistenciaLuminaDB(claves) {
+function eliminarClavesPersistenciaLuminaDB(claves) {
+    return seguirOperacionPerfilLumina(eliminarClavesPerfilLuminaDB(claves));
+}
+
+async function eliminarClavesPerfilLuminaDB(claves) {
     if (!Array.isArray(claves) || claves.length === 0) return;
 
     const db = await abrirBasePersistenciaLumina();
@@ -2620,7 +2694,12 @@ async function vaciarPersistenciaLuminaDB() {
     return new Promise((resolve, reject) => {
         const transaccion = db.transaction(STORE_BD_PERSISTENCIA_LUMINA, 'readwrite');
         const store = transaccion.objectStore(STORE_BD_PERSISTENCIA_LUMINA);
-        store.clear();
+        const propietario = store.get(CLAVE_PROPIETARIO_PERFIL_LUMINA);
+        propietario.onsuccess = () => {
+            store.clear();
+            // Restablecer un perfil no permite atribuirlo después a otra cuenta.
+            if (propietario.result?.value) store.put(propietario.result);
+        };
 
         transaccion.oncomplete = () => resolve(true);
         transaccion.onerror = () => reject(transaccion.error || new Error('No se pudo vaciar IndexedDB'));
@@ -2635,13 +2714,14 @@ async function inicializarPersistenciaLumina() {
 
     try {
         const registrosPersistidos = await obtenerEntradasPersistenciaLuminaDB();
+        propietarioPerfilLumina = registrosPersistidos.find(e=>e.key===CLAVE_PROPIETARIO_PERFIL_LUMINA)?.value || null;
 
         const migradasAlDispositivo = [];
         registrosPersistidos.forEach(({ key, value, updatedAt, deleted }) => {
             // Recuperar preferencias que versiones anteriores migraron indebidamente.
             if (CLAVES_LOCALSTORAGE_DISPOSITIVO_LUMINA.has(key)) {
                 try {
-                    if (key !== CLAVE_RESTAURAR_SESION_NUBE && value != null && !deleted && localStorage.getItem(key) === null) {
+                    if (key !== CLAVE_RESTAURAR_SESION_NUBE && key !== CLAVE_PERFIL_ACTIVO_LUMINA && value != null && !deleted && localStorage.getItem(key) === null) {
                         localStorage.setItem(key, String(value));
                     }
                     migradasAlDispositivo.push(key);
@@ -2789,8 +2869,8 @@ function escribirPersistencia(clave, valor, updatedAt) {
 
     if (persistenciaLuminaUsaFallbackLocal) {
         try {
-            localStorage.setItem(clave, valorNormalizado);
-            if (marcaElementos) localStorage.setItem(marcaElementos.key, marcaElementos.value);
+            localStorage.setItem(claveFallbackPerfilLumina(clave), valorNormalizado);
+            if (marcaElementos) localStorage.setItem(claveFallbackPerfilLumina(marcaElementos.key), marcaElementos.value);
         } catch (error) {
             console.error(`Lumina no pudo guardar ${clave} en localStorage:`, error);
         }
@@ -2803,8 +2883,8 @@ function escribirPersistencia(clave, valor, updatedAt) {
         persistenciaLuminaUsaFallbackLocal = true;
 
         try {
-            localStorage.setItem(clave, valorNormalizado);
-            if (marcaElementos) localStorage.setItem(marcaElementos.key, marcaElementos.value);
+            localStorage.setItem(claveFallbackPerfilLumina(clave), valorNormalizado);
+            if (marcaElementos) localStorage.setItem(claveFallbackPerfilLumina(marcaElementos.key), marcaElementos.value);
         } catch (fallbackError) {
             console.error(`Lumina tampoco pudo guardar ${clave} en localStorage:`, fallbackError);
         }
@@ -2821,8 +2901,8 @@ function eliminarPersistencia(clave, updatedAt = obtenerMarcaTiempoPersistencia(
 
     if (persistenciaLuminaUsaFallbackLocal) {
         try {
-            localStorage.removeItem(clave);
-            if (marcaElementos) localStorage.setItem(marcaElementos.key, marcaElementos.value);
+            localStorage.removeItem(claveFallbackPerfilLumina(clave));
+            if (marcaElementos) localStorage.setItem(claveFallbackPerfilLumina(marcaElementos.key), marcaElementos.value);
         } catch (error) {
             console.error(`Lumina no pudo eliminar ${clave} de localStorage:`, error);
         }
@@ -2835,8 +2915,8 @@ function eliminarPersistencia(clave, updatedAt = obtenerMarcaTiempoPersistencia(
         persistenciaLuminaUsaFallbackLocal = true;
 
         try {
-            localStorage.removeItem(clave);
-            if (marcaElementos) localStorage.setItem(marcaElementos.key, marcaElementos.value);
+            localStorage.removeItem(claveFallbackPerfilLumina(clave));
+            if (marcaElementos) localStorage.setItem(claveFallbackPerfilLumina(marcaElementos.key), marcaElementos.value);
         } catch (fallbackError) {
             console.error(`Lumina tampoco pudo eliminar ${clave} de localStorage:`, fallbackError);
         }
@@ -2891,7 +2971,7 @@ async function reemplazarPersistenciaPorCategorias(mapaEntradas, categoriasSelec
     if (persistenciaLuminaUsaFallbackLocal) {
         registrosAImportar.forEach(({ key, value }) => {
             try {
-                localStorage.setItem(key, value);
+                localStorage.setItem(claveFallbackPerfilLumina(key), value);
             } catch (error) {
                 console.error(`Lumina no pudo restaurar ${key} en localStorage:`, error);
             }
@@ -2939,6 +3019,8 @@ async function fusionarPersistenciaPorCategorias(mapaEntradas, categoriasSelecci
 
 async function vaciarPersistenciaLuminaCompleta() {
     revisionSesionNubeLumina++;
+    perfilLuminaVerificado = false;
+    usuarioFirebaseLumina = null;
     clearTimeout(temporizadorSincronizacionNubeLumina);
     if (firebaseLumina?.signOutGoogle) await firebaseLumina.signOutGoogle();
     usuarioFirebaseLumina = null;
@@ -2948,7 +3030,7 @@ async function vaciarPersistenciaLuminaCompleta() {
     cambiosPendientesNubeLumina.clear();
     limpiarEntradasLocalStorageLumina();
     for (const clave of CLAVES_LOCALSTORAGE_DISPOSITIVO_LUMINA) {
-        if (clave === CLAVE_RESTAURAR_SESION_NUBE) continue;
+        if (clave === CLAVE_RESTAURAR_SESION_NUBE || clave === CLAVE_PERFIL_ACTIVO_LUMINA) continue;
         try { localStorage.removeItem(clave); } catch (_) {}
     }
 
@@ -9798,7 +9880,7 @@ function crearPaqueteLectioCompartidaLumina(nota = '') {
 
 async function crearEnlaceCompartidoLumina(paquete) {
     const usuario = await asegurarSesionNubeParaCompartirLumina();
-    if (!usuario) return null;
+    if (!usuario || !puedeSincronizarPerfilLumina(usuario.uid)) return null;
 
     const firebase = firebaseLumina || window.LuminaFirebase;
     if (!firebase?.crearCompartidoLumina) {
@@ -15805,22 +15887,114 @@ function inicializarFirebaseLumina({ diferido = false } = {}) {
     return cargarFirebaseLumina();
 }
 
+function puedeSincronizarPerfilLumina(uid = usuarioFirebaseLumina?.uid) {
+    return Boolean(uid && perfilLuminaVerificado && propietarioPerfilLumina === uid
+        && usuarioFirebaseLumina?.uid === uid
+        && firebaseLumina?.auth?.currentUser?.uid === uid && !cambiandoPerfilLumina);
+}
+
+function invalidarSesionPerfilLumina() {
+    revisionSesionNubeLumina++;
+    perfilLuminaVerificado = false;
+    usuarioFirebaseLumina = null;
+    clearTimeout(temporizadorSincronizacionNubeLumina);
+    cambiosPendientesNubeLumina.clear();
+    sincronizacionSolicitadaNubeLumina = false;
+    reintentoNubeLumina = 0;
+}
+
+function gestionarSesionPerfilLumina(user) {
+    const uid = user?.uid;
+    if (!uid) {
+        invalidarSesionPerfilLumina();
+        uidPerfilNubeEnCurso = null;
+        promesaPerfilNubeLumina = null;
+        cambiandoPerfilLumina = false;
+        guardarPreferenciaRestaurarNubeLumina(null);
+        actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.sinSesion);
+        return Promise.resolve(null);
+    }
+    if (puedeSincronizarPerfilLumina(uid)) return Promise.resolve(usuarioFirebaseLumina);
+    if (promesaPerfilNubeLumina && uidPerfilNubeEnCurso === uid) return promesaPerfilNubeLumina;
+
+    invalidarSesionPerfilLumina();
+    const revision = revisionSesionNubeLumina;
+    const vigente = () => revisionSesionNubeLumina === revision && firebaseLumina?.auth?.currentUser?.uid === uid;
+    uidPerfilNubeEnCurso = uid;
+    cambiandoPerfilLumina = true;
+    actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.conectando);
+
+    const tarea = Promise.resolve().then(async () => {
+        const db = await abrirBasePersistenciaLumina();
+        if (!vigente()) return null;
+        let dueño = await propietarioEnBaseLumina(db);
+        if (!vigente()) return null;
+        const nombre = user.email || user.displayName || 'esta cuenta de Google';
+        if (!dueño && perfilLocalLumina === 'cuenta:' + uid) {
+            dueño = await propietarioEnBaseLumina(db,uid);
+        } else if (!dueño && perfilLocalLumina === 'legado') {
+            const vincular = await confirmarLumina('Vincular datos locales a Google',
+                '¿Confirmás que las notas, favoritos, colecciones y demás datos guardados actualmente en este dispositivo te pertenecen y querés sincronizarlos con ' + nombre + '?\n\nSi no te pertenecen, no los vincules: podés abrir un perfil independiente sin transferirlos.',
+                {textoConfirmar:'Vincular mis datos',textoCancelar:'No vincular'});
+            if (!vigente()) return null;
+            if (vincular) dueño = await propietarioEnBaseLumina(db,uid);
+        }
+        if (!vigente()) return null;
+        propietarioPerfilLumina = dueño;
+        if (dueño === uid && (perfilLocalLumina === 'legado' || perfilLocalLumina === 'cuenta:' + uid)) {
+            usuarioFirebaseLumina = user;
+            perfilLuminaVerificado = true;
+            cambiandoPerfilLumina = false;
+            guardarPreferenciaRestaurarNubeLumina(user);
+            actualizarUINubeLumina();
+            void sincronizarLuminaConNube();
+            return user;
+        }
+
+        const aceptar = await confirmarLumina('Abrir un perfil independiente',
+            'La cuenta ' + nombre + ' no está vinculada a los datos locales de este perfil. Si continuás, Lumina abrirá su propio espacio y conservará los datos anteriores por separado, sin subirlos a esta cuenta.\n\nPodrás recuperar el perfil anterior al volver a entrar con su cuenta.',
+            {textoConfirmar:'Abrir otro perfil',textoCancelar:'Cancelar'});
+        if (!vigente()) return null;
+        if (!aceptar) {
+            await firebaseLumina.signOutGoogle();
+            return null;
+        }
+        const destino = await destinoPerfilCuentaLumina(uid);
+        if (!vigente()) return null;
+        // Conservar incluso las últimas ediciones offline antes de recargar.
+        while (operacionesPerfilLumina.size) {
+            await Promise.allSettled([...operacionesPerfilLumina]);
+            if (!vigente()) return null;
+        }
+        // Si falló la persistencia no prometer que el cambio de perfil es seguro.
+        if (persistenciaLuminaUsaFallbackLocal) throw new Error('El almacenamiento local no está disponible para cambiar de perfil');
+        localStorage.setItem(CLAVE_PERFIL_ACTIVO_LUMINA,destino);
+        if (localStorage.getItem(CLAVE_PERFIL_ACTIVO_LUMINA) !== destino) throw new Error('No se pudo seleccionar el perfil');
+        guardarPreferenciaRestaurarNubeLumina(user);
+        window.location.reload();
+        return null;
+    }).catch(async error => {
+        if (!vigente()) return null;
+        console.error('Lumina no pudo verificar el perfil local:',error);
+        try { await firebaseLumina.signOutGoogle(); } catch (_) {}
+        actualizarEstadoNubeLumina('La sincronización se bloqueó para proteger los datos locales. Revisá el almacenamiento del dispositivo.');
+        lanzarToast('No se vincularon ni transfirieron tus datos.');
+        return null;
+    }).finally(() => {
+        if (promesaPerfilNubeLumina === tarea) {
+            promesaPerfilNubeLumina = null;
+            uidPerfilNubeEnCurso = null;
+            cambiandoPerfilLumina = false;
+            actualizarUINubeLumina();
+        }
+    });
+    promesaPerfilNubeLumina = tarea;
+    return tarea;
+}
+
 function inicializarAuthNubeLumina(firebase) {
     if (!firebase || unsubscribeAuthLumina || typeof firebase.observeAuth !== 'function') return;
-    unsubscribeAuthLumina = firebase.observeAuth(user => {
-        const uidAnterior = usuarioFirebaseLumina?.uid;
-        if (uidAnterior !== user?.uid) {
-            revisionSesionNubeLumina++;
-            cambiosPendientesNubeLumina.clear();
-            clearTimeout(temporizadorSincronizacionNubeLumina);
-            reintentoNubeLumina = 0;
-        }
-        usuarioFirebaseLumina = user || null;
-        guardarPreferenciaRestaurarNubeLumina(user);
-        actualizarUINubeLumina();
-        if (user) void sincronizarLuminaConNube();
-        else actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.sinSesion);
-    });
+    unsubscribeAuthLumina = firebase.observeAuth(user => { void gestionarSesionPerfilLumina(user); });
 }
 
 function reanudarNubeLumina() {
@@ -15852,7 +16026,9 @@ function actualizarUINubeLumina() {
     const btnSync = document.getElementById('btn-sync-cloud-lumina');
     const btnLogout = document.getElementById('btn-logout-google-lumina');
     const btnHeader = document.getElementById('btn-nube-lumina');
-    const conectado = Boolean(usuarioFirebaseLumina);
+    const conectado = puedeSincronizarPerfilLumina();
+    const perfil = document.getElementById('lumina-cloud-perfil');
+    if (perfil) perfil.textContent = conectado ? 'Este perfil se sincroniza exclusivamente con esta cuenta.' : (propietarioPerfilLumina || perfilLocalLumina !== 'legado' ? 'Los datos de este perfil siguen en el dispositivo. Entrá con su cuenta para sincronizarlos.' : 'Los datos locales no se vincularán a ninguna cuenta sin tu confirmación.');
     const iniciandoSesion = !conectado && ultimoEstadoNubeLumina === ESTADO_NUBE_LUMINA.conectando;
 
     if (status) status.textContent = ultimoEstadoNubeLumina || (conectado ? ESTADO_NUBE_LUMINA.sincronizado : ESTADO_NUBE_LUMINA.sinSesion);
@@ -16009,7 +16185,8 @@ async function iniciarSesionGoogleLumina() {
     actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.conectando);
 
     try {
-        await firebase.signInWithGoogle();
+        const credencial = await firebase.signInWithGoogle();
+        await gestionarSesionPerfilLumina(credencial?.user || firebase.auth?.currentUser);
     } catch (error) {
         manejarErrorAuthLumina(error);
     }
@@ -16025,10 +16202,7 @@ async function cerrarSesionGoogleLumina() {
     if (!firebaseLumina?.signOutGoogle) return;
 
     try {
-        clearTimeout(temporizadorSincronizacionNubeLumina);
-        // Invalida respuestas anteriores, pero no libera el bloqueo de una
-        // escritura real que todavía no terminó.
-        revisionSesionNubeLumina++;
+        invalidarSesionPerfilLumina();
         actualizarUINubeLumina();
         await firebaseLumina.signOutGoogle();
         guardarPreferenciaRestaurarNubeLumina(null);
@@ -16064,7 +16238,7 @@ function esperarFirebaseLuminaDisponible(timeoutMs = 8000) {
 }
 
 async function asegurarSesionNubeParaCompartirLumina() {
-    if (usuarioFirebaseLumina) return usuarioFirebaseLumina;
+    if (puedeSincronizarPerfilLumina()) return usuarioFirebaseLumina;
 
     const firebase = await esperarFirebaseLuminaDisponible();
     if (!firebase?.signInWithGoogle) {
@@ -16079,10 +16253,9 @@ async function asegurarSesionNubeParaCompartirLumina() {
     actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.conectando);
 
     try {
-        const credencial = await firebase.signInWithGoogle();
-        usuarioFirebaseLumina = credencial?.user || usuarioFirebaseLumina;
-        actualizarUINubeLumina();
-        return usuarioFirebaseLumina;
+        if (promesaPerfilNubeLumina) return await promesaPerfilNubeLumina;
+        const credencial = firebase.auth?.currentUser ? {user:firebase.auth.currentUser} : await firebase.signInWithGoogle();
+        return await gestionarSesionPerfilLumina(credencial?.user);
     } catch (error) {
         manejarErrorAuthLumina(error);
         return null;
@@ -16516,7 +16689,7 @@ async function guardarEntradaPersistenciaDesdeNube(entrada) {
 
     if (persistenciaLuminaUsaFallbackLocal) {
         try {
-            localStorage.setItem(entrada.key, valorNormalizado);
+            localStorage.setItem(claveFallbackPerfilLumina(entrada.key), valorNormalizado);
         } catch (error) {
             console.error(`Lumina no pudo guardar ${entrada.key} desde la nube en localStorage:`, error);
         }
@@ -16537,7 +16710,7 @@ async function eliminarEntradaPersistenciaDesdeNube(entrada) {
 
     if (persistenciaLuminaUsaFallbackLocal) {
         try {
-            localStorage.removeItem(entrada.key);
+            localStorage.removeItem(claveFallbackPerfilLumina(entrada.key));
         } catch (error) {
             console.error(`Lumina no pudo eliminar ${entrada.key} desde la nube en localStorage:`, error);
         }
@@ -16625,7 +16798,7 @@ async function restablecerProgresoLecturaEnNubeLumina() {
 }
 
 function encolarCambioNubeLumina(entrada) {
-    if (!esClaveLuminaSincronizable(entrada.key) || !usuarioFirebaseLumina) return;
+    if (!esClaveLuminaSincronizable(entrada.key) || !puedeSincronizarPerfilLumina()) return;
     cambiosPendientesNubeLumina.set(entrada.key, { ...entrada, deviceId: dispositivoNubeLuminaId });
     actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.pendiente);
     programarSubidaNubeLumina();
@@ -16633,7 +16806,7 @@ function encolarCambioNubeLumina(entrada) {
 
 function programarSubidaNubeLumina(delay = 2500) {
     clearTimeout(temporizadorSincronizacionNubeLumina);
-    if (!navigator.onLine || !usuarioFirebaseLumina) return;
+    if (!navigator.onLine || !puedeSincronizarPerfilLumina()) return;
     temporizadorSincronizacionNubeLumina = setTimeout(() => {
         void subirCambiosPendientesNubeLumina();
     }, delay);
@@ -16647,7 +16820,7 @@ function subirCambiosPendientesNubeLumina() {
 }
 
 function sincronizarLuminaConNube({ manual = false } = {}) {
-    if (!usuarioFirebaseLumina || !firebaseLumina?.cargarEntradasLumina || !firebaseLumina?.guardarEntradasLumina) return Promise.resolve(false);
+    if (!puedeSincronizarPerfilLumina() || !firebaseLumina?.cargarEntradasLumina || !firebaseLumina?.guardarEntradasLumina) return Promise.resolve(false);
     if (!navigator.onLine) {
         actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.pendiente);
         if (manual) lanzarToast('Tus datos siguen guardados. Sincronizaremos cuando vuelva Internet.');
@@ -16660,7 +16833,7 @@ function sincronizarLuminaConNube({ manual = false } = {}) {
     const uid = usuarioFirebaseLumina.uid;
     const revision = revisionSesionNubeLumina;
     const firebase = firebaseLumina;
-    const sesionVigente = () => usuarioFirebaseLumina?.uid === uid && revisionSesionNubeLumina === revision;
+    const sesionVigente = () => puedeSincronizarPerfilLumina(uid) && revisionSesionNubeLumina === revision;
     clearTimeout(temporizadorSincronizacionNubeLumina);
     sincronizacionSolicitadaNubeLumina = false;
     sincronizacionNubeLuminaEnCurso = true;
@@ -16670,6 +16843,7 @@ function sincronizarLuminaConNube({ manual = false } = {}) {
 
     promesaSincronizacionNubeLumina = Promise.resolve().then(async () => {
         try {
+            if (!sesionVigente()) return false;
             const raw = await esperarOperacionNubeLumina(
                 firebase.cargarEntradasLumina(uid),
                 'La lectura de la nube tardó demasiado',
@@ -16743,7 +16917,7 @@ function sincronizarLuminaConNube({ manual = false } = {}) {
             sincronizacionNubeLuminaEnCurso = false;
             aplicandoDatosNubeLumina = false;
             actualizarUINubeLumina();
-            if (usuarioFirebaseLumina && navigator.onLine) {
+            if (puedeSincronizarPerfilLumina() && navigator.onLine) {
                 if (!sesionVigente()) {
                     sincronizacionSolicitadaNubeLumina = true;
                     programarSubidaNubeLumina(0);

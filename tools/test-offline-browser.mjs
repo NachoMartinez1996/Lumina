@@ -122,6 +122,54 @@ try {
         return [obtenerNotasPersonales(libro,1,2).length, fusion[obtenerClaveNotaPersonal(libro,1,1)]?.length||0];
     },libroNotas);
     assert.deepEqual(notasVerificadas,[1,0]);
+    // La base de datos de una cuenta no se debe usar para otra. Usar Auth
+    // simulado y el IndexedDB real del navegador, sin datos de producción.
+    await context.setOffline(false);
+    await page.evaluate(async () => {
+        await escribirPersistencia(CLAVE_NOTAS,JSON.stringify({'test_1_1':[{id:'privada-a',texto:'Solo A'}]}));
+        const db=await abrirBasePersistenciaLumina();
+        await propietarioEnBaseLumina(db,'cuenta-a');
+        propietarioPerfilLumina='cuenta-a';
+        window.__llamadasNubePrueba=[];
+        firebaseLumina={auth:{currentUser:{uid:'cuenta-a',email:'a@example.invalid'}},
+            cargarEntradasLumina:async uid=>{window.__llamadasNubePrueba.push(['read',uid]);return [];},
+            guardarEntradasLumina:async (uid,es)=>{window.__llamadasNubePrueba.push(['write',uid,es]);},
+            signOutGoogle:async()=>{firebaseLumina.auth.currentUser=null;await gestionarSesionPerfilLumina(null);}
+        };
+        window.__sesionA=gestionarSesionPerfilLumina(firebaseLumina.auth.currentUser);
+    });
+    await page.evaluate(()=>window.__sesionA);
+    await page.waitForFunction(()=>!sincronizacionNubeLuminaEnCurso && puedeSincronizarPerfilLumina('cuenta-a'));
+    assert.ok(await page.evaluate(()=>window.__llamadasNubePrueba.some(x=>x[0]==='write'&&x[1]==='cuenta-a')));
+    await page.evaluate(()=>{
+        firebaseLumina.auth.currentUser={uid:'cuenta-b',email:'b@example.invalid'};
+        window.__sesionB=gestionarSesionPerfilLumina(firebaseLumina.auth.currentUser);
+    });
+    await page.locator('.dialogo-lumina-titulo').filter({hasText:'Abrir un perfil independiente'}).waitFor();
+    assert.equal(await page.evaluate(()=>sincronizarLuminaConNube()),false);
+    assert.equal(await page.evaluate(()=>window.__llamadasNubePrueba.some(x=>x[1]==='cuenta-b')),false);
+    await page.locator('.dialogo-lumina-cancelar').click();
+    await page.evaluate(()=>window.__sesionB);
+    assert.equal(await page.evaluate(()=>leerPersistencia(CLAVE_NOTAS).includes('Solo A')),true);
+    // Aceptar el cambio: la navegación fija una base de datos distinta.
+    await page.evaluate(()=>{
+        firebaseLumina.auth.currentUser={uid:'cuenta-b',email:'b@example.invalid'};
+        void gestionarSesionPerfilLumina(firebaseLumina.auth.currentUser);
+    });
+    await page.locator('.dialogo-lumina-titulo').filter({hasText:'Abrir un perfil independiente'}).waitFor();
+    await Promise.all([page.waitForEvent('load'),page.locator('.dialogo-lumina-confirmar').click()]);
+    await page.evaluate(()=>window.luminaInicioPromise);
+    assert.equal(await page.evaluate(()=>perfilLocalLumina),'cuenta:cuenta-b');
+    assert.equal(await page.evaluate(()=>leerPersistencia(CLAVE_NOTAS,'{}').includes('Solo A')),false);
+    assert.equal(await page.evaluate(async()=>{const db=await abrirBasePersistenciaLumina();return db.name;}),'lumina_persistencia_cuenta_cuenta-b');
+    await page.evaluate(async()=>{await escribirPersistencia(CLAVE_NOTAS,JSON.stringify({'test_1_1':[{id:'privada-b',texto:'Solo B'}]}));});
+    // Volver al legado verifica que A quedó intacto y B no se mezcló.
+    await page.evaluate(()=>{localStorage.setItem(CLAVE_PERFIL_ACTIVO_LUMINA,'legado');});
+    await page.reload();
+    await page.evaluate(()=>window.luminaInicioPromise);
+    assert.equal(await page.evaluate(()=>leerPersistencia(CLAVE_NOTAS,'{}').includes('Solo A')),true);
+    assert.equal(await page.evaluate(()=>leerPersistencia(CLAVE_NOTAS,'{}').includes('Solo B')),false);
+    console.log('Perfiles locales: vinculación exclusiva, bloqueo de B, cambio de base y conservación de A correctos.');
     assert.deepEqual(errors,[],'Errores JavaScript durante la prueba');
     console.log('Navegador: instalación voluntaria, 17 fuentes, Biblia, Tradición, descarga de ocho JSON y reapertura offline con cuatro ediciones: OK.');
 } finally {

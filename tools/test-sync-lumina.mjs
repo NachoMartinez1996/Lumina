@@ -14,6 +14,7 @@ const ctx = vm.createContext({
     localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},
     setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},clearTimeout:()=>{},
     cargarFirebaseLumina:()=>Promise.resolve('loaded'),
+    puedeSincronizarPerfilLumina:()=>true,
     actualizarEstadoNubeLumina(){},actualizarUINubeLumina(){},lanzarToast(){},
     obtenerMensajeErrorNubeLumina:e=>e.message,
     esperarOperacionNubeLumina:x=>x,
