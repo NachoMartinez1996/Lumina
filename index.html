@@ -49,7 +49,7 @@
         <link rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap">
         <link rel="stylesheet" href="lumina.css?v=1">
-        <link rel="stylesheet" href="style.min.css?v=10">
+        <link rel="stylesheet" href="style.min.css?v=11">
         <link rel="stylesheet" href="assets/vendor/fontawesome/css/lumina-icons.css?v=1">
     </noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,7 +61,7 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap">
     <link rel="stylesheet" href="lumina.css?v=1">
-    <link rel="stylesheet" href="style.min.css?v=10">
+    <link rel="stylesheet" href="style.min.css?v=11">
     <link rel="stylesheet" href="assets/vendor/fontawesome/css/lumina-icons.css?v=1">
 </head>
 <body class="font-sans antialiased h-screen overflow-hidden flex flex-col">
@@ -2181,8 +2181,8 @@
 
             <div id="contenedor-qr" class="bg-white p-2 rounded-xl mb-6 flex justify-center"></div>
 
-            <button type="button" onclick="compartirEnlaceLumina()"
-                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-xl mb-3 transition">
+            <button type="button" id="btn-compartir-enlace-lumina" onclick="compartirEnlaceLumina()"
+                class="w-full text-white font-semibold py-2 px-4 rounded-xl mb-3 transition">
                 Compartir por WhatsApp / Enlace
             </button>
 

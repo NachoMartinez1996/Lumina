@@ -10529,3 +10529,13 @@ body.dark .modal-cola-lectura-btn-primary {
         transition: none !important;
     }
 }
+
+/* Compartir la aplicación: contraste del botón en tema claro. */
+body:not(.dark) #btn-compartir-enlace-lumina {
+    color: #7a5300;
+    background-color: #fff1cd;
+}
+body:not(.dark) #btn-compartir-enlace-lumina:hover,
+body:not(.dark) #btn-compartir-enlace-lumina:focus-visible {
+    background-color: #f5e0a7;
+}
