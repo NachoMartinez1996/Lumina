@@ -20,6 +20,8 @@ const ctx = vm.createContext({
     recargarEstadoDesdePersistenciaLumina(){},
     obtenerMarcaResetLecturaFusion:()=>null,aplicarResetLecturaSiCorresponde:x=>x,
     normalizarEntradaNubeLumina:x=>x,
+    filtrarElementosEliminadosLumina:x=>x,fusionarEventosElementosLumina:()=>[],leerPersistencia:()=>null,
+    CLAVE_EVENTOS_ELEMENTOS_NUBE:'lumina_eventos_elementos_nube_v1',
     fusionarEntradasPersistenciaLumina:(a,b)=>!b||Date.parse(a.updatedAtLocal)>Date.parse(b.updatedAtLocal)?a:b,
     guardarEntradaPersistenciaDesdeNube:e=>{ctx.local.set(e.key,e);return Promise.resolve();},
     eliminarEntradaPersistenciaDesdeNube:e=>{ctx.local.set(e.key,e);return Promise.resolve();},

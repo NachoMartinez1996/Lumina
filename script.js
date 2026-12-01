@@ -2249,6 +2249,7 @@ let estadoSeccionesBusqueda = {
     notas: false
 };
 const CLAVE_NOTAS = 'lumina_notas';
+const CLAVE_EVENTOS_ELEMENTOS_NUBE = 'lumina_eventos_elementos_nube_v1';
 const META_NOTAS_ELIMINADAS = '__notasEliminadas';
 const CLAVE_FAVORITOS = 'lumina_favoritos';
 const CLAVE_LEIDOS = 'lumina_leidos';
@@ -2693,18 +2694,102 @@ function leerPersistencia(clave, fallback = null) {
     return persistenciaLuminaCache.has(clave) ? persistenciaLuminaCache.get(clave) : fallback;
 }
 
+// Registro de cambios por identidad estable. Las ausencias sin una acción
+// explícita no significan borrado. Un agregado posterior puede rehabilitar
+// un favorito o versículo eliminado previamente.
+function idsElementosSincronizablesLumina(clave, valor) {
+    const items = parsearJSONPersistencia(valor || '[]', []);
+    const ids = new Set();
+    if (!Array.isArray(items)) return ids;
+    if (clave === CLAVE_FAVORITOS) {
+        items.forEach(id => { if (typeof id === 'string') ids.add(id); });
+    } else if (clave === CLAVE_COLECCIONES_VERSICULOS) {
+        for (const item of items) {
+            if (!item || typeof item.id !== 'string' || !item.id) continue;
+            ids.add('c:' + item.id);
+            for (const v of Array.isArray(item.versiculos) ? item.versiculos : []) {
+                if (!v || !v.libro || !Number.isFinite(Number(v.capitulo)) || !Number.isFinite(Number(v.versiculo))) continue;
+                ids.add('v:' + JSON.stringify([item.id, v.libro, Number(v.capitulo), Number(v.versiculo)]));
+            }
+        }
+    }
+    return ids;
+}
+
+function fusionarEventosElementosLumina(...valores) {
+    const mapa = new Map();
+    for (const valor of valores) {
+        const eventos = parsearJSONPersistencia(valor || '[]', []);
+        if (!Array.isArray(eventos)) continue;
+        for (const e of eventos) {
+            if (!e || ![CLAVE_FAVORITOS, CLAVE_COLECCIONES_VERSICULOS].includes(e.clave)
+                || typeof e.id !== 'string' || !e.id || typeof e.eliminado !== 'boolean'
+                || !Number.isFinite(Date.parse(e.fecha))) continue;
+            const key = JSON.stringify([e.clave, e.id]);
+            const previo = mapa.get(key);
+            const fecha = new Date(e.fecha).toISOString();
+            const comparacion = previo ? compararFechasPersistencia(fecha, previo.fecha) : 1;
+            if (comparacion > 0 || (comparacion === 0 && e.eliminado && !previo.eliminado)) {
+                mapa.set(key, {clave:e.clave,id:e.id,fecha,eliminado:e.eliminado});
+            }
+        }
+    }
+    return [...mapa.entries()].sort((a,b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).map(([,e])=>e);
+}
+
+function registrarCambiosElementosLumina(clave, anterior, nuevo, fecha) {
+    if (![CLAVE_FAVORITOS, CLAVE_COLECCIONES_VERSICULOS].includes(clave)) return null;
+    const antes = idsElementosSincronizablesLumina(clave, anterior);
+    const despues = idsElementosSincronizablesLumina(clave, nuevo);
+    const valorPrevio = leerPersistencia(CLAVE_EVENTOS_ELEMENTOS_NUBE, '[]');
+    const mapa = new Map(fusionarEventosElementosLumina(valorPrevio).map(e => [JSON.stringify([e.clave,e.id]),e]));
+    const eventos = [];
+    const registrar = (id, eliminado) => {
+        const previo = mapa.get(JSON.stringify([clave,id]));
+        const ms = Math.max(Date.parse(fecha) || Date.now(), previo ? Date.parse(previo.fecha) + 1 : 0);
+        eventos.push({clave,id,fecha:new Date(ms).toISOString(),eliminado});
+    };
+    for (const id of antes) if (!despues.has(id)) registrar(id,true);
+    for (const id of despues) if (!antes.has(id)) registrar(id,false);
+    if (!eventos.length) return null;
+    const valor = JSON.stringify(fusionarEventosElementosLumina(valorPrevio,JSON.stringify(eventos)));
+    const updatedAt = actualizarMetaPersistencia(CLAVE_EVENTOS_ELEMENTOS_NUBE, fecha);
+    persistenciaLuminaCache.set(CLAVE_EVENTOS_ELEMENTOS_NUBE, valor);
+    encolarCambioNubeLumina({key:CLAVE_EVENTOS_ELEMENTOS_NUBE,value:valor,updatedAtLocal:updatedAt,deleted:false});
+    return {key:CLAVE_EVENTOS_ELEMENTOS_NUBE,value:valor,updatedAt};
+}
+
+function filtrarElementosEliminadosLumina(entrada, eventos) {
+    if (!entrada || entrada.deleted || ![CLAVE_FAVORITOS, CLAVE_COLECCIONES_VERSICULOS].includes(entrada.key)) return entrada;
+    const eliminados = new Set(eventos.filter(e=>e.clave===entrada.key && e.eliminado).map(e=>e.id));
+    if (!eliminados.size) return entrada;
+    const items = parsearJSONPersistencia(entrada.value || '[]', []);
+    if (!Array.isArray(items)) return entrada;
+    const filtrados = entrada.key === CLAVE_FAVORITOS
+        ? items.filter(id=>!eliminados.has(id))
+        : items.filter(c=>!eliminados.has('c:'+c?.id)).map(c=>{
+            if (!c || !Array.isArray(c.versiculos)) return c;
+            const versiculos = c.versiculos.filter(v=>v && !eliminados.has('v:'+JSON.stringify([c.id,v.libro,Number(v.capitulo),Number(v.versiculo)])));
+            return {...c,versiculos};
+        });
+    const value = JSON.stringify(filtrados);
+    return value === entrada.value ? entrada : {...entrada,value};
+}
+
 function escribirPersistencia(clave, valor, updatedAt) {
     if (!esClaveLuminaPersistible(clave)) return Promise.resolve();
 
     const valorNormalizado = normalizarValorPersistencia(valor);
     if (updatedAt === undefined && persistenciaLuminaCache.get(clave) === valorNormalizado) return Promise.resolve();
     const updatedAtFinal = actualizarMetaPersistencia(clave, updatedAt || obtenerMarcaTiempoPersistencia());
+    const marcaElementos = registrarCambiosElementosLumina(clave, persistenciaLuminaCache.get(clave), valorNormalizado, updatedAtFinal);
     persistenciaLuminaCache.set(clave, valorNormalizado);
     encolarCambioNubeLumina({ key: clave, value: valorNormalizado, updatedAtLocal: updatedAtFinal, deleted: false });
 
     if (persistenciaLuminaUsaFallbackLocal) {
         try {
             localStorage.setItem(clave, valorNormalizado);
+            if (marcaElementos) localStorage.setItem(marcaElementos.key, marcaElementos.value);
         } catch (error) {
             console.error(`Lumina no pudo guardar ${clave} en localStorage:`, error);
         }
@@ -2712,12 +2797,13 @@ function escribirPersistencia(clave, valor, updatedAt) {
     }
 
     limpiarEntradasLocalStorageLumina([clave]);
-    return guardarEntradasPersistenciaLuminaDB([{ key: clave, value: valorNormalizado, updatedAt: updatedAtFinal }]).catch(error => {
+    return guardarEntradasPersistenciaLuminaDB([{ key: clave, value: valorNormalizado, updatedAt: updatedAtFinal }, ...(marcaElementos ? [marcaElementos] : [])]).catch(error => {
         console.error(`Lumina no pudo guardar ${clave} en IndexedDB. Volvemos a localStorage para no perder el dato.`, error);
         persistenciaLuminaUsaFallbackLocal = true;
 
         try {
             localStorage.setItem(clave, valorNormalizado);
+            if (marcaElementos) localStorage.setItem(marcaElementos.key, marcaElementos.value);
         } catch (fallbackError) {
             console.error(`Lumina tampoco pudo guardar ${clave} en localStorage:`, fallbackError);
         }
@@ -2728,12 +2814,14 @@ function eliminarPersistencia(clave, updatedAt = obtenerMarcaTiempoPersistencia(
     if (!esClaveLuminaPersistible(clave)) return Promise.resolve();
 
     const updatedAtFinal = actualizarMetaPersistencia(clave, updatedAt);
+    const marcaElementos = registrarCambiosElementosLumina(clave, persistenciaLuminaCache.get(clave), null, updatedAtFinal);
     persistenciaLuminaCache.delete(clave);
     encolarCambioNubeLumina({ key: clave, value: null, updatedAtLocal: updatedAtFinal, deleted: true });
 
     if (persistenciaLuminaUsaFallbackLocal) {
         try {
             localStorage.removeItem(clave);
+            if (marcaElementos) localStorage.setItem(marcaElementos.key, marcaElementos.value);
         } catch (error) {
             console.error(`Lumina no pudo eliminar ${clave} de localStorage:`, error);
         }
@@ -2741,12 +2829,13 @@ function eliminarPersistencia(clave, updatedAt = obtenerMarcaTiempoPersistencia(
     }
 
     limpiarEntradasLocalStorageLumina([clave]);
-    return guardarEntradasPersistenciaLuminaDB([{key: clave, value: null, deleted: true, updatedAt: updatedAtFinal}]).catch(error => {
+    return guardarEntradasPersistenciaLuminaDB([{key: clave, value: null, deleted: true, updatedAt: updatedAtFinal}, ...(marcaElementos ? [marcaElementos] : [])]).catch(error => {
         console.error(`Lumina no pudo eliminar ${clave} de IndexedDB. Intentamos retirarlo de localStorage.`, error);
         persistenciaLuminaUsaFallbackLocal = true;
 
         try {
             localStorage.removeItem(clave);
+            if (marcaElementos) localStorage.setItem(marcaElementos.key, marcaElementos.value);
         } catch (fallbackError) {
             console.error(`Lumina tampoco pudo eliminar ${clave} de localStorage:`, fallbackError);
         }
@@ -2763,6 +2852,14 @@ function obtenerMapaPersistenciaLuminaActual() {
 async function reemplazarPersistenciaPorCategorias(mapaEntradas, categoriasSeleccionadas) {
     const clavesSeleccionadas = obtenerClavesCategoriasRespaldo(categoriasSeleccionadas);
     const registrosAImportar = [];
+    let registroEventos = null;
+    for (const clave of clavesSeleccionadas) {
+        const cambios = registrarCambiosElementosLumina(clave, persistenciaLuminaCache.get(clave),
+            mapaEntradas.has(clave) ? normalizarValorPersistencia(mapaEntradas.get(clave)) : null,
+            obtenerMarcaTiempoPersistencia());
+        if (cambios) registroEventos = cambios;
+    }
+    if (registroEventos) registrosAImportar.push(registroEventos);
 
     clavesSeleccionadas.forEach(clave => {
         persistenciaLuminaCache.delete(clave);
@@ -3972,7 +4069,11 @@ function ejecutarEliminacion() {
         return;
     }
 
-    // Lógica de borrado original
+    if (!notasPersonales[key][index]) { cerrarModalConfirmacion(); return; }
+    // Fijar los IDs legados antes de que cambien los índices de las notas.
+    notasPersonales[key] = notasPersonales[key].map((nota, idx) =>
+        normalizarNotaFusionLumina(nota, key, idx) || nota);
+    registrarNotasEliminadasLumina(key, [notasPersonales[key][index]]);
     notasPersonales[key].splice(index, 1);
     if (notasPersonales[key].length === 0) delete notasPersonales[key];
 
@@ -16325,6 +16426,8 @@ function fusionarPasajesPersistencia(valorLocal, valorNube) {
 
 function fusionarValorPersistenciaLumina(clave, valorLocal, valorNube) {
     switch (clave) {
+        case CLAVE_EVENTOS_ELEMENTOS_NUBE:
+            return JSON.stringify(fusionarEventosElementosLumina(valorLocal, valorNube));
         case CLAVE_LEIDOS:
         case CLAVE_FAVORITOS:
             return serializarPersistenciaFusionada(fusionarArraysUnicosPersistencia(valorLocal, valorNube));
@@ -16349,6 +16452,7 @@ function fusionarValorPersistenciaLumina(clave, valorLocal, valorNube) {
 
 function clavePersistenciaUsaFusion(clave) {
     return [
+        CLAVE_EVENTOS_ELEMENTOS_NUBE,
         CLAVE_LEIDOS,
         CLAVE_FAVORITOS,
         CLAVE_NOTAS,
@@ -16569,6 +16673,8 @@ function sincronizarLuminaConNube({ manual = false } = {}) {
             if (!sesionVigente()) return false;
             const entradasNube = new Map(raw.map(normalizarEntradaNubeLumina).filter(Boolean).map(e => [e.key, e]));
             const resetAt = obtenerMarcaResetLecturaFusion(entradasNube);
+            const eventos = fusionarEventosElementosLumina(leerPersistencia(CLAVE_EVENTOS_ELEMENTOS_NUBE, '[]'),
+                entradasNube.get(CLAVE_EVENTOS_ELEMENTOS_NUBE)?.value);
             const claves = new Set([...entradasNube.keys(), ...obtenerEntradasPersistenciaParaNube().map(e => e.key)]);
             const operacionesLocales = [];
             // Aplicar los cambios en memoria sin ceder el control entre claves.
@@ -16577,8 +16683,8 @@ function sincronizarLuminaConNube({ manual = false } = {}) {
                 const local = obtenerEntradaLocalNubeLumina(clave);
                 const nube = entradasNube.get(clave);
                 const fusionada = fusionarEntradasPersistenciaLumina(
-                    aplicarResetLecturaSiCorresponde(local, resetAt),
-                    aplicarResetLecturaSiCorresponde(nube, resetAt)
+                    filtrarElementosEliminadosLumina(aplicarResetLecturaSiCorresponde(local, resetAt), eventos),
+                    filtrarElementosEliminadosLumina(aplicarResetLecturaSiCorresponde(nube, resetAt), eventos)
                 );
                 if (fusionada && !entradasNubeEquivalentes(fusionada, local)) {
                     operacionesLocales.push(fusionada.deleted
