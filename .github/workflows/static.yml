@@ -31,12 +31,20 @@ jobs:
       - name: Validate Tradition engine
         run: |
           node --check script.js
+          node --check estudio.js
           node --check sw.js
           node tools/test-tradicion.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Generate Spanish comparison texts
         run: python3 tools/import-pddpt.py
+      - name: Optimize production JavaScript
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lumina-build" --no-save --package-lock=false --ignore-scripts --no-audit --no-fund terser@5.39.0
+          node tools/build-production.mjs "$RUNNER_TEMP/lumina-build/node_modules/terser/dist/bundle.min.js"
+          node --check script.js
+          node --check estudio.js
+          node tools/test-tradicion.mjs
       - name: Upload artifact
         id: upload
         uses: actions/upload-pages-artifact@v5

@@ -1,4 +1,4 @@
-const VERSION_CACHE = '4.296.076';
+const VERSION_CACHE = '4.296.077';
 // Actualizar cuando cambien los JSON de la Biblia o la Tradición.
 const VERSION_CACHE_DATA = '2026-12-01.9';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
@@ -10,17 +10,16 @@ const APP_SHELL = './index.html';
 const archivosShellCore = [
   './',
   './index.html',
-  './lumina.css',
-  './style.min.css',
-  './script.js',
-  './script.min.js',
-  './estudio.js',
+  './lumina.css?v=1',
+  './style.min.css?v=9',
+  './script.js?v=35',
+  './estudio.js?v=18',
   './lecturas-liturgicas.json',
   './introducciones-biblicas.json'
 ];
 
 const archivosShellComplementarios = [
-  './assets/vendor/fontawesome/css/lumina-icons.css',
+  './assets/vendor/fontawesome/css/lumina-icons.css?v=1',
   './assets/vendor/fontawesome/webfonts/lumina-icons-solid.woff2',
   './assets/vendor/fontawesome/webfonts/lumina-icons-brands.woff2',
   './assets/w3c/vcss.gif',
@@ -200,7 +199,7 @@ self.addEventListener('install', evento => {
   evento.waitUntil(
     caches.open(CACHE_SHELL)
       .then(async cache => {
-        await cache.addAll(archivosShellCore);
+        await cache.addAll(archivosShellCore.map(ruta => new Request(new URL(ruta, self.location.href), { cache: 'reload' })));
         await Promise.allSettled(
           archivosShellComplementarios.map(recurso => cache.add(recurso))
         );

@@ -3,14 +3,18 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const script = fs.readFileSync('script.js','utf8');
 const sw = fs.readFileSync('sw.js','utf8');
-const core = script.slice(script.indexOf('let comentariosDB ='),script.indexOf('function formatearReferenciaRangoTradicion'));
+// Los mismos casos se ejecutan sobre el original y sobre el artefacto minificado.
+const inicioCore = script.search(/\blet\s+comentariosDB\s*=/);
+const finCore = script.search(/\bfunction\s+formatearReferenciaRangoTradicion\s*\(/);
+assert.ok(inicioCore >= 0 && finCore > inicioCore, 'No se encuentra el motor de Tradición');
+const core = script.slice(inicioCore,finCore);
 const data = JSON.parse(fs.readFileSync('tradicion/hechos.json','utf8'));
 const book = data.libro;
 assert.ok(data.comentarios.length >= 349);
 assert.equal(new Set(data.comentarios.map(c=>c.obra)).size,55);
 assert.equal(new Set(data.comentarios.map(c=>c.id)).size,data.comentarios.length);
 assert.ok(sw.includes("'./tradicion/hechos.json'"));
-const version = script.match(/VERSION_CONTENIDO_NORMALIZADO_LUMINA = '([^']+)'/)[1];
+const version = script.match(/VERSION_CONTENIDO_NORMALIZADO_LUMINA\s*=\s*['"]([^'"]+)['"]/)[1];
 assert.ok(sw.includes("VERSION_CACHE_DATA = '" + version + "'"));
 const ctx = vm.createContext({
     console,
