@@ -14201,6 +14201,8 @@ function poblarSelectoresRapidos() {
 let solicitudPanelTradicionLumina = 0;
 
 async function abrirPrefacio(libro, capitulo = 0, opciones = null) {
+    const btnComparacion=document.getElementById('btn-comparacion-versiculo');
+    if(btnComparacion){btnComparacion.hidden=true;btnComparacion.classList.add('hidden');btnComparacion.onclick=null;}
     const solicitud = ++solicitudPanelTradicionLumina;
     const capituloPrefacio = obtenerCapituloPrefacio(libro, capitulo);
     if (!comentariosDisponiblesParaLibro(libro)) {
@@ -14951,6 +14953,12 @@ function abrirTutorialAjustesLumina() {
 }
 
 async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones = null) {
+    const btnComparacion=document.getElementById('btn-comparacion-versiculo');
+    if(btnComparacion){
+        const disponible=['Evangelio según San Mateo','Evangelio según San Marcos','Evangelio según San Lucas','Evangelio según San Juan'].includes(libro)&&Number.isInteger(Number(versiculo))&&Number(versiculo)>0;
+        btnComparacion.hidden=!disponible;btnComparacion.classList.toggle('hidden',!disponible);
+        btnComparacion.onclick=disponible?()=>{if(typeof window.abrirComparacionLumina==='function')window.abrirComparacionLumina(libro,Number(capitulo),Number(versiculo));}:null;
+    }
     const solicitud = ++solicitudPanelTradicionLumina;
     const terminoBusqueda = obtenerTerminoBusquedaLlegada(libro, capitulo, versiculo, opciones?.terminoBusqueda || '');
 

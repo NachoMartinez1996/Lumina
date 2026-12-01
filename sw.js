@@ -1,9 +1,10 @@
-const VERSION_CACHE = '4.296.058';
+const VERSION_CACHE = '4.296.059';
 // Bump this only when Biblia/Catena/Agustin JSON files change.
 const VERSION_CACHE_DATA = '2026-05-14.1';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
 const CACHE_RUNTIME = `lumina-runtime-${VERSION_CACHE}`;
 const CACHE_DATA = `lumina-data-${VERSION_CACHE_DATA}`;
+const CACHE_TRADUCCIONES = 'lumina-traducciones-v1';
 const APP_SHELL = './index.html';
 
 const archivosShellCore = [
@@ -218,7 +219,7 @@ self.addEventListener('activate', evento => {
       .then(async nombres => {
         await Promise.all(nombres.map(nombre => {
           const esCacheLumina = nombre.startsWith('lumina-');
-          const esCacheActual = nombre === CACHE_SHELL || nombre === CACHE_RUNTIME || nombre === CACHE_DATA;
+          const esCacheActual = nombre === CACHE_SHELL || nombre === CACHE_RUNTIME || nombre === CACHE_DATA || nombre === CACHE_TRADUCCIONES;
           if (esCacheLumina && !esCacheActual) {
             return caches.delete(nombre);
           }
@@ -276,6 +277,14 @@ self.addEventListener('fetch', evento => {
   }
 
   evento.respondWith((async () => {
+    if (urlSolicitud.origin === self.location.origin && /\/traducciones\/(Matt|Mark|Luke|John)\.json$/.test(urlSolicitud.pathname)) {
+      const cache = await caches.open(CACHE_TRADUCCIONES);
+      const guardada = await cache.match(request);
+      if (guardada) return guardada;
+      const respuesta = await fetch(request);
+      try { await guardarRespuesta(CACHE_TRADUCCIONES, request, respuesta.clone()); } catch (error) { console.warn(error); }
+      return respuesta;
+    }
     if (esRecursoDatos(request)) {
       const cacheDatos = await caches.open(CACHE_DATA);
       const respuestaCache = await cacheDatos.match(request, { ignoreSearch: true });

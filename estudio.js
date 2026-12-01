@@ -6870,7 +6870,8 @@
             ['Conocé a los Padres de la Iglesia','Explorá los autores de la Tradición y todos sus comentarios.',()=>mostrarCatalogo()],
             ['Evangelios en paralelo','Leé los relatos correspondientes y accedé a sus comentarios.',()=>mostrarParalelos()],
             ['Historia de la salvación','Recorré los grandes momentos del relato bíblico.',()=>mostrarHistoria()],
-            ['La Palabra de hoy','Consultá las lecturas de la misa y sus comentarios.',()=>mostrarLiturgia(hoyLiturgico())]
+            ['La Palabra de hoy','Consultá las lecturas de la misa y sus comentarios.',()=>mostrarLiturgia(hoyLiturgico())],
+            ['Comparación bíblica','Leé los Evangelios en español, griego y latín.',()=>mostrarComparacion()]
         ]){const b=boton('',accion,'estudio-card');b.append(nodo('strong',nombre),nodo('span',desc,'estudio-muted'));grid.append(b);}
         body.append(grid);
     }
@@ -7141,6 +7142,73 @@
         }
     }
     window.abrirLiturgiaLumina=()=>{abrir();mostrarLiturgia(hoyLiturgico());};
+
+
+    // Comparación: textos por libro, cargados a demanda.
+    const codigosComparacion=['Matt','Mark','Luke','John'];
+    const edicionesComparacion=[
+        {id:'sblgnt',nombre:'Nuevo Testamento griego · SBLGNT',lang:'grc',fuente:'https://github.com/Faithlife/SBLGNT/tree/d7f35adca9ec410e1d1499c63b4dd989d76c8d4d/data/sblgnt/text',licencia:'© 2010 Society of Biblical Literature y Logos Bible Software. Ed. Michael W. Holmes. CC BY 4.0. Conversión a JSON y normalización de espacios; signos críticos conservados.',licenciaUrl:'https://creativecommons.org/licenses/by/4.0/'},
+        {id:'vulgata',nombre:'Vulgata Clementina',lang:'la',fuente:'https://github.com/jrichter/ClementineVulgateConverter/tree/38292f3f91e874d3db9e7e9bf7abd23da3217054/latin',licencia:'Dominio público. Transcripción del Clementine Vulgate Project (Michael Tweedale y colaboradores). Conversión a JSON; se retiraron marcas de composición poética y se normalizaron los espacios.'}
+    ];
+    const cacheComparacion=new Map(), pendientesComparacion=new Map();
+    const clavePreferenciasComparacion='lumina_versiones_comparacion_v1';
+    let seleccionComparacion=new Set(edicionesComparacion.map(e=>e.id));
+    try{const v=JSON.parse(localStorage.getItem(clavePreferenciasComparacion)||'null');if(Array.isArray(v))seleccionComparacion=new Set(v.filter(k=>edicionesComparacion.some(e=>e.id===k)));}catch(e){}
+    function cargarComparacion(codigo){
+        if(!codigosComparacion.includes(codigo))return Promise.reject(Error('Libro no disponible'));
+        if(cacheComparacion.has(codigo))return Promise.resolve(cacheComparacion.get(codigo));
+        if(!pendientesComparacion.has(codigo)){
+            pendientesComparacion.set(codigo,fetch('./traducciones/'+codigo+'.json').then(r=>{if(!r.ok)throw Error('No se pudo cargar el libro');return r.json();}).then(x=>{if(x.libro!==codigo||x.version!==1||!x.sblgnt||!x.vulgata)throw Error('Formato inesperado');cacheComparacion.set(codigo,x);return x;}).finally(()=>pendientesComparacion.delete(codigo)));
+        }
+        return pendientesComparacion.get(codigo);
+    }
+    async function mostrarComparacion(inicial=null){
+        pantalla('comparacion','Comparación bíblica');const id=++ticket;
+        body.append(nodo('p','Edición inicial: los cuatro Evangelios en español (Biblia de Lumina), griego y latín. Los textos adicionales se descargan por libro al consultarlos.','estudio-muted'));
+        let ok=false;try{ok=await asegurarBibliaCargada({mostrar:false});}catch(e){console.error(e);}
+        if(id!==ticket||!dialog.open)return;
+        if(!ok){body.append(nodo('p','No se pudo cargar la Biblia de Lumina.'));return;}
+        const filtros=nodo('div',null,'estudio-filter');
+        function campo(t){const l=nodo('label',t,'estudio-field'),sel=nodo('select');l.append(sel);filtros.append(l);return sel;}
+        const libroSel=campo('Evangelio'),capSel=campo('Capítulo'),verSel=campo('Versículo');
+        function op(s,v,t){const o=nodo('option',t);o.value=String(v);s.append(o);}
+        evangelios.forEach((l,i)=>op(libroSel,i,nombresEvangelios[i]));
+        libroSel.value=String(inicial&&evangelios.includes(inicial.libro)?evangelios.indexOf(inicial.libro):0);
+        const prefs=nodo('div',null,'estudio-filter');
+        for(const e of edicionesComparacion){
+            const l=nodo('label',null,'estudio-field'), cb=nodo('input');cb.type='checkbox';cb.style.width='auto';cb.checked=seleccionComparacion.has(e.id);l.style.display='flex';l.style.alignItems='center';l.append(cb,document.createTextNode(e.nombre));prefs.append(l);
+            cb.addEventListener('change',()=>{if(cb.checked)seleccionComparacion.add(e.id);else seleccionComparacion.delete(e.id);try{localStorage.setItem(clavePreferenciasComparacion,JSON.stringify([...seleccionComparacion]));}catch(err){}render();});
+        }
+        const controles=nodo('div',null,'estudio-filter'),resultados=nodo('div',null,'estudio-body');resultados.style.padding='0';resultados.setAttribute('aria-live','polite');
+        const anterior=boton('‹ Versículo anterior',()=>mover(-1)),siguiente=boton('Versículo siguiente ›',()=>mover(1));controles.append(anterior,siguiente);
+        body.append(filtros,prefs,controles,resultados);
+        function poblarCap(cap){capSel.replaceChildren();const libro=evangelios[Number(libroSel.value)];obtenerListaCapitulos(libro).forEach(c=>op(capSel,c,c));if([...capSel.options].some(o=>o.value===String(cap)))capSel.value=String(cap);poblarVersos();}
+        function poblarVersos(v){verSel.replaceChildren();const libro=evangelios[Number(libroSel.value)];obtenerVersiculosLeiblesCapitulo(libro,Number(capSel.value)).filter(Number.isInteger).forEach(n=>op(verSel,n,n));if([...verSel.options].some(o=>o.value===String(v)))verSel.value=String(v);}
+        function mover(delta){const target=verSel.selectedIndex+delta;if(target>=0&&target<verSel.options.length){verSel.selectedIndex=target;render();}}
+        let renderId=0;
+        async function render(){
+            const rid=++renderId,e=Number(libroSel.value),libro=evangelios[e],c=Number(capSel.value),v=Number(verSel.value);
+            resultados.replaceChildren();anterior.disabled=verSel.selectedIndex<=0;siguiente.disabled=verSel.selectedIndex<0||verSel.selectedIndex>=verSel.options.length-1;
+            if(!referenciaBiblicaDisponible(libro,c,v)){resultados.append(nodo('p','Seleccioná un versículo disponible.'));return;}
+            const ref=nombresEvangelios[e]+' '+c+','+v;
+            const base=nodo('article',null,'estudio-entry');base.append(nodo('h3','Biblia de Lumina · Español'),nodo('p',ref,'estudio-muted'),nodo('p',obtenerTextoReferenciaBiblica(libro,c,v),'estudio-prosa'),boton('Ir al pasaje',()=>abrirPasaje(libro,c,v)),document.createTextNode(' '),boton('Tradición',()=>abrirPasaje(libro,c,v,true)));resultados.append(base);
+            const elegidas=edicionesComparacion.filter(x=>seleccionComparacion.has(x.id));if(!elegidas.length)return;
+            const estado=nodo('p','Cargando las ediciones seleccionadas…','estudio-muted');resultados.append(estado);
+            let datos;try{datos=await cargarComparacion(codigosComparacion[e]);}catch(err){console.error(err);}
+            if(id!==ticket||rid!==renderId||!dialog.open)return;estado.remove();
+            if(!datos){resultados.append(nodo('p','Este libro todavía no está disponible. Abrilo con Internet para guardarlo en la caché.'),boton('Reintentar',render));return;}
+            for(const ed of elegidas){
+                const card=nodo('article',null,'estudio-entry'),txt=datos[ed.id]?.[c]?.[v];card.append(nodo('h3',ed.nombre),nodo('p',ref+' · Numeración de esta edición','estudio-muted'));
+                if(txt){const p=nodo('p',txt,'estudio-prosa');p.lang=ed.lang;p.dir='ltr';card.append(p);}
+                else card.append(nodo('p','No hay texto con este número en la edición. Puede corresponder a una variante textual o diferencia de versificación; no se sustituye por otro versículo.','estudio-muted'));
+                card.append(nodo('p',ed.licencia,'estudio-muted'),enlace('Fuente digital',ed.fuente));if(ed.licenciaUrl)card.append(document.createTextNode(' '),enlace('Licencia',ed.licenciaUrl));resultados.append(card);
+            }
+            const aviso=nodo('details',null,'estudio-entry');aviso.append(nodo('summary','Criterios de comparación'),nodo('p','Se muestran referencias homónimas en cada edición. No se ha realizado una alineación crítica palabra por palabra ni una tabla exhaustiva de equivalencias. En casos de numeración divergente, consultá la edición fuente. El SBLGNT conserva los signos de su aparato crítico, aunque el aparato completo no se reproduce. No se trata de una reconstrucción de los autógrafos.','estudio-muted'));resultados.append(aviso);
+        }
+        libroSel.addEventListener('change',()=>{poblarCap();render();});capSel.addEventListener('change',()=>{poblarVersos();render();});verSel.addEventListener('change',render);
+        poblarCap(inicial?.capitulo);poblarVersos(inicial?.versiculo);render();
+    }
+    window.abrirComparacionLumina=(libro,capitulo,versiculo)=>{abrir();mostrarComparacion(libro?{libro,capitulo,versiculo}:null);};
 
     window.abrirEstudioLumina=()=>{abrir();inicio();};
     document.addEventListener('click',event=>{const b=event.target.closest?.('.estudio-autor-enlace');if(!b)return;const nombre=b.textContent;abrir();mostrarFicha(claveAutor(nombre));});
