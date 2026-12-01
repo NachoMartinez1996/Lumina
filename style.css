@@ -10549,3 +10549,12 @@ body.dark #btn-compartir-enlace-lumina:hover,
 body.dark #btn-compartir-enlace-lumina:focus-visible {
     background-color: #604819;
 }
+
+/* Borrado masivo de notas: acción visible y diferenciada del tachito individual. */
+.notas-encabezado-borrado { display: flex; align-items: center; justify-content: space-between; gap: .75rem; color: #6b5a44; font-size: .85rem; font-weight: 600; }
+.notas-encabezado-borrado.hidden { display: none; }
+.notas-borrar-todas { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .5rem .7rem; border-radius: .65rem; color: #b91c1c; background: #fef2f2; font-size: .8rem; font-weight: 600; }
+.notas-borrar-todas:hover, .notas-borrar-todas:focus-visible { background: #fee2e2; }
+body.dark .notas-encabezado-borrado { color: #d1d5db; }
+body.dark .notas-borrar-todas { color: #fecaca; background: #472328; }
+body.dark .notas-borrar-todas:hover, body.dark .notas-borrar-todas:focus-visible { background: #602b32; }

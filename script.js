@@ -2249,6 +2249,7 @@ let estadoSeccionesBusqueda = {
     notas: false
 };
 const CLAVE_NOTAS = 'lumina_notas';
+const META_NOTAS_ELIMINADAS = '__notasEliminadas';
 const CLAVE_FAVORITOS = 'lumina_favoritos';
 const CLAVE_LEIDOS = 'lumina_leidos';
 const CLAVE_LEIDOS_RESET_AT = 'lumina_leidos_reset_at_v1';
@@ -3790,6 +3791,63 @@ function refrescarResultadosBusquedaSiVisible() {
     actualizarEstadoControlesBusqueda();
 }
 
+// Los identificadores de notas eliminadas viajan con las notas, incluso al exportar
+// y fusionar respaldos. No contienen texto personal.
+function registrarNotasEliminadasLumina(clave, notas) {
+    const marcas = notasPersonales[META_NOTAS_ELIMINADAS] || {};
+    const ids = new Set(Array.isArray(marcas[clave]) ? marcas[clave] : []);
+    notas.forEach((nota, index) => {
+        const normalizada = normalizarNotaFusionLumina(nota, clave, index);
+        if (normalizada?.id) ids.add(normalizada.id);
+    });
+    notasPersonales[META_NOTAS_ELIMINADAS] = { ...marcas, [clave]: [...ids] };
+}
+
+async function eliminarTodasNotasVersiculo(libro, capitulo, versiculo) {
+    const key = obtenerClaveNotaPersonal(libro, capitulo, versiculo);
+    const notas = obtenerNotasPersonales(libro, capitulo, versiculo);
+    if (!notas.length) return false;
+    // Confirmar una instantánea: si cambia la lista mientras el diálogo está
+    // abierto, no borrar notas que el usuario no vio al confirmar.
+    const instantanea = JSON.stringify(notas);
+    const cantidad = notas.length;
+    const referencia = formatearReferenciaCompartida(libro, capitulo, versiculo);
+    const mensaje = cantidad === 1
+        ? '¿Querés eliminar la única nota personal de ' + referencia + '?'
+        : '¿Querés eliminar las ' + cantidad + ' notas personales de ' + referencia + '?';
+    const confirmado = await confirmarLumina('Eliminar todas las notas', mensaje +
+        '\n\nEsta acción no se puede deshacer. Las notas de otros versículos no se borrarán.', {
+        textoConfirmar: 'Eliminar ' + (cantidad === 1 ? 'nota' : 'todas'),
+        textoCancelar: 'Cancelar',
+        peligro: true
+    });
+    if (!confirmado) return false;
+    const actuales = obtenerNotasPersonales(libro, capitulo, versiculo);
+    if (JSON.stringify(actuales) !== instantanea) {
+        lanzarToast('Las notas cambiaron. Revisalas y volvé a confirmar el borrado.');
+        return false;
+    }
+    registrarNotasEliminadasLumina(key, actuales);
+    delete notasPersonales[key];
+    const prefijo = 'comentario:' + key + '_personal_';
+    const favoritosRestantes = new Set([...favoritos].filter(id => !id.startsWith(prefijo)));
+    if (favoritosRestantes.size !== favoritos.size) {
+        favoritos = favoritosRestantes;
+        guardarFavoritos();
+    }
+    if (notaEnEdicion?.key === key) notaEnEdicion = null;
+    await escribirPersistencia(CLAVE_NOTAS, JSON.stringify(notasPersonales));
+    const lista = document.getElementById('lista-notas-personales');
+    if (lista?.dataset.libro === libro && Number(lista.dataset.capitulo) === Number(capitulo)
+        && Number(lista.dataset.versiculo) === Number(versiculo)) {
+        mostrarNotasPersonales(libro, capitulo, versiculo, obtenerTerminoBusquedaNotasPanel());
+    }
+    refrescarPanelGuardadosSiVisible();
+    refrescarResultadosBusquedaSiVisible();
+    lanzarToast(cantidad === 1 ? 'Nota eliminada' : cantidad + ' notas eliminadas');
+    return true;
+}
+
 function eliminarNota(libro, capitulo, versiculo, index) {
     // 1. Guardamos los datos de la nota
     notaAPuntoDeBorrar = { libro, capitulo, versiculo, index };
@@ -3966,6 +4024,13 @@ function mostrarNotasPersonales(libro, capitulo, versiculo, terminoBusqueda = ''
     container.dataset.terminoBusqueda = terminoBusqueda || '';
 
     const notas = obtenerNotasPersonales(libro, capitulo, versiculo);
+    const encabezado = document.getElementById('encabezado-notas-personales');
+    const btnTodas = document.getElementById('btn-eliminar-todas-notas');
+    if (encabezado && btnTodas) {
+        encabezado.classList.toggle('hidden', notas.length === 0);
+        document.getElementById('cantidad-notas-personales').textContent = notas.length === 1 ? '1 nota personal' : notas.length + ' notas personales';
+        btnTodas.onclick = () => eliminarTodasNotasVersiculo(libro, capitulo, versiculo);
+    }
     if (notaEnEdicion?.key === key && !notas[notaEnEdicion.index]) {
         notaEnEdicion = null;
     }
@@ -16024,13 +16089,23 @@ function fusionarNotasPersistencia(valorLocal, valorNube) {
     const local = parsearJSONPersistencia(valorLocal || '{}', {});
     const nube = parsearJSONPersistencia(valorNube || '{}', {});
     const salida = {};
+    const marcas = {};
+    for (const origen of [local, nube]) {
+        const registro = origen?.[META_NOTAS_ELIMINADAS];
+        if (!registro || typeof registro !== 'object' || Array.isArray(registro)) continue;
+        for (const [clave, ids] of Object.entries(registro)) {
+            if (!Array.isArray(ids) || clave === '__proto__' || clave === 'constructor' || clave === 'prototype') continue;
+            marcas[clave] = [...new Set([...(marcas[clave] || []), ...ids.filter(id => typeof id === 'string')])];
+        }
+    }
     const claves = new Set([...Object.keys(local || {}), ...Object.keys(nube || {})]);
+    claves.delete(META_NOTAS_ELIMINADAS);
 
     claves.forEach(clave => {
         const notas = [
             ...(Array.isArray(local?.[clave]) ? local[clave].map((nota, idx) => normalizarNotaFusionLumina(nota, clave, idx)) : []),
             ...(Array.isArray(nube?.[clave]) ? nube[clave].map((nota, idx) => normalizarNotaFusionLumina(nota, clave, idx)) : [])
-        ].filter(Boolean);
+        ].filter(nota => nota && !(marcas[clave] || []).includes(nota.id));
 
         const vistas = new Set();
         const indicesPorId = new Map();
@@ -16055,6 +16130,7 @@ function fusionarNotasPersistencia(valorLocal, valorNube) {
         }
     });
 
+    if (Object.keys(marcas).length) salida[META_NOTAS_ELIMINADAS] = marcas;
     return salida;
 }
 

@@ -99,6 +99,29 @@ try {
     await page.waitForFunction(() => document.querySelectorAll('dialog[open] article p.estudio-prosa').length >= 4, {}, {timeout:90000});
     assert.equal(await page.locator('dialog[open] article p.estudio-prosa').count(),4);
     assert.equal(await page.evaluate(async () => (await document.fonts.load('400 16px Inter','Lumina')).length > 0),true);
+    // Borrado masivo: cancelar, confirmar, comprobar persistencia y fusión antigua.
+    await page.locator('dialog[open]').evaluate(dialog => dialog.close());
+    const libroNotas = 'Evangelio según San Juan';
+    await page.evaluate(libro => {
+        const clave = obtenerClaveNotaPersonal(libro,1,1);
+        const otra = obtenerClaveNotaPersonal(libro,1,2);
+        notasPersonales[clave] = Array.from({length:20}, (_,i)=>({id:'prueba-'+i,texto:'Nota '+i,fecha:''}));
+        notasPersonales[otra] = [{id:'prueba-otra',texto:'Conservar',fecha:''}];
+        window.__copiaNotasPrueba = JSON.stringify(notasPersonales);
+        mostrarNotasPersonales(libro,1,1);
+    }, libroNotas);
+    // Invoke the actual button handler, regardless of the active reading panel.
+    await page.locator('#btn-eliminar-todas-notas').evaluate(b => b.click());
+    await page.locator('.dialogo-lumina-cancelar').click();
+    assert.equal(await page.evaluate(libro => obtenerNotasPersonales(libro,1,1).length,libroNotas),20);
+    await page.locator('#btn-eliminar-todas-notas').evaluate(b => b.click());
+    await page.locator('.dialogo-lumina-confirmar').click();
+    await page.waitForFunction(libro => obtenerNotasPersonales(libro,1,1).length===0,libroNotas);
+    const notasVerificadas = await page.evaluate(libro => {
+        const fusion = fusionarNotasPersistencia(JSON.stringify(notasPersonales),window.__copiaNotasPrueba);
+        return [obtenerNotasPersonales(libro,1,2).length, fusion[obtenerClaveNotaPersonal(libro,1,1)]?.length||0];
+    },libroNotas);
+    assert.deepEqual(notasVerificadas,[1,0]);
     assert.deepEqual(errors,[],'Errores JavaScript durante la prueba');
     console.log('Navegador: instalación voluntaria, 17 fuentes, Biblia, Tradición, descarga de ocho JSON y reapertura offline con cuatro ediciones: OK.');
 } finally {
