@@ -7165,12 +7165,14 @@
     }
     function buscarTextoPddpt(capitulo,versiculo){
         const v=Number(versiculo), datos=capitulo||{};
-        if(typeof datos[v]==='string')return {texto:datos[v],referencia:String(v)};
+        if(typeof datos[v]==='string'&&datos[v].trim())return {texto:datos[v],referencia:String(v)};
         const entradas=Object.entries(datos).filter(([k,t])=>{
             const m=k.match(/^(\d+)[a-z]?(?:[-–](\d+)[a-z]?)?$/i);
-            return m&&typeof t==='string'&&v>=Number(m[1])&&v<=Number(m[2]||m[1]);
+            return m&&typeof t==='string'&&t.trim()&&v>=Number(m[1])&&v<=Number(m[2]||m[1]);
         });
-        return entradas.length?{texto:entradas.map(x=>x[1]).join(' '),referencia:entradas.map(x=>x[0]).join(', ')}:null;
+        if(entradas.length)return {texto:entradas.map(x=>x[1]).join(' '),referencia:entradas.map(x=>x[0]).join(', ')};
+        if(typeof datos[v]==='string')return {texto:'',referencia:String(v),vacio:true};
+        return null;
     }
     async function mostrarComparacion(inicial=null){
         pantalla('comparacion','Comparación bíblica');const id=++ticket;
@@ -7219,6 +7221,7 @@
                 card.append(nodo('h3',ed.nombre),nodo('p',refEdicion+' · Numeración de esta edición','estudio-muted'));
                 if(agrupado&&agrupado.referencia!==String(v))card.append(nodo('p','La edición presenta este texto como una unidad agrupada o subdividida. Se conserva su referencia original, sin repartir el contenido por conjetura.','estudio-muted'));
                 if(txt){const p=nodo('p',txt,'estudio-prosa');p.lang=ed.lang;p.dir='ltr';card.append(p);}
+                else if(agrupado?.vacio)card.append(nodo('p','La fuente digital registra esta referencia sin texto bíblico. No se ha añadido una traducción por conjetura.','estudio-muted'));
                 else if(ed.id==='pddpt'&&!ayuda)card.append(nodo('p','La traducción española todavía no está disponible en la caché. Conectate y volvé a intentar.','estudio-muted'),boton('Reintentar',render));
                 else card.append(nodo('p','No hay texto con este número en la edición. Puede corresponder a una variante textual o diferencia de versificación; no se sustituye por otro versículo.','estudio-muted'));
                 card.append(nodo('p',ed.licencia,'estudio-muted'),enlace('Fuente digital',ed.fuente));if(ed.licenciaUrl)card.append(document.createTextNode(' '),enlace('Licencia',ed.licenciaUrl));resultados.append(card);

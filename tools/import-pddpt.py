@@ -22,7 +22,9 @@ def read_book(book):
         if verse is not None:
             value = re.sub(r"\s+", " ", "".join(pieces)).strip()
             if not value:
-                raise ValueError(f"Empty verse {book.get('id')} {chapter}:{verse}")
+                # Some USFX milestones contain no reading text (e.g. JHN 7:53).
+                # Preserve the empty reference rather than invent a reading or abort.
+                print(f"Source has empty verse {book.get('id')} {chapter}:{verse}")
             if verse in chapters.setdefault(chapter, {}):
                 raise ValueError(f"Duplicate verse {chapter}:{verse}")
             chapters[chapter][verse] = value
@@ -68,6 +70,8 @@ def self_test():
     assert read_book(bridge) == {16: {8: "Texto anterior.", "9-20": "Texto agrupado."}}
     parts = ET.fromstring('<book id="MAT"><c id="1"/><p><v id="1a"/>Primera parte.<ve/><v id="1b"/>Segunda parte.<ve/></p></book>')
     assert read_book(parts) == {1: {"1a": "Primera parte.", "1b": "Segunda parte."}}
+    empty = ET.fromstring('<book id="JHN"><c id="7"/><p><v id="52"/>Texto anterior.<ve/><v id="53"/><f>Solo nota.</f><ve/></p><c id="8"/><p><v id="1-11"/>Texto agrupado.<ve/></p></book>')
+    assert read_book(empty) == {7: {52: "Texto anterior.", 53: ""}, 8: {"1-11": "Texto agrupado."}}
 
 def main():
     self_test()
@@ -87,7 +91,7 @@ def main():
         chapters = read_book(book)
         if set(chapters) != set(range(1, count + 1)):
             raise ValueError(f"Incomplete chapters {code}: {list(chapters)}")
-        verses = sum(len(ch) for ch in chapters.values())
+        verses = sum(bool(text) for ch in chapters.values() for text in ch.values())
         if verses < 600:
             raise ValueError(f"Too few verses in {code}: {verses}")
         (target / (code + ".json")).write_text(json.dumps({"libro": code, "version": 1, "versiculos": chapters}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
