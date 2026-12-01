@@ -168,6 +168,12 @@ function abrirCapitulosV2(nombreLibro, cantidadCapitulos) {
     if (!contenedor) return;
 
     contenedor.innerHTML = '';
+    const introduccionBtn=document.createElement('button');
+    introduccionBtn.type='button';
+    introduccionBtn.textContent='📖 Introducción al libro';
+    introduccionBtn.className='prefacio-btn col-span-full py-3 rounded-xl shadow-sm transition-all font-sans font-bold text-base flex items-center justify-center gap-2';
+    introduccionBtn.onclick=()=>{if(typeof window.abrirIntroduccionLumina==='function')window.abrirIntroduccionLumina(nombreLibro);};
+    contenedor.appendChild(introduccionBtn);
     const evangelios = ['Evangelio según San Mateo', 'Evangelio según San Marcos', 'Evangelio según San Lucas', 'Evangelio según San Juan'];
 
     if (evangelios.includes(nombreLibro)) {

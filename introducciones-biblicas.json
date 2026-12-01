@@ -1,0 +1,689 @@
+{
+  "version": 1,
+  "libros": {
+    "Génesis": {
+      "autoria": "Tradicionalmente atribuido a Moisés como parte de la Torá. La investigación distingue tradiciones y estratos de composición; su configuración final suele situarse en época exílica o persa, sin consenso sobre las etapas.",
+      "contexto": "Relatos de los orígenes y de los antepasados de Israel, en diálogo con el mundo cultural del antiguo Oriente Próximo; no constituyen una cronología arqueológica.",
+      "genero": "Narraciones fundacionales, genealogías y ciclos patriarcales.",
+      "estructura": "1–11: orígenes; 12–25: Abraham; 25–36: Isaac y Jacob; 37–50: José.",
+      "teologia": "Creación buena, imagen de Dios, pecado, alianza, bendición y promesa.",
+      "tradicion": "Gn 1–3 ocupa un lugar central en la teología de la creación y la antropología cristiana; Rom 4 relee la fe de Abraham.",
+      "fuente": "https://bible.usccb.org/bible/genesis/0"
+    },
+    "Éxodo": {
+      "autoria": "La tradición lo vincula a Moisés. Los estudios críticos reconocen tradiciones de liberación, relatos y colecciones legales de distintas etapas.",
+      "contexto": "El relato sitúa la liberación en Egipto y el camino hacia el Sinaí; su fecha y reconstrucción histórica siguen discutidas.",
+      "genero": "Narración fundacional, legislación, himno y prescripciones rituales.",
+      "estructura": "1–18: salida de Egipto; 19–24: alianza; 25–40: santuario, ruptura y renovación.",
+      "teologia": "Liberación, nombre divino, Pascua, alianza y presencia de Dios.",
+      "tradicion": "La Iglesia proclama el paso del mar en la Vigilia Pascual; 1 Cor 10,1-4 lo relee en relación con el bautismo.",
+      "fuente": "https://bible.usccb.org/bible/exodus/0"
+    },
+    "Levítico": {
+      "autoria": "Atribuido tradicionalmente a Moisés; gran parte del material pertenece a tradiciones sacerdotales, cuya datación y composición se debaten.",
+      "contexto": "El marco narrativo es el Sinaí; las leyes reflejan preocupaciones cultuales y comunitarias de Israel.",
+      "genero": "Legislación ritual, sacerdotal y ética.",
+      "estructura": "1–7: sacrificios; 8–10: sacerdocio; 11–16: pureza y expiación; 17–27: santidad y votos.",
+      "teologia": "Santidad, reconciliación, vida comunitaria y amor al prójimo.",
+      "tradicion": "Jesús cita Lv 19,18 en el mandamiento del amor; Heb 9–10 relee el culto y la expiación a la luz de Cristo.",
+      "fuente": "https://bible.usccb.org/bible/leviticus/0"
+    },
+    "Números": {
+      "autoria": "La atribución mosaica tradicional convive con el reconocimiento de materiales narrativos, sacerdotales y legales reunidos a lo largo del tiempo.",
+      "contexto": "El relato sigue la generación del desierto hasta las llanuras de Moab; la historicidad de itinerarios y censos no es uniforme ni fácilmente verificable.",
+      "genero": "Narración itinerante, listas, leyes y oráculos.",
+      "estructura": "1–10: organización; 11–25: crisis y camino; 26–36: nueva generación y preparación de la tierra.",
+      "teologia": "Fidelidad de Dios, rebelión, intercesión, bendición y responsabilidad.",
+      "tradicion": "Jn 3,14 vincula la serpiente de bronce con la elevación de Cristo; la tradición espiritual lee el desierto como camino de conversión.",
+      "fuente": "https://bible.usccb.org/bible/numbers/0"
+    },
+    "Deuteronomio": {
+      "autoria": "Tradicionalmente discursos de Moisés; la crítica los relaciona con tradiciones deuteronómicas, reformas de Judá y reelaboraciones exílicas.",
+      "contexto": "Moisés se dirige a Israel antes de entrar en la tierra. Se discute la relación entre su núcleo legal y la reforma de Josías en el siglo VII a. C.",
+      "genero": "Discursos de despedida, ley y exhortación de alianza.",
+      "estructura": "1–4: memoria; 5–11: exhortaciones; 12–26: leyes; 27–34: alianza y muerte de Moisés.",
+      "teologia": "Amar a Dios, escuchar, recordar, elegir la vida y cuidar al vulnerable.",
+      "tradicion": "El Shemá (Dt 6,4-5) permanece central en el judaísmo; Jesús lo cita en Mc 12,29-30 y responde a las tentaciones con Deuteronomio.",
+      "fuente": "https://bible.usccb.org/bible/deuteronomy/0"
+    },
+    "Josué": {
+      "autoria": "La tradición asocia el libro con Josué. Se suele estudiar como parte de una historia de orientación deuteronómica, con fuentes y redacciones diversas.",
+      "contexto": "Narra la entrada en Canaán y la distribución de la tierra; los modelos históricos y arqueológicos del asentamiento son debatidos.",
+      "genero": "Historia teológica, relatos de guerra, listas territoriales y discursos.",
+      "estructura": "1–12: entrada y campañas; 13–21: reparto; 22–24: fidelidad y renovación de alianza.",
+      "teologia": "Don de la tierra, fidelidad, memoria y elección comunitaria.",
+      "tradicion": "Heb 4 distingue el descanso de Josué del descanso definitivo de Dios; las guerras requieren lectura contextual, no justificación de violencia actual.",
+      "fuente": "https://bible.usccb.org/bible/joshua/0"
+    },
+    "Jueces": {
+      "autoria": "Autor desconocido; una tradición judía lo atribuye a Samuel. Los estudios identifican relatos regionales integrados en una trama deuteronómica.",
+      "contexto": "Evoca una sociedad tribal anterior a la monarquía, con conflictos locales cuya reconstrucción es limitada.",
+      "genero": "Ciclos narrativos de libertadores, relatos y apéndices.",
+      "estructura": "1–2: introducción; 3–16: jueces; 17–21: crisis religiosa y social.",
+      "teologia": "Infidelidad, misericordia, fragilidad de los libertadores y desintegración comunitaria.",
+      "tradicion": "Heb 11,32 recuerda a varios jueces como figuras de fe, sin convertir cada acción narrada en modelo moral.",
+      "fuente": "https://bible.usccb.org/bible/judges/0"
+    },
+    "Rut": {
+      "autoria": "Autor anónimo. Aunque la historia se ambienta en tiempos de los jueces, la fecha literaria es discutida; se propone con frecuencia época persa.",
+      "contexto": "Belén y Moab en un marco agrario de viudez, migración, parentesco y protección familiar.",
+      "genero": "Relato breve de carácter familiar y teológico.",
+      "estructura": "1: retorno; 2: encuentro; 3: petición; 4: resolución y genealogía.",
+      "teologia": "Lealtad, providencia, acogida del extranjero y solidaridad.",
+      "tradicion": "Rut aparece en la genealogía de Jesús (Mt 1,5); su inclusión subraya la amplitud de la historia de la promesa.",
+      "fuente": "https://bible.usccb.org/bible/ruth/0"
+    },
+    "Primer Libro de Samuel": {
+      "autoria": "El título recuerda a Samuel, no identifica al redactor. La tradición lo vincula también a Natán y Gad; la crítica reconoce diversas tradiciones narrativas.",
+      "contexto": "Transición de las tribus a la monarquía, aproximadamente siglo XI a. C.; la redacción es posterior.",
+      "genero": "Historia teológica, relatos proféticos y cantos.",
+      "estructura": "1–7: Samuel; 8–15: Saúl; 16–31: ascenso de David y caída de Saúl.",
+      "teologia": "Vocación, discernimiento, ambivalencia del poder y obediencia.",
+      "tradicion": "El cántico de Ana (1 Sm 2) resuena en el Magníficat de María; la unción de David forma parte de la esperanza mesiánica.",
+      "fuente": "https://bible.usccb.org/bible/1samuel/0"
+    },
+    "Segundo Libro de Samuel": {
+      "autoria": "Continuación de Samuel; no es obra demostrable de un solo testigo. Se reconocen tradiciones de corte, relatos familiares y elaboración deuteronómica.",
+      "contexto": "Reinado de David, tradicionalmente situado en el siglo X a. C.; se discuten aspectos de su extensión y organización.",
+      "genero": "Narración histórica interpretada teológicamente, poesía y oráculos.",
+      "estructura": "1–8: consolidación y alianza; 9–20: familia y crisis; 21–24: apéndices.",
+      "teologia": "Promesa davídica, pecado del poder, justicia y perdón.",
+      "tradicion": "La promesa de 2 Sm 7 alimenta la esperanza mesiánica y se evoca en Lc 1,32-33.",
+      "fuente": "https://bible.usccb.org/bible/2samuel/0"
+    },
+    "Primer Libro de los Reyes": {
+      "autoria": "La tradición judía vincula Reyes con Jeremías; el texto es anónimo. Se suele relacionar con la historiografía deuteronómica y fuentes regias.",
+      "contexto": "Desde Salomón hasta la división del reino y los primeros ciclos de Elías, entre los siglos X y IX a. C.",
+      "genero": "Historia teológica de reyes, templo y profetas.",
+      "estructura": "1–11: Salomón; 12–16: reinos divididos; 17–22: Elías y crisis.",
+      "teologia": "Sabiduría, templo, idolatría y juicio profético sobre el poder.",
+      "tradicion": "La tradición lee el templo en relación con la presencia de Dios; Jesús recuerda a la viuda de Sarepta en Lc 4,25-26.",
+      "fuente": "https://bible.usccb.org/bible/1kings/0"
+    },
+    "Segundo Libro de los Reyes": {
+      "autoria": "Continuación de Reyes; compilación anónima que reelabora registros y relatos proféticos desde una perspectiva de alianza.",
+      "contexto": "Desde Eliseo hasta la caída de Samaría (722/721 a. C.) y Jerusalén (587/586 a. C.), con epílogo en el exilio.",
+      "genero": "Historia teológica, relatos de milagros y evaluación de reyes.",
+      "estructura": "1–13: Eliseo; 14–17: caída de Israel; 18–25: Judá y exilio.",
+      "teologia": "Fidelidad, responsabilidad, profecía y esperanza tras el juicio.",
+      "tradicion": "Jesús recuerda a Naamán en Lc 4,27; los relatos de curación de Eliseo iluminan la recepción cristiana de la profecía.",
+      "fuente": "https://bible.usccb.org/bible/2kings/0"
+    },
+    "Primer Libro de las Crónicas": {
+      "autoria": "Autor anónimo, llamado convencionalmente Cronista. Se ha asociado con Esdras, pero la autoría común no está demostrada.",
+      "contexto": "Relectura de la historia de Israel desde la comunidad posexílica; probablemente época persa tardía o helenística temprana.",
+      "genero": "Genealogías e historia teológica centrada en el culto.",
+      "estructura": "1–9: genealogías; 10–29: David, templo y organización cultual.",
+      "teologia": "Identidad de Israel, continuidad de la promesa, adoración y servicio.",
+      "tradicion": "La bendición de 1 Cr 29,10-13 aparece en la oración de la Iglesia; la recepción cristiana reconoce la importancia de la memoria cultual.",
+      "fuente": "https://bible.usccb.org/bible/1chronicles/0"
+    },
+    "Segundo Libro de las Crónicas": {
+      "autoria": "Continuación de Crónicas, obra de autor o círculo anónimo; su relación literaria con Esdras-Nehemías es discutida.",
+      "contexto": "Relee los reinados de Salomón y Judá desde la perspectiva de una comunidad posterior al exilio.",
+      "genero": "Historiografía teológica, discursos y relatos de reforma.",
+      "estructura": "1–9: Salomón; 10–36: Judá, reformas, caída y decreto de Ciro.",
+      "teologia": "Templo, oración, conversión, responsabilidad y restauración.",
+      "tradicion": "La oración de dedicación del templo y el retorno del exilio inspiran lecturas sobre la comunidad reunida ante Dios.",
+      "fuente": "https://bible.usccb.org/bible/2chronicles/0"
+    },
+    "Esdras": {
+      "autoria": "Asociado tradicionalmente a Esdras; incorpora documentos y materiales de memoria, con edición anónima posterior.",
+      "contexto": "Retorno de exiliados, reconstrucción del templo y misión de Esdras bajo el Imperio persa, siglos VI–V a. C.; la cronología concreta es debatida.",
+      "genero": "Narraciones, listas, documentos arameos y memorias.",
+      "estructura": "1–6: retorno y templo; 7–10: Esdras y reforma.",
+      "teologia": "Restauración, Escritura, identidad y vida comunitaria.",
+      "tradicion": "La Iglesia lee la restauración como llamada a renovar la fidelidad; las medidas matrimoniales requieren situarse en su contexto histórico.",
+      "fuente": "https://bible.usccb.org/bible/ezra/0"
+    },
+    "Nehemías": {
+      "autoria": "Incluye memorias en primera persona vinculadas a Nehemías, reelaboradas en una composición con Esdras.",
+      "contexto": "Jerusalén bajo dominio persa, especialmente mediados del siglo V a. C.; reconstrucción de murallas y reorganización social.",
+      "genero": "Memorias, listas, oraciones y relatos de reforma.",
+      "estructura": "1–7: reconstrucción; 8–10: ley y alianza; 11–13: organización y reformas.",
+      "teologia": "Oración, justicia social, pertenencia y renovación de alianza.",
+      "tradicion": "Neh 8 ofrece una imagen de proclamación comunitaria de la Escritura, escucha e interpretación.",
+      "fuente": "https://bible.usccb.org/bible/nehemiah/0"
+    },
+    "Tobías": {
+      "autoria": "Autor judío anónimo. Se conservan fragmentos arameos y hebreos en Qumrán, junto a distintas versiones griegas.",
+      "contexto": "Ambientado en la diáspora asiria; suele situarse su composición en época helenística temprana. No todas sus referencias históricas son literalmente compatibles.",
+      "genero": "Relato sapiencial y familiar con oración y elementos de viaje.",
+      "estructura": "1–3: pruebas; 4–12: viaje, matrimonio y curación; 13–14: acción de gracias.",
+      "teologia": "Providencia, limosna, fidelidad familiar, oración y acompañamiento angélico.",
+      "tradicion": "Deuterocanónico católico; Tob 8 se utiliza en la liturgia matrimonial y Rafael ocupa un lugar en la tradición sobre los ángeles.",
+      "fuente": "https://bible.usccb.org/bible/tobit/0"
+    },
+    "Judit": {
+      "autoria": "Autor anónimo; la composición suele situarse en época helenística, aunque su fecha concreta se discute.",
+      "contexto": "La ambientación combina nombres y circunstancias de épocas diferentes; el relato construye una amenaza paradigmática contra Israel.",
+      "genero": "Narración teológica de resistencia y liberación.",
+      "estructura": "1–7: amenaza; 8–13: iniciativa de Judit; 14–16: victoria y alabanza.",
+      "teologia": "Confianza en Dios, valentía, oración y liberación del pueblo.",
+      "tradicion": "Deuterocanónico; la alabanza a Judit (Jdt 13,18) ha resonado en la tradición litúrgica mariana, sin identificar a ambas mujeres.",
+      "fuente": "https://bible.usccb.org/bible/judith/0"
+    },
+    "Ester": {
+      "autoria": "Autor anónimo. La tradición textual hebrea y las versiones griegas presentan diferencias; su composición suele situarse en época persa tardía o helenística.",
+      "contexto": "Ambientado en la corte persa de Asuero; la historicidad de los episodios y la datación literaria son discutidas.",
+      "genero": "Relato cortesano de amenaza, intriga y salvación.",
+      "estructura": "1–2: Ester llega a la corte; 3–7: amenaza y reversión; 8–10: liberación y memoria de Purim.",
+      "teologia": "Providencia, responsabilidad, identidad y defensa de la vida.",
+      "tradicion": "Purim es central en su recepción judía; la Iglesia católica recibe también las adiciones griegas, donde la oración explicita la acción de Dios.",
+      "fuente": "https://bible.usccb.org/bible/esther/0"
+    },
+    "Ester (Suplementos Griegos)": {
+      "autoria": "Autoría de las adiciones griegas desconocida; se transmiten en versiones griegas de Ester, no como un libro canónico independiente.",
+      "contexto": "La versión griega reelabora el relato de la corte persa en un contexto judío helenístico.",
+      "genero": "Oraciones, sueños, edictos y ampliaciones narrativas.",
+      "estructura": "Seis adiciones tradicionales (A–F), integradas en distintos lugares del relato de Ester.",
+      "teologia": "Providencia explícita, plegaria, identidad del pueblo y reversión de la amenaza.",
+      "tradicion": "En el canon católico forman parte de Ester. Lumina las presenta aparte por razones de numeración y transmisión textual.",
+      "fuente": "https://bible.usccb.org/bible/esther/0"
+    },
+    "Primer Libro de los Macabeos": {
+      "autoria": "Autor judío anónimo; probablemente compuesto en hebreo y conservado principalmente en griego.",
+      "contexto": "Revuelta macabea y consolidación asmonea, aproximadamente 175–134 a. C.; obra escrita hacia fines del siglo II a. C.",
+      "genero": "Historiografía judía con documentos, discursos y relatos bélicos.",
+      "estructura": "1–2: persecución y revuelta; 3–9: Judas; 9–12: Jonatán; 13–16: Simón y sucesión.",
+      "teologia": "Fidelidad a la alianza, libertad religiosa, templo y memoria de la resistencia.",
+      "tradicion": "Deuterocanónico católico; la purificación del templo se relaciona con Janucá, fiesta mencionada en Jn 10,22.",
+      "fuente": "https://bible.usccb.org/bible/1maccabees/0"
+    },
+    "Segundo Libro de los Macabeos": {
+      "autoria": "El autor se presenta como abreviador de una obra de Jasón de Cirene; identidad y fecha exacta desconocidas.",
+      "contexto": "Se concentra en la crisis bajo los seléucidas y la lucha de Judas, hasta la derrota de Nicanor en 161 a. C.; no continúa cronológicamente 1 Macabeos.",
+      "genero": "Historiografía teológica, discursos, relatos de martirio y cartas.",
+      "estructura": "1–2: cartas y prólogo; 3–7: templo y persecución; 8–15: lucha y victoria.",
+      "teologia": "Resurrección, martirio, intercesión, oración por los difuntos y fidelidad.",
+      "tradicion": "2 Mac 7 fundamenta la memoria cristiana de los mártires; 12,43-46 es importante en la tradición de oración por los difuntos.",
+      "fuente": "https://bible.usccb.org/bible/2maccabees/0"
+    },
+    "Job": {
+      "autoria": "Autor anónimo; la figura de Job pertenece a una tradición sapiencial antigua. Se discute la formación del marco narrativo y los discursos.",
+      "contexto": "La historia se sitúa en Uz, fuera de Israel; la composición literaria se suele ubicar entre época exílica y persa, con propuestas diversas.",
+      "genero": "Diálogo poético sapiencial enmarcado por narración en prosa.",
+      "estructura": "1–2: prueba; 3–31: debates; 32–37: Elihú; 38–42: respuesta divina y desenlace.",
+      "teologia": "Sufrimiento inocente, límites de la sabiduría humana, justicia y relación con Dios.",
+      "tradicion": "Sant 5,11 recuerda la perseverancia de Job; Gregorio Magno desarrolla una lectura espiritual extensa en sus Moralia in Iob.",
+      "fuente": "https://bible.usccb.org/bible/job/0"
+    },
+    "Salmos": {
+      "autoria": "Muchos salmos llevan atribuciones a David, Asaf, los hijos de Coré u otros; no demuestran autoría individual. El Salterio reúne composiciones de épocas diversas.",
+      "contexto": "Poesía de culto, oración personal y comunitaria de Israel, reunida y ordenada durante siglos.",
+      "genero": "Himnos, súplicas, acciones de gracias, salmos reales y sapienciales.",
+      "estructura": "Cinco libros: 1–41; 42–72; 73–89; 90–106; 107–150 (numeración hebrea).",
+      "teologia": "Alabanza, lamentación, confianza, alianza, realeza y justicia.",
+      "tradicion": "Los Salmos estructuran la Liturgia de las Horas; Jesús los reza y cita. Lumina incorpora las Enarrationes in Psalmos de san Agustín.",
+      "fuente": "https://bible.usccb.org/bible/psalms/0"
+    },
+    "Proverbios": {
+      "autoria": "Vinculado tradicionalmente a Salomón; el propio libro distingue colecciones, entre ellas las de Agur y Lemuel. Su edición recoge tradiciones de varias épocas.",
+      "contexto": "Sabiduría familiar, escolar y cortesana de Israel, en diálogo con culturas vecinas.",
+      "genero": "Instrucciones, máximas, poemas y dichos sapienciales.",
+      "estructura": "1–9: discursos; 10–29: colecciones de máximas; 30–31: Agur, Lemuel y mujer fuerte.",
+      "teologia": "Temor del Señor, discernimiento, justicia, palabra y educación.",
+      "tradicion": "La figura de la Sabiduría de Prov 8 ha tenido amplia recepción cristológica; debe respetarse primero su sentido poético propio.",
+      "fuente": "https://bible.usccb.org/bible/proverbs/0"
+    },
+    "Eclesiastés": {
+      "autoria": "Qohelet adopta una voz regia vinculada a Salomón; la lengua y el contexto llevan a situar la obra bastante después, probablemente en época helenística.",
+      "contexto": "Reflexión judía sobre trabajo, riqueza, muerte y los límites del conocimiento humano.",
+      "genero": "Meditación sapiencial, aforismos y reflexiones en primera persona.",
+      "estructura": "1–6: experiencia y límites; 7–12: discernimiento y conclusión; la división es orientativa.",
+      "teologia": "Fragilidad de lo humano, tiempo, gozo recibido y temor de Dios.",
+      "tradicion": "La tradición cristiana ha leído su crítica de la vanidad como llamada al discernimiento; no exige despreciar la bondad de la creación.",
+      "fuente": "https://bible.usccb.org/bible/ecclesiastes/0"
+    },
+    "Cantar de los Cantares": {
+      "autoria": "El título lo relaciona con Salomón. La autoría concreta y la formación de la colección de poemas son desconocidas.",
+      "contexto": "Poesía amorosa de Israel con paralelos antiguos de Egipto y Oriente Próximo; datación literaria discutida.",
+      "genero": "Cantos líricos de amor y diálogos entre amantes.",
+      "estructura": "1–8: secuencias de búsqueda, encuentro, deseo y celebración; no hay consenso sobre una división única.",
+      "teologia": "Bondad del amor humano, reciprocidad, belleza y deseo.",
+      "tradicion": "Además del sentido amoroso, la tradición judía lo lee en clave de alianza y la cristiana como amor de Cristo y la Iglesia; Orígenes y Bernardo lo comentaron.",
+      "fuente": "https://bible.usccb.org/bible/songofsongs/0"
+    },
+    "Sabiduría": {
+      "autoria": "Atribución literaria salomónica; autor judío de lengua griega, probablemente de Alejandría.",
+      "contexto": "Últimos siglos del período helenístico o comienzos del romano, en un ambiente de diálogo con la cultura griega.",
+      "genero": "Discurso sapiencial y exhortación teológica.",
+      "estructura": "1–5: justicia y destino; 6–9: búsqueda de sabiduría; 10–19: historia salvífica y crítica de idolatría.",
+      "teologia": "Justicia, inmortalidad, sabiduría divina y providencia.",
+      "tradicion": "Deuterocanónico; Sab 2,12-20 ha recibido lectura cristológica y Sab 3 aparece en la liturgia de difuntos.",
+      "fuente": "https://bible.usccb.org/bible/wisdom/0"
+    },
+    "Eclesiástico": {
+      "autoria": "Jesús ben Sirá se identifica en el libro; su nieto lo tradujo al griego, según el prólogo. Se conservan partes del original hebreo.",
+      "contexto": "Jerusalén a comienzos del siglo II a. C., antes de la crisis macabea; traducción griega en Egipto después de 132 a. C.",
+      "genero": "Instrucción sapiencial, máximas, poemas y elogio de antepasados.",
+      "estructura": "1–23: vida sabia; 24: elogio de la Sabiduría; 25–43: enseñanzas; 44–50: antepasados; 51: oración.",
+      "teologia": "Sabiduría y Torá, amistad, familia, justicia y memoria.",
+      "tradicion": "Deuterocanónico; llamado Eclesiástico por su recepción catequética y eclesial. Sus textos sobre sabiduría y conducta se proclaman en la liturgia.",
+      "fuente": "https://bible.usccb.org/bible/sirach/0"
+    },
+    "Isaías": {
+      "autoria": "La tradición lo vincula a Isaías hijo de Amós. La crítica distingue materiales del siglo VIII a. C. y secciones relacionadas con el exilio y el retorno; los límites redaccionales se discuten.",
+      "contexto": "Judá bajo amenaza asiria, cautividad babilónica y restauración posterior, en horizontes históricos diferentes.",
+      "genero": "Oráculos, poesía profética, narraciones y promesas.",
+      "estructura": "1–39: juicio y esperanza; 40–55: consuelo; 56–66: restauración y futuro.",
+      "teologia": "Santidad divina, justicia, remanente, siervo y esperanza.",
+      "tradicion": "Isaías es central en Adviento; Mt 1,23 relee Is 7,14 y Hch 8,32-35 recibe Is 53 en clave cristológica.",
+      "fuente": "https://bible.usccb.org/bible/isaiah/0"
+    },
+    "Jeremías": {
+      "autoria": "Vinculado al profeta Jeremías y a Baruc, su escriba; el libro presenta una historia editorial compleja y versiones hebrea y griega diferentes.",
+      "contexto": "Final del reino de Judá, invasiones babilónicas y destrucción de Jerusalén en 587/586 a. C.",
+      "genero": "Oráculos, confesiones, narración biográfica y discursos.",
+      "estructura": "1–25: juicio; 26–45: conflictos y esperanza; 46–51: naciones; 52: apéndice histórico.",
+      "teologia": "Conversión, denuncia de falsas seguridades, sufrimiento profético y nueva alianza.",
+      "tradicion": "Jer 31,31-34 es citado en Heb 8; la tradición cristiana lee la nueva alianza en relación con Cristo.",
+      "fuente": "https://bible.usccb.org/bible/jeremiah/0"
+    },
+    "Lamentaciones": {
+      "autoria": "Tradicionalmente asociado a Jeremías; los poemas son anónimos y pueden proceder de distintos autores.",
+      "contexto": "Dolor de Jerusalén tras la destrucción babilónica del siglo VI a. C.",
+      "genero": "Cinco poemas de lamentación, varios con estructura alfabética.",
+      "estructura": "1–2: ciudad desolada; 3: sufrimiento y esperanza; 4–5: ruina y plegaria.",
+      "teologia": "Duelo, memoria, responsabilidad, compasión y esperanza en medio de la pérdida.",
+      "tradicion": "Las Lamentaciones forman parte de la tradición litúrgica de Semana Santa y de la oración judía por la destrucción del templo.",
+      "fuente": "https://bible.usccb.org/bible/lamentations/0"
+    },
+    "Baruc": {
+      "autoria": "Atribuido a Baruc hijo de Nerías; la crítica considera que reúne composiciones de épocas posteriores, probablemente exílicas y posexílicas en su horizonte literario.",
+      "contexto": "Reflexiona sobre el exilio, la dispersión y el retorno; no todos sus materiales pueden fecharse con seguridad.",
+      "genero": "Confesión, plegaria, poema sapiencial y exhortación.",
+      "estructura": "1–3,8: confesión; 3,9–4,4: sabiduría; 4,5–5,9: consuelo.",
+      "teologia": "Conversión, sabiduría, Torá y esperanza de Jerusalén.",
+      "tradicion": "Deuterocanónico; Bar 3,9-15.32–4,4 se proclama en la Vigilia Pascual. La Carta de Jeremías suele integrarse como capítulo 6.",
+      "fuente": "https://bible.usccb.org/bible/baruch/0"
+    },
+    "Carta de Jeremías": {
+      "autoria": "Transmitida bajo el nombre de Jeremías, pero probablemente obra judía posterior, de autor anónimo.",
+      "contexto": "Presenta una exhortación a deportados a Babilonia; el contexto de composición y su lengua original son discutidos.",
+      "genero": "Carta exhortativa y sátira contra la idolatría.",
+      "estructura": "Un capítulo: exposición repetida de la impotencia de los ídolos y llamada a no temerlos.",
+      "teologia": "Monoteísmo, fidelidad y libertad frente a la idolatría.",
+      "tradicion": "Es parte del libro de Baruc en el cómputo católico habitual (Bar 6); Lumina la presenta con acceso separado.",
+      "fuente": "https://bible.usccb.org/bible/baruch/0"
+    },
+    "Ezequiel": {
+      "autoria": "Vinculado al sacerdote y profeta Ezequiel; la investigación reconoce actividad de transmisión y edición en su escuela.",
+      "contexto": "Primer exilio babilónico (desde 597 a. C.) y caída de Jerusalén; ministerio en el siglo VI a. C.",
+      "genero": "Visiones, acciones simbólicas, oráculos y leyes cultuales.",
+      "estructura": "1–24: juicio; 25–32: naciones; 33–39: restauración; 40–48: templo y tierra.",
+      "teologia": "Gloria divina, responsabilidad, corazón nuevo, vida y presencia restaurada.",
+      "tradicion": "Ez 36–37 inspira la liturgia bautismal y pascual; la visión de los huesos secos se recibe también en clave de resurrección.",
+      "fuente": "https://bible.usccb.org/bible/ezekiel/0"
+    },
+    "Daniel": {
+      "autoria": "La tradición lo atribuye al sabio Daniel. Los relatos cortesanos pueden ser antiguos; la forma de las visiones finales suele vincularse a la persecución de Antíoco IV, siglo II a. C.",
+      "contexto": "Ambientado en Babilonia y Persia; las visiones responden a crisis del judaísmo bajo dominación imperial.",
+      "genero": "Relatos cortesanos y apocalíptica, en hebreo y arameo.",
+      "estructura": "1–6: relatos de fidelidad; 7–12: visiones de reinos, juicio y esperanza.",
+      "teologia": "Soberanía divina, fidelidad, juicio, resurrección y esperanza.",
+      "tradicion": "Dn 7 alimenta el lenguaje neotestamentario del Hijo del hombre; la Iglesia recibe también sus suplementos griegos.",
+      "fuente": "https://bible.usccb.org/bible/daniel/0"
+    },
+    "Daniel (Suplementos Griegos)": {
+      "autoria": "Autoría de las ampliaciones desconocida; conservadas en las versiones griegas de Daniel.",
+      "contexto": "Tradiciones judías de oración, fidelidad y crítica de la idolatría, de datación no uniforme.",
+      "genero": "Oración, himno y relatos de sabiduría y liberación.",
+      "estructura": "Dn 3: oración de Azarías y cántico; 13: Susana; 14: Bel y el dragón.",
+      "teologia": "Inocencia, justicia, alabanza y fidelidad frente a los ídolos.",
+      "tradicion": "Los suplementos forman parte del Daniel católico. El cántico de los tres jóvenes se reza en la Liturgia de las Horas.",
+      "fuente": "https://bible.usccb.org/bible/daniel/0"
+    },
+    "Oseas": {
+      "autoria": "Vinculado al profeta Oseas; contiene oráculos transmitidos y elaborados por discípulos o redactores posteriores.",
+      "contexto": "Reino del Norte en el siglo VIII a. C., con inestabilidad política y amenaza asiria.",
+      "genero": "Oráculos poéticos y simbolismo matrimonial.",
+      "estructura": "1–3: matrimonio y alianza; 4–14: denuncias y promesas.",
+      "teologia": "Amor fiel de Dios, idolatría, misericordia y retorno.",
+      "tradicion": "Mt 9,13 cita Os 6,6; la imagen matrimonial de la alianza influyó en la teología espiritual y eclesial.",
+      "fuente": "https://bible.usccb.org/bible/hosea/0"
+    },
+    "Joel": {
+      "autoria": "Autor conocido solo por su nombre y patronímico; su fecha es discutida, con frecuentes propuestas posexílicas.",
+      "contexto": "Crisis descrita mediante devastación agrícola, culto de Jerusalén y horizonte del día del Señor.",
+      "genero": "Poesía profética, lamentación y anuncio escatológico.",
+      "estructura": "1–2: calamidad y conversión; 3: efusión del Espíritu; 4: juicio y restauración (numeración de Lumina).",
+      "teologia": "Conversión, oración, Espíritu y esperanza.",
+      "tradicion": "Jl 2,12-18 abre la Cuaresma; Hch 2,16-21 interpreta Pentecostés mediante la promesa del Espíritu.",
+      "fuente": "https://bible.usccb.org/bible/joel/0"
+    },
+    "Amos": {
+      "autoria": "Vinculado a Amós de Tecoa; sus oráculos recibieron elaboración literaria posterior.",
+      "contexto": "Reino del Norte en tiempos de Jeroboán II, siglo VIII a. C., con prosperidad y desigualdad social.",
+      "genero": "Oráculos de juicio, visiones y breves relatos.",
+      "estructura": "1–2: naciones; 3–6: Israel; 7–9: visiones y esperanza.",
+      "teologia": "Justicia social, crítica del culto vacío, responsabilidad y esperanza.",
+      "tradicion": "Am 5 cuestiona la separación entre culto y justicia; Hch 15,16-18 cita la restauración de la tienda de David.",
+      "fuente": "https://bible.usccb.org/bible/amos/0"
+    },
+    "Abdías": {
+      "autoria": "Autor identificado solo como Abdías; la composición y datación exacta son discutidas.",
+      "contexto": "Se refiere a Edom y a la desgracia de Jerusalén, habitualmente vinculada a la caída del siglo VI a. C.",
+      "genero": "Breve oráculo profético.",
+      "estructura": "1–14: acusación contra Edom; 15–21: día del Señor y restauración.",
+      "teologia": "Responsabilidad ante el sufrimiento ajeno, juicio y soberanía divina.",
+      "tradicion": "Su recepción cristiana permite reflexionar sobre la solidaridad y el rechazo de la complicidad con la injusticia.",
+      "fuente": "https://bible.usccb.org/bible/obadiah/0"
+    },
+    "Jonás": {
+      "autoria": "Relato anónimo acerca de Jonás, personaje mencionado en 2 Re 14,25; no se atribuye necesariamente al profeta histórico.",
+      "contexto": "Ambientado en el horizonte asirio de Nínive; suele considerarse composición posterior, probablemente posexílica.",
+      "genero": "Relato profético didáctico con humor, ironía y oración.",
+      "estructura": "1: huida; 2: plegaria; 3: conversión de Nínive; 4: diálogo con Dios.",
+      "teologia": "Misericordia universal, conversión, libertad de Dios y resistencia humana.",
+      "tradicion": "Jesús evoca el signo de Jonás (Mt 12,38-41); la tradición lo relaciona con muerte y resurrección.",
+      "fuente": "https://bible.usccb.org/bible/jonah/0"
+    },
+    "Miqueas": {
+      "autoria": "Vinculado al profeta Miqueas de Moréset; incluye materiales y reelaboraciones de diferentes momentos.",
+      "contexto": "Judá y Samaría en el siglo VIII a. C., en medio de expansión asiria e injusticias sociales.",
+      "genero": "Oráculos poéticos de juicio y esperanza.",
+      "estructura": "1–3: juicio; 4–5: esperanza; 6–7: controversia y confianza.",
+      "teologia": "Justicia, humildad, paz y esperanza davídica.",
+      "tradicion": "Mt 2,5-6 recibe la profecía de Belén; Miq 6,8 sintetiza una vida de justicia y humildad ante Dios.",
+      "fuente": "https://bible.usccb.org/bible/micah/0"
+    },
+    "Nahúm": {
+      "autoria": "Vinculado a Nahúm de Elcós; no se conoce con certeza su biografía ni el proceso editorial.",
+      "contexto": "Oráculos contra Nínive, en el horizonte de la caída de la capital asiria en 612 a. C.",
+      "genero": "Poesía profética de juicio y denuncia imperial.",
+      "estructura": "1: poder y justicia divina; 2–3: caída de Nínive.",
+      "teologia": "Fin de la opresión, justicia y responsabilidad de los imperios.",
+      "tradicion": "La recepción cristiana distingue la esperanza de liberación del lenguaje bélico propio del poema.",
+      "fuente": "https://bible.usccb.org/bible/nahum/0"
+    },
+    "Habacuc": {
+      "autoria": "Vinculado al profeta Habacuc; el origen exacto de su salmo final es discutido.",
+      "contexto": "Crisis de Judá ante el ascenso babilónico, probablemente a fines del siglo VII a. C.",
+      "genero": "Diálogo profético, oráculos y salmo.",
+      "estructura": "1–2: preguntas y respuestas; 3: plegaria poética.",
+      "teologia": "Problema del mal, justicia, espera y confianza.",
+      "tradicion": "Hab 2,4 es retomado en Rom 1,17, Gal 3,11 y Heb 10,38; su recepción ilumina la relación entre fe y fidelidad.",
+      "fuente": "https://bible.usccb.org/bible/habakkuk/0"
+    },
+    "Sofonías": {
+      "autoria": "Vinculado a Sofonías; contiene anuncios que pudieron recibir ampliaciones posteriores.",
+      "contexto": "Judá en tiempos de Josías, siglo VII a. C., en un horizonte de reforma y crisis internacional.",
+      "genero": "Oráculos de juicio y promesas poéticas.",
+      "estructura": "1: juicio de Judá; 2: naciones; 3: purificación y alegría.",
+      "teologia": "Día del Señor, humildad, remanente y gozo de Dios.",
+      "tradicion": "Sof 3,14-17 se proclama en Adviento y alimenta la esperanza gozosa de la presencia divina.",
+      "fuente": "https://bible.usccb.org/bible/zephaniah/0"
+    },
+    "Ageo": {
+      "autoria": "Vinculado al profeta Ageo; sus mensajes están situados explícitamente en 520 a. C.",
+      "contexto": "Retorno bajo el Imperio persa y dificultades para reconstruir el templo de Jerusalén.",
+      "genero": "Oráculos fechados y exhortaciones.",
+      "estructura": "1: llamada a reconstruir; 2: promesas y santidad.",
+      "teologia": "Prioridades comunitarias, templo, responsabilidad y esperanza.",
+      "tradicion": "Heb 12,26 retoma Ag 2,6; la recepción cristiana relaciona la esperanza del templo con la acción definitiva de Dios.",
+      "fuente": "https://bible.usccb.org/bible/haggai/0"
+    },
+    "Zacarías": {
+      "autoria": "Los capítulos 1–8 se vinculan al profeta Zacarías, contemporáneo de Ageo; 9–14 presentan materiales de autoría y datación discutidas.",
+      "contexto": "Reconstrucción posexílica desde 520 a. C. y horizontes posteriores de crisis y esperanza.",
+      "genero": "Visiones simbólicas, oráculos y poesía profética.",
+      "estructura": "1–8: visiones y restauración; 9–14: rey, pastor y día del Señor.",
+      "teologia": "Presencia divina, purificación, paz y esperanza mesiánica.",
+      "tradicion": "Mt 21,5 cita Zac 9,9; Jn 19,37 recibe Zac 12,10 en el relato de la pasión.",
+      "fuente": "https://bible.usccb.org/bible/zechariah/0"
+    },
+    "Malaquías": {
+      "autoria": "El nombre puede significar «mi mensajero»; no se conoce con seguridad la identidad del autor.",
+      "contexto": "Comunidad posexílica con templo reconstruido, probablemente siglo V a. C.",
+      "genero": "Disputas proféticas en forma de diálogo.",
+      "estructura": "1–2: culto y alianza; 3: purificación, justicia y mensajero (numeración de Lumina).",
+      "teologia": "Fidelidad, culto sincero, justicia y preparación del día del Señor.",
+      "tradicion": "Los Evangelios vinculan el mensajero de Mal 3,1 con Juan el Bautista; la tradición relee la ofrenda pura en clave eucarística.",
+      "fuente": "https://bible.usccb.org/bible/malachi/0"
+    },
+    "Evangelio según San Mateo": {
+      "autoria": "La tradición antigua lo atribuye al apóstol Mateo. El texto no identifica a su redactor; muchos investigadores proponen una composición posterior a Marcos, hacia 80–90 d. C.",
+      "contexto": "Comunidad cristiana en diálogo con las Escrituras y tradiciones judías después de la destrucción del templo; lugar exacto discutido.",
+      "genero": "Evangelio narrativo con discursos y fórmulas de cumplimiento.",
+      "estructura": "1–4: orígenes y comienzo; 5–25: ministerio y discursos; 26–28: pasión y resurrección.",
+      "teologia": "Emmanuel, Reino, cumplimiento, justicia y comunidad discipular.",
+      "tradicion": "La tradición lo lee como testimonio del Mesías prometido y de la vida eclesial; Lumina ofrece su Catena Aurea.",
+      "fuente": "https://bible.usccb.org/bible/matthew/0"
+    },
+    "Evangelio según San Marcos": {
+      "autoria": "Tradicionalmente relacionado con Marcos, intérprete de Pedro según una noticia antigua de Papías. El texto es anónimo; suele fecharse hacia 65–75 d. C.",
+      "contexto": "Ambiente de comunidades cristianas bajo tensiones del siglo I, cerca de la guerra judía; origen romano propuesto, no seguro.",
+      "genero": "Evangelio narrativo de ritmo rápido, con controversias y relato de pasión.",
+      "estructura": "1–8,26: ministerio; 8,27–10: camino; 11–16: Jerusalén y Pascua.",
+      "teologia": "Identidad de Jesús, cruz, seguimiento y revelación paradójica.",
+      "tradicion": "La tradición conserva el final largo (Mc 16,9-20) dentro del canon, aunque su transmisión textual difiere de los manuscritos más antiguos; Lumina ofrece la Catena.",
+      "fuente": "https://bible.usccb.org/bible/mark/0"
+    },
+    "Evangelio según San Lucas": {
+      "autoria": "Tradicionalmente atribuido a Lucas, compañero de Pablo. Comparte autor con Hechos; la identificación biográfica y la fecha exacta son discutidas, frecuentemente 80–90 d. C.",
+      "contexto": "Cristianismo de lengua griega, con proyección universal y atención a la historia de Israel.",
+      "genero": "Evangelio narrativo con prólogo, himnos, parábolas y discursos.",
+      "estructura": "1–2: infancia; 3–9: Galilea; 9,51–19: camino; 19–24: Jerusalén y Pascua.",
+      "teologia": "Misericordia, Espíritu, oración, pobres y salvación universal.",
+      "tradicion": "Sus cánticos estructuran la Liturgia de las Horas; sus parábolas iluminan la tradición de la misericordia. Lumina ofrece la Catena.",
+      "fuente": "https://bible.usccb.org/bible/luke/0"
+    },
+    "Evangelio según San Juan": {
+      "autoria": "Tradicionalmente vinculado al apóstol Juan y al discípulo amado; el proceso de composición y la identificación del autor son debatidos. Suele datarse hacia fines del siglo I.",
+      "contexto": "Comunidades cristianas de lengua griega en diálogo con la tradición de Israel; localización y etapas editoriales no seguras.",
+      "genero": "Evangelio de signos, diálogos y discursos de revelación.",
+      "estructura": "1,1-18: prólogo; 1,19–12: signos; 13–20: hora y Pascua; 21: epílogo.",
+      "teologia": "Verbo encarnado, vida, luz, fe, amor y comunión con el Padre.",
+      "tradicion": "Jn 1 inspira la teología del Verbo; Jn 6 la reflexión eucarística y Jn 13 la vida de servicio. Lumina ofrece la Catena.",
+      "fuente": "https://bible.usccb.org/bible/john/0"
+    },
+    "Hechos de los Apóstoles": {
+      "autoria": "Segundo volumen de la obra de Lucas, tradicionalmente vinculado al compañero de Pablo. Se discuten la identificación personal y la datación.",
+      "contexto": "Expansión del cristianismo desde Jerusalén hasta Roma, aproximadamente entre los años 30 y 60 d. C., narrada posteriormente.",
+      "genero": "Narración histórica y teológica, discursos y relatos de misión.",
+      "estructura": "1–7: Jerusalén; 8–12: expansión; 13–21: viajes de Pablo; 21–28: prisión y Roma.",
+      "teologia": "Espíritu Santo, testimonio, discernimiento y misión universal.",
+      "tradicion": "Hch 2 ocupa un lugar central en Pentecostés; Hch 15 inspira la reflexión sobre discernimiento eclesial.",
+      "fuente": "https://bible.usccb.org/bible/acts/0"
+    },
+    "Carta a los Romanos": {
+      "autoria": "Carta de Pablo de autoría ampliamente aceptada; menciona a Tercio como amanuense (16,22).",
+      "contexto": "Probablemente escrita desde Corinto hacia 56–58 d. C., antes del viaje a Jerusalén, a una comunidad que Pablo aún no había visitado.",
+      "genero": "Carta argumentativa y exhortativa.",
+      "estructura": "1–4: justicia y fe; 5–8: vida en Cristo; 9–11: Israel; 12–16: vida comunitaria.",
+      "teologia": "Gracia, fe, pecado, bautismo, Espíritu y relación con Israel.",
+      "tradicion": "Fue decisiva en Agustín y en las controversias sobre la gracia y la justificación; Rom 6 nutre la teología bautismal.",
+      "fuente": "https://bible.usccb.org/bible/romans/0"
+    },
+    "Primera Carta a los Corintios": {
+      "autoria": "Carta de Pablo de autoría ampliamente aceptada, escrita con Sóstenes mencionado en el saludo.",
+      "contexto": "Éfeso hacia mediados de los años 50 d. C.; responde a tensiones y consultas de Corinto.",
+      "genero": "Carta pastoral argumentativa, con respuestas a problemas concretos.",
+      "estructura": "1–4: divisiones; 5–7: vida moral; 8–14: culto y carismas; 15: resurrección; 16: despedida.",
+      "teologia": "Unidad, cruz, caridad, Eucaristía, carismas y resurrección.",
+      "tradicion": "1 Cor 11 transmite la tradición eucarística; 12–13 son fundamentales en la teología del cuerpo eclesial y la caridad.",
+      "fuente": "https://bible.usccb.org/bible/1corinthians/0"
+    },
+    "Segunda Carta a los Corintios": {
+      "autoria": "Carta de Pablo de autoría ampliamente aceptada; se discute si su forma actual reúne varias cartas.",
+      "contexto": "Macedonia, hacia mediados de los años 50 d. C., tras conflictos con Corinto y en el contexto de la colecta para Jerusalén.",
+      "genero": "Correspondencia apostólica, defensa del ministerio y exhortación.",
+      "estructura": "1–7: reconciliación y ministerio; 8–9: colecta; 10–13: defensa apostólica.",
+      "teologia": "Consuelo, reconciliación, debilidad, gracia y solidaridad.",
+      "tradicion": "2 Cor 5 ilumina la reconciliación; 12,9 inspira la espiritualidad de la fuerza divina en la fragilidad.",
+      "fuente": "https://bible.usccb.org/bible/2corinthians/0"
+    },
+    "Carta a los Gálatas": {
+      "autoria": "Carta de Pablo de autoría ampliamente aceptada.",
+      "contexto": "Década de los 40 o 50 d. C.; la identidad precisa de las comunidades gálatas y el momento de composición se debaten.",
+      "genero": "Carta polémica y argumentativa.",
+      "estructura": "1–2: Evangelio y autobiografía; 3–4: promesa, ley y fe; 5–6: libertad y Espíritu.",
+      "teologia": "Gracia, filiación, libertad, unidad y vida según el Espíritu.",
+      "tradicion": "Gal 3,28 es central en la reflexión sobre la unidad bautismal; 4,4-7 vincula la encarnación y la filiación adoptiva.",
+      "fuente": "https://bible.usccb.org/bible/galatians/0"
+    },
+    "Carta a los Efesios": {
+      "autoria": "Tradicionalmente atribuida a Pablo; parte de la investigación la considera paulina y otra parte obra de su escuela posterior.",
+      "contexto": "Comunidades de Asia Menor en el siglo I; algunos manuscritos antiguos omiten Éfeso en el saludo, lo que sugiere circulación amplia.",
+      "genero": "Carta de tono meditativo y exhortativo.",
+      "estructura": "1–3: misterio y unidad; 4–6: vida nueva y comunidad.",
+      "teologia": "Cristo como cabeza, reconciliación, Iglesia, gracia y vida nueva.",
+      "tradicion": "Ef 5,21-33 influyó en la teología matrimonial; Ef 4 en la comprensión de la unidad y los ministerios eclesiales.",
+      "fuente": "https://bible.usccb.org/bible/ephesians/0"
+    },
+    "Carta a los Filipenses": {
+      "autoria": "Carta de Pablo de autoría ampliamente aceptada; se discute si combina varias cartas.",
+      "contexto": "Escrita durante un encarcelamiento, posiblemente en Éfeso, Cesarea o Roma; agradece la ayuda de Filipos.",
+      "genero": "Carta de amistad, gratitud y exhortación.",
+      "estructura": "1: situación y Evangelio; 2: humildad de Cristo; 3: meta; 4: gratitud.",
+      "teologia": "Gozo, comunión, humildad, esperanza y seguimiento.",
+      "tradicion": "Flp 2,6-11 es un texto fundamental de la cristología y aparece con frecuencia en la liturgia.",
+      "fuente": "https://bible.usccb.org/bible/philippians/0"
+    },
+    "Carta a los Colosenses": {
+      "autoria": "Tradicionalmente atribuida a Pablo; la autoría directa o una elaboración de su escuela son debatidas.",
+      "contexto": "Comunidad de Colosas en Asia Menor, frente a enseñanzas que cuestionaban la suficiencia de Cristo.",
+      "genero": "Carta doctrinal y exhortativa.",
+      "estructura": "1–2: primacía de Cristo; 3–4: vida nueva y relaciones comunitarias.",
+      "teologia": "Cristo, creación, reconciliación, plenitud y bautismo.",
+      "tradicion": "Col 1,15-20 ocupa un lugar central en la teología de Cristo y la creación; Col 3 inspira la vida de los bautizados.",
+      "fuente": "https://bible.usccb.org/bible/colossians/0"
+    },
+    "Primera Carta a los Tesalonicenses": {
+      "autoria": "Carta de Pablo con Silvano y Timoteo; autoría ampliamente aceptada.",
+      "contexto": "Probablemente Corinto, hacia 50–51 d. C.; una de las primeras cartas cristianas conservadas.",
+      "genero": "Carta pastoral de aliento y enseñanza.",
+      "estructura": "1–3: memoria y agradecimiento; 4–5: vida santa y esperanza.",
+      "teologia": "Fe, amor, esperanza, santidad y venida del Señor.",
+      "tradicion": "1 Tes 4,13-18 se proclama en celebraciones de difuntos; la tradición recibe su enseñanza sobre la vigilancia esperanzada.",
+      "fuente": "https://bible.usccb.org/bible/1thessalonians/0"
+    },
+    "Segunda Carta a los Tesalonicenses": {
+      "autoria": "Tradicionalmente atribuida a Pablo, Silvano y Timoteo; la crítica debate su autenticidad paulina y relación con la primera carta.",
+      "contexto": "Comunidad preocupada por la venida del Señor y la perseverancia en un ambiente de presión.",
+      "genero": "Carta exhortativa y escatológica.",
+      "estructura": "1: perseverancia; 2: día del Señor; 3: vida comunitaria.",
+      "teologia": "Esperanza, discernimiento, responsabilidad y trabajo.",
+      "tradicion": "Su recepción advierte contra los cálculos alarmistas del fin y subraya la perseverancia en la vida ordinaria.",
+      "fuente": "https://bible.usccb.org/bible/2thessalonians/0"
+    },
+    "Primera Carta a Timoteo": {
+      "autoria": "Tradicionalmente paulina; muchos investigadores la relacionan con una generación posterior de la escuela de Pablo. Hay propuestas de autoría directa.",
+      "contexto": "Comunidades en proceso de organización ministerial; su fecha, desde los últimos años de Pablo hasta fines del siglo I o inicios del II, es debatida.",
+      "genero": "Carta pastoral de instrucciones.",
+      "estructura": "1: enseñanza; 2–3: oración y ministerios; 4–6: conducta y comunidad.",
+      "teologia": "Custodia de la fe, servicio, oración y responsabilidad pastoral.",
+      "tradicion": "Sus indicaciones sobre ministerios y enseñanza influyeron en la tradición eclesial; deben leerse en su contexto comunitario antiguo.",
+      "fuente": "https://bible.usccb.org/bible/1timothy/0"
+    },
+    "Segunda Carta a Timoteo": {
+      "autoria": "Tradicionalmente carta de Pablo desde prisión; se discute su autoría, en relación con el conjunto de las Pastorales.",
+      "contexto": "Presenta una despedida apostólica ante el sufrimiento y la continuidad de la misión; contexto y fecha exactos debatidos.",
+      "genero": "Carta pastoral con rasgos de testamento.",
+      "estructura": "1: memoria y vocación; 2: fidelidad; 3–4: Escritura, misión y despedida.",
+      "teologia": "Perseverancia, transmisión, Escritura inspirada y esperanza.",
+      "tradicion": "2 Tim 3,16 es importante en la reflexión sobre inspiración bíblica; 4,7 expresa la fidelidad hasta el final.",
+      "fuente": "https://bible.usccb.org/bible/2timothy/0"
+    },
+    "Carta a Tito": {
+      "autoria": "Tradicionalmente paulina; la autoría directa y la hipótesis de una redacción posterior de su escuela siguen discutidas.",
+      "contexto": "Situada en Creta, con preocupación por organización, enseñanza y vida social de las comunidades.",
+      "genero": "Carta pastoral de orientación comunitaria.",
+      "estructura": "1: responsables; 2: vida comunitaria; 3: gracia y buenas obras.",
+      "teologia": "Gracia salvadora, conducta, enseñanza y servicio.",
+      "tradicion": "Tit 2,11-14 y 3,4-7 se proclaman en Navidad; vinculan manifestación de Dios y renovación de vida.",
+      "fuente": "https://bible.usccb.org/bible/titus/0"
+    },
+    "Carta a Filemón": {
+      "autoria": "Carta de Pablo de autoría ampliamente aceptada.",
+      "contexto": "Escrita durante un encarcelamiento; el lugar exacto se discute. Aborda la relación de Filemón con Onésimo, en el contexto de la esclavitud antigua.",
+      "genero": "Carta personal de intercesión.",
+      "estructura": "1–7: saludo; 8–21: petición por Onésimo; 22–25: despedida.",
+      "teologia": "Fraternidad, reconciliación, libertad y responsabilidad.",
+      "tradicion": "La recepción cristiana destaca la dignidad del hermano en Cristo; el texto no equivale a un programa moderno de abolición.",
+      "fuente": "https://bible.usccb.org/bible/philemon/0"
+    },
+    "Carta a los Hebreos": {
+      "autoria": "Autor anónimo. Fue transmitida en parte de la tradición junto a las cartas paulinas, aunque ya en la antigüedad se discutía esa atribución.",
+      "contexto": "Comunidad cristiana conocedora de las Escrituras y del culto de Israel; fecha probable en la segunda mitad del siglo I, discutida.",
+      "genero": "Homilía teológica con cierre epistolar.",
+      "estructura": "1–4: Hijo y descanso; 5–10: sacerdocio y alianza; 11–13: fe y perseverancia.",
+      "teologia": "Cristo sumo sacerdote, sacrificio, alianza, fe y acceso a Dios.",
+      "tradicion": "Es fundamental para la teología del sacerdocio y sacrificio de Cristo; la liturgia la proclama especialmente en relación con la pasión.",
+      "fuente": "https://bible.usccb.org/bible/hebrews/0"
+    },
+    "Carta de Santiago": {
+      "autoria": "Tradicionalmente atribuida a Santiago, hermano del Señor y figura de Jerusalén. Autoría y fecha son discutidas.",
+      "contexto": "Cristianismo temprano de fuerte raíz judía; se dirige simbólicamente a las doce tribus en la dispersión.",
+      "genero": "Carta sapiencial y exhortativa.",
+      "estructura": "1: pruebas y escucha; 2: fe y obras; 3–4: palabra y conflictos; 5: justicia y oración.",
+      "teologia": "Fe vivida, justicia, sabiduría, paciencia y oración.",
+      "tradicion": "Sant 5,14-15 es referencia decisiva para la unción de los enfermos; Sant 2 nutre la reflexión sobre fe y obras.",
+      "fuente": "https://bible.usccb.org/bible/james/0"
+    },
+    "Primera Carta de San Pedro": {
+      "autoria": "Tradicionalmente atribuida al apóstol Pedro; se discute el papel de Silvano y una posible redacción posterior.",
+      "contexto": "Comunidades de Asia Menor sometidas a hostilidad social; fecha y relación con una persecución concreta son debatidas.",
+      "genero": "Carta pastoral de aliento.",
+      "estructura": "1–2: esperanza e identidad; 2–4: conducta y sufrimiento; 5: servicio pastoral.",
+      "teologia": "Bautismo, santidad, sacerdocio común, esperanza y sufrimiento.",
+      "tradicion": "1 Pe 2,9 inspira la enseñanza sobre el pueblo sacerdotal; la liturgia pascual recoge su lenguaje bautismal.",
+      "fuente": "https://bible.usccb.org/bible/1peter/0"
+    },
+    "Segunda Carta de San Pedro": {
+      "autoria": "Tradicionalmente atribuida a Pedro; numerosos estudios la consideran una obra posterior en su nombre. La cuestión fue debatida ya en la recepción antigua.",
+      "contexto": "Cristianismo de fines del siglo I o comienzos del II según dataciones frecuentes, frente a falsas enseñanzas y demora de la parusía.",
+      "genero": "Carta exhortativa con rasgos de testamento.",
+      "estructura": "1: vocación y testimonio; 2: advertencias; 3: espera del día del Señor.",
+      "teologia": "Conocimiento de Cristo, fidelidad, paciencia divina y esperanza.",
+      "tradicion": "2 Pe 1,4 nutre la teología de participación en la vida divina; 1,19-21 la reflexión sobre profecía e inspiración.",
+      "fuente": "https://bible.usccb.org/bible/2peter/0"
+    },
+    "Primera Carta de San Juan": {
+      "autoria": "Tradicionalmente vinculada al apóstol Juan. Su relación con el cuarto Evangelio es clara en lenguaje y temas, pero la identidad individual del autor es debatida.",
+      "contexto": "Comunidades joánicas con divisiones internas, probablemente a fines del siglo I.",
+      "genero": "Exhortación teológica sin saludo epistolar habitual.",
+      "estructura": "1–2: comunión y luz; 3–4: filiación y amor; 5: fe y vida.",
+      "teologia": "Encarnación, amor, verdad, comunión y discernimiento.",
+      "tradicion": "1 Jn 4,8 inspira la teología de Dios como amor; la tradición une confesión de Cristo y amor al hermano.",
+      "fuente": "https://bible.usccb.org/bible/1john/0"
+    },
+    "Segunda Carta de San Juan": {
+      "autoria": "El autor se llama «el Presbítero»; la tradición lo vincula a Juan. Su identidad respecto del evangelista no es segura.",
+      "contexto": "Comunidades de tradición joánica y circulación de maestros itinerantes, hacia fines del siglo I o inicios del II.",
+      "genero": "Carta breve de exhortación.",
+      "estructura": "1–3: saludo; 4–6: verdad y amor; 7–11: discernimiento; 12–13: cierre.",
+      "teologia": "Verdad, amor, encarnación y fidelidad.",
+      "tradicion": "La recepción eclesial lee conjuntamente la caridad y el discernimiento doctrinal.",
+      "fuente": "https://bible.usccb.org/bible/2john/0"
+    },
+    "Tercera Carta de San Juan": {
+      "autoria": "El autor se identifica como «el Presbítero», tradicionalmente asociado a Juan; su identidad exacta es debatida.",
+      "contexto": "Conflictos entre responsables de comunidades y predicadores itinerantes, en el ámbito joánico.",
+      "genero": "Carta personal breve.",
+      "estructura": "1–8: apoyo a Gayo; 9–12: Diótrefes y Demetrio; 13–15: despedida.",
+      "teologia": "Hospitalidad, verdad, autoridad y colaboración misionera.",
+      "tradicion": "Su recepción ilumina el servicio de la autoridad y la acogida de quienes trabajan por el Evangelio.",
+      "fuente": "https://bible.usccb.org/bible/3john/0"
+    },
+    "Carta de San Judas": {
+      "autoria": "El autor se presenta como Judas, hermano de Santiago; la identificación tradicional y la fecha de composición se discuten.",
+      "contexto": "Comunidades enfrentadas a enseñanzas y conductas divisivas, en la segunda mitad del siglo I según varias propuestas.",
+      "genero": "Carta exhortativa y polémica.",
+      "estructura": "1–4: propósito; 5–16: advertencias; 17–23: perseverancia; 24–25: doxología.",
+      "teologia": "Fidelidad, discernimiento, misericordia y esperanza.",
+      "tradicion": "La carta alude a tradiciones judías extrabíblicas, incluida 1 Henoc; su cita no convierte esas obras enteras en canon católico.",
+      "fuente": "https://bible.usccb.org/bible/jude/0"
+    },
+    "Apocalipsis": {
+      "autoria": "El autor se identifica como Juan, en Patmos. La tradición lo asocia al apóstol; la identidad respecto del evangelista es discutida.",
+      "contexto": "Iglesias de Asia Menor bajo el Imperio romano; suele situarse hacia fines del siglo I, aunque existen otras dataciones.",
+      "genero": "Apocalipsis, profecía y cartas, con lenguaje simbólico.",
+      "estructura": "1–3: iglesias; 4–11: trono y juicios; 12–18: conflicto y Babilonia; 19–22: victoria y nueva creación.",
+      "teologia": "Cristo vencedor, testimonio, juicio, adoración y esperanza de nueva creación.",
+      "tradicion": "Sus imágenes nutren la liturgia y la esperanza escatológica; no deben reducirse a un calendario de acontecimientos futuros.",
+      "fuente": "https://bible.usccb.org/bible/revelation/0"
+    }
+  }
+}

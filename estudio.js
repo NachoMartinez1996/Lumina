@@ -6856,6 +6856,7 @@
         if(vista==='ficha')mostrarCatalogo(false);
         else if(vista==='paralelo')mostrarParalelos(false);
         else if(vista==='lectura-liturgica')mostrarLiturgia(fechaLiturgica);
+        else if(vista==='introduccion')mostrarIndiceIntroducciones(false);
         else inicio();
     }
     function abrir() {
@@ -6871,7 +6872,8 @@
             ['Evangelios en paralelo','Leé los relatos correspondientes y accedé a sus comentarios.',()=>mostrarParalelos()],
             ['Historia de la salvación','Recorré los grandes momentos del relato bíblico.',()=>mostrarHistoria()],
             ['La Palabra de hoy','Consultá las lecturas de la misa y sus comentarios.',()=>mostrarLiturgia(hoyLiturgico())],
-            ['Comparación bíblica','Leé los Evangelios en español, griego y latín.',()=>mostrarComparacion()]
+            ['Comparación bíblica','Leé los Evangelios en español, griego y latín.',()=>mostrarComparacion()],
+            ['Introducciones bíblicas','Conocé el contexto, género, estructura y teología de cada libro.',()=>mostrarIndiceIntroducciones()]
         ]){const b=boton('',accion,'estudio-card');b.append(nodo('strong',nombre),nodo('span',desc,'estudio-muted'));grid.append(b);}
         body.append(grid);
     }
@@ -7232,6 +7234,48 @@
         poblarCap(inicial?.capitulo);poblarVersos(inicial?.versiculo);render();
     }
     window.abrirComparacionLumina=(libro,capitulo,versiculo)=>{abrir();mostrarComparacion(libro?{libro,capitulo,versiculo}:null);};
+
+
+    let datosIntroducciones=null,promesaIntroducciones=null;
+    const suplementosIntroducciones=new Set(['Ester (Suplementos Griegos)','Daniel (Suplementos Griegos)','Carta de Jeremías']);
+    function cargarIntroducciones(){
+        if(datosIntroducciones)return Promise.resolve(datosIntroducciones);
+        if(!promesaIntroducciones)promesaIntroducciones=fetch('./introducciones-biblicas.json').then(r=>{if(!r.ok)throw Error('Introducciones no disponibles');return r.json();}).then(d=>{if(d.version!==1||Object.keys(d.libros||{}).length!==76)throw Error('Datos incompletos');datosIntroducciones=d.libros;return datosIntroducciones;}).finally(()=>{promesaIntroducciones=null;});
+        return promesaIntroducciones;
+    }
+    async function mostrarIndiceIntroducciones(guardar=true){
+        pantalla('introducciones','Introducciones bíblicas',guardar);const id=++ticket;
+        body.append(nodo('p','73 libros canónicos, con fichas propias para las tres entradas complementarias de la navegación de Lumina. Introducciones breves y opcionales, de elaboración editorial.','estudio-muted'));
+        let db;try{db=await cargarIntroducciones();}catch(err){console.error(err);}
+        if(id!==ticket||!dialog.open)return;
+        if(!db){body.append(nodo('p','No se pudieron cargar las fichas. Conectate una vez para actualizar Lumina.'),boton('Reintentar',()=>mostrarIndiceIntroducciones(false)));return;}
+        const l=nodo('label','Buscar libro','estudio-field'),input=nodo('input');input.type='search';input.placeholder='Ej. Génesis, Juan, Macabeos';l.append(input);body.append(l);
+        const filtro=nodo('select');for(const [v,t] of [['','Todos los libros'],['at','Antiguo Testamento'],['nt','Nuevo Testamento']]){const o=nodo('option',t);o.value=v;filtro.append(o);}const lf=nodo('label','Testamento','estudio-field');lf.append(filtro);body.append(lf);
+        const contador=nodo('p',null,'estudio-muted'),lista=nodo('div');body.append(contador,lista);
+        function render(){lista.replaceChildren();const q=norm(input.value);let total=0;
+            for(const [testamento,libros] of Object.entries(canonBiblico)){
+                const nt=libros.some(x=>x.nombre==='Evangelio según San Mateo');
+                if(filtro.value&&(filtro.value==='nt')!==nt)continue;
+                const items=libros.filter(x=>db[x.nombre]&&norm(x.nombre).includes(q));if(!items.length)continue;
+                total+=items.length;lista.append(nodo('h3',nt?'Nuevo Testamento':'Antiguo Testamento'));const grid=nodo('div',null,'estudio-grid');lista.append(grid);
+                for(const {nombre} of items){const btn=boton('',()=>mostrarIntroduccion(nombre),'estudio-card');btn.append(nodo('strong',nombre),nodo('span',suplementosIntroducciones.has(nombre)?'Entrada complementaria':'Introducción al libro','estudio-muted'));grid.append(btn);}
+            }contador.textContent=total+' fichas';if(!total)lista.append(nodo('p','No se encontraron libros.','estudio-muted'));}
+        input.addEventListener('input',render);filtro.addEventListener('change',render);render();
+    }
+    async function mostrarIntroduccion(libro){
+        pantalla('introduccion','Introducción · '+libro);const id=++ticket;body.append(nodo('p','Cargando introducción…','estudio-muted'));let db;
+        try{db=await cargarIntroducciones();}catch(e){console.error(e);}
+        if(id!==ticket||!dialog.open)return;body.replaceChildren();
+        const f=db?.[libro];if(!f){body.append(nodo('p','Introducción no disponible.'),boton('Reintentar',()=>mostrarIntroduccion(libro)));return;}
+        body.append(nodo('p','Introducción editorial breve · Perspectiva católica y estudio histórico-literario','estudio-muted'));
+        if(suplementosIntroducciones.has(libro))body.append(nodo('p','Entrada de navegación complementaria, no un libro adicional al canon de 73 libros.','estudio-muted'));
+        for(const [campo,titulo] of [['autoria','Autoría y composición'],['contexto','Contexto histórico'],['genero','Género literario'],['estructura','Estructura'],['teologia','Ejes teológicos'],['tradicion','Recepción en la Tradición']]){
+            const card=nodo('article',null,'estudio-entry');card.append(nodo('h3',titulo),nodo('p',f[campo]));body.append(card);
+        }
+        const fuente=nodo('article',null,'estudio-entry');fuente.append(nodo('h3','Fuentes y criterio editorial'),nodo('p','Síntesis original de Lumina. Las referencias bíblicas y las introducciones de la New American Bible (USCCB, en inglés) son puntos de consulta; no se presenta como traducción de esas introducciones ni como revisión académica exhaustiva. Las hipótesis de datación, composición y autoría se distinguen de los datos del propio texto y de la atribución tradicional. La recepción cristiana no elimina el sentido histórico ni la lectura judía de las Escrituras.','estudio-muted'),enlace('Introducción y texto bíblico · USCCB',f.fuente),document.createTextNode(' '),enlace('Índice de la Biblia · USCCB','https://bible.usccb.org/bible'),document.createTextNode(' '),enlace('Dei Verbum, 12 · criterio de interpretación','https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_sp.html'),document.createTextNode(' '),enlace('Verbum Domini, 29–49','https://www.vatican.va/content/benedict-xvi/es/apost_exhortations/documents/hf_ben-xvi_exh_20100930_verbum-domini.html'));body.append(fuente);
+        body.append(boton('Ver capítulos del libro',()=>{dialog.close();const caps=obtenerListaCapitulos(libro);if(caps.length)abrirCapitulosV2(libro,caps.length);}));
+    }
+    window.abrirIntroduccionLumina=(libro)=>{abrir();mostrarIntroduccion(libro);};
 
     window.abrirEstudioLumina=()=>{abrir();inicio();};
     document.addEventListener('click',event=>{const b=event.target.closest?.('.estudio-autor-enlace');if(!b)return;const nombre=b.textContent;abrir();mostrarFicha(claveAutor(nombre));});
