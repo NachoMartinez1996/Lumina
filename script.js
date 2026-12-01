@@ -2072,43 +2072,21 @@ async function asegurarComentariosCargados({ silencioso = false, libro = null } 
     return disponible();
 }
 
-function obtenerEntradasComentariosTradicion(libro, capitulo, versiculo) {
-    const entradas = [];
+function obtenerComentarios(libro, capitulo, versiculo) {
+    const comentarios = [];
     const key = `${libro}_${capitulo}_${versiculo}`;
 
     if (Array.isArray(comentariosDB[key])) {
-        entradas.push(...comentariosDB[key].map(comentario => ({
-            comentario, desde: versiculo, hasta: versiculo, compartido: false
-        })));
+        comentarios.push(...comentariosDB[key]);
     }
 
-    for (const r of (comentariosDB.__ranges || [])) {
+    for (let r of (comentariosDB.__ranges || [])) {
         if (r.libro === libro && r.capitulo === capitulo && versiculo >= r.desde && versiculo <= r.hasta) {
-            entradas.push(...(comentariosDB[r.key] || []).map(comentario => ({
-                comentario, desde: r.desde, hasta: r.hasta, compartido: true
-            })));
+            comentarios.push(...(comentariosDB[r.key] || []));
         }
     }
 
-    return entradas.sort((a, b) => (a.comentario.orden ?? 0) - (b.comentario.orden ?? 0));
-}
-
-function obtenerComentarios(libro, capitulo, versiculo) {
-    return obtenerEntradasComentariosTradicion(libro, capitulo, versiculo).map(entrada => entrada.comentario);
-}
-
-function obtenerGruposComentariosPanel(libro, capitulo, versiculo) {
-    const grupos = new Map();
-    // Mantener el índice de la lista histórica para favoritos y navegación desde búsquedas.
-    obtenerEntradasComentariosTradicion(libro, capitulo, versiculo).forEach((entrada, idx) => {
-        const { desde, hasta, compartido, comentario } = entrada;
-        const clave = compartido ? `rango:${desde}-${hasta}` : 'individual';
-        if (!grupos.has(clave)) grupos.set(clave, { desde, hasta, compartido, comentarios: [] });
-        grupos.get(clave).comentarios.push({ comentario, idx });
-    });
-    return [...grupos.values()].sort((a, b) =>
-        Number(a.compartido) - Number(b.compartido) || a.desde - b.desde || a.hasta - b.hasta
-    );
+    return comentarios.sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0));
 }
 
 function formatearReferenciaRangoTradicion(libro, capitulo, desde, hasta) {
@@ -11504,9 +11482,9 @@ function limpiarAutorComentario(autor) {
         .trim();
 }
 
-function compartirComentario(libro, capitulo, versiculo, autor, texto, referenciaOriginal = null) {
+function compartirComentario(libro, capitulo, versiculo, autor, texto) {
     const autorLimpio = limpiarAutorComentario(autor);
-    const referencia = referenciaOriginal || formatearReferenciaComentarioTradicion(libro, capitulo, versiculo);
+    const referencia = formatearReferenciaComentarioTradicion(libro, capitulo, versiculo);
     const textoLimpio = String(texto || '').trim();
     const encabezado = referencia
         ? `Comentario de ${autorLimpio}, de ${referencia}:`
@@ -15006,30 +14984,21 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
         if (solicitud !== solicitudPanelTradicionLumina) return;
     }
 
-    const gruposComentarios = obtenerGruposComentariosPanel(libro, capitulo, versiculo);
+    const comentarios = obtenerComentarios(libro, capitulo, versiculo);
 
     let tradicionHtml = `<div class="text-xs font-sans text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-3"><i class="fas fa-feather-alt"></i> Tradición de los Padres y Doctores</div>`;
 
-    if (gruposComentarios.length === 0) {
+    if (comentarios.length === 0) {
         tradicionHtml += `<div class="text-gray-600 dark:text-gray-400 italic font-sans text-center py-10">${comentariosDisponiblesParaLibro(libro) ? 'Aún no se han cargado comentarios de la Tradición para este pasaje.<br> Recemos para que un alma caritativa me los haga llegar.' : 'No se pudieron cargar los comentarios. Volvé a intentarlo con conexión.'}</div>`;
     } else {
-        tradicionHtml += gruposComentarios.map(grupo => {
-            const referencia = formatearReferenciaRangoTradicion(libro, capitulo, grupo.desde, grupo.hasta);
-            const alcance = grupo.compartido ? 'Comentarios compartidos' : 'Comentarios de este versículo';
-            return `
-            <section class="space-y-4" aria-label="${escapeHtml(alcance + ': ' + referencia)}">
-                <div class="border-b border-oro/30 pb-2">
-                    <h3 class="text-xs font-sans font-bold text-oro uppercase tracking-wider">${alcance}</h3>
-                    <p class="text-sm font-sans font-bold mt-1">${escapeHtml(referencia)}</p>
-                </div>
-                ${grupo.comentarios.map(({ comentario: c, idx }) => {
+        tradicionHtml += comentarios.map((c, idx) => {
             const esFav = esFavoritoComentario(libro, capitulo, versiculo, 'tradicion', idx);
             const accionFavorito = esFav ? 'Quitar de favoritos' : 'Agregar a favoritos';
             const identificadorFavorito = obtenerIdentificadorFavoritoComentario(libro, capitulo, versiculo, 'tradicion', idx);
             return `
             <div class="comentario-panel-item border-l-4 border-oro/30 pl-4 py-2 rounded-lg" data-panel-comentario-idx="${idx}">
                 <div class="flex justify-between items-start">
-                    <h4 class="font-bold text-xs text-oro">${escapeHtml(c.autor)}</h4>
+                    <h3 class="font-bold text-xs text-oro">${escapeHtml(c.autor)}</h3>
                     <div class="flex gap-2 items-center">
                         <button class="btn-audio-comentario text-gray-600 dark:text-gray-400 hover:text-oro transition p-1" 
                                 data-autor="${escapeHtml(c.autor).replace(/"/g, '&quot;')}"
@@ -15042,7 +15011,7 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
                                 onclick="toggleFavoritoComentario('${libro}', ${capitulo}, ${versiculo}, 'tradicion', ${idx})" 
                                 class="estrella-fav-comentario ${esFav ? 'activa' : ''} transition"
                                 title="${accionFavorito}"
-                                aria-label="${accionFavorito} comentario de ${escapeHtml(referencia)}"
+                                aria-label="${accionFavorito} comentario de ${escapeHtml(formatearReferenciaComentarioTradicion(libro, capitulo, versiculo))}"
                                 aria-pressed="${esFav ? 'true' : 'false'}">
                             <i class="fas fa-star"></i>
                         </button>
@@ -15053,15 +15022,12 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
                         data-libro="${libro.replace(/"/g, '&quot;')}"
                         data-capitulo="${capitulo}"
                         data-versiculo="${versiculo}"
-                        data-referencia="${escapeHtml(referencia)}"
                         data-autor="${escapeHtml(c.autor).replace(/"/g, '&quot;')}"
                         data-texto="${escapeHtml(c.texto).replace(/"/g, '&quot;')}">
                     <i class="fas fa-share-alt"></i> Compartir
                 </button>
             </div>
             `;
-                }).join('')}
-            </section>`;
         }).join('');
     }
     document.getElementById('contenido-panel-tradicion').innerHTML = tradicionHtml;
@@ -15085,8 +15051,7 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
                 parseInt(this.dataset.capitulo),
                 parseInt(this.dataset.versiculo),
                 this.dataset.autor,
-                this.dataset.texto,
-                this.dataset.referencia
+                this.dataset.texto
             );
         };
     });
