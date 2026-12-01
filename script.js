@@ -2095,26 +2095,31 @@ function formatearReferenciaRangoTradicion(libro, capitulo, desde, hasta) {
 }
 
 function obtenerGruposTradicionCompartidaCapitulo(libro, capitulo) {
-    return (comentariosDB.__ranges || [])
-        .filter(rango => {
-            if (rango.libro !== libro || Number(rango.capitulo) !== Number(capitulo)) return false;
-            if (!Number.isFinite(rango.desde) || !Number.isFinite(rango.hasta)) return false;
-            if (rango.hasta <= rango.desde) return false;
-            return Array.isArray(comentariosDB[rango.key]) && comentariosDB[rango.key].length > 0;
-        })
-        .map(rango => ({
-            ...rango,
-            desde: Math.ceil(rango.desde),
-            hasta: Math.floor(rango.hasta)
-        }))
-        .filter(rango => rango.hasta > rango.desde)
-        .sort((a, b) => a.desde - b.desde || a.hasta - b.hasta || String(a.key).localeCompare(String(b.key)))
-        .map((rango, indice) => ({
-            ...rango,
-            indiceVisual: indice + 1,
-            tono: (indice % 6) + 1,
-            referencia: formatearReferenciaRangoTradicion(libro, capitulo, rango.desde, rango.hasta)
-        }));
+    const rangos = (comentariosDB.__ranges || []).filter(rango =>
+        rango.libro === libro && Number(rango.capitulo) === Number(capitulo)
+        && comentariosDB[rango.key]?.length > 0
+    );
+    const grupos = [];
+    let firmaAnterior = '';
+
+    for (const versiculo of obtenerVersiculosLeiblesCapitulo(libro, capitulo)) {
+        const claves = rangos
+            .filter(rango => rango.desde <= versiculo && versiculo <= rango.hasta)
+            .map(rango => rango.key);
+        const claveIndividual = `${libro}_${capitulo}_${versiculo}`;
+        if (comentariosDB[claveIndividual]?.length) claves.push(claveIndividual);
+
+        // Dos versículos consecutivos comparten tono si tienen las mismas cadenas.
+        const firma = claves.join('|');
+        const ultimo = grupos[grupos.length - 1];
+        if (firma && firma === firmaAnterior) {
+            ultimo.hasta = versiculo;
+        } else if (firma) {
+            grupos.push({ desde: versiculo, hasta: versiculo, tono: (grupos.length % 6) + 1 });
+        }
+        firmaAnterior = firma;
+    }
+    return grupos;
 }
 
 function obtenerGruposTradicionCompartidaVersiculo(grupos, versiculo) {
