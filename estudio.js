@@ -7172,10 +7172,24 @@
     }
     async function mostrarComparacion(inicial=null){
         pantalla('comparacion','Comparación bíblica');const id=++ticket;
-        body.append(nodo('p','Los cuatro Evangelios en dos versiones españolas, griego y latín. Palabra de Dios para ti es una traducción independiente; ayuda a comprender el sentido sin afirmar que corresponda exactamente a la edición griega. Lumina guarda las ediciones adicionales de los cuatro Evangelios al conectarse. El indicador de conexión confirma cuándo están listas para usarlas sin internet.','estudio-muted'));
+        body.append(nodo('p','Los cuatro Evangelios en dos versiones españolas, griego y latín. Palabra de Dios para ti es una traducción independiente; ayuda a comprender el sentido sin afirmar que corresponda exactamente a la edición griega. Podés consultar las ediciones adicionales con conexión o descargar los cuatro Evangelios para usarlos sin internet. La descarga completa es opcional.','estudio-muted'));
         let ok=false;try{ok=await asegurarBibliaCargada({mostrar:false});}catch(e){console.error(e);}
         if(id!==ticket||!dialog.open)return;
         if(!ok){body.append(nodo('p','No se pudo cargar la Biblia de Lumina.'));return;}
+        const panelOffline=nodo('article',null,'estudio-entry');
+        panelOffline.id='panel-traducciones-offline';
+        const estadoOffline=nodo('p','Comprobando disponibilidad sin conexión…','estudio-muted');
+        estadoOffline.setAttribute('data-traducciones-estado','');
+        estadoOffline.setAttribute('aria-live','polite');
+        const instalarOffline=boton('Descargar para usar sin conexión',()=>{void solicitarTraduccionesOfflineLumina();});
+        instalarOffline.setAttribute('data-traducciones-instalar','');
+        instalarOffline.hidden=true;
+        const pausarOffline=boton('Desactivar descarga automática',()=>pausarTraduccionesOfflineLumina());
+        pausarOffline.setAttribute('data-traducciones-pausar','');
+        pausarOffline.hidden=true;
+        panelOffline.append(nodo('h3','Traducciones sin conexión'),estadoOffline,instalarOffline,document.createTextNode(' '),pausarOffline);
+        body.append(panelOffline);
+        void actualizarIndicadorConexion();
         const filtros=nodo('div',null,'estudio-filter');
         function campo(t){const l=nodo('label',t,'estudio-field'),sel=nodo('select');l.append(sel);filtros.append(l);return sel;}
         const libroSel=campo('Evangelio'),capSel=campo('Capítulo'),verSel=campo('Versículo');

@@ -16520,6 +16520,30 @@ const RECURSOS_OFFLINE_TRADUCCIONES = Object.keys(CAPITULOS_OFFLINE_TRADUCCIONES
 let preparacionTraduccionesOffline = null;
 let descargandoTraduccionesOffline = false;
 let revisionIndicadorOffline = 0;
+// Preferencia local del dispositivo, independiente de la cuenta y de la sincronización.
+const CLAVE_DESCARGA_TRADUCCIONES_OFFLINE = 'lumina_descarga_traducciones_offline_v1';
+let descargaTraduccionesSolicitada = false;
+try {
+    descargaTraduccionesSolicitada = localStorage.getItem(CLAVE_DESCARGA_TRADUCCIONES_OFFLINE) === 'true';
+} catch (_) {}
+
+function cambiarPreferenciaTraduccionesOffline(solicitada) {
+    descargaTraduccionesSolicitada = solicitada;
+    try { localStorage.setItem(CLAVE_DESCARGA_TRADUCCIONES_OFFLINE, String(solicitada)); } catch (_) {}
+}
+
+function solicitarTraduccionesOfflineLumina() {
+    cambiarPreferenciaTraduccionesOffline(true);
+    if (!navigator.onLine) lanzarToast('La descarga comenzará cuando recuperes la conexión.');
+    void actualizarIndicadorConexion();
+    return prepararTraduccionesOfflineLumina();
+}
+
+function pausarTraduccionesOfflineLumina() {
+    cambiarPreferenciaTraduccionesOffline(false);
+    lanzarToast('Descarga automática desactivada. Se conservan los textos ya guardados.');
+    void actualizarIndicadorConexion();
+}
 
 function urlTraduccionOffline(ruta) {
     return new URL(ruta, registroServiceWorkerLumina?.scope || document.baseURI).href;
@@ -16559,15 +16583,15 @@ async function obtenerEstadoTraduccionesOfflineLumina() {
 }
 
 function prepararTraduccionesOfflineLumina() {
-    if (!navigator.onLine || !('caches' in window) || !('serviceWorker' in navigator)) return Promise.resolve();
+    if (!descargaTraduccionesSolicitada || !navigator.onLine || !('caches' in window) || !('serviceWorker' in navigator)) return Promise.resolve();
     if (preparacionTraduccionesOffline) return preparacionTraduccionesOffline;
     preparacionTraduccionesOffline = (async () => {
         const estado = await obtenerEstadoTraduccionesOfflineLumina();
-        if (estado.disponible) return;
+        if (estado.disponible || !descargaTraduccionesSolicitada) return;
         descargandoTraduccionesOffline = true;
         void actualizarIndicadorConexion();
         const cache = await caches.open(CACHE_OFFLINE_TRADUCCIONES);
-        for (let i = 0; i < estado.faltantes.length && navigator.onLine; i += 2) {
+        for (let i = 0; i < estado.faltantes.length && navigator.onLine && descargaTraduccionesSolicitada; i += 2) {
             await Promise.allSettled(estado.faltantes.slice(i, i + 2).map(async ruta => {
                 const url = urlTraduccionOffline(ruta);
                 if (await respuestaTraduccionOfflineValida(await cache.match(url), ruta)) return;
@@ -16599,24 +16623,49 @@ function prepararTraduccionesOfflineLumina() {
     return preparacionTraduccionesOffline;
 }
 
+function describirTraduccionesOffline(traducciones) {
+    const progreso = traducciones.evangeliosListos + '/' + traducciones.total;
+    const archivos = RECURSOS_OFFLINE_TRADUCCIONES.length - traducciones.faltantes.length;
+    if (traducciones.disponible) return 'Comparación bíblica: todas las ediciones de los cuatro Evangelios están disponibles sin conexión.';
+    const estado = !descargaTraduccionesSolicitada
+        ? 'Descarga completa opcional.'
+        : descargandoTraduccionesOffline
+            ? 'Descargando los archivos pendientes.'
+            : navigator.onLine ? 'Descarga pendiente; podés reintentar.' : 'La descarga continuará al recuperar la conexión.';
+    return 'Comparación bíblica: ' + progreso + ' Evangelios completos guardados (' +
+        archivos + '/' + RECURSOS_OFFLINE_TRADUCCIONES.length + ' archivos). ' + estado;
+}
+
 function completarEstadoIndicadorTraducciones(detalle, disponibilidad) {
     const traducciones = disponibilidad.traducciones;
-    const progreso = traducciones.evangeliosListos + '/' + traducciones.total;
-    const descripcion = traducciones.disponible
-        ? 'Comparación bíblica: los cuatro Evangelios y todas sus ediciones disponibles sin conexión.'
-        : 'Comparación bíblica: ' + progreso + ' Evangelios completos guardados (' +
-            (RECURSOS_OFFLINE_TRADUCCIONES.length - traducciones.faltantes.length) + '/' + RECURSOS_OFFLINE_TRADUCCIONES.length +
-            ' archivos). ' + (navigator.onLine
-                ? (descargandoTraduccionesOffline ? 'Descargando los archivos pendientes.' : 'Tocá el indicador para reintentar la descarga.')
-                : 'Conectate para completar la descarga.');
+    const descripcion = describirTraduccionesOffline(traducciones);
     const resultado = { ...detalle, tooltip: detalle.tooltip + ' ' + descripcion, toast: detalle.toast + ' ' + descripcion };
-    if (disponibilidad.appLista && disponibilidad.bibliotecaLista && !traducciones.disponible) {
-        resultado.texto = navigator.onLine ? 'Comparación offline: ' + progreso : 'Sin conexión: comparación ' + progreso;
-        resultado.estado = navigator.onLine ? 'online-data-syncing' : 'offline-partial';
-        resultado.toast = 'Biblia y biblioteca disponibles sin conexión. ' + descripcion;
-        resultado.tooltip = resultado.toast;
+    if (disponibilidad.appLista && disponibilidad.bibliotecaLista) {
+        if (traducciones.disponible) {
+            resultado.texto = navigator.onLine ? 'Offline listo · comparación lista (en línea)' : 'Sin conexión · comparación lista';
+        } else if (descargaTraduccionesSolicitada) {
+            const progreso = traducciones.evangeliosListos + '/' + traducciones.total;
+            resultado.texto = navigator.onLine ? 'Offline listo · comparación ' + progreso : 'Sin conexión · comparación ' + progreso;
+            // La biblioteca esencial sigue disponible: solo se indica descarga del complemento si está en curso.
+            if (navigator.onLine && descargandoTraduccionesOffline) resultado.estado = 'online-data-syncing';
+        } else {
+            resultado.texto = navigator.onLine ? 'Offline listo · comparación opcional (en línea)' : 'Sin conexión · comparación opcional';
+        }
     }
     return resultado;
+}
+
+function actualizarPanelTraduccionesOffline(traducciones) {
+    const panel = document.getElementById('panel-traducciones-offline');
+    if (!panel) return;
+    const estado = panel.querySelector('[data-traducciones-estado]');
+    const instalar = panel.querySelector('[data-traducciones-instalar]');
+    const pausar = panel.querySelector('[data-traducciones-pausar]');
+    estado.textContent = describirTraduccionesOffline(traducciones);
+    instalar.hidden = traducciones.disponible || descargandoTraduccionesOffline;
+    instalar.textContent = descargaTraduccionesSolicitada ? 'Reintentar descarga' : 'Descargar para usar sin conexión';
+    if (!navigator.onLine && descargaTraduccionesSolicitada) instalar.hidden = true;
+    pausar.hidden = traducciones.disponible || !descargaTraduccionesSolicitada;
 }
 
 const RECURSOS_OFFLINE_BIBLIOTECA = [
@@ -16815,7 +16864,7 @@ async function obtenerDisponibilidadOfflineLumina() {
         appLista: app.disponible,
         appParcial: app.parcial,
         bibliotecaLista: biblioteca.disponible,
-        listoParaOffline: app.disponible && biblioteca.disponible && traducciones.disponible,
+        listoParaOffline: app.disponible && biblioteca.disponible,
         traducciones,
         app,
         biblioteca
@@ -16952,6 +17001,7 @@ async function actualizarIndicadorConexion() {
     const disponibilidad = await obtenerDisponibilidadOfflineLumina();
     if (revision !== revisionIndicadorOffline) return;
     const detalle = completarEstadoIndicadorTraducciones(obtenerEstadoIndicadorConexion(disponibilidad), disponibilidad);
+    actualizarPanelTraduccionesOffline(disponibilidad.traducciones);
     const diagnosticoCache = obtenerDetalleDiagnosticoCache(disponibilidad);
 
     textoEl.textContent = detalle.texto;
@@ -16977,9 +17027,15 @@ async function mostrarDetalleEstadoConexion() {
     const badge = document.getElementById("estado-offline");
     if (!badge) return;
 
-    if (navigator.onLine && badge.dataset.traduccionesOffline !== 'true') void prepararTraduccionesOfflineLumina();
+    
     const mensaje = badge.dataset.toastMessage || badge.getAttribute("title");
     const diagnostico = badge.dataset.cacheDetail || '';
+    if (badge.dataset.traduccionesOffline !== 'true' && !descargaTraduccionesSolicitada) {
+        const aceptado = await confirmarLumina('Traducciones opcionales', mensaje + '\n\n¿Querés guardar las tres ediciones adicionales de los cuatro Evangelios en este dispositivo? Podés seguir usando Lumina sin descargarlas.', { textoConfirmar: 'Descargar', textoCancelar: 'Ahora no' });
+        if (aceptado) void solicitarTraduccionesOfflineLumina();
+        return;
+    }
+    if (navigator.onLine && badge.dataset.traduccionesOffline !== 'true') void prepararTraduccionesOfflineLumina();
     if (mensaje) {
         lanzarToast(diagnostico ? `${mensaje} (${diagnostico})` : mensaje);
     }
