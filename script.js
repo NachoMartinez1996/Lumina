@@ -2410,12 +2410,34 @@ const TIPOS_COMPARTIDOS_LUMINA = {
     lectio: 'lectio'
 };
 const cambiosPendientesNubeLumina = new Map();
+let promesaSincronizacionNubeLumina = null;
+let revisionSesionNubeLumina = 0;
+let reintentoNubeLumina = 0;
+let sincronizacionSolicitadaNubeLumina = false;
+// Esta preferencia solo indica si conviene restaurar Auth en este dispositivo.
+const CLAVE_RESTAURAR_SESION_NUBE = 'lumina_nube_sesion_v1';
+const CLAVES_LOCALSTORAGE_DISPOSITIVO_LUMINA = new Set([
+    'lumina_descarga_traducciones_offline_v1',
+    'lumina_versiones_comparacion_v1',
+    'lumina_versiones_comparacion_v2',
+    CLAVE_RESTAURAR_SESION_NUBE
+]);
+const CLAVES_SOLO_DISPOSITIVO_LUMINA = new Set([
+    ...CLAVES_LOCALSTORAGE_DISPOSITIVO_LUMINA,
+    CLAVE_VOZ_SELECCIONADA,
+    CLAVE_ROTACION_VERSICULO_INICIO
+]);
 const dispositivoNubeLuminaId = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
     ? crypto.randomUUID()
     : `lumina-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
 function esClaveLuminaPersistible(clave) {
-    return String(clave || '').startsWith(PREFIJO_CLAVE_LUMINA);
+    return String(clave || '').startsWith(PREFIJO_CLAVE_LUMINA)
+        && !CLAVES_LOCALSTORAGE_DISPOSITIVO_LUMINA.has(clave);
+}
+
+function esClaveLuminaSincronizable(clave) {
+    return esClaveLuminaPersistible(clave) && !CLAVES_SOLO_DISPOSITIVO_LUMINA.has(clave);
 }
 
 function normalizarValorPersistencia(valor) {
@@ -2558,10 +2580,11 @@ async function guardarEntradasPersistenciaLuminaDB(registros) {
         const transaccion = db.transaction(STORE_BD_PERSISTENCIA_LUMINA, 'readwrite');
         const store = transaccion.objectStore(STORE_BD_PERSISTENCIA_LUMINA);
 
-        registros.forEach(({ key, value, updatedAt }) => {
+        registros.forEach(({ key, value, updatedAt, deleted = false }) => {
             store.put({
                 key,
-                value: normalizarValorPersistencia(value),
+                value: deleted ? null : normalizarValorPersistencia(value),
+                deleted: Boolean(deleted),
                 updatedAt: updatedAt || new Date().toISOString()
             });
         });
@@ -2611,14 +2634,32 @@ async function inicializarPersistenciaLumina() {
     try {
         const registrosPersistidos = await obtenerEntradasPersistenciaLuminaDB();
 
-        registrosPersistidos.forEach(({ key, value, updatedAt }) => {
-            if (esClaveLuminaPersistible(key) && value !== null && typeof value !== 'undefined') {
+        const migradasAlDispositivo = [];
+        registrosPersistidos.forEach(({ key, value, updatedAt, deleted }) => {
+            // Recuperar preferencias que versiones anteriores migraron indebidamente.
+            if (CLAVES_LOCALSTORAGE_DISPOSITIVO_LUMINA.has(key)) {
+                try {
+                    if (key !== CLAVE_RESTAURAR_SESION_NUBE && value != null && !deleted && localStorage.getItem(key) === null) {
+                        localStorage.setItem(key, String(value));
+                    }
+                    migradasAlDispositivo.push(key);
+                } catch (_) {}
+                return;
+            }
+            if (!esClaveLuminaPersistible(key)) return;
+            if (deleted) {
+                actualizarMetaPersistencia(key, updatedAt || obtenerMarcaTiempoPersistencia());
+            } else if (value !== null && typeof value !== 'undefined') {
                 persistenciaLuminaCache.set(key, normalizarValorPersistencia(value));
                 actualizarMetaPersistencia(key, updatedAt || obtenerMarcaTiempoPersistencia());
             }
         });
+        if (migradasAlDispositivo.length) await eliminarClavesPersistenciaLuminaDB(migradasAlDispositivo);
+        try {
+            descargaTraduccionesSolicitada = localStorage.getItem(CLAVE_DESCARGA_TRADUCCIONES_OFFLINE) === 'true';
+        } catch (_) {}
 
-        const faltantesLegados = entradasLegadas.filter(([clave]) => !persistenciaLuminaCache.has(clave));
+        const faltantesLegados = entradasLegadas.filter(([clave]) => !persistenciaLuminaMeta.has(clave));
         if (faltantesLegados.length > 0) {
             faltantesLegados.forEach(([clave, valor]) => {
                 persistenciaLuminaCache.set(clave, valor);
@@ -2652,11 +2693,12 @@ function leerPersistencia(clave, fallback = null) {
     return persistenciaLuminaCache.has(clave) ? persistenciaLuminaCache.get(clave) : fallback;
 }
 
-function escribirPersistencia(clave, valor, updatedAt = obtenerMarcaTiempoPersistencia()) {
+function escribirPersistencia(clave, valor, updatedAt) {
     if (!esClaveLuminaPersistible(clave)) return Promise.resolve();
 
     const valorNormalizado = normalizarValorPersistencia(valor);
-    const updatedAtFinal = actualizarMetaPersistencia(clave, updatedAt);
+    if (updatedAt === undefined && persistenciaLuminaCache.get(clave) === valorNormalizado) return Promise.resolve();
+    const updatedAtFinal = actualizarMetaPersistencia(clave, updatedAt || obtenerMarcaTiempoPersistencia());
     persistenciaLuminaCache.set(clave, valorNormalizado);
     encolarCambioNubeLumina({ key: clave, value: valorNormalizado, updatedAtLocal: updatedAtFinal, deleted: false });
 
@@ -2699,7 +2741,7 @@ function eliminarPersistencia(clave, updatedAt = obtenerMarcaTiempoPersistencia(
     }
 
     limpiarEntradasLocalStorageLumina([clave]);
-    return eliminarClavesPersistenciaLuminaDB([clave]).catch(error => {
+    return guardarEntradasPersistenciaLuminaDB([{key: clave, value: null, deleted: true, updatedAt: updatedAtFinal}]).catch(error => {
         console.error(`Lumina no pudo eliminar ${clave} de IndexedDB. Intentamos retirarlo de localStorage.`, error);
         persistenciaLuminaUsaFallbackLocal = true;
 
@@ -2759,8 +2801,12 @@ async function reemplazarPersistenciaPorCategorias(mapaEntradas, categoriasSelec
         return;
     }
 
-    await eliminarClavesPersistenciaLuminaDB(clavesSeleccionadas);
-    await guardarEntradasPersistenciaLuminaDB(registrosAImportar);
+    await guardarEntradasPersistenciaLuminaDB([
+        ...clavesSeleccionadas.filter(key => !persistenciaLuminaCache.has(key)).map(key => ({
+            key, value: null, deleted: true, updatedAt: obtenerUpdatedAtPersistencia(key)
+        })),
+        ...registrosAImportar
+    ]);
 }
 
 async function fusionarPersistenciaPorCategorias(mapaEntradas, categoriasSeleccionadas) {
@@ -2794,10 +2840,19 @@ async function fusionarPersistenciaPorCategorias(mapaEntradas, categoriasSelecci
 }
 
 async function vaciarPersistenciaLuminaCompleta() {
+    revisionSesionNubeLumina++;
+    clearTimeout(temporizadorSincronizacionNubeLumina);
+    if (firebaseLumina?.signOutGoogle) await firebaseLumina.signOutGoogle();
+    usuarioFirebaseLumina = null;
+    guardarPreferenciaRestaurarNubeLumina(null);
     persistenciaLuminaCache.clear();
     persistenciaLuminaMeta.clear();
     cambiosPendientesNubeLumina.clear();
     limpiarEntradasLocalStorageLumina();
+    for (const clave of CLAVES_LOCALSTORAGE_DISPOSITIVO_LUMINA) {
+        if (clave === CLAVE_RESTAURAR_SESION_NUBE) continue;
+        try { localStorage.removeItem(clave); } catch (_) {}
+    }
 
     if (persistenciaLuminaUsaFallbackLocal) {
         return;
@@ -15595,7 +15650,7 @@ function registrarFirebaseLumina(firebase = window.LuminaFirebase) {
 
             console.log(`Firebase conectado para Lumina (${detalleOffline}).`);
             if (persistenciaLuminaInicializada) inicializarAuthNubeLumina(firebase);
-            actualizarEstadoNubeLumina(usuarioFirebaseLumina ? ESTADO_NUBE_LUMINA.sincronizado : ESTADO_NUBE_LUMINA.sinSesion);
+            if (!usuarioFirebaseLumina && !unsubscribeAuthLumina) actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.sinSesion);
             return firebase;
         })
         .catch(error => {
@@ -15627,29 +15682,49 @@ function cargarFirebaseLumina() {
     return promesaCargaFirebaseLumina;
 }
 
+function leerPreferenciaRestaurarNubeLumina() {
+    try { return localStorage.getItem(CLAVE_RESTAURAR_SESION_NUBE); } catch (_) { return null; }
+}
+
+function guardarPreferenciaRestaurarNubeLumina(user) {
+    try { localStorage.setItem(CLAVE_RESTAURAR_SESION_NUBE, user ? 'true' : 'false'); } catch (_) {}
+}
+
 function inicializarFirebaseLumina({ diferido = false } = {}) {
-    if (diferido && !window.LuminaFirebase) {
-        actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.sinFirebase);
+    if (!navigator.onLine && !window.LuminaFirebase) {
+        actualizarEstadoNubeLumina(leerPreferenciaRestaurarNubeLumina() === 'true'
+            ? ESTADO_NUBE_LUMINA.pendiente : ESTADO_NUBE_LUMINA.sinSesion);
         return Promise.resolve(null);
     }
-
+    if (diferido && !window.LuminaFirebase && leerPreferenciaRestaurarNubeLumina() === 'false') {
+        actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.sinSesion);
+        return Promise.resolve(null);
+    }
     return cargarFirebaseLumina();
 }
 
 function inicializarAuthNubeLumina(firebase) {
     if (!firebase || unsubscribeAuthLumina || typeof firebase.observeAuth !== 'function') return;
-
-    unsubscribeAuthLumina = firebase.observeAuth(async user => {
-        usuarioFirebaseLumina = user || null;
-        actualizarUINubeLumina();
-
-        if (usuarioFirebaseLumina) {
-            await sincronizarLuminaConNube({ motivo: 'sesion' });
-        } else {
+    unsubscribeAuthLumina = firebase.observeAuth(user => {
+        const uidAnterior = usuarioFirebaseLumina?.uid;
+        if (uidAnterior !== user?.uid) {
+            revisionSesionNubeLumina++;
             cambiosPendientesNubeLumina.clear();
-            actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.sinSesion);
+            clearTimeout(temporizadorSincronizacionNubeLumina);
+            reintentoNubeLumina = 0;
         }
+        usuarioFirebaseLumina = user || null;
+        guardarPreferenciaRestaurarNubeLumina(user);
+        actualizarUINubeLumina();
+        if (user) void sincronizarLuminaConNube();
+        else actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.sinSesion);
     });
+}
+
+function reanudarNubeLumina() {
+    if (!navigator.onLine || !persistenciaLuminaInicializada) return;
+    if (usuarioFirebaseLumina) void sincronizarLuminaConNube();
+    else if (leerPreferenciaRestaurarNubeLumina() !== 'false') void inicializarFirebaseLumina({ diferido: true });
 }
 
 function abrirAjustesNubeLumina() {
@@ -15844,15 +15919,17 @@ async function cerrarSesionGoogleLumina() {
     if (!firebaseLumina?.signOutGoogle) return;
 
     try {
-        sincronizacionNubeLuminaEnCurso = false;
-        aplicandoDatosNubeLumina = false;
         clearTimeout(temporizadorSincronizacionNubeLumina);
+        // Invalida respuestas anteriores, pero no libera el bloqueo de una
+        // escritura real que todavía no terminó.
+        revisionSesionNubeLumina++;
         actualizarUINubeLumina();
         await firebaseLumina.signOutGoogle();
+        guardarPreferenciaRestaurarNubeLumina(null);
         lanzarToast('Sesión de Google cerrada');
     } catch (error) {
         console.error('No se pudo cerrar sesión:', error);
-        actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.sinSesion);
+        actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.error);
         lanzarToast('No se pudo cerrar la sesión');
     }
 }
@@ -15928,18 +16005,13 @@ function obtenerMensajeErrorCompartidoLumina(error) {
 }
 
 function obtenerEntradasPersistenciaParaNube() {
-    return [...persistenciaLuminaCache.entries()]
-        .filter(([key]) => esClaveLuminaPersistible(key))
-        .map(([key, value]) => ({
-            key,
-            value,
-            deleted: false,
-            updatedAtLocal: obtenerUpdatedAtPersistencia(key)
-        }));
+    return [...new Set([...persistenciaLuminaCache.keys(), ...persistenciaLuminaMeta.keys()])]
+        .filter(esClaveLuminaSincronizable)
+        .map(obtenerEntradaLocalNubeLumina);
 }
 
 function normalizarEntradaNubeLumina(entrada) {
-    if (!entrada || !esClaveLuminaPersistible(entrada.key)) return null;
+    if (!entrada || !esClaveLuminaSincronizable(entrada.key)) return null;
 
     return {
         key: entrada.key,
@@ -16292,6 +16364,14 @@ function clavePersistenciaUsaFusion(clave) {
 function fusionarEntradasPersistenciaLumina(local, nube) {
     if (!local || !nube) return local || nube || null;
 
+    // Una ausencia sin fecha no es una eliminación. Una marca de borrado
+    // persistida sí debe competir con la última escritura del otro dispositivo.
+    if (local.deleted !== nube.deleted) {
+        const eliminada = local.deleted ? local : nube;
+        const activa = local.deleted ? nube : local;
+        if (compararFechasPersistencia(eliminada.updatedAtLocal, '1970-01-01T00:00:00.000Z') > 0
+            && compararFechasPersistencia(eliminada.updatedAtLocal, activa.updatedAtLocal) >= 0) return { ...eliminada };
+    }
     if (clavePersistenciaUsaFusion(local.key)) {
         if (local.deleted && nube.deleted) {
             return crearEntradaFusionada(local.key, null, maxFechaPersistencia(local.updatedAtLocal, nube.updatedAtLocal));
@@ -16355,7 +16435,9 @@ async function eliminarEntradaPersistenciaDesdeNube(entrada) {
         return;
     }
 
-    await eliminarClavesPersistenciaLuminaDB([entrada.key]);
+    await guardarEntradasPersistenciaLuminaDB([{
+        key: entrada.key, value: null, deleted: true, updatedAt: entrada.updatedAtLocal
+    }]);
 }
 
 function recargarEstadoDesdePersistenciaLumina() {
@@ -16420,17 +16502,13 @@ async function restablecerProgresoLecturaEnNubeLumina() {
         clearTimeout(temporizadorSincronizacionNubeLumina);
 
         const resetAt = obtenerMarcaTiempoPersistencia();
-        const entradasReset = await registrarResetProgresoLecturaLumina(resetAt);
+        await registrarResetProgresoLecturaLumina(resetAt);
         refrescarVistaTrasResetProgresoLecturaLumina(false);
-        await esperarOperacionNubeLumina(
-            firebase.guardarEntradasLumina(usuario.uid, entradasReset),
-            'El reinicio del progreso de lectura tardó demasiado',
-            TIMEOUT_ESCRITURA_NUBE_LUMINA
-        );
-        entradasReset.forEach(entrada => cambiosPendientesNubeLumina.delete(entrada.key));
-        actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.sincronizado);
-
-        lanzarToast('Progreso de lectura restablecido en la nube');
+        const ocupada = Boolean(promesaSincronizacionNubeLumina);
+        const sincronizada = await sincronizarLuminaConNube();
+        lanzarToast(sincronizada && !ocupada && !cambiosPendientesNubeLumina.size
+            ? 'Progreso de lectura restablecido en la nube'
+            : 'Progreso restablecido localmente; la sincronización queda pendiente.');
     } catch (error) {
         console.error('No se pudo restablecer el progreso de lectura en la nube:', error);
         lanzarToast('No se pudo restablecer el progreso de lectura');
@@ -16438,127 +16516,128 @@ async function restablecerProgresoLecturaEnNubeLumina() {
 }
 
 function encolarCambioNubeLumina(entrada) {
-    if (aplicandoDatosNubeLumina || !usuarioFirebaseLumina || !firebaseLumina?.guardarEntradasLumina) return;
-
-    cambiosPendientesNubeLumina.set(entrada.key, {
-        ...entrada,
-        deviceId: dispositivoNubeLuminaId
-    });
+    if (!esClaveLuminaSincronizable(entrada.key) || !usuarioFirebaseLumina) return;
+    cambiosPendientesNubeLumina.set(entrada.key, { ...entrada, deviceId: dispositivoNubeLuminaId });
     actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.pendiente);
     programarSubidaNubeLumina();
 }
 
-function programarSubidaNubeLumina(delay = 1200) {
+function programarSubidaNubeLumina(delay = 2500) {
     clearTimeout(temporizadorSincronizacionNubeLumina);
+    if (!navigator.onLine || !usuarioFirebaseLumina) return;
     temporizadorSincronizacionNubeLumina = setTimeout(() => {
-        subirCambiosPendientesNubeLumina();
+        void subirCambiosPendientesNubeLumina();
     }, delay);
 }
 
-async function subirCambiosPendientesNubeLumina() {
-    if (!usuarioFirebaseLumina || !firebaseLumina?.guardarEntradasLumina || cambiosPendientesNubeLumina.size === 0) return;
-
-    const uidSubida = usuarioFirebaseLumina.uid;
-    const entradas = [...cambiosPendientesNubeLumina.values()];
-    cambiosPendientesNubeLumina.clear();
-
-    try {
-        await esperarOperacionNubeLumina(
-            firebaseLumina.guardarEntradasLumina(uidSubida, entradas),
-            'La subida de cambios a la nube tardó demasiado',
-            TIMEOUT_ESCRITURA_NUBE_LUMINA
-        );
-        if (usuarioFirebaseLumina?.uid !== uidSubida) return;
-        if (!sincronizacionNubeLuminaEnCurso) {
-            actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.sincronizado);
-        }
-    } catch (error) {
-        console.error('No se pudieron subir cambios a la nube:', error);
-        entradas.forEach(entrada => cambiosPendientesNubeLumina.set(entrada.key, entrada));
-        actualizarEstadoNubeLumina(obtenerMensajeErrorNubeLumina(error));
-        programarSubidaNubeLumina(8000);
-    }
+// Una sola ruta de lectura/fusión/escritura. Nunca borrar la cola antes
+// del acuse de Firestore, ni escribir un lote viejo encima de uno reciente.
+function subirCambiosPendientesNubeLumina() {
+    if (!cambiosPendientesNubeLumina.size && !sincronizacionSolicitadaNubeLumina) return Promise.resolve(false);
+    return sincronizarLuminaConNube();
 }
 
-async function sincronizarLuminaConNube({ manual = false } = {}) {
-    if (!usuarioFirebaseLumina || !firebaseLumina?.cargarEntradasLumina || !firebaseLumina?.guardarEntradasLumina || sincronizacionNubeLuminaEnCurso) {
-        return;
+function sincronizarLuminaConNube({ manual = false } = {}) {
+    if (!usuarioFirebaseLumina || !firebaseLumina?.cargarEntradasLumina || !firebaseLumina?.guardarEntradasLumina) return Promise.resolve(false);
+    if (!navigator.onLine) {
+        actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.pendiente);
+        if (manual) lanzarToast('Tus datos siguen guardados. Sincronizaremos cuando vuelva Internet.');
+        return Promise.resolve(false);
     }
-
+    if (promesaSincronizacionNubeLumina) {
+        sincronizacionSolicitadaNubeLumina = true;
+        return promesaSincronizacionNubeLumina;
+    }
+    const uid = usuarioFirebaseLumina.uid;
+    const revision = revisionSesionNubeLumina;
+    const firebase = firebaseLumina;
+    const sesionVigente = () => usuarioFirebaseLumina?.uid === uid && revisionSesionNubeLumina === revision;
+    clearTimeout(temporizadorSincronizacionNubeLumina);
+    sincronizacionSolicitadaNubeLumina = false;
     sincronizacionNubeLuminaEnCurso = true;
-    aplicandoDatosNubeLumina = true;
     actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.sincronizando);
+    let exito = false;
+    let reintentar = true;
 
-    try {
-        const uidSincronizacion = usuarioFirebaseLumina.uid;
-        const entradasNubeRaw = await esperarOperacionNubeLumina(
-            firebaseLumina.cargarEntradasLumina(uidSincronizacion),
-            'La lectura de la nube tardó demasiado',
-            TIMEOUT_LECTURA_NUBE_LUMINA
-        );
-        if (usuarioFirebaseLumina?.uid !== uidSincronizacion) return;
-        const entradasNube = new Map();
-        entradasNubeRaw.map(normalizarEntradaNubeLumina).filter(Boolean).forEach(entrada => {
-            entradasNube.set(entrada.key, entrada);
-        });
-        const resetLecturaAt = obtenerMarcaResetLecturaFusion(entradasNube);
-
-        const subidas = [];
-        const clavesVisitadas = new Set();
-
-        for (const entradaNubeRaw of entradasNube.values()) {
-            const entradaNube = aplicarResetLecturaSiCorresponde(entradaNubeRaw, resetLecturaAt);
-            const entradaLocalRaw = obtenerEntradaLocalNubeLumina(entradaNube.key);
-            const entradaLocal = aplicarResetLecturaSiCorresponde(entradaLocalRaw, resetLecturaAt);
-            const entradaFusionada = fusionarEntradasPersistenciaLumina(entradaLocal, entradaNube);
-            clavesVisitadas.add(entradaNube.key);
-
-            if (!entradasNubeEquivalentes(entradaFusionada, entradaLocalRaw)) {
-                if (entradaFusionada.deleted) {
-                    await eliminarEntradaPersistenciaDesdeNube(entradaFusionada);
-                } else {
-                    await guardarEntradaPersistenciaDesdeNube(entradaFusionada);
+    promesaSincronizacionNubeLumina = Promise.resolve().then(async () => {
+        try {
+            const raw = await esperarOperacionNubeLumina(
+                firebase.cargarEntradasLumina(uid),
+                'La lectura de la nube tardó demasiado',
+                TIMEOUT_LECTURA_NUBE_LUMINA
+            );
+            if (!sesionVigente()) return false;
+            const entradasNube = new Map(raw.map(normalizarEntradaNubeLumina).filter(Boolean).map(e => [e.key, e]));
+            const resetAt = obtenerMarcaResetLecturaFusion(entradasNube);
+            const claves = new Set([...entradasNube.keys(), ...obtenerEntradasPersistenciaParaNube().map(e => e.key)]);
+            const operacionesLocales = [];
+            // Aplicar los cambios en memoria sin ceder el control entre claves.
+            // Las transacciones locales se esperan antes de enviar el resultado.
+            for (const clave of claves) {
+                const local = obtenerEntradaLocalNubeLumina(clave);
+                const nube = entradasNube.get(clave);
+                const fusionada = fusionarEntradasPersistenciaLumina(
+                    aplicarResetLecturaSiCorresponde(local, resetAt),
+                    aplicarResetLecturaSiCorresponde(nube, resetAt)
+                );
+                if (fusionada && !entradasNubeEquivalentes(fusionada, local)) {
+                    operacionesLocales.push(fusionada.deleted
+                        ? eliminarEntradaPersistenciaDesdeNube(fusionada)
+                        : guardarEntradaPersistenciaDesdeNube(fusionada));
                 }
             }
-
-            if (!entradasNubeEquivalentes(entradaFusionada, entradaNubeRaw)) {
-                subidas.push({
-                    ...entradaFusionada,
-                    deviceId: dispositivoNubeLuminaId
-                });
+            if (operacionesLocales.length) recargarEstadoDesdePersistenciaLumina();
+            await Promise.all(operacionesLocales);
+            if (!sesionVigente()) return false;
+            if (!navigator.onLine) throw Object.assign(new Error('Sin conexión'), {code: 'unavailable'});
+            // Incluir las ediciones que ocurrieron durante la lectura/fusión.
+            const instantanea = obtenerEntradasPersistenciaParaNube();
+            const subidas = instantanea.filter(e => !entradasNubeEquivalentes(e, entradasNube.get(e.key)))
+                .map(e => ({ ...e, deviceId: dispositivoNubeLuminaId }));
+            const pendientesConfirmables = new Map(cambiosPendientesNubeLumina);
+            if (subidas.length) {
+                // No usar Promise.race con un temporizador en las escrituras:
+                // Firestore Lite no cancela un commit ya iniciado.
+                await firebase.guardarEntradasLumina(uid, subidas);
+            }
+            if (!sesionVigente()) return false;
+            for (const [clave, entrada] of pendientesConfirmables) {
+                if (cambiosPendientesNubeLumina.get(clave) === entrada) cambiosPendientesNubeLumina.delete(clave);
+            }
+            reintentoNubeLumina = 0;
+            exito = true;
+            actualizarEstadoNubeLumina(cambiosPendientesNubeLumina.size
+                ? ESTADO_NUBE_LUMINA.pendiente : ESTADO_NUBE_LUMINA.sincronizado);
+            if (manual) lanzarToast(cambiosPendientesNubeLumina.size ? 'Hay cambios nuevos pendientes.' : 'Lumina sincronizada con la nube');
+            return true;
+        } catch (error) {
+            if (!sesionVigente()) return false;
+            console.error('No se pudo sincronizar Lumina con la nube:', error);
+            reintentar = !['permission-denied','unauthenticated','resource-exhausted'].includes(error?.code);
+            reintentoNubeLumina = Math.min(reintentoNubeLumina + 1, 4);
+            const mensaje = navigator.onLine ? obtenerMensajeErrorNubeLumina(error) : ESTADO_NUBE_LUMINA.pendiente;
+            actualizarEstadoNubeLumina(mensaje);
+            if (manual) lanzarToast(mensaje);
+            return false;
+        } finally {
+            promesaSincronizacionNubeLumina = null;
+            sincronizacionNubeLuminaEnCurso = false;
+            aplicandoDatosNubeLumina = false;
+            actualizarUINubeLumina();
+            if (usuarioFirebaseLumina && navigator.onLine) {
+                if (!sesionVigente()) {
+                    sincronizacionSolicitadaNubeLumina = true;
+                    programarSubidaNubeLumina(0);
+                } else if (exito && (cambiosPendientesNubeLumina.size || sincronizacionSolicitadaNubeLumina)) {
+                    programarSubidaNubeLumina();
+                } else if (!exito && reintentar) {
+                    sincronizacionSolicitadaNubeLumina = true;
+                    programarSubidaNubeLumina(Math.min(60000, 4000 * 2 ** reintentoNubeLumina));
+                }
             }
         }
-
-        obtenerEntradasPersistenciaParaNube().forEach(entradaLocalRaw => {
-            if (clavesVisitadas.has(entradaLocalRaw.key)) return;
-            const entradaLocal = aplicarResetLecturaSiCorresponde(entradaLocalRaw, resetLecturaAt);
-            subidas.push({ ...entradaLocal, deviceId: dispositivoNubeLuminaId });
-        });
-
-        if (subidas.length > 0) {
-            await esperarOperacionNubeLumina(
-                firebaseLumina.guardarEntradasLumina(uidSincronizacion, subidas),
-                'La escritura en la nube tardó demasiado',
-                TIMEOUT_ESCRITURA_NUBE_LUMINA
-            );
-            if (usuarioFirebaseLumina?.uid !== uidSincronizacion) return;
-        }
-
-        aplicandoDatosNubeLumina = false;
-        recargarEstadoDesdePersistenciaLumina();
-        await subirCambiosPendientesNubeLumina();
-        actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.sincronizado);
-        if (manual) lanzarToast('Lumina sincronizada con la nube');
-    } catch (error) {
-        console.error('No se pudo sincronizar Lumina con la nube:', error);
-        const mensaje = obtenerMensajeErrorNubeLumina(error);
-        actualizarEstadoNubeLumina(mensaje);
-        if (manual) lanzarToast(mensaje);
-    } finally {
-        aplicandoDatosNubeLumina = false;
-        sincronizacionNubeLuminaEnCurso = false;
-        actualizarUINubeLumina();
-    }
+    });
+    return promesaSincronizacionNubeLumina;
 }
 
 async function sincronizarLuminaConNubeManual() {
@@ -17201,7 +17280,8 @@ async function iniciarLumina() {
     abrirLibroPendientePortadaRapida();
 
     await inicializarPersistenciaLumina();
-    inicializarFirebaseLumina({ diferido: true });
+    actualizarEstadoNubeLumina(leerPreferenciaRestaurarNubeLumina() === 'true'
+        ? ESTADO_NUBE_LUMINA.pendiente : ESTADO_NUBE_LUMINA.sinSesion);
     document.getElementById('aviso-nueva-version-lumina')?.addEventListener('click', () => actualizarLuminaDesdeAviso());
     actualizarAvisoNuevaVersionLumina();
 
@@ -17222,6 +17302,13 @@ async function iniciarLumina() {
     // Registramos Service Worker para modo sin conexión después de pintar la vista inicial.
     registrarServiceWorker().catch(error => console.warn('Lumina: registro offline:', error));
     diferirInicio(() => actualizarIndicadorConexion());
+    diferirInicio(() => inicializarFirebaseLumina({ diferido: true }));
+    window.addEventListener('online', reanudarNubeLumina);
+    window.addEventListener('offline', () => {
+        if (usuarioFirebaseLumina || leerPreferenciaRestaurarNubeLumina() === 'true') {
+            actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.pendiente);
+        }
+    });
 
     initSettingsMenu();
     aplicarModoDesierto(leerPersistencia(CLAVE_MODO_DESIERTO) === 'true', { guardar: false });
