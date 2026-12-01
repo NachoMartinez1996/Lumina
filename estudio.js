@@ -6855,6 +6855,7 @@
         ticket++;
         if(vista==='ficha')mostrarCatalogo(false);
         else if(vista==='paralelo')mostrarParalelos(false);
+        else if(vista==='lectura-liturgica')mostrarLiturgia(fechaLiturgica);
         else inicio();
     }
     function abrir() {
@@ -6868,7 +6869,8 @@
         for(const [nombre,desc,accion] of [
             ['Conocé a los Padres de la Iglesia','Explorá los autores de la Tradición y todos sus comentarios.',()=>mostrarCatalogo()],
             ['Evangelios en paralelo','Leé los relatos correspondientes y accedé a sus comentarios.',()=>mostrarParalelos()],
-            ['Historia de la salvación','Recorré los grandes momentos del relato bíblico.',()=>mostrarHistoria()]
+            ['Historia de la salvación','Recorré los grandes momentos del relato bíblico.',()=>mostrarHistoria()],
+            ['La Palabra de hoy','Consultá las lecturas de la misa y sus comentarios.',()=>mostrarLiturgia(hoyLiturgico())]
         ]){const b=boton('',accion,'estudio-card');b.append(nodo('strong',nombre),nodo('span',desc,'estudio-muted'));grid.append(b);}
         body.append(grid);
     }
@@ -7037,8 +7039,106 @@
     }
     async function abrirPasaje(l,c,v,tradicion=false){dialog.close();try{if(!await asegurarBibliaCargada({mostrar:false})||!referenciaBiblicaDisponible(l,c,v)){lanzarToast('Pasaje no disponible.');return;}await irAVersiculo(l,c,v);if(tradicion)await abrirPanel(l,c,v,obtenerTextoReferenciaBiblica(l,c,v));}catch(e){console.error(e);lanzarToast('No se pudo abrir el pasaje.');}}
     function mostrarHistoria(){pantalla('historia','Historia de la salvación');body.append(nodo('p','Itinerario teológico y narrativo de la Biblia, no una cronología arqueológica. Las referencias son puntos de entrada a cada episodio.','estudio-muted'));for(const [t,desc,refs] of historia){const card=nodo('article',null,'estudio-entry');card.append(nodo('h3',t),nodo('p',desc));const r=nodo('div',null,'estudio-filter');refs.forEach(([l,c,v])=>r.append(boton(l+' '+c+','+v,()=>abrirPasaje(l,c,v))));card.append(r);body.append(card);}}
+
+    // Leccionario: referencias de Ambo (MIT), ajustadas al calendario argentino.
+    const librosLiturgia = {"Num":"Números","Ps":"Salmos","Gal":"Carta a los Gálatas","Luke":"Evangelio según San Lucas","1 John":"Primera Carta de San Juan","John":"Evangelio según San Juan","Sir":"Eclesiástico","Sirach":"Eclesiástico","Eph":"Carta a los Efesios","Matt":"Evangelio según San Mateo","Isa":"Isaías","Mark":"Evangelio según San Marcos","Acts":"Hechos de los Apóstoles","1 Samuel":"Primer Libro de Samuel","1 Cor":"Primera Carta a los Corintios","2 Samuel":"Segundo Libro de Samuel","2 Tim":"Segunda Carta a Timoteo","Zephaniah":"Sofonías","Malachi":"Malaquías","Heb":"Carta a los Hebreos","1 Kings":"Primer Libro de los Reyes","1 Chronicles":"Primer Libro de las Crónicas","James":"Carta de Santiago","Joel":"Joel","2 Cor":"Segunda Carta a los Corintios","Deut":"Deuteronomio","Gen":"Génesis","Rom":"Carta a los Romanos","Lev":"Levítico","Jonah":"Jonás","Esther":"Ester","Ezek":"Ezequiel","Dan":"Daniel","Jer":"Jeremías","Micah":"Miqueas","Exod":"Éxodo","2 Kings":"Segundo Libro de los Reyes","Hosea":"Oseas","Hos":"Oseas","Wisdom":"Sabiduría","Phil":"Carta a los Filipenses","Phiippians":"Carta a los Filipenses","Baruch":"Baruc","Col":"Carta a los Colosenses","1 Pet":"Primera Carta de San Pedro","Jude":"Carta de San Judas","2 Pet":"Segunda Carta de San Pedro","2 Chronicles":"Segundo Libro de las Crónicas","Lamentations":"Lamentaciones","Amos":"Amos","Zechariah":"Zacarías","Song of Songs":"Cantar de los Cantares","Nahum":"Nahúm","Habakkuk":"Habacuc","Rev":"Apocalipsis","2 Thess":"Segunda Carta a los Tesalonicenses","Proverbs":"Proverbios","Ecclesiastes":"Eclesiastés","Job":"Job","1 Thess":"Primera Carta a los Tesalonicenses","Titus":"Carta a Tito","Philemon":"Carta a Filemón","2 John":"Segunda Carta de San Juan","3 John":"Tercera Carta de San Juan","Judg":"Jueces","Tobit":"Tobías","Josh":"Josué","Ruth":"Rut","1 Tim":"Primera Carta a Timoteo","Ezra":"Esdras","Haggai":"Ageo","Nehemiah":"Nehemías","1 Maccabees":"Primer Libro de los Macabeos","2 Maccabees":"Segundo Libro de los Macabeos"};
+    const prefijosLiturgia=Object.keys(librosLiturgia).sort((a,b)=>b.length-a.length);
+    let datosLiturgia=null, cargaLiturgia=null, fechaLiturgica='';
+    const hoyLiturgico=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
+    function moverFechaLiturgica(fecha,delta){const d=new Date(fecha+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+delta);return d.toISOString().slice(0,10);}
+    function fechaTextoLiturgico(fecha){return new Intl.DateTimeFormat('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(fecha+'T12:00:00Z'));}
+    function cargarLiturgia(){if(datosLiturgia)return Promise.resolve(datosLiturgia);if(!cargaLiturgia)cargaLiturgia=fetch('./lecturas-liturgicas.json').then(r=>{if(!r.ok)throw Error('Calendario no disponible');return r.json();}).then(d=>{if(!d.dias)throw Error('Calendario inválido');datosLiturgia=d;return d;}).finally(()=>{cargaLiturgia=null;});return cargaLiturgia;}
+    function nombreLecturaLiturgica(id){
+        const nombres={'first-reading':'Primera lectura','responsorial-psalm':'Salmo responsorial / cántico','second-reading':'Segunda lectura','gospel':'Evangelio','epistle':'Epístola'};
+        if(nombres[id])return nombres[id];
+        const m=id.match(/^old-testament-(reading|psalm)-(\d+)$/);return m?(m[1]==='reading'?'Lectura del Antiguo Testamento '+m[2]:'Salmo o cántico '+m[2]):'Lectura';
+    }
+    function separarCitaLiturgica(cita){
+        const k=prefijosLiturgia.find(x=>cita.startsWith(x+' '));return k?{libro:librosLiturgia[k],resto:cita.slice(k.length+1),k}:null;
+    }
+    function tituloCitaLiturgica(cita){
+        const x=separarCitaLiturgica(cita);if(!x)return cita;
+        return x.libro+' '+x.resto.replace(/\bor\b/gi,'o bien').replace(/:/g,',').replace(/,\s+/g,'.').replace(/;\s*/g,'; ');
+    }
+    // Parse only complete citations; partial verse letters are kept in the displayed reference.
+    // Alternatives are offered separately, never joined as though they were a single reading.
+    function parsearCitaLiturgica(cita){
+        const x=separarCitaLiturgica(cita);if(!x)return [];
+        let {libro,resto}=x;const opciones=resto.split(/\s+or\s+/i);
+        return opciones.map(op=>{
+            let cap=['Carta de San Judas','Carta a Filemón','Segunda Carta de San Juan','Tercera Carta de San Juan'].includes(libro)?1:null;
+            let segmentos=[];
+            for(const trozo of op.replace(/\.$/,'').split(/[,;]/)){
+                const m=trozo.trim().match(/^(?:(\d+):)?(\d+)[a-z]*(?:\s*[-–]\s*(?:(\d+):)?(\d+)[a-z]*)?$/i);
+                if(!m)return null;
+                if(m[1])cap=Number(m[1]);if(!cap)return null;
+                const finCap=m[3]?Number(m[3]):cap,desde=Number(m[2]),hasta=Number(m[4]||m[2]);
+                if(finCap<cap||finCap-cap>5||desde<1||hasta<1||(finCap===cap&&hasta<desde))return null;
+                segmentos.push({libro,cap,desde,finCap,hasta});cap=finCap;
+            }
+            return segmentos.length?segmentos:null;
+        });
+    }
+    async function mostrarLiturgia(fecha=hoyLiturgico()){
+        fechaLiturgica=fecha;pantalla('liturgia','La Palabra de hoy');const id=++ticket;
+        const nav=nodo('div',null,'estudio-filter');
+        const ant=boton('‹ Día anterior',()=>mostrarLiturgia(moverFechaLiturgica(fecha,-1)));
+        const sig=boton('Día siguiente ›',()=>mostrarLiturgia(moverFechaLiturgica(fecha,1)));
+        const hoy=boton('Hoy',()=>mostrarLiturgia(hoyLiturgico()));
+        const l=nodo('label','Fecha','estudio-field'),input=nodo('input');input.type='date';input.value=fecha;input.min='2026-01-01';input.max='2027-12-31';input.addEventListener('change',()=>{if(input.value)mostrarLiturgia(input.value);});l.append(input);
+        ant.disabled=fecha<='2026-01-01';sig.disabled=fecha>='2027-12-31';nav.append(ant,l,hoy,sig);body.append(nav,nodo('h3',fechaTextoLiturgico(fecha)));
+        const cont=nodo('div',null,'estudio-body');cont.style.padding='0';body.append(cont);cont.append(nodo('p','Cargando referencias litúrgicas…','estudio-muted'));
+        let d;try{d=await cargarLiturgia();}catch(e){console.error(e);}
+        if(id!==ticket||!dialog.open)return;cont.replaceChildren();
+        if(!d){cont.append(nodo('p','No se pudo cargar el calendario. Conectate una vez para descargar la nueva versión de Lumina.'),boton('Reintentar',()=>mostrarLiturgia(fecha)));return;}
+        const dia=d.dias[fecha];
+        if(!dia){cont.append(nodo('p','No hay referencias verificadas para esta fecha. La cobertura actual es 2026–2027. No se extrapolan los ciclos.'),enlace('Consultar calendario argentino','https://gcatholic.org/calendar/'+fecha.slice(0,4)+'/AR-es'));return;}
+        const cicloAnio=Number(fecha.slice(0,4))+(fecha>=primerDomingoAdviento(Number(fecha.slice(0,4)))?1:0);
+        const card=nodo('article',null,'estudio-entry');
+        const colores={white:'Blanco',red:'Rojo',green:'Verde',violet:'Morado',rose:'Rosa',black:'Negro',gold:'Dorado'};
+        card.append(nodo('h3',dia.nombre),nodo('p',[dia.grado,dia.tiempo,colores[dia.color]||'', 'Ciclo '+['C','A','B'][cicloAnio%3],'Ferial '+(cicloAnio%2?'I':'II')].filter(Boolean).join(' · '),'estudio-muted'));
+        if(dia.local)card.append(nodo('p','Referencia del calendario local: '+dia.local,'estudio-muted'));
+        if(dia.opciones?.length)card.append(nodo('p','Otras celebraciones del calendario base: '+dia.opciones.join('; '),'estudio-muted'));
+        cont.append(card);
+        for(const [tipo,cita] of dia.lecturas){
+            const item=nodo('article',null,'estudio-entry');item.append(nodo('h3',nombreLecturaLiturgica(tipo)),nodo('p',tituloCitaLiturgica(cita)),boton('Leer en Lumina',()=>mostrarLecturaLiturgica(tipo,cita)));cont.append(item);
+        }
+        const info=nodo('details',null,'estudio-entry');info.append(nodo('summary','Calendario, fuentes y alcance'),nodo('p','Referencias de la misa del calendario romano general, adaptadas en determinadas fechas al calendario argentino. No es un leccionario oficial ni incluye todos los propios diocesanos, las vigilias, las distintas misas de Navidad, las opciones de cada memoria o las aclamaciones. Las citas se leen en la Biblia de Lumina; el texto proclamado, las divisiones de versículos y la numeración litúrgica pueden diferir. Las referencias de salmos siguen la numeración bíblica de la fuente.','estudio-muted'),enlace('Ambo Liturgical Calendars · datos MIT','https://github.com/igorlaguiar/ambo-liturgical-calendars'),document.createTextNode(' '),enlace('Calendario de Argentina','https://gcatholic.org/calendar/'+fecha.slice(0,4)+'/AR-es'),document.createTextNode(' '),enlace('Leccionario: Nuestra Señora de Luján','https://www.curas.com.ar/Leccionarios/Santoral/05mayo/Lnsdelujan.htm'),document.createTextNode(' '),enlace('Leccionario: Santa Rosa de Lima','https://curas.com.ar/Leccionarios/Santoral/08agosto/Lsrosa.htm'));cont.append(info);
+    }
+    function primerDomingoAdviento(y){const d=new Date(Date.UTC(y,10,27,12));d.setUTCDate(27+(7-d.getUTCDay())%7);return d.toISOString().slice(0,10);}
+    async function mostrarLecturaLiturgica(tipo,cita){
+        pantalla('lectura-liturgica',nombreLecturaLiturgica(tipo));const id=++ticket;body.append(nodo('p',tituloCitaLiturgica(cita),'estudio-muted'),nodo('p','Cargando texto de la Biblia…','estudio-muted'));
+        let ok=false;try{ok=await asegurarBibliaCargada({mostrar:false});}catch(e){console.error(e);}
+        if(id!==ticket||!dialog.open)return;
+        body.replaceChildren();body.append(nodo('h3',tituloCitaLiturgica(cita)),nodo('p','Texto bíblico de Lumina, no una transcripción del leccionario. Las letras a, b, c indican fracciones de versículos; se muestran los versículos completos para facilitar su lectura.','estudio-muted'));
+        if(!ok){body.append(nodo('p','No se pudo cargar la Biblia. Volvé a intentar con conexión.'));return;}
+        const opciones=parsearCitaLiturgica(cita);
+        if(!opciones.length){body.append(nodo('p','No se pudo interpretar esta referencia.'));return;}
+        for(const [i,segmentos] of opciones.entries()){
+            const card=nodo('article',null,'estudio-entry');
+            if(opciones.length>1)card.append(nodo('h3',i===0?'Forma principal':'Forma alternativa '+i));
+            if(!segmentos){card.append(nodo('p','La numeración de esta cita requiere revisión editorial; no se presenta un pasaje por conjetura.','estudio-muted'));body.append(card);continue;}
+            let hubo=false, incompleto=false;
+            for(const seg of segmentos)for(let c=seg.cap;c<=seg.finCap;c++){
+                let l=seg.libro;if(l==='Daniel'&&c>=13)l='Daniel (Suplementos Griegos)';
+                const disponibles=obtenerVersiculosLeiblesCapitulo(l,c);
+                const d=c===seg.cap?seg.desde:1,h=c===seg.finCap?seg.hasta:Math.max(0,...disponibles);
+                if(!disponibles.includes(d)||!disponibles.includes(h)){incompleto=true;continue;}
+                const versos=obtenerPasajeLectio(l,c,d,h);
+                if(!versos.length){incompleto=true;continue;}
+                hubo=true;card.append(nodo('p',l+' '+c+','+d+(d===h?'':'-'+h),'estudio-muted'));
+                for(const v of versos){const p=nodo('p');p.append(nodo('sup',String(v.versiculo)+' '),document.createTextNode(v.texto));
+                    if(l==='Salmos'||evangelios.includes(l)){const t=boton('Tradición',()=>abrirPasaje(l,c,v.versiculo,true));t.setAttribute('aria-label','Tradición de '+l+' '+c+','+v.versiculo);p.append(document.createTextNode(' '),t);}card.append(p);}
+                card.append(boton('Ir al pasaje',()=>abrirPasaje(l,c,versos[0].versiculo)));
+            }
+            if(incompleto||!hubo)card.append(nodo('p','Alguna referencia no coincide con la numeración de la Biblia de Lumina. Se omite ese tramo en lugar de sustituirlo por otro.','estudio-muted'));
+            body.append(card);
+        }
+    }
+    window.abrirLiturgiaLumina=()=>{abrir();mostrarLiturgia(hoyLiturgico());};
+
     window.abrirEstudioLumina=()=>{abrir();inicio();};
     document.addEventListener('click',event=>{const b=event.target.closest?.('.estudio-autor-enlace');if(!b)return;const nombre=b.textContent;abrir();mostrarFicha(claveAutor(nombre));});
     // Pure indexing is exposed only for the test harness when there is no real browser.
-    if(typeof window.__luminaEstudioTest==='function')window.__luminaEstudioTest({indexar,claveAutor,separarAtribucion,paralelos,historia,perfiles,agruparPasajes,coincidenciasParalelos});
+    if(typeof window.__luminaEstudioTest==='function')window.__luminaEstudioTest({indexar,claveAutor,separarAtribucion,paralelos,historia,perfiles,agruparPasajes,coincidenciasParalelos,parsearCitaLiturgica,tituloCitaLiturgica,primerDomingoAdviento,moverFechaLiturgica});
 })();
