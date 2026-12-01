@@ -1,0 +1,90 @@
+// Prueba de la copia exacta que se publica, con un navegador real.
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { createReadStream } from 'node:fs';
+import { stat } from 'node:fs/promises';
+import { resolve, sep, extname } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const { chromium } = await import(pathToFileURL(process.argv[2]).href);
+const chrome = process.argv[3];
+assert.ok(chrome, 'Chromium/Chrome no encontrado');
+const root = process.cwd();
+const mime = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css',
+    '.json':'application/json', '.woff2':'font/woff2', '.png':'image/png',
+    '.gif':'image/gif', '.ico':'image/x-icon', '.wav':'audio/wav' };
+const server = createServer(async (req,res) => {
+    try {
+        const url = new URL(req.url, 'http://localhost');
+        if (!url.pathname.startsWith('/Lumina/')) { res.writeHead(404).end(); return; }
+        const path = resolve(root, decodeURIComponent(url.pathname.slice('/Lumina/'.length)) || 'index.html');
+        if (!path.startsWith(root + sep) || !(await stat(path)).isFile()) {
+            res.writeHead(404).end(); return;
+        }
+        res.writeHead(200, {'Content-Type':mime[extname(path)] || 'application/octet-stream'});
+        createReadStream(path).pipe(res);
+    } catch (_) { res.writeHead(404).end(); }
+});
+await new Promise(ok => server.listen(0,'127.0.0.1',ok));
+const base = 'http://127.0.0.1:' + server.address().port + '/Lumina/';
+let browser;
+try {
+    browser = await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox']});
+    const context = await browser.newContext({viewport:{width:393,height:851},isMobile:true,hasTouch:true,deviceScaleFactor:2,reducedMotion:'reduce'});
+    // Simula una instalación que no depende de Google Fonts ni de Firebase.
+    await context.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+    let page = await context.newPage();
+    page.setDefaultTimeout(90000);
+    const errors = [];
+    const watch = p => p.on('pageerror', err => errors.push(err.message));
+    watch(page);
+    await page.goto(base);
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller && typeof obtenerDisponibilidadOfflineLumina === 'function', { }, {timeout:90000});
+    await page.evaluate(() => window.luminaInicioPromise);
+    assert.ok(await page.locator('#contenedor-libros button').count() > 60);
+    const inicial = await page.evaluate(async () => ({
+        traducciones: await obtenerEstadoTraduccionesOfflineLumina(),
+        app: await obtenerEstadoShellOfflineLumina(),
+        fuentes: (await (await caches.open('lumina-fonts-v1')).keys()).length,
+        elegida: localStorage.getItem('lumina_descarga_traducciones_offline_v1')
+    }));
+    assert.equal(inicial.traducciones.evangeliosListos,0,'La descarga completa debe ser voluntaria');
+    assert.equal(inicial.elegida,null);
+    assert.equal(inicial.fuentes,17);
+    assert.equal(inicial.app.disponible,true);
+    const fonts = await page.evaluate(async () => {
+        const i = await document.fonts.load('400 16px Inter','Lumina');
+        const c = await document.fonts.load('400 20px "Cormorant Garamond"','Evangelio');
+        return i.length > 0 && c.length > 0;
+    });
+    assert.equal(fonts,true,'No se cargaron las tipografías locales');
+    assert.equal(await page.evaluate(() => asegurarBibliaCargada({mostrar:false})),true);
+    assert.equal(await page.evaluate(() => asegurarComentariosCargados({silencioso:true})),true);
+    await page.evaluate(() => abrirComparacionLumina('Evangelio según San Juan',1,1));
+    const panel = page.locator('#panel-traducciones-offline');
+    await panel.locator('[data-traducciones-instalar]').click();
+    await page.waitForFunction(async () => (await obtenerEstadoTraduccionesOfflineLumina()).disponible, {}, {timeout:90000});
+    await page.waitForFunction(async () => (await obtenerDisponibilidadOfflineLumina()).listoParaOffline, {}, {timeout:90000});
+    await page.waitForFunction(() => document.querySelector('#estado-offline')?.dataset.traduccionesOffline === 'true');
+    assert.equal(await page.evaluate(() => localStorage.getItem('lumina_descarga_traducciones_offline_v1')),'true');
+    await context.setOffline(true);
+    await page.close();
+    page = await context.newPage();
+    watch(page);
+    await page.goto(base);
+    await page.waitForFunction(() => typeof abrirComparacionLumina === 'function' && typeof obtenerDisponibilidadOfflineLumina === 'function');
+    await page.evaluate(() => window.luminaInicioPromise);
+    assert.equal(await page.evaluate(() => navigator.onLine),false);
+    assert.ok(await page.locator('#contenedor-libros button').count() > 60);
+    assert.equal(await page.evaluate(async () => (await obtenerDisponibilidadOfflineLumina()).listoParaOffline),true);
+    assert.equal(await page.evaluate(async () => (await obtenerEstadoTraduccionesOfflineLumina()).disponible),true);
+    // Abrir un Evangelio distinto del que se consultó al solicitar la descarga.
+    await page.evaluate(() => abrirComparacionLumina('Evangelio según San Lucas',1,1));
+    await page.waitForFunction(() => document.querySelectorAll('dialog[open] article p.estudio-prosa').length >= 4, {}, {timeout:90000});
+    assert.equal(await page.locator('dialog[open] article p.estudio-prosa').count(),4);
+    assert.equal(await page.evaluate(async () => (await document.fonts.load('400 16px Inter','Lumina')).length > 0),true);
+    assert.deepEqual(errors,[],'Errores JavaScript durante la prueba');
+    console.log('Navegador: instalación voluntaria, 17 fuentes, Biblia, Tradición, descarga de ocho JSON y reapertura offline con cuatro ediciones: OK.');
+} finally {
+    await browser?.close();
+    await new Promise(ok => server.close(ok));
+}

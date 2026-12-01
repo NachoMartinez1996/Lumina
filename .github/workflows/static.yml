@@ -47,6 +47,10 @@ jobs:
           node --check script.js
           node --check estudio.js
           node tools/test-tradicion.mjs
+      - name: Browser offline smoke test
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lumina-browser" --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          node tools/test-offline-browser.mjs "$RUNNER_TEMP/lumina-browser/node_modules/playwright-core/index.mjs" "$(command -v google-chrome || command -v chromium)"
       - name: Upload artifact
         id: upload
         uses: actions/upload-pages-artifact@v5
