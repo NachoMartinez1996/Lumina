@@ -23,13 +23,15 @@ function adapter(name,uid) {
   // El SDK verifica que los objetos sean planos y pertenezcan al mismo
   // realm. new Function permite ejecutar el código real con dependencias
   // inyectadas, sin cargar el módulo remoto ni usar un realm de vm distinto.
-  const bindings={...lite,db,TextEncoder,console:{info(){},error(){}},firebaseConfig:{projectId:'demo-lumina'},crypto:globalThis.crypto};
+  const auth={currentUser:{uid}};
+  const bindings={...lite,db,auth,TextEncoder,console:{info(){},error(){}},firebaseConfig:{projectId:'demo-lumina'},crypto:globalThis.crypto};
   const source=region('const BYTES_MAXIMOS_VALOR_DIRECTO_LUMINA','async function signInWithGoogle')+
-    region('function obtenerColeccionEstado(','function obtenerDocumentoCompartidoLumina(')+
+    region('function exigirCuentaActivaLumina(','function obtenerDocumentoCompartidoLumina(')+
     region('function contarBytesTextoLumina(','async function confirmarOperacionesLumina(')+
     region('async function cargarEntradasLumina(','const luminaFirebase =');
   return new Function(...Object.keys(bindings),source+`
     return {
+      auth,
       read: cargarEntradasLumina,
       write: (uid,entries,snapshot,keys)=>guardarEntradasLumina(uid,entries,snapshot.revisionesLumina,keys)
     };
@@ -42,6 +44,11 @@ const watched=[key,events,notes];
 try {
   let a=await A.read(uid),b=await B.read(uid);
   assert.equal(a.length,0);assert.equal(b.length,0);
+  await assert.rejects(A.read('txn-bob'),e=>e.code==='unauthenticated');
+  await assert.rejects(A.write('txn-bob',[entry(key,'["secret"]')],a,watched),e=>e.code==='unauthenticated');
+  A.auth.currentUser={uid:'txn-bob'};
+  await assert.rejects(A.write(uid,[entry(key,'["secret"]')],a,watched),e=>e.code==='unauthenticated');
+  A.auth.currentUser={uid};
   await A.write(uid,[entry(key,'["a"]')],a,watched);
   await assert.rejects(B.write(uid,[entry(key,'["b"]','b'),entry(events,'[]','b')],b,watched),e=>e.code==='lumina/cloud-conflict');
   let current=await B.read(uid);

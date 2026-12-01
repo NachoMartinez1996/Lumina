@@ -163,10 +163,30 @@ try {
     assert.equal(await page.evaluate(()=>leerPersistencia(CLAVE_NOTAS,'{}').includes('Solo A')),false);
     assert.equal(await page.evaluate(async()=>{const db=await abrirBasePersistenciaLumina();return db.name;}),'lumina_persistencia_cuenta_cuenta-b');
     await page.evaluate(async()=>{await escribirPersistencia(CLAVE_NOTAS,JSON.stringify({'test_1_1':[{id:'privada-b',texto:'Solo B'}]}));});
-    // Volver al legado verifica que A quedó intacto y B no se mezcló.
-    await page.evaluate(()=>{localStorage.setItem(CLAVE_PERFIL_ACTIVO_LUMINA,'legado');});
-    await page.reload();
+    // Entrar a B y luego volver a A mediante la misma lógica de autenticación.
+    await page.evaluate(()=>{
+        window.__llamadasNubePrueba=[];
+        firebaseLumina={auth:{currentUser:{uid:'cuenta-b',email:'b@example.invalid'}},
+            cargarEntradasLumina:async uid=>{window.__llamadasNubePrueba.push(['read',uid]);return [];},
+            guardarEntradasLumina:async (uid,es)=>{window.__llamadasNubePrueba.push(['write',uid,es]);},
+            signOutGoogle:async()=>{firebaseLumina.auth.currentUser=null;await gestionarSesionPerfilLumina(null);}
+        };
+        window.__sesionB=gestionarSesionPerfilLumina(firebaseLumina.auth.currentUser);
+    });
+    await page.evaluate(()=>window.__sesionB);
+    await page.waitForFunction(()=>!sincronizacionNubeLuminaEnCurso && puedeSincronizarPerfilLumina('cuenta-b'));
+    const cargasB=await page.evaluate(()=>window.__llamadasNubePrueba.filter(x=>x[0]==='write'));
+    assert.ok(cargasB.length>0);
+    assert.ok(JSON.stringify(cargasB).includes('Solo B'));
+    assert.ok(!JSON.stringify(cargasB).includes('Solo A'));
+    await page.evaluate(()=>{
+        firebaseLumina.auth.currentUser={uid:'cuenta-a',email:'a@example.invalid'};
+        void gestionarSesionPerfilLumina(firebaseLumina.auth.currentUser);
+    });
+    await page.locator('.dialogo-lumina-titulo').filter({hasText:'Abrir un perfil independiente'}).waitFor();
+    await Promise.all([page.waitForEvent('load'),page.locator('.dialogo-lumina-confirmar').click()]);
     await page.evaluate(()=>window.luminaInicioPromise);
+    assert.equal(await page.evaluate(()=>perfilLocalLumina),'legado');
     assert.equal(await page.evaluate(()=>leerPersistencia(CLAVE_NOTAS,'{}').includes('Solo A')),true);
     assert.equal(await page.evaluate(()=>leerPersistencia(CLAVE_NOTAS,'{}').includes('Solo B')),false);
     console.log('Perfiles locales: vinculación exclusiva, bloqueo de B, cambio de base y conservación de A correctos.');

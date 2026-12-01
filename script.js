@@ -2434,6 +2434,7 @@ let perfilLuminaVerificado = false;
 let promesaPerfilNubeLumina = null;
 let uidPerfilNubeEnCurso = null;
 let cambiandoPerfilLumina = false;
+let hayPerfilLegadoSinVincularLumina = false;
 const operacionesPerfilLumina = new Set();
 const CLAVES_LOCALSTORAGE_DISPOSITIVO_LUMINA = new Set([
     'lumina_descarga_traducciones_offline_v1',
@@ -2616,6 +2617,42 @@ async function destinoPerfilCuentaLumina(uid) {
     } finally { db.close(); }
 }
 
+async function comprobarPerfilLegadoPendienteLumina() {
+    if (perfilLocalLumina === 'legado') return false;
+    const db = await abrirBasePerfilLumina(NOMBRE_BD_PERSISTENCIA_LUMINA);
+    try {
+        if (await propietarioEnBaseLumina(db)) return false;
+        return await new Promise((resolve,reject) => {
+            const tx = db.transaction(STORE_BD_PERSISTENCIA_LUMINA,'readonly');
+            const req = tx.objectStore(STORE_BD_PERSISTENCIA_LUMINA).count();
+            req.onsuccess = () => resolve(req.result > 0);
+            req.onerror = () => reject(req.error);
+        });
+    } finally { db.close(); }
+}
+
+async function abrirPerfilLocalAnteriorLumina() {
+    if (perfilLocalLumina === 'legado') return;
+    try {
+        // Comprobar de nuevo: otra pestaña pudo haber vinculado el legado.
+        if (!await comprobarPerfilLegadoPendienteLumina()) return;
+        const aceptar = await confirmarLumina('Abrir datos locales anteriores',
+            'Lumina cerrará la sesión de la cuenta actual y abrirá los datos locales que quedaron sin vincular. No se borrarán ni transferirán datos de ninguna cuenta.',
+            {textoConfirmar:'Abrir datos locales',textoCancelar:'Cancelar'});
+        if (!aceptar || !await comprobarPerfilLegadoPendienteLumina()) return;
+        invalidarSesionPerfilLumina();
+        if (firebaseLumina?.auth?.currentUser) await firebaseLumina.signOutGoogle();
+        while (operacionesPerfilLumina.size) await Promise.allSettled([...operacionesPerfilLumina]);
+        if (persistenciaLuminaUsaFallbackLocal) throw new Error('No se pudo confirmar el almacenamiento local');
+        localStorage.setItem(CLAVE_PERFIL_ACTIVO_LUMINA,'legado');
+        guardarPreferenciaRestaurarNubeLumina(null);
+        window.location.reload();
+    } catch (error) {
+        console.warn('No se pudo abrir el perfil local anterior:',error);
+        lanzarToast('No se cambió de perfil. Tus datos siguen guardados.');
+    }
+}
+
 function seguirOperacionPerfilLumina(promesa) {
     operacionesPerfilLumina.add(promesa);
     promesa.then(() => operacionesPerfilLumina.delete(promesa), () => operacionesPerfilLumina.delete(promesa));
@@ -2769,6 +2806,10 @@ async function inicializarPersistenciaLumina() {
     }
 
     persistenciaLuminaInicializada = true;
+    if (perfilLocalLumina !== 'legado') void comprobarPerfilLegadoPendienteLumina().then(existe => {
+        hayPerfilLegadoSinVincularLumina = existe;
+        actualizarUINubeLumina();
+    }).catch(() => {});
 }
 
 function leerPersistencia(clave, fallback = null) {
@@ -15851,7 +15892,7 @@ function cargarFirebaseLumina() {
 
     if (!promesaCargaFirebaseLumina) {
         actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.conectando);
-        promesaCargaFirebaseLumina = import('./firebase-config.js?v=2')
+        promesaCargaFirebaseLumina = import('./firebase-config.js?v=3')
             .then(() => registrarFirebaseLumina(window.LuminaFirebase))
             .catch(error => {
                 console.warn('Firebase no pudo cargarse bajo demanda:', error);
@@ -16026,6 +16067,8 @@ function actualizarUINubeLumina() {
     const btnSync = document.getElementById('btn-sync-cloud-lumina');
     const btnLogout = document.getElementById('btn-logout-google-lumina');
     const btnHeader = document.getElementById('btn-nube-lumina');
+    const btnPerfilAnterior = document.getElementById('btn-perfil-local-anterior-lumina');
+    if (btnPerfilAnterior) btnPerfilAnterior.classList.toggle('hidden', !hayPerfilLegadoSinVincularLumina);
     const conectado = puedeSincronizarPerfilLumina();
     const perfil = document.getElementById('lumina-cloud-perfil');
     if (perfil) perfil.textContent = conectado ? 'Este perfil se sincroniza exclusivamente con esta cuenta.' : (propietarioPerfilLumina || perfilLocalLumina !== 'legado' ? 'Los datos de este perfil siguen en el dispositivo. Entrá con su cuenta para sincronizarlos.' : 'Los datos locales no se vincularán a ninguna cuenta sin tu confirmación.');

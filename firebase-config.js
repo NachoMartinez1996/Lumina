@@ -77,6 +77,12 @@ function signOutGoogle() {
   return signOut(auth);
 }
 
+function exigirCuentaActivaLumina(uid) {
+  if (!uid || auth.currentUser?.uid !== uid) {
+    throw Object.assign(new Error("La cuenta activa no corresponde al perfil solicitado."), {code:"unauthenticated"});
+  }
+}
+
 function obtenerColeccionEstado(uid) {
   return collection(db, "users", uid, "lumina_estado");
 }
@@ -242,6 +248,7 @@ async function confirmarTransaccionEstadoLumina(uid, operaciones, revisionesEspe
   }
   const ids = new Set([...clavesVigiladas, ...operaciones.map(o=>o.ref.id)]);
   await runTransaction(db, async transaction => {
+    exigirCuentaActivaLumina(uid);
     // Todas las lecturas deben preceder las escrituras. Si el SDK reintenta
     // la transacción, esta comparación se repite con la misma instantánea.
     const documentos = await Promise.all([...ids].map(id=>transaction.get(obtenerDocumentoEstado(uid,id))));
@@ -249,6 +256,7 @@ async function confirmarTransaccionEstadoLumina(uid, operaciones, revisionesEspe
       const actual = revisionDocumentoNubeLumina(documento.exists() ? documento.data() : null);
       if (actual !== (revisionesEsperadas.get(documento.id) ?? null)) throw conflictoNubeLumina();
     }
+    exigirCuentaActivaLumina(uid);
     for (const operacion of operaciones) {
       if (operacion.options) transaction.set(operacion.ref,operacion.data,operacion.options);
       else transaction.set(operacion.ref,operacion.data);
@@ -333,7 +341,7 @@ function crearOperacionesEntradaLumina(uid, entrada) {
   ];
 }
 
-async function confirmarOperacionesLumina(operaciones) {
+async function confirmarOperacionesLumina(operaciones, uid) {
   let batch = writeBatch(db);
   let escriturasEnLote = 0;
   const lotes = [];
@@ -358,6 +366,7 @@ async function confirmarOperacionesLumina(operaciones) {
   }
 
   for (const lote of lotes) {
+    exigirCuentaActivaLumina(uid);
     await lote.commit();
   }
 }
@@ -420,6 +429,7 @@ function crearOperacionesCompartidoLumina(uid, id, paquete) {
 }
 
 async function crearCompartidoLumina(uid, paquete) {
+  exigirCuentaActivaLumina(uid);
   if (!uid) {
     const error = new Error("Hace falta una sesión de Google para crear enlaces compartidos.");
     error.code = "unauthenticated";
@@ -435,7 +445,7 @@ async function crearCompartidoLumina(uid, paquete) {
 
   const id = generarIdCompartidoLumina();
   const operaciones = crearOperacionesCompartidoLumina(uid, id, paquete);
-  await confirmarOperacionesLumina(operaciones);
+  await confirmarOperacionesLumina(operaciones, uid);
   return { id, diasVigencia: DIAS_VIGENCIA_COMPARTIDO_LUMINA };
 }
 
@@ -511,11 +521,13 @@ async function cargarCompartidoLumina(idRaw) {
 }
 
 async function cargarEntradasLumina(uid) {
+  exigirCuentaActivaLumina(uid);
   const ruta = obtenerRutaColeccionEstado(uid);
 
   try {
     console.info("[Lumina Firebase] Leyendo Cloud Firestore", { proyecto: firebaseConfig.projectId, ruta });
     const snapshot = await getDocs(obtenerColeccionEstado(uid));
+    exigirCuentaActivaLumina(uid);
     const documentos = snapshot.docs.map(documento => ({ ...documento.data(), id: documento.id }));
     const fragmentosPorClave = new Map();
     const entradas = [];
@@ -564,6 +576,7 @@ async function cargarEntradasLumina(uid) {
 }
 
 async function guardarEntradasLumina(uid, entradas, revisionesEsperadas, clavesVigiladas = []) {
+  exigirCuentaActivaLumina(uid);
   if (!uid || !Array.isArray(entradas) || entradas.length === 0) return;
 
   const ruta = obtenerRutaColeccionEstado(uid);

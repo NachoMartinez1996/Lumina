@@ -40,7 +40,7 @@ let usuarioFirebaseLumina={uid:'A'},firebaseLumina={cargarEntradasLumina:uid=>ge
 let sincronizacionNubeLuminaEnCurso=false,aplicandoDatosNubeLumina=false,temporizadorSincronizacionNubeLumina=null;
 `+region('const cambiosPendientesNubeLumina = new Map();','const dispositivoNubeLuminaId =')+
 region('function esClaveLuminaPersistible(','function normalizarValorPersistencia(')+
-region('function leerPreferenciaRestaurarNubeLumina(','function inicializarAuthNubeLumina(')+
+region('function leerPreferenciaRestaurarNubeLumina(','function puedeSincronizarPerfilLumina(')+
 region('function entradasNubeEquivalentes(','function crearEntradaFusionada(')+
 region('function encolarCambioNubeLumina(','async function sincronizarLuminaConNubeManual('),ctx);
 const run=code=>vm.runInContext(code,ctx);
