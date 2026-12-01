@@ -14239,7 +14239,7 @@ async function abrirPrefacio(libro, capitulo = 0, opciones = null) {
                 return `
         <div class="comentario-panel-item border-l-4 border-oro/30 pl-4 py-2" data-panel-comentario-idx="${idx}">
             <div class="flex justify-between items-start">
-                <h3 class="font-bold text-xs text-oro">${escapeHtml(c.autor)}</h3>
+                <h3 class="font-bold text-xs text-oro"><button type="button" class="estudio-autor-enlace" title="Conocer al autor">${escapeHtml(c.autor)}</button></h3>
                 <button id="star_com_${libro}_${capituloPrefacio}_0_tradicion_${idx}"
                         data-favorito-comentario="${identificadorFavorito}"
                         onclick="toggleFavoritoComentario('${libro}', ${capituloPrefacio}, 0, 'tradicion', ${idx})"
@@ -14998,7 +14998,7 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
             return `
             <div class="comentario-panel-item border-l-4 border-oro/30 pl-4 py-2 rounded-lg" data-panel-comentario-idx="${idx}">
                 <div class="flex justify-between items-start">
-                    <h3 class="font-bold text-xs text-oro">${escapeHtml(c.autor)}</h3>
+                    <h3 class="font-bold text-xs text-oro"><button type="button" class="estudio-autor-enlace" title="Conocer al autor">${escapeHtml(c.autor)}</button></h3>
                     <div class="flex gap-2 items-center">
                         <button class="btn-audio-comentario text-gray-600 dark:text-gray-400 hover:text-oro transition p-1" 
                                 data-autor="${escapeHtml(c.autor).replace(/"/g, '&quot;')}"
