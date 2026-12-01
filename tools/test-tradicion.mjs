@@ -6,7 +6,7 @@ const sw = fs.readFileSync('sw.js','utf8');
 const core = script.slice(script.indexOf('let comentariosDB ='),script.indexOf('function formatearReferenciaRangoTradicion'));
 const data = JSON.parse(fs.readFileSync('tradicion/hechos.json','utf8'));
 const book = data.libro;
-assert.ok(data.comentarios.length >= 314);
+assert.ok(data.comentarios.length >= 349);
 assert.equal(new Set(data.comentarios.map(c=>c.obra)).size,55);
 assert.equal(new Set(data.comentarios.map(c=>c.id)).size,data.comentarios.length);
 assert.ok(sw.includes("'./tradicion/hechos.json'"));
@@ -36,7 +36,17 @@ const secciones = ed.ordenLumina.map(id=>data.comentarios.find(c=>c.id===id));
 assert.equal(secciones.length,23);
 assert.ok(secciones.every(c=>c && c.homilia===1 && c.texto.length>0));
 assert.deepEqual([...new Set(secciones.flatMap(c=>c.parrafosFuente.map(p=>parseInt(p,10))))],Array.from({length:22},(_,i)=>i+3));
-assert.equal(run("obtenerComentarios('Hechos de los Apóstoles',2,4).length"),2);
+assert.deepEqual(Array.from(run("obtenerComentarios('Hechos de los Apóstoles',2,4).slice(0,2).map(c=>c.id)")),['crisostomo-hch-4-2','crisostomo-hch-4-3']);
+for (const [cap,max] of [[1,26],[2,13]]) {
+    for(let v=1;v<=max;v++) assert.ok(run(`obtenerComentarios(${JSON.stringify(book)},${cap},${v}).length>0`), `Hch ${cap},${v}`);
+}
+for(const roman of ['II','III','IV']) {
+    const revision=JSON.parse(fs.readFileSync('tradicion/edicion/hechos-homilia-'+roman+'.json','utf8'));
+    for(const c of revision.comentarios) {
+        assert.ok(data.comentarios.some(x=>x.id===c.id));
+        for(const p of c.parrafos) assert.ok(revision.parrafos.some(x=>x.numero===Number(p)));
+    }
+}
 assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',28,1).some(c => c.id === 'crisostomo-hch-54-1')"));
 assert.equal(run("obtenerComentarios('Hechos de los Apóstoles',28,999).length"),0);
 assert.ok(run("obtenerComentarios('Hechos de los Apóstoles',4,32).some(c => c.id === 'crisostomo-hch-11-5')"));

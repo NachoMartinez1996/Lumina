@@ -1,7 +1,7 @@
 {
   "version": 1,
   "libro": "Hechos de los Apóstoles",
-  "estado": "55 homilías representadas; homilía I íntegra en traducción de trabajo; II–LV mediante selecciones.",
+  "estado": "55 homilías representadas; I íntegra en traducción de trabajo; II–IV revisadas y ampliadas en su exégesis; V–LV pendientes de revisión.",
   "comentarios": [
     {
       "id": "crisostomo-hch-1-1",
@@ -90,9 +90,14 @@
       "hasta": 6,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía II sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "Me parece que todavía no tenían una idea clara de la naturaleza de aquel reino, pues el Espíritu aún no los había instruido."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Cuando los discípulos quieren preguntar algo, se acercan a él juntos, para que, por su número, lo muevan a acceder a su petición. Sabían bien que, cuando antes había dicho «De aquel día nadie sabe» (Mt 24,36), había rehusado decírselo; por eso se acercan de nuevo y le preguntan. [...] Habiendo oído que iban a recibir el Espíritu Santo, deseaban aprender, como quienes ya eran dignos de instrucción. También deseaban verse libres de los peligros. [...] No preguntaron cuándo, sino si sería «en este tiempo». Tan ardientemente deseaban aquel día. A mí me parece que todavía no tenían una idea clara de la naturaleza de aquel reino, pues el Espíritu aún no los había instruido.",
+      "homilia": 2,
+      "parrafosFuente": [
+        "4"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-II.json"
     },
     {
       "id": "crisostomo-hch-2-2",
@@ -101,9 +106,14 @@
       "hasta": 8,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía II sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "Es propio del maestro enseñar no lo que el discípulo quiere, sino lo que le conviene aprender."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Así como en la ocasión anterior no había respondido a su pregunta —porque es propio del maestro enseñar no lo que el discípulo quiere, sino lo que le conviene aprender—, así ahora les dice de antemano lo que deben saber, para que no se turben. En verdad, todavía eran débiles. Pero, para inspirarles confianza, elevó sus almas y ocultó lo que era penoso. Como estaba a punto de dejarlos muy pronto, no dice en este discurso nada doloroso; antes bien, presenta como grandes las cosas que habrían de resultarles dolorosas, como si dijera: «No temáis, porque recibiréis la fuerza del Espíritu Santo».",
+      "homilia": 2,
+      "parrafosFuente": [
+        "5"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-II.json"
     },
     {
       "id": "crisostomo-hch-2-3",
@@ -112,9 +122,14 @@
       "hasta": 8,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía II sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "En el mismo lugar donde tenéis miedo, es decir, en Jerusalén, predicad primero, y después hasta los confines de la tierra."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Como había dicho: «No vayáis por el camino de los gentiles ni entréis en ciudad de samaritanos» (Mt 10,5), lo que allí había dejado sin decir, aquí lo añade: «Hasta los confines de la tierra». [...] ¿Ves que predicaron y cumplieron el Evangelio? Pues grande era el don que les había concedido. En el mismo lugar donde tenéis miedo, dice, es decir, en Jerusalén, predicad primero, y después hasta los confines de la tierra.",
+      "homilia": 2,
+      "parrafosFuente": [
+        "5"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-II.json"
     },
     {
       "id": "crisostomo-hch-2-4",
@@ -123,9 +138,14 @@
       "hasta": 11,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía II sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "En la resurrección vieron el final, pero no el comienzo; en la ascensión vieron el comienzo, pero no el final. Los mismos ángeles les informan de que ha sido elevado al cielo."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "No resucitó de entre los muertos mientras ellos lo miraban, pero fue elevado mientras ellos lo miraban. Sin embargo, tampoco aquí bastaba la vista de sus ojos: en la resurrección vieron el final, pero no el comienzo; en la ascensión vieron el comienzo, pero no el final. [...] Que era el mismo Jesús lo sabían porque había estado conversando con ellos; pero que fue elevado al cielo se lo comunican los mismos ángeles. Observa cómo se dispone todo: no lo hace todo el Espíritu, sino que también los ojos cumplen su parte.",
+      "homilia": 2,
+      "parrafosFuente": [
+        "5"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-II.json"
     },
     {
       "id": "crisostomo-hch-3-1",
@@ -134,9 +154,14 @@
       "hasta": 13,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía III sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "Ha hecho bien en mencionar a los discípulos: puesto que uno había traicionado a Cristo y otro había sido incrédulo, muestra así que, excepto el primero, todos se habían conservado."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Cuando entraron, subieron a la habitación superior donde se alojaban». Así permanecían entonces en Jerusalén después de la resurrección. [...] Ha hecho bien en mencionar a los discípulos: puesto que uno había traicionado a Cristo y otro había sido incrédulo, muestra así que, excepto el primero, todos se habían conservado.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "4"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
     },
     {
       "id": "crisostomo-hch-3-2",
@@ -145,9 +170,14 @@
       "hasta": 14,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía III sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "¿Ves cuán vigilantes estaban? Perseveraban en la oración y unánimemente, como si tuvieran una sola alma. Dos rasgos que se refieren en su alabanza."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "¿Ves cuán vigilantes estaban? «Perseveraban en la oración» y «unánimemente», como si tuvieran una sola alma, perseverando en ella: dos rasgos que se refieren en su alabanza.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "9"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
     },
     {
       "id": "crisostomo-hch-3-3",
@@ -156,9 +186,14 @@
       "hasta": 16,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía III sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "Siempre los consuela mediante las profecías. Así lo hace también Cristo en todas las ocasiones. No dice que habló David, sino el Espíritu por medio de él."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Era necesario —dice— que se cumpliera esta Escritura, que el Espíritu Santo había anunciado de antemano». Siempre los consuela mediante las profecías. Así hace también Cristo en todas las ocasiones. Del mismo modo, muestra aquí que no había sucedido nada extraño, sino lo que ya se había anunciado. [...] No dice que habló David, sino el Espíritu por medio de él. Mira qué clase de doctrina presenta el escritor al comienzo mismo del libro. ¿Ves que no fue en vano que dije al principio de esta obra que este libro es el gobierno del Espíritu Santo?",
+      "homilia": 3,
+      "parrafosFuente": [
+        "7"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
     },
     {
       "id": "crisostomo-hch-3-4",
@@ -167,9 +202,14 @@
       "hasta": 23,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía III sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "Confía la decisión a toda la comunidad, haciendo así que los elegidos sean respetados y evitando él mismo suscitar envidia entre los demás."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Por tanto, es necesario que, de estos hombres que nos han acompañado todo el tiempo...». ¿Por qué les hace participar también a ellos en el asunto? Para que no se convierta en motivo de disputa y no caigan en contienda por ello. [...] Confía la decisión a toda la comunidad, haciendo así que los elegidos sean objeto de respeto y evitando él mismo suscitar envidia entre los demás. [...] No los designó él, sino que presentó la propuesta, mostrando al mismo tiempo que tampoco esto procedía de él, sino de la antigua profecía; de modo que actuó como intérprete y no como quien impone una orden.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "8"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
     },
     {
       "id": "crisostomo-hch-3-5",
@@ -178,9 +218,14 @@
       "hasta": 26,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía III sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "Hacen bien en mencionar la falta de Judas, mostrando así que piden un testigo: no aumentan el número, sino que no permiten que disminuya."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Oraron y dijeron: Tú, Señor, que conoces los corazones de todos, muestra a cuál de estos dos has elegido para que tome parte en este ministerio y apostolado, del que Judas se apartó por su transgresión». Hacen bien en mencionar la falta de Judas, mostrando así que piden un testigo: no aumentan el número, sino que no permiten que disminuya. «Y echaron suertes», pues todavía no había sido enviado el Espíritu, «y la suerte cayó sobre Matías, y fue contado con los once apóstoles».",
+      "homilia": 3,
+      "parrafosFuente": [
+        "8"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
     },
     {
       "id": "crisostomo-hch-4-1",
@@ -189,9 +234,14 @@
       "hasta": 2,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía IV sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "¿Percibes la figura? ¿Qué es Pentecostés? El tiempo de aplicar la hoz a la mies y recoger la cosecha. Mira ahora la realidad: cuando llegó el momento de aplicar la hoz de la palabra, descendió el Espíritu."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "¿Percibes la figura? ¿Qué es Pentecostés? El tiempo de aplicar la hoz a la mies y recoger la cosecha. Mira ahora la realidad: cuando llegó el momento de aplicar la hoz de la palabra, descendió el Espíritu como una hoz afilada. Escucha las palabras de Cristo: «Levantad vuestros ojos y mirad los campos, pues ya están blancos para la cosecha» (Jn 4,35). [...] Él mismo tomó nuestra naturaleza como primicia de esta cosecha y la llevó a lo alto. Él mismo aplicó primero la hoz. Por eso también llama semilla a la palabra.",
+      "homilia": 4,
+      "parrafosFuente": [
+        "4"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-IV.json"
     },
     {
       "id": "crisostomo-hch-4-2",
@@ -200,9 +250,14 @@
       "hasta": 4,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía IV sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "Observa cómo, cuando se persevera en la oración y se vive en la caridad, se acerca el Espíritu. También les recordaba otra visión: pues apareció como fuego en la zarza."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Observa cómo, cuando se persevera en la oración y se vive en la caridad, se acerca el Espíritu. También les recordaba otra visión: pues apareció como fuego en la zarza. «Según el Espíritu les concedía expresarse» (Hch 2,4). Pues lo que decían eran expresiones profundas.",
+      "homilia": 4,
+      "parrafosFuente": [
+        "5"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-IV.json"
     },
     {
       "id": "crisostomo-hch-4-3",
@@ -211,9 +266,15 @@
       "hasta": 4,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía IV sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "No dice simplemente que recibieron la gracia del Espíritu, sino que fueron llenos. No se habría dicho «todos» si los demás no hubieran participado también."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "¿Descendió sobre los doce? No, sino sobre los ciento veinte. Pues Pedro no habría citado sin motivo el testimonio del profeta: «Derramaré de mi Espíritu sobre toda carne» (Jl 3,1). [...] Observa cómo ya no hay motivo para que se aflija quien no fue elegido como Matías. «Todos fueron llenos», dice: no solamente recibieron la gracia del Espíritu, sino que fueron llenos. [...] No se habría dicho «todos», estando también presentes los apóstoles, si los demás no hubieran participado también.",
+      "homilia": 4,
+      "parrafosFuente": [
+        "5"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-IV.json",
+      "notaEditorial": "La cifra de ciento veinte se apoya en Hch 1,15 y corresponde a la interpretación de Crisóstomo de Hch 2,1-4."
     },
     {
       "id": "crisostomo-hch-4-4",
@@ -222,9 +283,14 @@
       "hasta": 6,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía IV sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "Era señal de piedad que, procedentes de tantas naciones, hubieran dejado su patria, su casa y sus parientes para residir allí."
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Residían en Jerusalén judíos, hombres piadosos». El hecho de residir allí era signo de piedad: que, procedentes de tantas naciones, hubieran dejado su patria, su casa y sus parientes, y residieran allí. [...] Como el acontecimiento había tenido lugar en una casa, naturalmente acudieron desde fuera. La multitud estaba desconcertada, toda conmovida.",
+      "homilia": 4,
+      "parrafosFuente": [
+        "5"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-IV.json"
     },
     {
       "id": "crisostomo-hch-4-5",
@@ -233,10 +299,14 @@
       "hasta": 13,
       "autor": "San Juan Crisóstomo",
       "obra": "Homilía IV sobre los Hechos de los Apóstoles",
-      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889), ed. Philip Schaff; selección traducida del inglés.",
-      "tipo": "Fragmento · traducción de trabajo",
-      "texto": "Observa su piedad: no pronuncian un juicio precipitado, sino que quedan perplejos; mientras que aquellos temerarios se apresuran a decir que están llenos de vino nuevo.",
-      "localizadorEditorial": "https://www.newadvent.org/fathers/210104.htm"
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Observa su piedad: no pronuncian un juicio precipitado, sino que quedan perplejos; mientras que aquellos temerarios se apresuran a decir: «Estos están llenos de vino nuevo». [...] Observa la ingenuidad de estos hombres. Estaban admirados y perplejos, diciendo: «¿Qué significa esto?». Pero otros, burlándose, dijeron: «Estos están llenos de vino nuevo».",
+      "homilia": 4,
+      "parrafosFuente": [
+        "7"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-IV.json"
     },
     {
       "id": "crisostomo-hch-5-1",
@@ -3852,6 +3922,580 @@
       "parrafosFuente": [
         "24"
       ]
+    },
+    {
+      "id": "crisostomo-hch-2-revision-02",
+      "capitulo": 1,
+      "desde": 6,
+      "hasta": 6,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía II sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Conocían tan bien su mansedumbre que, aun después de su pasión, le preguntan: «¿Restablecerás el reino?». Y, sin embargo, les había dicho antes que oirían hablar de guerras y rumores de guerras, pero que todavía no era el fin. Ahora preguntan por el reino, no por el fin. [...] Le dirigen esta pregunta pensando que ellos mismos alcanzarían gran honor si aquello sucediera.",
+      "homilia": 2,
+      "parrafosFuente": [
+        "4",
+        "7"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-II.json"
+    },
+    {
+      "id": "crisostomo-hch-2-revision-03",
+      "capitulo": 1,
+      "desde": 7,
+      "hasta": 7,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía II sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Como sus pensamientos se han elevado, también él les habla en términos más elevados. Ya no les dice: «De aquel día ni siquiera el Hijo del Hombre sabe» (Mc 13,32), sino: «No os corresponde conocer los tiempos o momentos que el Padre ha establecido con su propia autoridad». [...] ¿Qué es más grande, dime: aprender que alguien reinará, o aprender el tiempo en que lo hará? [...] Así como acababa de decir «dentro de no muchos días», deseando que permanecieran vigilantes, sin declarar abiertamente el momento preciso, así sucede también aquí.",
+      "homilia": 2,
+      "parrafosFuente": [
+        "4"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-II.json"
+    },
+    {
+      "id": "crisostomo-hch-2-revision-04",
+      "capitulo": 1,
+      "desde": 7,
+      "hasta": 7,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía II sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Para que los discípulos no dijeran: «¿Por qué dejas el asunto en suspenso?», añade: «Que el Padre ha establecido con su propia autoridad». Y, sin embargo, había declarado que la autoridad del Padre y la suya eran una, como cuando dijo: «Así como el Padre resucita a los muertos y les da vida, así también el Hijo da vida a quienes quiere» (Jn 5,21). Si allí donde es necesario obrar actúas con el mismo poder que el Padre, ¿allí donde conviene conocer no conoces con el mismo poder? Ciertamente resucitar a los muertos es mucho más grande que conocer el día.",
+      "homilia": 2,
+      "parrafosFuente": [
+        "4"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-II.json"
+    },
+    {
+      "id": "crisostomo-hch-2-revision-07",
+      "capitulo": 1,
+      "desde": 8,
+      "hasta": 8,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía II sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Recibiréis poder cuando el Espíritu Santo venga sobre vosotros». Dice «venga sobre vosotros», no «sea enviado», para mostrar la igual majestad del Espíritu. ¿Cómo te atreves, pues, tú que te opones al Espíritu, a llamarlo creatura? «Y seréis mis testigos». Insinuaba así la ascensión.",
+      "homilia": 2,
+      "parrafosFuente": [
+        "7"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-II.json"
+    },
+    {
+      "id": "crisostomo-hch-2-revision-09",
+      "capitulo": 1,
+      "desde": 9,
+      "hasta": 9,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía II sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "¿Por qué lo recibió una nube? También esto era un signo seguro de que subió al cielo. No fuego, como en el caso de Elías, ni un carro de fuego, sino una nube, que era símbolo del cielo, como dice el profeta: «El que hace de las nubes su carro» (Sal 104,3). Esto se dice del mismo Padre. [...] Así como se reconoce al rey por su carro real, así también le fue enviado a él el carro real.",
+      "homilia": 2,
+      "parrafosFuente": [
+        "5",
+        "7"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-II.json"
+    },
+    {
+      "id": "crisostomo-hch-2-revision-10",
+      "capitulo": 1,
+      "desde": 10,
+      "hasta": 11,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía II sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "De nuevo, su apariencia exterior resulta alentadora: estaban vestidos de blanco. Eran ángeles en forma de hombres. [...] ¿Por qué se dice «hombres»? Porque habían tomado completamente esa forma, para que quienes los miraban no quedaran sobrecogidos. [...] Con razón son dos, pues «por boca de dos testigos se establecerá toda palabra» (Dt 19,15; Mt 18,16), y ambos dicen lo mismo.",
+      "homilia": 2,
+      "parrafosFuente": [
+        "5",
+        "6",
+        "7"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-II.json"
+    },
+    {
+      "id": "crisostomo-hch-2-revision-11",
+      "capitulo": 1,
+      "desde": 11,
+      "hasta": 11,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía II sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Los ángeles no dijeron «al que visteis ser elevado», sino «al que visteis subir al cielo»: hablan de ascensión, no de asunción; la expresión «ser elevado» se refiere a la carne. Por la misma razón dicen: «El que fue elevado de entre vosotros vendrá así», no «será enviado», sino «vendrá». [...] Les ha dado una indicación nada pequeña de la naturaleza de su segunda venida: «Vendrá así» significa con el cuerpo, y que vendrá de nuevo al juicio de ese modo, sobre una nube.",
+      "homilia": 2,
+      "parrafosFuente": [
+        "6"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-II.json"
+    },
+    {
+      "id": "crisostomo-hch-2-revision-12",
+      "capitulo": 1,
+      "desde": 11,
+      "hasta": 11,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía II sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "También sus palabras estaban destinadas a consolarlos: «¿Por qué estáis mirando al cielo?». No quisieron que siguieran esperándolo allí. [...] Que vendrá de ese modo, dicen, y que debéis esperarlo del cielo. [...] Si alguien desea ver a Cristo, si alguien se aflige por no haberlo visto, después de oír esto muestre una vida admirable, y ciertamente lo verá y no quedará defraudado. Pues Cristo vendrá con mayor gloria, aunque «así», de ese modo, con un cuerpo.",
+      "homilia": 2,
+      "parrafosFuente": [
+        "6",
+        "8"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-II.json"
+    },
+    {
+      "id": "crisostomo-hch-2-revision-13",
+      "capitulo": 1,
+      "desde": 11,
+      "hasta": 11,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía II sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Esto es una confirmación de la resurrección: pues si fue elevado con un cuerpo, mucho más debió de haber resucitado con un cuerpo.",
+      "homilia": 2,
+      "parrafosFuente": [
+        "9"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-II.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-14",
+      "capitulo": 1,
+      "desde": 12,
+      "hasta": 12,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Entonces regresaron», dice, es decir, después de haber oído. Porque no habrían podido soportarlo si el ángel no les hubiera remitido a otra venida. Me parece que fue también en sábado cuando sucedieron estas cosas, pues no habría precisado así la distancia. [...] No había un largo camino que recorrer, que pudiera ser motivo de alarma para ellos, cuando todavía temblaban y tenían miedo.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "4",
+        "9"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json",
+      "notaEditorial": "La identificación del día de la ascensión con el sábado es una conjetura de Crisóstomo, no un dato explícito del relato."
+    },
+    {
+      "id": "crisostomo-hch-3-revision-16",
+      "capitulo": 1,
+      "desde": 13,
+      "hasta": 13,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Cuando entraron, subieron a una habitación superior». No se atrevían a mostrarse en la ciudad. Hicieron también bien en subir a una habitación superior, pues así era menos fácil detenerlos de inmediato.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "9"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-18",
+      "capitulo": 1,
+      "desde": 14,
+      "hasta": 14,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Todos perseveraban unánimemente en la oración junto con las mujeres». Pues esta es un arma poderosa en las pruebas, y para ello habían sido instruidos. [...] «Con las mujeres», dice, pues había dicho que lo habían seguido; «y con María, la madre de Jesús». [...] «Y con sus hermanos». También estos habían sido antes incrédulos.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "5"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-19",
+      "capitulo": 1,
+      "desde": 14,
+      "hasta": 14,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Quizá José había muerto ya, pues no es de suponer que, habiendo llegado a creer los hermanos, José no creyera, él que en realidad había creído antes que nadie. Es cierto que en ninguna parte encontramos que considerara a Cristo como un mero hombre.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "9"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-20",
+      "capitulo": 1,
+      "desde": 15,
+      "hasta": 15,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Por ser fervoroso, por haber recibido de Cristo el encargo del rebaño y por tener la precedencia en honor, Pedro comienza siempre el discurso. [...] Observa cómo Pedro lo hace todo con el consentimiento común, nada de manera imperiosa. Y no habla así sin motivo: observa cómo los consuela acerca de lo que había sucedido, pues lo sucedido les había causado no poca consternación.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "5"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-21",
+      "capitulo": 1,
+      "desde": 15,
+      "hasta": 15,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Considera también la moderación de Santiago, que recibió el episcopado de Jerusalén, y aquí no dice nada. Observa también la gran moderación de los otros apóstoles, cómo le ceden el puesto y ya no disputan entre sí. Pues aquella Iglesia estaba como en el cielo, sin ocuparse de los asuntos mundanos y resplandeciendo, no por sus muros ni por su número, sino por el celo de quienes formaban la asamblea. [...] «Juntos» estaban en toda ocasión.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "10"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-22",
+      "capitulo": 1,
+      "desde": 16,
+      "hasta": 16,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Hermanos», dice Pedro. Pues si el Señor los llamó hermanos, mucho más puede hacerlo él. [...] ¡Mira la dignidad de la Iglesia, su condición angélica! No hay allí distinción: «ni varón ni mujer» (Gál 3,28). ¡Ojalá fueran así las Iglesias ahora! Nadie tenía allí su mente llena de asuntos mundanos.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "6"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-24",
+      "capitulo": 1,
+      "desde": 16,
+      "hasta": 16,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Acerca de Judas —dice—, que fue guía». Observa también aquí la disposición prudente de aquel hombre: cómo no lo menciona con desprecio ni dice «aquel miserable», «aquel malvado», sino que se limita a exponer el hecho; ni siquiera dice «el que lo traicionó», sino que hace lo posible por trasladar la culpa a otros; y tampoco censura severamente a estos: «El que fue guía de los que prendieron a Jesús».",
+      "homilia": 3,
+      "parrafosFuente": [
+        "7"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-25",
+      "capitulo": 1,
+      "desde": 17,
+      "hasta": 17,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Porque estaba contado entre nosotros —dice— y había obtenido parte de este ministerio». [...] Por esto convenía proponer a otro, para que fuera testigo en su lugar. [...] En todas partes lo llama «parte» o «suerte», mostrando que todo procede de la gracia y de la elección de Dios, y recordándoles los tiempos antiguos, pues Dios lo escogió para su propia porción, como antiguamente tomó a los levitas.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "7",
+        "12"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-26",
+      "capitulo": 1,
+      "desde": 18,
+      "hasta": 18,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Este adquirió un campo con el salario de la iniquidad». Da a su discurso un sentido moral e indica veladamente la causa de la maldad, porque llevaba consigo una reprensión. [...] Se detiene también en las circunstancias relativas a Judas, mostrando que el mismo salario de la traición se convirtió en heraldo de su castigo.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "7",
+        "12"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-27",
+      "capitulo": 1,
+      "desde": 19,
+      "hasta": 19,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Se hizo conocido de todos los habitantes de Jerusalén, de modo que aquel campo se llama en su propia lengua Acéldama, es decir, campo de sangre». [...] Cuando presenta a sus adversarios como testigos, tanto por el hecho de que ellos le dieron aquel nombre como al decir «en su propia lengua», esto es lo que quiere indicar.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "7"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-28",
+      "capitulo": 1,
+      "desde": 20,
+      "hasta": 20,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Después del acontecimiento presenta oportunamente al profeta: «Está escrito en el libro de los Salmos: quede desierta su morada y no haya quien habite en ella» (Sal 69,25); esto se dice del campo y de la morada. «Y que otro tome su cargo»: es decir, su oficio, su sacerdocio. Así pues, dice, esto no es consejo mío, sino del que anunció de antemano estas cosas. Para no parecer que emprende algo grande, como lo que había hecho Cristo, aduce al profeta como testigo.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "8"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-30",
+      "capitulo": 1,
+      "desde": 21,
+      "hasta": 22,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Decir que se presentaran los dignos habría sido insultar a los demás, pero ahora remite el asunto a la duración del tiempo. [...] Observa cuánto desea que sean testigos oculares. Es cierto que pronto había de venir el Espíritu; y, sin embargo, muestra gran cuidado respecto de esta circunstancia. [...] No dijo «testigo de sus restantes acciones», sino testigo de la resurrección solamente. Porque era más digno de crédito aquel testigo que podía declarar que el mismo que comió y bebió y fue crucificado, ese mismo resucitó.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "8",
+        "13"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-31",
+      "capitulo": 1,
+      "desde": 23,
+      "hasta": 23,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Designaron a dos», dice. ¿Por qué no a muchos? Para que la decepción no se extendiera más lejos, alcanzando a muchos. Además, no sin motivo pone a Matías en último lugar: quiere mostrar que frecuentemente quien es honrado entre los hombres es inferior ante Dios.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "8",
+        "14"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-33",
+      "capitulo": 1,
+      "desde": 24,
+      "hasta": 25,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Todos oran en común diciendo: «Tú, Señor, que conoces los corazones de todos, muestra». Tú, no nosotros. Y muy oportunamente emplean el calificativo «el que conoce los corazones», porque por aquel que conoce los corazones debía hacerse la elección. [...] No dijeron «elige», sino «muestra al elegido», sabiendo que todo estaba dispuesto de antemano por Dios.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "14"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-34",
+      "capitulo": 1,
+      "desde": 26,
+      "hasta": 26,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Echaron suertes». Pues todavía no se consideraban dignos de ser instruidos por algún signo. [...] Así el designado completó la comunidad y el orden; pero el otro candidato no se disgustó, pues los escritores apostólicos no habrían ocultado sus faltas, habiendo contado que incluso los principales apóstoles se habían indignado en otras ocasiones.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "14"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-3-revision-35",
+      "capitulo": 1,
+      "desde": 15,
+      "hasta": 16,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía III sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Aplicación pastoral · selección revisada",
+      "texto": "El cargo de gobierno de la Iglesia no era entonces un asunto de dignidad, sino de cuidado providente por los gobernados. Esto no envanecía a los elegidos, pues se los llamaba a peligros, ni llevaba a los no elegidos a quejarse como si hubieran sido deshonrados. [...] Un hombre es apto para una tarea y otro para otra. [...] ¿Por qué se ha convertido esto en motivo de competencia? Porque acudimos al episcopado no como a una tarea de gobierno y cuidado de los hermanos, sino como a un puesto de dignidad y descanso.",
+      "homilia": 3,
+      "parrafosFuente": [
+        "11",
+        "15"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    {
+      "id": "crisostomo-hch-4-revision-37",
+      "capitulo": 2,
+      "desde": 1,
+      "hasta": 1,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía IV sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Era necesario que también los presentes acontecimientos tuvieran lugar durante la fiesta, para que quienes habían presenciado la crucifixión de Cristo vieran también estos acontecimientos.",
+      "homilia": 4,
+      "parrafosFuente": [
+        "4"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-IV.json"
+    },
+    {
+      "id": "crisostomo-hch-4-revision-38",
+      "capitulo": 2,
+      "desde": 2,
+      "hasta": 2,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía IV sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«De repente vino un ruido del cielo». ¿Por qué no ocurrió esto sin signos sensibles? Por esta razón: si aun habiendo sucedido de este modo los hombres dijeron «están llenos de vino nuevo», ¿qué no habrían dicho si hubiera sido de otra manera? [...] Y lo repentino del acontecimiento los sobresaltó y reunió a todos en el lugar. «Como de un viento impetuoso»: esto indica la extraordinaria vehemencia del Espíritu.",
+      "homilia": 4,
+      "parrafosFuente": [
+        "4"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-IV.json"
+    },
+    {
+      "id": "crisostomo-hch-4-revision-39",
+      "capitulo": 2,
+      "desde": 3,
+      "hasta": 3,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía IV sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Se les aparecieron lenguas divididas, como de fuego». Observa cómo se dice siempre «como», y con razón, para que no tengas concepciones groseramente sensibles del Espíritu. [...] Por tanto, no era viento. [...] Cuando el Espíritu había de darse a conocer a Juan, descendió sobre la cabeza de Cristo como en forma de paloma; pero ahora, cuando había de convertirse una multitud entera, es «como de fuego». «Y se posó sobre cada uno de ellos». Esto significa que permaneció y descansó sobre ellos, pues el posarse indica estabilidad y permanencia.",
+      "homilia": 4,
+      "parrafosFuente": [
+        "4"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-IV.json"
+    },
+    {
+      "id": "crisostomo-hch-4-revision-42",
+      "capitulo": 2,
+      "desde": 2,
+      "hasta": 3,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía IV sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "La abundancia se indicaba por el viento, así como la vehemencia por el fuego. [...] La mano de Dios toca la lengua de otro profeta (Jr 1,9), pero aquí es el propio Espíritu Santo: tan igual es en honor al Padre y al Hijo. [...] Aquellos tenían que ocuparse de una sola nación y de su propio pueblo; estos, en cambio, del mundo entero y de hombres a quienes nunca habían conocido.",
+      "homilia": 4,
+      "parrafosFuente": [
+        "6"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-IV.json"
+    },
+    {
+      "id": "crisostomo-hch-4-revision-43",
+      "capitulo": 2,
+      "desde": 3,
+      "hasta": 3,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía IV sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "No te detengas únicamente en que «se les aparecieron lenguas divididas», sino advierte que eran «de fuego». Tal fuego puede encender infinito combustible. Y bien se dice «divididas», pues procedían de una sola raíz, para que aprendas que era una acción enviada por el Paráclito. [...] Así como el fuego enciende tantas llamas como quiere, así se manifestó aquí la abundancia del Espíritu, en que cada uno recibió una fuente del Espíritu.",
+      "homilia": 4,
+      "parrafosFuente": [
+        "6",
+        "7"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-IV.json"
+    },
+    {
+      "id": "crisostomo-hch-4-revision-45",
+      "capitulo": 2,
+      "desde": 2,
+      "hasta": 2,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía IV sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Como de un viento impetuoso», manifestando por esto que nada podría resistirles, sino que dispersarían a sus adversarios como un montón de polvo. «Y llenó toda la casa». También la casa era símbolo del mundo.",
+      "homilia": 4,
+      "parrafosFuente": [
+        "7"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-IV.json"
+    },
+    {
+      "id": "crisostomo-hch-4-revision-46",
+      "capitulo": 2,
+      "desde": 7,
+      "hasta": 11,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía IV sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Observa cómo recorren las regiones de oriente a occidente. [...] Esto daba ánimo a los apóstoles: pues ellos no sabían lo que significaba hablar en lengua de los partos, pero ahora lo aprendían de lo que aquellos decían. [...] Así, pues, el testimonio viene de todas partes: de ciudadanos, extranjeros y prosélitos. «Los oímos hablar en nuestras lenguas las maravillas de Dios». Pues no solo hablaban en sus lenguas, sino que eran admirables las cosas que decían.",
+      "homilia": 4,
+      "parrafosFuente": [
+        "5",
+        "7"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-IV.json"
+    },
+    {
+      "id": "crisostomo-hch-4-revision-48",
+      "capitulo": 2,
+      "desde": 13,
+      "hasta": 13,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía IV sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "Dondequiera que existe una seguridad insolente, tiene un solo objeto: hablar a cualquier precio, sin importar qué; no que el hombre diga algo verdadero y pertinente al asunto de que se habla, sino que hable, sea lo que sea. [...] Puesto que era inverosímil que hubieran bebido mucho a aquella hora temprana, atribuyen todo a la calidad del vino y dicen: «Están llenos de él».",
+      "homilia": 4,
+      "parrafosFuente": [
+        "7"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-IV.json"
+    },
+    {
+      "id": "crisostomo-hch-4-revision-49",
+      "capitulo": 2,
+      "desde": 14,
+      "hasta": 14,
+      "autor": "San Juan Crisóstomo",
+      "obra": "Homilía IV sobre los Hechos de los Apóstoles",
+      "edicion": "Nicene and Post-Nicene Fathers, primera serie, vol. XI (1889); traducción de trabajo desde el inglés, cotejada con la transcripción histórica.",
+      "tipo": "Exégesis · selección revisada",
+      "texto": "«Pedro, puesto en pie con los once, levantó la voz». Antes viste su solicitud prudente; aquí ves su valentía. [...] ¿Qué significa «con los once»? Se expresaban mediante una sola voz común y él era la boca de todos. Los once estaban junto a él como testigos de lo que decía. [...] El que no había soportado las preguntas de una pobre muchacha habla ahora con tanta confianza en medio del pueblo, que esto mismo se convierte en una prueba de la resurrección. [...] Considera también la unanimidad de los apóstoles. Ellos mismos le cedieron el oficio de hablar, pues no era necesario que todos hablaran.",
+      "homilia": 4,
+      "parrafosFuente": [
+        "7"
+      ],
+      "localizadorEditorial": "tradicion/edicion/hechos-homilia-IV.json"
     }
   ],
   "homiliasIntegras": {
@@ -3884,6 +4528,23 @@
         "crisostomo-hch-1-integral-24"
       ],
       "fuenteEditorial": "tradicion/edicion/hechos-homilia-I.json"
+    }
+  },
+  "revisionExegetica": {
+    "1": {
+      "estado": "Traducción del cuerpo íntegro; cotejo inglés, pendiente griego."
+    },
+    "2": {
+      "estado": "Exégesis principal y recapitulación revisadas en la edición inglesa; selección ampliada, no edición íntegra ni cotejo griego.",
+      "fuente": "tradicion/edicion/hechos-homilia-II.json"
+    },
+    "3": {
+      "estado": "Exégesis principal y recapitulación revisadas en la edición inglesa; selección ampliada, no edición íntegra ni cotejo griego.",
+      "fuente": "tradicion/edicion/hechos-homilia-III.json"
+    },
+    "4": {
+      "estado": "Exégesis principal y recapitulación revisadas en la edición inglesa; selección ampliada, no edición íntegra ni cotejo griego.",
+      "fuente": "tradicion/edicion/hechos-homilia-IV.json"
     }
   }
 }
