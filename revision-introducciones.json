@@ -1,24 +1,12 @@
 {
   "fecha": "2026-12-01",
-  "alcance": "Primer cotejo por apartados; las fuentes de acceso parcial se identifican como resúmenes. No es revisión académica exhaustiva. Las demás fichas conservan su primera edición.",
+  "alcance": "Cotejo editorial inicial por apartado. Las notas y referencias se conservan en el repositorio; no se muestran en la interfaz de lectura. No equivale a revisión académica exhaustiva. Las referencias primarias identificadas sirven para comprobación; no todas las páginas se abrieron individualmente.",
   "revisadas": [
     "Génesis",
     "Éxodo",
     "Levítico",
     "Números",
     "Deuteronomio",
-    "Ester",
-    "Ester (Suplementos Griegos)",
-    "Baruc",
-    "Carta de Jeremías",
-    "Daniel",
-    "Daniel (Suplementos Griegos)",
-    "Evangelio según San Mateo",
-    "Evangelio según San Marcos",
-    "Evangelio según San Lucas",
-    "Evangelio según San Juan"
-  ],
-  "pendientes": [
     "Josué",
     "Jueces",
     "Rut",
@@ -32,7 +20,19 @@
     "Nehemías",
     "Tobías",
     "Judit",
+    "Ester",
+    "Ester (Suplementos Griegos)",
     "Primer Libro de los Macabeos",
+    "Baruc",
+    "Carta de Jeremías",
+    "Daniel",
+    "Daniel (Suplementos Griegos)",
+    "Evangelio según San Mateo",
+    "Evangelio según San Marcos",
+    "Evangelio según San Lucas",
+    "Evangelio según San Juan"
+  ],
+  "pendientes": [
     "Segundo Libro de los Macabeos",
     "Job",
     "Salmos",
@@ -219,6 +219,204 @@
       "campo": "estructura",
       "antes": "1,1-18: prólogo; 1,19–12: signos; 13–20: hora y Pascua; 21: epílogo.",
       "despues": "1,1-18: prólogo; 1,19–12,50: libro de los signos; 13,1–20,31: libro de la gloria, pasión y Pascua; 21: epílogo."
+    },
+    {
+      "libro": "Josué",
+      "campo": "autoria",
+      "antes": "La tradición asocia el libro con Josué. Se suele estudiar como parte de una historia de orientación deuteronómica, con fuentes y redacciones diversas.",
+      "despues": "La tradición vincula el libro con Josué, sucesor de Moisés. La investigación reconoce tradiciones antiguas reelaboradas por autores posteriores; una propuesta frecuente relaciona una edición con la época de Josías y su reelaboración con el exilio."
+    },
+    {
+      "libro": "Josué",
+      "campo": "estructura",
+      "antes": "1–12: entrada y campañas; 13–21: reparto; 22–24: fidelidad y renovación de alianza.",
+      "despues": "1–12: entrada en Canaán y campañas; 13–21: distribución de la tierra; 22–24: relaciones entre las tribus, despedida de Josué y renovación de la alianza."
+    },
+    {
+      "libro": "Jueces",
+      "campo": "estructura",
+      "antes": "1–2: introducción; 3–16: jueces; 17–21: crisis religiosa y social.",
+      "despues": "1,1–3,6: situación de Canaán e introducción teológica; 3,7–16,31: historias de los jueces; 17–21: episodios sobre Dan y Benjamín."
+    },
+    {
+      "libro": "Rut",
+      "campo": "autoria",
+      "antes": "Autor anónimo. Aunque la historia se ambienta en tiempos de los jueces, la fecha literaria es discutida; se propone con frecuencia época persa.",
+      "despues": "El texto no identifica a su autor; una tradición rabínica lo atribuye a Samuel. El relato se ambienta antes de la monarquía, pero la fecha de composición se discute, con propuestas monárquicas y posexílicas."
+    },
+    {
+      "libro": "Rut",
+      "campo": "contexto",
+      "antes": "Belén y Moab en un marco agrario de viudez, migración, parentesco y protección familiar.",
+      "despues": "La narración transcurre entre Moab y Belén y refleja prácticas agrarias, protección de viudas, vínculos familiares y tensiones respecto de los extranjeros."
+    },
+    {
+      "libro": "Primer Libro de Samuel",
+      "campo": "autoria",
+      "antes": "El título recuerda a Samuel, no identifica al redactor. La tradición lo vincula también a Natán y Gad; la crítica reconoce diversas tradiciones narrativas.",
+      "despues": "El título remite al profeta Samuel, no a un autor identificado. Una tradición rabínica lo vincula con Samuel; 1 Cr 29,29 menciona también escritos de Natán y Gad. Los estudios literarios reconocen diversas tradiciones reelaboradas por un redactor deuteronomista."
+    },
+    {
+      "libro": "Primer Libro de Samuel",
+      "campo": "estructura",
+      "antes": "1–7: Samuel; 8–15: Saúl; 16–31: ascenso de David y caída de Saúl.",
+      "despues": "1–7: Elí, Samuel y el arca; 8–12: establecimiento de la monarquía; 13–15: reinado y rechazo de Saúl; 16–31: ascenso de David y caída de Saúl."
+    },
+    {
+      "libro": "Segundo Libro de Samuel",
+      "campo": "estructura",
+      "antes": "1–8: consolidación y alianza; 9–20: familia y crisis; 21–24: apéndices.",
+      "despues": "1–2,7: transición y reconocimiento de David; 2,8–8: reinado y consolidación; 9–20: conflictos familiares y sucesión; 21–24: apéndices."
+    },
+    {
+      "libro": "Primer Libro de los Reyes",
+      "campo": "estructura",
+      "antes": "1–11: Salomón; 12–16: reinos divididos; 17–22: Elías y crisis.",
+      "despues": "1–11: reinado de Salomón; 12–16: división y primeros reyes; 17–19: Elías; 20–22: conflictos bajo Ajab y sus sucesores."
+    },
+    {
+      "libro": "Segundo Libro de los Reyes",
+      "campo": "estructura",
+      "antes": "1–13: Eliseo; 14–17: caída de Israel; 18–25: Judá y exilio.",
+      "despues": "1–13: Elías, Eliseo y cambios dinásticos; 14–17: historia de los dos reinos y caída de Samaría; 18–25: Judá, destrucción de Jerusalén y epílogo del exilio."
+    },
+    {
+      "libro": "Primer Libro de las Crónicas",
+      "campo": "estructura",
+      "antes": "1–9: genealogías; 10–29: David, templo y organización cultual.",
+      "despues": "1,1–9,34: genealogías y habitantes de Jerusalén; 9,35–29,30: transición desde Saúl y relato del reinado de David, con preparación del culto y del templo."
+    },
+    {
+      "libro": "Segundo Libro de las Crónicas",
+      "campo": "autoria",
+      "antes": "Continuación de Crónicas, obra de autor o círculo anónimo; su relación literaria con Esdras-Nehemías es discutida.",
+      "despues": "Continuación de una única obra dividida en dos libros; el autor o círculo editor es anónimo. Muchos investigadores distinguen al Cronista de los redactores de Esdras-Nehemías."
+    },
+    {
+      "libro": "Segundo Libro de las Crónicas",
+      "campo": "tradicion",
+      "antes": "La oración de dedicación del templo y el retorno del exilio inspiran lecturas sobre la comunidad reunida ante Dios.",
+      "despues": "La dedicación del templo (2 Cr 5–7) ofrece un relato de oración comunitaria y de presencia divina. La invitación a la conversión de 2 Cr 7,14 debe entenderse en el marco de la alianza con Israel."
+    },
+    {
+      "libro": "Esdras",
+      "campo": "autoria",
+      "antes": "Asociado tradicionalmente a Esdras; incorpora documentos y materiales de memoria, con edición anónima posterior.",
+      "despues": "El libro está asociado a Esdras, sacerdote y escriba. Esdras y Nehemías fueron transmitidos como una sola obra; incorporan memorias y documentos, reunidos por redactores no identificados."
+    },
+    {
+      "libro": "Esdras",
+      "campo": "tradicion",
+      "antes": "La Iglesia lee la restauración como llamada a renovar la fidelidad; las medidas matrimoniales requieren situarse en su contexto histórico.",
+      "despues": "La tradición judía concede a Esdras un lugar destacado en la transmisión de la Torá. La lectura cristiana puede reconocer en la restauración una llamada a la fidelidad; las medidas sobre matrimonios deben comprenderse en su contexto histórico."
+    },
+    {
+      "libro": "Nehemías",
+      "campo": "autoria",
+      "antes": "Incluye memorias en primera persona vinculadas a Nehemías, reelaboradas en una composición con Esdras.",
+      "despues": "Incluye memorias en primera persona atribuidas a Nehemías, gobernador de Judá, integradas con otros materiales en la antigua unidad literaria Esdras-Nehemías."
+    },
+    {
+      "libro": "Nehemías",
+      "campo": "tradicion",
+      "antes": "Neh 8 ofrece una imagen de proclamación comunitaria de la Escritura, escucha e interpretación.",
+      "despues": "Neh 8 presenta la proclamación pública de la Ley, su explicación y la respuesta de la asamblea. Ofrece un antecedente bíblico para reflexionar sobre la escucha comunitaria de la Escritura."
+    },
+    {
+      "libro": "Tobías",
+      "campo": "autoria",
+      "antes": "Autor judío anónimo. Se conservan fragmentos arameos y hebreos en Qumrán, junto a distintas versiones griegas.",
+      "despues": "Autor judío anónimo. Probablemente se escribió en arameo; en Qumrán se hallaron fragmentos de cuatro manuscritos arameos y uno hebreo. Se conservan distintas recensiones griegas."
+    },
+    {
+      "libro": "Tobías",
+      "campo": "contexto",
+      "antes": "Ambientado en la diáspora asiria; suele situarse su composición en época helenística temprana. No todas sus referencias históricas son literalmente compatibles.",
+      "despues": "Ambientado en la diáspora asiria, con episodios en Nínive y Media. Se propone una composición a comienzos del siglo II a. C.; el lugar es desconocido y los datos históricos sirven a la narración religiosa."
+    },
+    {
+      "libro": "Tobías",
+      "campo": "estructura",
+      "antes": "1–3: pruebas; 4–12: viaje, matrimonio y curación; 13–14: acción de gracias.",
+      "despues": "1–3: pruebas y oración de Tobit y Sara; 4–12: viaje de Tobías, matrimonio, curación y revelación de Rafael; 13: cántico; 14: despedida y conclusión."
+    },
+    {
+      "libro": "Tobías",
+      "campo": "tradicion",
+      "antes": "Deuterocanónico católico; Tob 8 se utiliza en la liturgia matrimonial y Rafael ocupa un lugar en la tradición sobre los ángeles.",
+      "despues": "Deuterocanónico católico. La oración matrimonial de Tob 8,4-8 y la figura de Rafael expresan la confianza en la providencia. El Catecismo 2300 cita Tob 1,16-18 al tratar la sepultura de los difuntos."
+    },
+    {
+      "libro": "Judit",
+      "campo": "estructura",
+      "antes": "1–7: amenaza; 8–13: iniciativa de Judit; 14–16: victoria y alabanza.",
+      "despues": "1–3: amenaza asiria; 4–7: sitio de Betulia; 8,1–10,10: Judit y su decisión; 10,11–13,20: actuación ante Holofernes; 14–16: victoria y acción de gracias."
+    },
+    {
+      "libro": "Judit",
+      "campo": "tradicion",
+      "antes": "Deuterocanónico; la alabanza a Judit (Jdt 13,18) ha resonado en la tradición litúrgica mariana, sin identificar a ambas mujeres.",
+      "despues": "Deuterocanónico. La liturgia mariana ha recibido la bendición de Judit (Jdt 13,18); Benedicto XVI explicó esa aplicación a María en la homilía del 14 de junio de 2008."
+    },
+    {
+      "libro": "Primer Libro de los Macabeos",
+      "campo": "autoria",
+      "antes": "Autor judío anónimo; probablemente compuesto en hebreo y conservado principalmente en griego.",
+      "despues": "Autor judío anónimo, probablemente de Judea. El original hebreo no se conserva; ha llegado principalmente a través de una traducción griega antigua."
+    },
+    {
+      "libro": "Primer Libro de los Macabeos",
+      "campo": "contexto",
+      "antes": "Revuelta macabea y consolidación asmonea, aproximadamente 175–134 a. C.; obra escrita hacia fines del siglo II a. C.",
+      "despues": "Narra la crisis bajo los seléucidas y el ascenso asmoneo, entre 175 y 134 a. C. Se propone una composición hacia el año 100 a. C."
+    },
+    {
+      "libro": "Primer Libro de los Macabeos",
+      "campo": "estructura",
+      "antes": "1–2: persecución y revuelta; 3–9: Judas; 9–12: Jonatán; 13–16: Simón y sucesión.",
+      "despues": "1–2: crisis y revuelta; 3,1–9,22: Judas; 9,23–12,53: Jonatán; 13–16: Simón y sucesión."
+    }
+  ],
+  "lotes": [
+    {
+      "fecha": "2026-12-01",
+      "revisadas": [
+        "Génesis",
+        "Éxodo",
+        "Levítico",
+        "Números",
+        "Deuteronomio",
+        "Ester",
+        "Ester (Suplementos Griegos)",
+        "Baruc",
+        "Carta de Jeremías",
+        "Daniel",
+        "Daniel (Suplementos Griegos)",
+        "Evangelio según San Mateo",
+        "Evangelio según San Marcos",
+        "Evangelio según San Lucas",
+        "Evangelio según San Juan"
+      ]
+    },
+    {
+      "fecha": "2026-12-01",
+      "revisadas": [
+        "Josué",
+        "Jueces",
+        "Rut",
+        "Primer Libro de Samuel",
+        "Segundo Libro de Samuel",
+        "Primer Libro de los Reyes",
+        "Segundo Libro de los Reyes",
+        "Primer Libro de las Crónicas",
+        "Segundo Libro de las Crónicas",
+        "Esdras",
+        "Nehemías",
+        "Tobías",
+        "Judit",
+        "Primer Libro de los Macabeos"
+      ],
+      "nota": "Revisión histórica y literaria con introducciones NABRE, Luther Seminary y fuentes primarias; algunas afirmaciones de recepción aún requieren bibliografía específica."
     }
   ]
 }

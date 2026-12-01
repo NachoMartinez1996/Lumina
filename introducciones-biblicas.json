@@ -427,121 +427,1001 @@
       }
     },
     "Josué": {
-      "autoria": "La tradición asocia el libro con Josué. Se suele estudiar como parte de una historia de orientación deuteronómica, con fuentes y redacciones diversas.",
+      "autoria": "La tradición vincula el libro con Josué, sucesor de Moisés. La investigación reconoce tradiciones antiguas reelaboradas por autores posteriores; una propuesta frecuente relaciona una edición con la época de Josías y su reelaboración con el exilio.",
       "contexto": "Narra la entrada en Canaán y la distribución de la tierra; los modelos históricos y arqueológicos del asentamiento son debatidos.",
       "genero": "Historia teológica, relatos de guerra, listas territoriales y discursos.",
-      "estructura": "1–12: entrada y campañas; 13–21: reparto; 22–24: fidelidad y renovación de alianza.",
+      "estructura": "1–12: entrada en Canaán y campañas; 13–21: distribución de la tierra; 22–24: relaciones entre las tribus, despedida de Josué y renovación de la alianza.",
       "teologia": "Don de la tierra, fidelidad, memoria y elección comunitaria.",
       "tradicion": "Heb 4 distingue el descanso de Josué del descanso definitivo de Dios; las guerras requieren lectura contextual, no justificación de violencia actual.",
-      "fuente": "https://bible.usccb.org/bible/joshua/0"
+      "fuente": "https://bible.usccb.org/bible/joshua/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado; distingue fuentes consultadas, referencias bíblicas primarias de comprobación y síntesis interpretativa. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "Schifferdecker y Melanchthon presentan el modelo de edición monárquica tardía y redacción exílica como reconstrucción histórica, no testimonio directo.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Background of Joshua",
+                "url": "https://enterthebible.org/courses/joshua/lessons/background-of-joshua/"
+              },
+              {
+                "titulo": "Talmud de Babilonia, Bava Batra 14b (tradición de atribución)",
+                "url": "https://www.sefaria.org/Bava_Batra.14b?lang=bi"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "La introducción distingue relato y distancia temporal del redactor; no acredita por sí sola un modelo arqueológico de conquista.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Background of Joshua",
+                "url": "https://enterthebible.org/courses/joshua/lessons/background-of-joshua/"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "La narración combina campañas, listas y discursos, según el esquema literario.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Outline of Joshua",
+                "url": "https://enterthebible.org/courses/joshua/lessons/outline-of-joshua/"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "División en conquista, distribución y conclusión; las transiciones son temáticas.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Outline of Joshua",
+                "url": "https://enterthebible.org/courses/joshua/lessons/outline-of-joshua/"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "Tierra prometida, obediencia y unidad de Israel.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Theological Themes in Joshua",
+                "url": "https://enterthebible.org/courses/joshua/lessons/theological-themes-in-joshua/"
+              },
+              {
+                "titulo": "Luther Seminary · Background of Joshua",
+                "url": "https://enterthebible.org/courses/joshua/lessons/background-of-joshua/"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "Heb 4,8-11 es referencia primaria de la relectura del descanso; la advertencia ética es criterio editorial, no cita de la fuente.",
+            "fuentes": [
+              {
+                "titulo": "Texto bíblico · hebrews 4",
+                "url": "https://bible.usccb.org/bible/hebrews/4"
+              }
+            ]
+          }
+        }
+      }
     },
     "Jueces": {
       "autoria": "Autor desconocido; una tradición judía lo atribuye a Samuel. Los estudios identifican relatos regionales integrados en una trama deuteronómica.",
       "contexto": "Evoca una sociedad tribal anterior a la monarquía, con conflictos locales cuya reconstrucción es limitada.",
       "genero": "Ciclos narrativos de libertadores, relatos y apéndices.",
-      "estructura": "1–2: introducción; 3–16: jueces; 17–21: crisis religiosa y social.",
+      "estructura": "1,1–3,6: situación de Canaán e introducción teológica; 3,7–16,31: historias de los jueces; 17–21: episodios sobre Dan y Benjamín.",
       "teologia": "Infidelidad, misericordia, fragilidad de los libertadores y desintegración comunitaria.",
       "tradicion": "Heb 11,32 recuerda a varios jueces como figuras de fe, sin convertir cada acción narrada en modelo moral.",
-      "fuente": "https://bible.usccb.org/bible/judges/0"
+      "fuente": "https://bible.usccb.org/bible/judges/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado; distingue fuentes consultadas, referencias bíblicas primarias de comprobación y síntesis interpretativa. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La atribución a Samuel pertenece al Talmud; la introducción NABRE reconoce fuentes anteriores integradas por un redactor deuteronomista.",
+            "fuentes": [
+              {
+                "titulo": "Talmud de Babilonia, Bava Batra 14b (tradición de atribución)",
+                "url": "https://www.sefaria.org/Bava_Batra.14b?lang=bi"
+              },
+              {
+                "titulo": "NABRE · introducción a judges",
+                "url": "https://bible.usccb.org/bible/judges/0"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "El relato se sitúa entre la muerte de Josué y la monarquía; se conserva la cautela histórica.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a judges",
+                "url": "https://bible.usccb.org/bible/judges/0"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "Relatos de líderes, no una colección de magistrados judiciales; episodios de distintos alcances.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a judges",
+                "url": "https://bible.usccb.org/bible/judges/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se precisan las dos introducciones y el inicio de los ciclos narrativos.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a judges",
+                "url": "https://bible.usccb.org/bible/judges/0"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "La introducción destaca el ciclo de infidelidad, opresión, clamor y liberación.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a judges",
+                "url": "https://bible.usccb.org/bible/judges/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "Heb 11,32 enumera a varios de los jueces; la salvedad ética es editorial.",
+            "fuentes": [
+              {
+                "titulo": "Texto bíblico · hebrews 11",
+                "url": "https://bible.usccb.org/bible/hebrews/11"
+              }
+            ]
+          }
+        }
+      }
     },
     "Rut": {
-      "autoria": "Autor anónimo. Aunque la historia se ambienta en tiempos de los jueces, la fecha literaria es discutida; se propone con frecuencia época persa.",
-      "contexto": "Belén y Moab en un marco agrario de viudez, migración, parentesco y protección familiar.",
+      "autoria": "El texto no identifica a su autor; una tradición rabínica lo atribuye a Samuel. El relato se ambienta antes de la monarquía, pero la fecha de composición se discute, con propuestas monárquicas y posexílicas.",
+      "contexto": "La narración transcurre entre Moab y Belén y refleja prácticas agrarias, protección de viudas, vínculos familiares y tensiones respecto de los extranjeros.",
       "genero": "Relato breve de carácter familiar y teológico.",
       "estructura": "1: retorno; 2: encuentro; 3: petición; 4: resolución y genealogía.",
       "teologia": "Lealtad, providencia, acogida del extranjero y solidaridad.",
       "tradicion": "Rut aparece en la genealogía de Jesús (Mt 1,5); su inclusión subraya la amplitud de la historia de la promesa.",
-      "fuente": "https://bible.usccb.org/bible/ruth/0"
+      "fuente": "https://bible.usccb.org/bible/ruth/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado; distingue fuentes consultadas, referencias bíblicas primarias de comprobación y síntesis interpretativa. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "Bava Batra 14b recoge la atribución tradicional. Jacobson explica que la obra mira retrospectivamente al origen de la dinastía davídica; se evita adjudicarle una fecha precisa.",
+            "fuentes": [
+              {
+                "titulo": "Talmud de Babilonia, Bava Batra 14b (tradición de atribución)",
+                "url": "https://www.sefaria.org/Bava_Batra.14b?lang=bi"
+              },
+              {
+                "titulo": "Luther Seminary · Background of Ruth",
+                "url": "https://enterthebible.org/courses/ruth/lessons/background-of-ruth/"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "El estudio describe espigueo, cosechas, ancianos en la puerta y sospechas hacia los moabitas.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Background of Ruth",
+                "url": "https://enterthebible.org/courses/ruth/lessons/background-of-ruth/"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "Relato breve centrado en la familia, con resolución genealógica.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Outline of Ruth",
+                "url": "https://enterthebible.org/courses/ruth/lessons/outline-of-ruth/"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Los cuatro capítulos articulan retorno, encuentro, petición y resolución.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Outline of Ruth",
+                "url": "https://enterthebible.org/courses/ruth/lessons/outline-of-ruth/"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "Lealtad, acogida y cuidado del vulnerable son ejes de la lectura.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Background of Ruth",
+                "url": "https://enterthebible.org/courses/ruth/lessons/background-of-ruth/"
+              },
+              {
+                "titulo": "Luther Seminary · Theological Themes in Ruth",
+                "url": "https://enterthebible.org/courses/ruth/lessons/theological-themes-in-ruth/"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "Mt 1,5 identifica a Rut en la genealogía; la amplitud de la promesa es interpretación de esa inclusión.",
+            "fuentes": [
+              {
+                "titulo": "Texto bíblico · matthew 1",
+                "url": "https://bible.usccb.org/bible/matthew/1"
+              }
+            ]
+          }
+        }
+      }
     },
     "Primer Libro de Samuel": {
-      "autoria": "El título recuerda a Samuel, no identifica al redactor. La tradición lo vincula también a Natán y Gad; la crítica reconoce diversas tradiciones narrativas.",
+      "autoria": "El título remite al profeta Samuel, no a un autor identificado. Una tradición rabínica lo vincula con Samuel; 1 Cr 29,29 menciona también escritos de Natán y Gad. Los estudios literarios reconocen diversas tradiciones reelaboradas por un redactor deuteronomista.",
       "contexto": "Transición de las tribus a la monarquía, aproximadamente siglo XI a. C.; la redacción es posterior.",
       "genero": "Historia teológica, relatos proféticos y cantos.",
-      "estructura": "1–7: Samuel; 8–15: Saúl; 16–31: ascenso de David y caída de Saúl.",
+      "estructura": "1–7: Elí, Samuel y el arca; 8–12: establecimiento de la monarquía; 13–15: reinado y rechazo de Saúl; 16–31: ascenso de David y caída de Saúl.",
       "teologia": "Vocación, discernimiento, ambivalencia del poder y obediencia.",
       "tradicion": "El cántico de Ana (1 Sm 2) resuena en el Magníficat de María; la unción de David forma parte de la esperanza mesiánica.",
-      "fuente": "https://bible.usccb.org/bible/1samuel/0"
+      "fuente": "https://bible.usccb.org/bible/1samuel/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado; distingue fuentes consultadas, referencias bíblicas primarias de comprobación y síntesis interpretativa. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "Se distingue la atribución rabínica, los escritos mencionados por Crónicas y la hipótesis redaccional; no se afirma que esos escritos sean los libros actuales.",
+            "fuentes": [
+              {
+                "titulo": "Talmud de Babilonia, Bava Batra 14b (tradición de atribución)",
+                "url": "https://www.sefaria.org/Bava_Batra.14b?lang=bi"
+              },
+              {
+                "titulo": "NABRE · introducción a 1samuel",
+                "url": "https://bible.usccb.org/bible/1samuel/0"
+              },
+              {
+                "titulo": "Texto bíblico · 1chronicles 29",
+                "url": "https://bible.usccb.org/bible/1chronicles/29"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "La introducción ubica la transición hacia la monarquía, sin tratar la obra como crónica continua.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1samuel",
+                "url": "https://bible.usccb.org/bible/1samuel/0"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "Incluye bloques narrativos independientes, discursos proféticos y cantos.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1samuel",
+                "url": "https://bible.usccb.org/bible/1samuel/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "La NABRE distingue 1–7, 8–12 y 13 en adelante; la ficha añade la transición a David en 16.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1samuel",
+                "url": "https://bible.usccb.org/bible/1samuel/0"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "La ambivalencia de la monarquía y los abusos del poder atraviesan la introducción.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1samuel",
+                "url": "https://bible.usccb.org/bible/1samuel/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "1 Sm 2 y Lc 1 son referencias primarias para contrastar las resonancias entre los cánticos; la tipología davídica se vincula a la promesa de 2 Sm 7.",
+            "fuentes": [
+              {
+                "titulo": "Texto bíblico · 1samuel 2",
+                "url": "https://bible.usccb.org/bible/1samuel/2"
+              },
+              {
+                "titulo": "Texto bíblico · luke 1",
+                "url": "https://bible.usccb.org/bible/luke/1"
+              }
+            ]
+          }
+        }
+      }
     },
     "Segundo Libro de Samuel": {
       "autoria": "Continuación de Samuel; no es obra demostrable de un solo testigo. Se reconocen tradiciones de corte, relatos familiares y elaboración deuteronómica.",
       "contexto": "Reinado de David, tradicionalmente situado en el siglo X a. C.; se discuten aspectos de su extensión y organización.",
       "genero": "Narración histórica interpretada teológicamente, poesía y oráculos.",
-      "estructura": "1–8: consolidación y alianza; 9–20: familia y crisis; 21–24: apéndices.",
+      "estructura": "1–2,7: transición y reconocimiento de David; 2,8–8: reinado y consolidación; 9–20: conflictos familiares y sucesión; 21–24: apéndices.",
       "teologia": "Promesa davídica, pecado del poder, justicia y perdón.",
       "tradicion": "La promesa de 2 Sm 7 alimenta la esperanza mesiánica y se evoca en Lc 1,32-33.",
-      "fuente": "https://bible.usccb.org/bible/2samuel/0"
+      "fuente": "https://bible.usccb.org/bible/2samuel/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado; distingue fuentes consultadas, referencias bíblicas primarias de comprobación y síntesis interpretativa. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La introducción conjunta de Samuel describe fuentes y bloques narrativos de procedencia diversa, no un autor testigo único.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1samuel",
+                "url": "https://bible.usccb.org/bible/1samuel/0"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "El reinado de David es el centro narrativo; se mantiene la distinción entre la cronología convencional y las cuestiones de historicidad.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1samuel",
+                "url": "https://bible.usccb.org/bible/1samuel/0"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "El texto combina relatos de corte, discursos y poesía; la introducción resalta la elaboración narrativa.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1samuel",
+                "url": "https://bible.usccb.org/bible/1samuel/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se precisan las transiciones de 2 Sm 2,8 y 21; el relato de sucesión prosigue en 1 Re 1–2.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1samuel",
+                "url": "https://bible.usccb.org/bible/1samuel/0"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "La alianza davídica y la evaluación de las acciones de los reyes son centrales.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1samuel",
+                "url": "https://bible.usccb.org/bible/1samuel/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "2 Sm 7,12-16 y Lc 1,32-33 son referencias primarias para la recepción de la promesa.",
+            "fuentes": [
+              {
+                "titulo": "Texto bíblico · 2samuel 7",
+                "url": "https://bible.usccb.org/bible/2samuel/7"
+              },
+              {
+                "titulo": "Texto bíblico · luke 1",
+                "url": "https://bible.usccb.org/bible/luke/1"
+              }
+            ]
+          }
+        }
+      }
     },
     "Primer Libro de los Reyes": {
       "autoria": "La tradición judía vincula Reyes con Jeremías; el texto es anónimo. Se suele relacionar con la historiografía deuteronómica y fuentes regias.",
       "contexto": "Desde Salomón hasta la división del reino y los primeros ciclos de Elías, entre los siglos X y IX a. C.",
       "genero": "Historia teológica de reyes, templo y profetas.",
-      "estructura": "1–11: Salomón; 12–16: reinos divididos; 17–22: Elías y crisis.",
+      "estructura": "1–11: reinado de Salomón; 12–16: división y primeros reyes; 17–19: Elías; 20–22: conflictos bajo Ajab y sus sucesores.",
       "teologia": "Sabiduría, templo, idolatría y juicio profético sobre el poder.",
       "tradicion": "La tradición lee el templo en relación con la presencia de Dios; Jesús recuerda a la viuda de Sarepta en Lc 4,25-26.",
-      "fuente": "https://bible.usccb.org/bible/1kings/0"
+      "fuente": "https://bible.usccb.org/bible/1kings/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado; distingue fuentes consultadas, referencias bíblicas primarias de comprobación y síntesis interpretativa. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La atribución a Jeremías se distingue de la hipótesis de una historia deuteronomista que reelabora fuentes regias.",
+            "fuentes": [
+              {
+                "titulo": "Talmud de Babilonia, Bava Batra 14b (tradición de atribución)",
+                "url": "https://www.sefaria.org/Bava_Batra.14b?lang=bi"
+              },
+              {
+                "titulo": "NABRE · introducción a 1kings",
+                "url": "https://bible.usccb.org/bible/1kings/0"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "La introducción presenta la división tras Salomón y el desarrollo de ambos reinos.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1kings",
+                "url": "https://bible.usccb.org/bible/1kings/0"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "Historiografía teológica con escenas y evaluación de los reyes, no un registro neutral.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1kings",
+                "url": "https://bible.usccb.org/bible/1kings/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "El esquema es editorial, basado en los bloques narrativos de Salomón, división y ciclos proféticos.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1kings",
+                "url": "https://bible.usccb.org/bible/1kings/0"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "Unidad religiosa, templo y evaluación de la fidelidad de los gobernantes.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1kings",
+                "url": "https://bible.usccb.org/bible/1kings/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "Lc 4,25-26 evoca a la viuda de Sarepta de 1 Re 17; la relación del templo con la presencia se lee en 1 Re 8.",
+            "fuentes": [
+              {
+                "titulo": "Texto bíblico · luke 4",
+                "url": "https://bible.usccb.org/bible/luke/4"
+              },
+              {
+                "titulo": "Texto bíblico · 1kings 8",
+                "url": "https://bible.usccb.org/bible/1kings/8"
+              }
+            ]
+          }
+        }
+      }
     },
     "Segundo Libro de los Reyes": {
       "autoria": "Continuación de Reyes; compilación anónima que reelabora registros y relatos proféticos desde una perspectiva de alianza.",
       "contexto": "Desde Eliseo hasta la caída de Samaría (722/721 a. C.) y Jerusalén (587/586 a. C.), con epílogo en el exilio.",
       "genero": "Historia teológica, relatos de milagros y evaluación de reyes.",
-      "estructura": "1–13: Eliseo; 14–17: caída de Israel; 18–25: Judá y exilio.",
+      "estructura": "1–13: Elías, Eliseo y cambios dinásticos; 14–17: historia de los dos reinos y caída de Samaría; 18–25: Judá, destrucción de Jerusalén y epílogo del exilio.",
       "teologia": "Fidelidad, responsabilidad, profecía y esperanza tras el juicio.",
       "tradicion": "Jesús recuerda a Naamán en Lc 4,27; los relatos de curación de Eliseo iluminan la recepción cristiana de la profecía.",
-      "fuente": "https://bible.usccb.org/bible/2kings/0"
+      "fuente": "https://bible.usccb.org/bible/2kings/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado; distingue fuentes consultadas, referencias bíblicas primarias de comprobación y síntesis interpretativa. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La introducción conjunta de Reyes reconoce una composición de orientación deuteronomista.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1kings",
+                "url": "https://bible.usccb.org/bible/1kings/0"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "Los acontecimientos se narran hasta el exilio; las fechas 722/721 y 587/586 son cronologías históricas convencionales, no deducidas de la teología del libro.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1kings",
+                "url": "https://bible.usccb.org/bible/1kings/0"
+              },
+              {
+                "titulo": "NABRE · introducción a 1samuel",
+                "url": "https://bible.usccb.org/bible/1samuel/0"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "Historiografía interpretativa con narraciones proféticas.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1kings",
+                "url": "https://bible.usccb.org/bible/1kings/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "División didáctica que sigue los ciclos y la caída de los reinos; 2 Re 17 y 25 son referencias de comprobación.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1kings",
+                "url": "https://bible.usccb.org/bible/1kings/0"
+              },
+              {
+                "titulo": "Texto bíblico · 2kings 17",
+                "url": "https://bible.usccb.org/bible/2kings/17"
+              },
+              {
+                "titulo": "Texto bíblico · 2kings 25",
+                "url": "https://bible.usccb.org/bible/2kings/25"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "La fuente caracteriza la evaluación teológica de los reyes y la centralidad de la fidelidad.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1kings",
+                "url": "https://bible.usccb.org/bible/1kings/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "Lc 4,27 menciona expresamente a Naamán; 2 Re 5 es su antecedente narrativo.",
+            "fuentes": [
+              {
+                "titulo": "Texto bíblico · luke 4",
+                "url": "https://bible.usccb.org/bible/luke/4"
+              },
+              {
+                "titulo": "Texto bíblico · 2kings 5",
+                "url": "https://bible.usccb.org/bible/2kings/5"
+              }
+            ]
+          }
+        }
+      }
     },
     "Primer Libro de las Crónicas": {
       "autoria": "Autor anónimo, llamado convencionalmente Cronista. Se ha asociado con Esdras, pero la autoría común no está demostrada.",
       "contexto": "Relectura de la historia de Israel desde la comunidad posexílica; probablemente época persa tardía o helenística temprana.",
       "genero": "Genealogías e historia teológica centrada en el culto.",
-      "estructura": "1–9: genealogías; 10–29: David, templo y organización cultual.",
+      "estructura": "1,1–9,34: genealogías y habitantes de Jerusalén; 9,35–29,30: transición desde Saúl y relato del reinado de David, con preparación del culto y del templo.",
       "teologia": "Identidad de Israel, continuidad de la promesa, adoración y servicio.",
       "tradicion": "La bendición de 1 Cr 29,10-13 aparece en la oración de la Iglesia; la recepción cristiana reconoce la importancia de la memoria cultual.",
-      "fuente": "https://bible.usccb.org/bible/1chronicles/0"
+      "fuente": "https://bible.usccb.org/bible/1chronicles/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado; distingue fuentes consultadas, referencias bíblicas primarias de comprobación y síntesis interpretativa. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La NABRE denomina Cronista al autor anónimo; Luther Seminary distingue su posible círculo editorial de Esdras-Nehemías.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1chronicles",
+                "url": "https://bible.usccb.org/bible/1chronicles/0"
+              },
+              {
+                "titulo": "Luther Seminary · Summary of 2 Chronicles",
+                "url": "https://enterthebible.org/courses/2-chronicles/lessons/summary-of-2-chronicles/"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "La introducción sitúa la perspectiva en época posexílica y propone fines del siglo V a. C.; otras dataciones siguen discutidas.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1chronicles",
+                "url": "https://bible.usccb.org/bible/1chronicles/0"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "Historiografía interpretativa con genealogías, fuentes regias y énfasis cultual.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1chronicles",
+                "url": "https://bible.usccb.org/bible/1chronicles/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se precisa el límite de la introducción genealógica según la NABRE.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1chronicles",
+                "url": "https://bible.usccb.org/bible/1chronicles/0"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "Jerusalén, templo, dinastía davídica y función litúrgica de los levitas.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1chronicles",
+                "url": "https://bible.usccb.org/bible/1chronicles/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "La catequesis de Juan Pablo II comenta el cántico de David usado en Laudes.",
+            "fuentes": [
+              {
+                "titulo": "Juan Pablo II, audiencia del 6-VI-2001",
+                "url": "https://www.vatican.va/content/john-paul-ii/es/audiences/2001/documents/hf_jp-ii_aud_20010606.html"
+              }
+            ]
+          }
+        }
+      }
     },
     "Segundo Libro de las Crónicas": {
-      "autoria": "Continuación de Crónicas, obra de autor o círculo anónimo; su relación literaria con Esdras-Nehemías es discutida.",
+      "autoria": "Continuación de una única obra dividida en dos libros; el autor o círculo editor es anónimo. Muchos investigadores distinguen al Cronista de los redactores de Esdras-Nehemías.",
       "contexto": "Relee los reinados de Salomón y Judá desde la perspectiva de una comunidad posterior al exilio.",
       "genero": "Historiografía teológica, discursos y relatos de reforma.",
       "estructura": "1–9: Salomón; 10–36: Judá, reformas, caída y decreto de Ciro.",
       "teologia": "Templo, oración, conversión, responsabilidad y restauración.",
-      "tradicion": "La oración de dedicación del templo y el retorno del exilio inspiran lecturas sobre la comunidad reunida ante Dios.",
-      "fuente": "https://bible.usccb.org/bible/2chronicles/0"
+      "tradicion": "La dedicación del templo (2 Cr 5–7) ofrece un relato de oración comunitaria y de presencia divina. La invitación a la conversión de 2 Cr 7,14 debe entenderse en el marco de la alianza con Israel.",
+      "fuente": "https://bible.usccb.org/bible/2chronicles/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado; distingue fuentes consultadas, referencias bíblicas primarias de comprobación y síntesis interpretativa. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La síntesis de Luther Seminary distingue la unidad de Crónicas y la discusión acerca de una autoría común con Esdras-Nehemías.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Summary of 2 Chronicles",
+                "url": "https://enterthebible.org/courses/2-chronicles/lessons/summary-of-2-chronicles/"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "La obra mira hacia la comunidad restaurada después del exilio.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Background of 2 Chronicles",
+                "url": "https://enterthebible.org/courses/2-chronicles/lessons/background-of-2-chronicles/"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "Historia interpretativa centrada en el culto y en Judá.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Summary of 2 Chronicles",
+                "url": "https://enterthebible.org/courses/2-chronicles/lessons/summary-of-2-chronicles/"
+              },
+              {
+                "titulo": "NABRE · introducción a 1chronicles",
+                "url": "https://bible.usccb.org/bible/1chronicles/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "La primera sección corresponde a Salomón y el templo; la segunda a los reyes de Judá hasta el exilio.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Outline of 2 Chronicles",
+                "url": "https://enterthebible.org/courses/2-chronicles/lessons/outline-of-2-chronicles/"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "El culto y la respuesta de la comunidad a Dios forman parte de la perspectiva del Cronista.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Background of 2 Chronicles",
+                "url": "https://enterthebible.org/courses/2-chronicles/lessons/background-of-2-chronicles/"
+              },
+              {
+                "titulo": "Luther Seminary · Outline of 2 Chronicles",
+                "url": "https://enterthebible.org/courses/2-chronicles/lessons/outline-of-2-chronicles/"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "Se sustituye una afirmación general de recepción no documentada por una lectura teológica explícitamente anclada en el relato. Queda pendiente una recepción patrística concreta.",
+            "fuentes": [
+              {
+                "titulo": "Texto bíblico · 2chronicles 7",
+                "url": "https://bible.usccb.org/bible/2chronicles/7"
+              }
+            ]
+          }
+        }
+      }
     },
     "Esdras": {
-      "autoria": "Asociado tradicionalmente a Esdras; incorpora documentos y materiales de memoria, con edición anónima posterior.",
+      "autoria": "El libro está asociado a Esdras, sacerdote y escriba. Esdras y Nehemías fueron transmitidos como una sola obra; incorporan memorias y documentos, reunidos por redactores no identificados.",
       "contexto": "Retorno de exiliados, reconstrucción del templo y misión de Esdras bajo el Imperio persa, siglos VI–V a. C.; la cronología concreta es debatida.",
       "genero": "Narraciones, listas, documentos arameos y memorias.",
       "estructura": "1–6: retorno y templo; 7–10: Esdras y reforma.",
       "teologia": "Restauración, Escritura, identidad y vida comunitaria.",
-      "tradicion": "La Iglesia lee la restauración como llamada a renovar la fidelidad; las medidas matrimoniales requieren situarse en su contexto histórico.",
-      "fuente": "https://bible.usccb.org/bible/ezra/0"
+      "tradicion": "La tradición judía concede a Esdras un lugar destacado en la transmisión de la Torá. La lectura cristiana puede reconocer en la restauración una llamada a la fidelidad; las medidas sobre matrimonios deben comprenderse en su contexto histórico.",
+      "fuente": "https://bible.usccb.org/bible/ezra/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado; distingue fuentes consultadas, referencias bíblicas primarias de comprobación y síntesis interpretativa. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La introducción NABRE explica la antigua unidad Esdras-Nehemías; la distinción entre las memorias y su redacción no presupone autor único.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a ezra",
+                "url": "https://bible.usccb.org/bible/ezra/0"
+              },
+              {
+                "titulo": "Luther Seminary · Background of Ezra",
+                "url": "https://enterthebible.org/courses/ezra/lessons/background-of-ezra/"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "Se distinguen restauración del templo y actividad de Esdras bajo dominio persa; la cronología del escriba es debatida.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Background of Ezra",
+                "url": "https://enterthebible.org/courses/ezra/lessons/background-of-ezra/"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "El esquema señala documentos, listas, narraciones y memorias.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Outline of Ezra",
+                "url": "https://enterthebible.org/courses/ezra/lessons/outline-of-ezra/"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "La división sigue la distinción entre reconstrucción del templo (1–6) y comunidad (7–10).",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Background of Ezra",
+                "url": "https://enterthebible.org/courses/ezra/lessons/background-of-ezra/"
+              },
+              {
+                "titulo": "Luther Seminary · Outline of Ezra",
+                "url": "https://enterthebible.org/courses/ezra/lessons/outline-of-ezra/"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "Restauración comunitaria, ley y culto, en su contexto posexílico.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Theological Themes in Ezra",
+                "url": "https://enterthebible.org/courses/ezra/lessons/theological-themes-in-ezra/"
+              },
+              {
+                "titulo": "Luther Seminary · Background of Ezra",
+                "url": "https://enterthebible.org/courses/ezra/lessons/background-of-ezra/"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "La introducción NABRE menciona la estima rabínica por Esdras; la aplicación cristiana es lectura editorial contextualizada.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a ezra",
+                "url": "https://bible.usccb.org/bible/ezra/0"
+              }
+            ]
+          }
+        }
+      }
     },
     "Nehemías": {
-      "autoria": "Incluye memorias en primera persona vinculadas a Nehemías, reelaboradas en una composición con Esdras.",
+      "autoria": "Incluye memorias en primera persona atribuidas a Nehemías, gobernador de Judá, integradas con otros materiales en la antigua unidad literaria Esdras-Nehemías.",
       "contexto": "Jerusalén bajo dominio persa, especialmente mediados del siglo V a. C.; reconstrucción de murallas y reorganización social.",
       "genero": "Memorias, listas, oraciones y relatos de reforma.",
       "estructura": "1–7: reconstrucción; 8–10: ley y alianza; 11–13: organización y reformas.",
       "teologia": "Oración, justicia social, pertenencia y renovación de alianza.",
-      "tradicion": "Neh 8 ofrece una imagen de proclamación comunitaria de la Escritura, escucha e interpretación.",
-      "fuente": "https://bible.usccb.org/bible/nehemiah/0"
+      "tradicion": "Neh 8 presenta la proclamación pública de la Ley, su explicación y la respuesta de la asamblea. Ofrece un antecedente bíblico para reflexionar sobre la escucha comunitaria de la Escritura.",
+      "fuente": "https://bible.usccb.org/bible/nehemiah/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado; distingue fuentes consultadas, referencias bíblicas primarias de comprobación y síntesis interpretativa. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La fuente documenta la antigua unidad textual y el uso de materiales de memoria.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Background of Nehemiah",
+                "url": "https://enterthebible.org/courses/nehemiah/lessons/background-of-nehemiah/"
+              },
+              {
+                "titulo": "Luther Seminary · Introductory Issues in Nehemiah",
+                "url": "https://enterthebible.org/courses/nehemiah/lessons/introductory-issues-in-nehemiah/"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "El marco de reconstrucción después del exilio corresponde a la comunidad de la época persa.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Background of Nehemiah",
+                "url": "https://enterthebible.org/courses/nehemiah/lessons/background-of-nehemiah/"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "El esquema distingue reconstrucción, listas y renovación de alianza.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Outline of Nehemiah",
+                "url": "https://enterthebible.org/courses/nehemiah/lessons/outline-of-nehemiah/"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "División pedagógica que agrupa los episodios de la reconstrucción y las reformas.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Outline of Nehemiah",
+                "url": "https://enterthebible.org/courses/nehemiah/lessons/outline-of-nehemiah/"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "La identidad comunitaria y la alianza son centrales en el contexto de restauración.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Background of Nehemiah",
+                "url": "https://enterthebible.org/courses/nehemiah/lessons/background-of-nehemiah/"
+              },
+              {
+                "titulo": "Luther Seminary · Introductory Issues in Nehemiah",
+                "url": "https://enterthebible.org/courses/nehemiah/lessons/introductory-issues-in-nehemiah/"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "Neh 8 es el fundamento textual; se presenta como aplicación interpretativa, no como afirmación sobre una dependencia histórica de la liturgia.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Outline of Nehemiah",
+                "url": "https://enterthebible.org/courses/nehemiah/lessons/outline-of-nehemiah/"
+              },
+              {
+                "titulo": "Texto bíblico · nehemiah 8",
+                "url": "https://bible.usccb.org/bible/nehemiah/8"
+              }
+            ]
+          }
+        }
+      }
     },
     "Tobías": {
-      "autoria": "Autor judío anónimo. Se conservan fragmentos arameos y hebreos en Qumrán, junto a distintas versiones griegas.",
-      "contexto": "Ambientado en la diáspora asiria; suele situarse su composición en época helenística temprana. No todas sus referencias históricas son literalmente compatibles.",
+      "autoria": "Autor judío anónimo. Probablemente se escribió en arameo; en Qumrán se hallaron fragmentos de cuatro manuscritos arameos y uno hebreo. Se conservan distintas recensiones griegas.",
+      "contexto": "Ambientado en la diáspora asiria, con episodios en Nínive y Media. Se propone una composición a comienzos del siglo II a. C.; el lugar es desconocido y los datos históricos sirven a la narración religiosa.",
       "genero": "Relato sapiencial y familiar con oración y elementos de viaje.",
-      "estructura": "1–3: pruebas; 4–12: viaje, matrimonio y curación; 13–14: acción de gracias.",
+      "estructura": "1–3: pruebas y oración de Tobit y Sara; 4–12: viaje de Tobías, matrimonio, curación y revelación de Rafael; 13: cántico; 14: despedida y conclusión.",
       "teologia": "Providencia, limosna, fidelidad familiar, oración y acompañamiento angélico.",
-      "tradicion": "Deuterocanónico católico; Tob 8 se utiliza en la liturgia matrimonial y Rafael ocupa un lugar en la tradición sobre los ángeles.",
-      "fuente": "https://bible.usccb.org/bible/tobit/0"
+      "tradicion": "Deuterocanónico católico. La oración matrimonial de Tob 8,4-8 y la figura de Rafael expresan la confianza en la providencia. El Catecismo 2300 cita Tob 1,16-18 al tratar la sepultura de los difuntos.",
+      "fuente": "https://bible.usccb.org/bible/tobit/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado; distingue fuentes consultadas, referencias bíblicas primarias de comprobación y síntesis interpretativa. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La introducción documenta los cinco testimonios semíticos de Qumrán, el probable arameo y las recensiones griegas.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a tobit",
+                "url": "https://bible.usccb.org/bible/tobit/0"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "La NABRE propone comienzos del siglo II a. C., sin ubicación segura, y caracteriza el uso literario de los nombres históricos.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a tobit",
+                "url": "https://bible.usccb.org/bible/tobit/0"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "Relato religioso de instrucción, próximo a la sabiduría, con plegarias y elementos folclóricos.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a tobit",
+                "url": "https://bible.usccb.org/bible/tobit/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se distinguen la plegaria final de Tobit y la despedida del capítulo 14, según el resumen narrativo.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a tobit",
+                "url": "https://bible.usccb.org/bible/tobit/0"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "La introducción identifica oración, limosna, piedad familiar y mediación angélica.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a tobit",
+                "url": "https://bible.usccb.org/bible/tobit/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "Se conserva el contenido de Tob 8 y se sustituye la afirmación litúrgica general por una recepción magisterial directamente comprobada.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · Tobías 8",
+                "url": "https://bible.usccb.org/bible/tobit/8"
+              },
+              {
+                "titulo": "Catecismo, 2300",
+                "url": "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html"
+              }
+            ]
+          }
+        }
+      }
     },
     "Judit": {
       "autoria": "Autor anónimo; la composición suele situarse en época helenística, aunque su fecha concreta se discute.",
       "contexto": "La ambientación combina nombres y circunstancias de épocas diferentes; el relato construye una amenaza paradigmática contra Israel.",
       "genero": "Narración teológica de resistencia y liberación.",
-      "estructura": "1–7: amenaza; 8–13: iniciativa de Judit; 14–16: victoria y alabanza.",
+      "estructura": "1–3: amenaza asiria; 4–7: sitio de Betulia; 8,1–10,10: Judit y su decisión; 10,11–13,20: actuación ante Holofernes; 14–16: victoria y acción de gracias.",
       "teologia": "Confianza en Dios, valentía, oración y liberación del pueblo.",
-      "tradicion": "Deuterocanónico; la alabanza a Judit (Jdt 13,18) ha resonado en la tradición litúrgica mariana, sin identificar a ambas mujeres.",
-      "fuente": "https://bible.usccb.org/bible/judith/0"
+      "tradicion": "Deuterocanónico. La liturgia mariana ha recibido la bendición de Judit (Jdt 13,18); Benedicto XVI explicó esa aplicación a María en la homilía del 14 de junio de 2008.",
+      "fuente": "https://bible.usccb.org/bible/judith/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado; distingue fuentes consultadas, referencias bíblicas primarias de comprobación y síntesis interpretativa. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La introducción presenta una obra de autor anónimo y discute su horizonte helenístico; se mantiene la cautela sobre la fecha.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a Judit",
+                "url": "https://bible.usccb.org/bible/judith/0?bk=Judith&ch="
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "La introducción destaca las dificultades históricas y el carácter literario del escenario.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a Judit",
+                "url": "https://bible.usccb.org/bible/judith/0?bk=Judith&ch="
+              }
+            ]
+          },
+          "genero": {
+            "nota": "Relato de liberación con ironía y recursos narrativos, no una crónica militar.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a Judit",
+                "url": "https://bible.usccb.org/bible/judith/0?bk=Judith&ch="
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se ajusta a las cinco partes delimitadas en la introducción NABRE.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a Judit",
+                "url": "https://bible.usccb.org/bible/judith/0?bk=Judith&ch="
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "La acción liberadora de Dios a través de Judit estructura la narración.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a Judit",
+                "url": "https://bible.usccb.org/bible/judith/0?bk=Judith&ch="
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "La homilía testimonia de modo directo la recepción litúrgica mariana de Jdt 13,18.",
+            "fuentes": [
+              {
+                "titulo": "Benedicto XVI, homilía del 14-VI-2008",
+                "url": "https://www.vatican.va/content/benedict-xvi/en/homilies/2008/documents/hf_ben-xvi_hom_20080614_sm-leuca.html"
+              }
+            ]
+          }
+        }
+      }
     },
     "Ester": {
       "autoria": "Autor anónimo. La tradición textual hebrea y las versiones griegas presentan diferencias; su composición suele situarse en época persa tardía o helenística.",
@@ -718,13 +1598,77 @@
       }
     },
     "Primer Libro de los Macabeos": {
-      "autoria": "Autor judío anónimo; probablemente compuesto en hebreo y conservado principalmente en griego.",
-      "contexto": "Revuelta macabea y consolidación asmonea, aproximadamente 175–134 a. C.; obra escrita hacia fines del siglo II a. C.",
+      "autoria": "Autor judío anónimo, probablemente de Judea. El original hebreo no se conserva; ha llegado principalmente a través de una traducción griega antigua.",
+      "contexto": "Narra la crisis bajo los seléucidas y el ascenso asmoneo, entre 175 y 134 a. C. Se propone una composición hacia el año 100 a. C.",
       "genero": "Historiografía judía con documentos, discursos y relatos bélicos.",
-      "estructura": "1–2: persecución y revuelta; 3–9: Judas; 9–12: Jonatán; 13–16: Simón y sucesión.",
+      "estructura": "1–2: crisis y revuelta; 3,1–9,22: Judas; 9,23–12,53: Jonatán; 13–16: Simón y sucesión.",
       "teologia": "Fidelidad a la alianza, libertad religiosa, templo y memoria de la resistencia.",
       "tradicion": "Deuterocanónico católico; la purificación del templo se relaciona con Janucá, fiesta mencionada en Jn 10,22.",
-      "fuente": "https://bible.usccb.org/bible/1maccabees/0"
+      "fuente": "https://bible.usccb.org/bible/1maccabees/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado; distingue fuentes consultadas, referencias bíblicas primarias de comprobación y síntesis interpretativa. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La introducción NABRE distingue el original hebreo perdido y la traducción griega conservada.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1maccabees",
+                "url": "https://bible.usccb.org/bible/1maccabees/0"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "La fuente distingue el período narrado (175–134) y la fecha propuesta de composición (ca. 100).",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1maccabees",
+                "url": "https://bible.usccb.org/bible/1maccabees/0"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "Historiografía con discursos y composiciones poéticas de tradición hebrea.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1maccabees",
+                "url": "https://bible.usccb.org/bible/1maccabees/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se precisan los límites entre los ciclos de Judas y Jonatán según la introducción.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1maccabees",
+                "url": "https://bible.usccb.org/bible/1maccabees/0"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "Fidelidad a la alianza y a la Ley, liberación y restauración del templo; no se atribuyen al primer libro los desarrollos escatológicos propios del segundo.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1maccabees",
+                "url": "https://bible.usccb.org/bible/1maccabees/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "La introducción relaciona la nueva dedicación del templo con Janucá; Jn 10,22 es referencia primaria de su recepción narrativa.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · introducción a 1maccabees",
+                "url": "https://bible.usccb.org/bible/1maccabees/0"
+              },
+              {
+                "titulo": "Texto bíblico · john 10",
+                "url": "https://bible.usccb.org/bible/john/10"
+              }
+            ]
+          }
+        }
+      }
     },
     "Segundo Libro de los Macabeos": {
       "autoria": "El autor se presenta como abreviador de una obra de Jasón de Cirene; identidad y fecha exacta desconocidas.",

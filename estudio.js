@@ -6832,9 +6832,6 @@
     function boton(texto, fn, clase='estudio-btn') {
         const b=nodo('button',texto,clase);b.type='button';b.addEventListener('click',fn);return b;
     }
-    function enlace(texto, url) {
-        const a=nodo('a',texto,'estudio-link');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
-    }
     function crearDialogo() {
         if(dialog)return;
         const css=nodo('style');
@@ -6937,8 +6934,6 @@
         if(p){body.append(nodo('p',p.fechas+' · '+p.clase,'estudio-muted'),nodo('p',p.bio));
             if(p.obras)body.append(nodo('h3',p.tipo==='fuente'?'Textos y tradición':'Obras principales'),nodo('p',p.obras));
             if(p.memoria)body.append(nodo('p','Memoria en el calendario romano general: '+p.memoria+' (según el rango litúrgico correspondiente).','estudio-muted'));
-            const url=p.fuenteUrl||(p.fuente?'https://www.vatican.va/content/benedict-xvi/es/audiences/'+p.fuente.slice(0,4)+'/documents/hf_ben-xvi_aud_'+p.fuente+'.html':null);
-            if(url)body.append(enlace(url.includes('/content/benedict-xvi/')?'Fuente: catequesis de Benedicto XVI':'Fuente de consulta',url));
         }else{body.append(nodo('p',clasificar(nombre)+' · La ficha biográfica todavía no está documentada. Se conserva la atribución de la fuente, sin identificarla por conjetura.','estudio-muted'));}
         if(p?.compilador){body.append(nodo('h3','Su legado en Lumina'),nodo('p','Los comentarios de la Catena Aurea se atribuyen a sus autores originales. Explorá su colección de testimonios desde la biblioteca patrística.'),boton('Explorar los autores de la Catena',()=>mostrarCatalogo()));if(!g)return;}
         if(!g){body.append(nodo('p','No hay comentarios disponibles para esta atribución.'));return;}
@@ -6993,7 +6988,6 @@
         body.append(nodo('p','Sinopsis de lectura comparada: relatos, enseñanzas y afinidades temáticas. No establece una cronología única ni supone que todas las escenas semejantes sean el mismo acontecimiento.','estudio-muted'));
         const info=nodo('details',null,'estudio-entry');
         info.append(nodo('summary','Cómo leer esta sinopsis'),nodo('p','Relato paralelo: narraciones correspondientes, aunque difieran en sus detalles. Enseñanza equivalente: dichos, parábolas o discursos con contenidos cercanos. Afinidad temática: textos relacionados por un tema, sin afirmar identidad narrativa. La selección editorial se inspira en la tradición de las concordancias evangélicas; no reproduce íntegramente los cánones de Eusebio ni una sinopsis académica.'));
-        info.append(enlace('Los cánones de Eusebio: Center for the Study of New Testament Manuscripts','https://www.csntm.org/2019/10/07/from-the-library-eusebian-canons-in-greek-new-testament-manuscripts/'),document.createTextNode(' '),enlace('Bibliografía de sinopsis: Universidad de Toronto','https://guides.library.utoronto.ca/c.php?g=251490&p=1674267'));
         body.append(info);
         const label=nodo('label','Buscar acontecimiento, enseñanza o referencia','estudio-field'),input=nodo('input');input.type='search';input.placeholder='Ej. Padrenuestro, Juan 6, Mt 14';input.value=estadoParalelos.busqueda;label.append(input);body.append(label);
         const filtros=nodo('div',null,'estudio-filter');
@@ -7100,7 +7094,7 @@
         if(id!==ticket||!dialog.open)return;cont.replaceChildren();
         if(!d){cont.append(nodo('p','No se pudo cargar el calendario. Conectate una vez para descargar la nueva versión de Lumina.'),boton('Reintentar',()=>mostrarLiturgia(fecha)));return;}
         const dia=d.dias[fecha];
-        if(!dia){cont.append(nodo('p','No hay referencias verificadas para esta fecha. La cobertura actual es 2026–2027. No se extrapolan los ciclos.'),enlace('Consultar calendario argentino','https://gcatholic.org/calendar/'+fecha.slice(0,4)+'/AR-es'));return;}
+        if(!dia){cont.append(nodo('p','No hay referencias verificadas para esta fecha. La cobertura actual es 2026–2027. No se extrapolan los ciclos.'));return;}
         const cicloAnio=Number(fecha.slice(0,4))+(fecha>=primerDomingoAdviento(Number(fecha.slice(0,4)))?1:0);
         const card=nodo('article',null,'estudio-entry');
         const colores={white:'Blanco',red:'Rojo',green:'Verde',violet:'Morado',rose:'Rosa',black:'Negro',gold:'Dorado'};
@@ -7111,7 +7105,7 @@
         for(const [tipo,cita] of dia.lecturas){
             const item=nodo('article',null,'estudio-entry');item.append(nodo('h3',nombreLecturaLiturgica(tipo)),nodo('p',tituloCitaLiturgica(cita)),boton('Leer en Lumina',()=>mostrarLecturaLiturgica(tipo,cita)));cont.append(item);
         }
-        const info=nodo('details',null,'estudio-entry');info.append(nodo('summary','Calendario, fuentes y alcance'),nodo('p','Referencias de la misa del calendario romano general, adaptadas en determinadas fechas al calendario argentino. No es un leccionario oficial ni incluye todos los propios diocesanos, las vigilias, las distintas misas de Navidad, las opciones de cada memoria o las aclamaciones. Las citas se leen en la Biblia de Lumina; el texto proclamado, las divisiones de versículos y la numeración litúrgica pueden diferir. Las referencias de salmos siguen la numeración bíblica de la fuente.','estudio-muted'),enlace('Ambo Liturgical Calendars · datos MIT','https://github.com/igorlaguiar/ambo-liturgical-calendars'),document.createTextNode(' '),enlace('Calendario de Argentina','https://gcatholic.org/calendar/'+fecha.slice(0,4)+'/AR-es'),document.createTextNode(' '),enlace('Leccionario: Nuestra Señora de Luján','https://www.curas.com.ar/Leccionarios/Santoral/05mayo/Lnsdelujan.htm'),document.createTextNode(' '),enlace('Leccionario: Santa Rosa de Lima','https://curas.com.ar/Leccionarios/Santoral/08agosto/Lsrosa.htm'));cont.append(info);
+        const info=nodo('details',null,'estudio-entry');info.append(nodo('summary','Calendario y alcance'),nodo('p','Referencias de la misa del calendario romano general, adaptadas en determinadas fechas al calendario argentino. No es un leccionario oficial ni incluye todos los propios diocesanos, las vigilias, las distintas misas de Navidad, las opciones de cada memoria o las aclamaciones. Las citas se leen en la Biblia de Lumina; el texto proclamado, las divisiones de versículos y la numeración litúrgica pueden diferir. Las referencias de salmos siguen la numeración bíblica de la fuente.','estudio-muted'),nodo('p','Datos de Ambo Liturgical Calendars, licencia MIT; adaptaciones al calendario argentino por Lumina.','estudio-muted'));cont.append(info);
     }
     function primerDomingoAdviento(y){const d=new Date(Date.UTC(y,10,27,12));d.setUTCDate(27+(7-d.getUTCDay())%7);return d.toISOString().slice(0,10);}
     async function mostrarLecturaLiturgica(tipo,cita){
@@ -7226,9 +7220,10 @@
                 else if(agrupado?.vacio)card.append(nodo('p','La fuente digital registra esta referencia sin texto bíblico. No se ha añadido una traducción por conjetura.','estudio-muted'));
                 else if(ed.id==='pddpt'&&!ayuda)card.append(nodo('p','La traducción española todavía no está disponible en la caché. Conectate y volvé a intentar.','estudio-muted'),boton('Reintentar',render));
                 else card.append(nodo('p','No hay texto con este número en la edición. Puede corresponder a una variante textual o diferencia de versificación; no se sustituye por otro versículo.','estudio-muted'));
-                card.append(nodo('p',ed.licencia,'estudio-muted'),enlace('Fuente digital',ed.fuente));if(ed.licenciaUrl)card.append(document.createTextNode(' '),enlace('Licencia',ed.licenciaUrl));resultados.append(card);
+                resultados.append(card);
             }
             const aviso=nodo('details',null,'estudio-entry');aviso.append(nodo('summary','Criterios de comparación'),nodo('p','Se muestran referencias homónimas en cada edición. No se ha realizado una alineación crítica palabra por palabra ni una tabla exhaustiva de equivalencias. En casos de numeración divergente, consultá la edición fuente. El SBLGNT conserva los signos de su aparato crítico, aunque el aparato completo no se reproduce. No se trata de una reconstrucción de los autógrafos.','estudio-muted'));resultados.append(aviso);
+            const creditos=nodo('details',null,'estudio-entry');creditos.append(nodo('summary','Créditos y licencias de las ediciones'));for(const ed of elegidas){creditos.append(nodo('h3',ed.nombre),nodo('p',ed.licencia,'estudio-muted'));const p=nodo('p','Fuente: '+ed.fuente,'estudio-muted');p.style.overflowWrap='anywhere';creditos.append(p);if(ed.licenciaUrl){const l=nodo('p','Licencia: '+ed.licenciaUrl,'estudio-muted');l.style.overflowWrap='anywhere';creditos.append(l);}}resultados.append(creditos);
         }
         libroSel.addEventListener('change',()=>{poblarCap();render();});capSel.addEventListener('change',()=>{poblarVersos();render();});verSel.addEventListener('change',render);
         poblarCap(inicial?.capitulo);poblarVersos(inicial?.versiculo);render();
@@ -7258,8 +7253,8 @@
                 if(filtro.value&&(filtro.value==='nt')!==nt)continue;
                 const items=libros.filter(x=>db[x.nombre]&&norm(x.nombre).includes(q));if(!items.length)continue;
                 total+=items.length;lista.append(nodo('h3',nt?'Nuevo Testamento':'Antiguo Testamento'));const grid=nodo('div',null,'estudio-grid');lista.append(grid);
-                for(const {nombre} of items){const btn=boton('',()=>mostrarIntroduccion(nombre),'estudio-card');btn.append(nodo('strong',nombre),nodo('span',suplementosIntroducciones.has(nombre)?'Entrada complementaria':'Introducción al libro','estudio-muted'));if(db[nombre].revision)btn.append(nodo('span','✓ Cotejo bibliográfico inicial','estudio-muted'));grid.append(btn);}
-            }contador.textContent=total+' fichas · '+Object.values(db).filter(f=>f.revision).length+' con cotejo inicial de '+Object.keys(db).length;if(!total)lista.append(nodo('p','No se encontraron libros.','estudio-muted'));}
+                for(const {nombre} of items){const btn=boton('',()=>mostrarIntroduccion(nombre),'estudio-card');btn.append(nodo('strong',nombre),nodo('span',suplementosIntroducciones.has(nombre)?'Entrada complementaria':'Introducción al libro','estudio-muted'));grid.append(btn);}
+            }contador.textContent=total+' fichas';if(!total)lista.append(nodo('p','No se encontraron libros.','estudio-muted'));}
         input.addEventListener('input',render);filtro.addEventListener('change',render);render();
     }
     async function mostrarIntroduccion(libro){
@@ -7269,11 +7264,9 @@
         const f=db?.[libro];if(!f){body.append(nodo('p','Introducción no disponible.'),boton('Reintentar',()=>mostrarIntroduccion(libro)));return;}
         body.append(nodo('p','Introducción editorial breve · Perspectiva católica y estudio histórico-literario','estudio-muted'));
         if(suplementosIntroducciones.has(libro))body.append(nodo('p','Entrada de navegación complementaria, no un libro adicional al canon de 73 libros.','estudio-muted'));
-        if(f.revision)body.append(nodo('p','Cotejo bibliográfico inicial · '+f.revision.fecha+' · '+f.revision.alcance,'estudio-muted'));else body.append(nodo('p','Primera edición · cotejo individual por apartado pendiente.','estudio-muted'));
         for(const [campo,titulo] of [['autoria','Autoría y composición'],['contexto','Contexto histórico'],['genero','Género literario'],['estructura','Estructura'],['teologia','Ejes teológicos'],['tradicion','Recepción en la Tradición']]){
-            const card=nodo('article',null,'estudio-entry');card.append(nodo('h3',titulo),nodo('p',f[campo]));const rev=f.revision?.apartados?.[campo];if(rev){const det=nodo('details');det.append(nodo('summary','Fuentes de este apartado'),nodo('p',rev.nota,'estudio-muted'));for(const x of rev.fuentes){const p=nodo('p');p.append(enlace(x.titulo,x.url));det.append(p);}card.append(det);}body.append(card);
+            const card=nodo('article',null,'estudio-entry');card.append(nodo('h3',titulo),nodo('p',f[campo]));body.append(card);
         }
-        const fuente=nodo('article',null,'estudio-entry');fuente.append(nodo('h3','Fuentes y criterio editorial'),nodo('p','Síntesis original de Lumina. Las referencias bíblicas y las introducciones de la New American Bible (USCCB, en inglés) son puntos de consulta; no se presenta como traducción de esas introducciones ni como revisión académica exhaustiva. Las hipótesis de datación, composición y autoría se distinguen de los datos del propio texto y de la atribución tradicional. La recepción cristiana no elimina el sentido histórico ni la lectura judía de las Escrituras.','estudio-muted'),enlace('Introducción y texto bíblico · USCCB',f.fuente),document.createTextNode(' '),enlace('Índice de la Biblia · USCCB','https://bible.usccb.org/bible'),document.createTextNode(' '),enlace('Dei Verbum, 12 · criterio de interpretación','https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_sp.html'),document.createTextNode(' '),enlace('Verbum Domini, 29–49','https://www.vatican.va/content/benedict-xvi/es/apost_exhortations/documents/hf_ben-xvi_exh_20100930_verbum-domini.html'));body.append(fuente);
         body.append(boton('Ver capítulos del libro',()=>{dialog.close();const caps=obtenerListaCapitulos(libro);if(caps.length)abrirCapitulosV2(libro,caps.length);}));
     }
     window.abrirIntroduccionLumina=(libro)=>{abrir();mostrarIntroduccion(libro);};
