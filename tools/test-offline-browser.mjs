@@ -51,17 +51,23 @@ try {
     assert.equal(inicial.elegida,null);
     assert.equal(inicial.fuentes,17);
     assert.equal(inicial.app.disponible,true);
-    // El botón de compartir debe conservar contraste en el tema claro.
+    // El botón de compartir debe conservar contraste en ambos temas.
     const compartir = await page.evaluate(() => {
         const boton = document.getElementById('btn-compartir-enlace-lumina');
         const oscuro = document.body.classList.contains('dark');
+        const colores = () => {
+            const estilo = getComputedStyle(boton);
+            return [estilo.color, estilo.backgroundColor];
+        };
         document.body.classList.remove('dark');
-        const estilo = getComputedStyle(boton);
-        const resultado = [estilo.color, estilo.backgroundColor];
+        const claro = colores();
+        document.body.classList.add('dark');
+        const noche = colores();
         document.body.classList.toggle('dark', oscuro);
-        return resultado;
+        return {claro, noche};
     });
-    assert.deepEqual(compartir, ['rgb(122, 83, 0)', 'rgb(255, 241, 205)']);
+    assert.deepEqual(compartir.claro, ['rgb(122, 83, 0)', 'rgb(255, 241, 205)']);
+    assert.deepEqual(compartir.noche, ['rgb(245, 214, 138)', 'rgb(73, 55, 20)']);
     const fonts = await page.evaluate(async () => {
         const i = await document.fonts.load('400 16px Inter','Lumina');
         const c = await document.fonts.load('400 20px "Cormorant Garamond"','Evangelio');

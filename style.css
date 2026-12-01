@@ -10539,3 +10539,13 @@ body:not(.dark) #btn-compartir-enlace-lumina:hover,
 body:not(.dark) #btn-compartir-enlace-lumina:focus-visible {
     background-color: #f5e0a7;
 }
+
+/* Compartir la aplicación: contraste equivalente en tema oscuro. */
+body.dark #btn-compartir-enlace-lumina {
+    color: #f5d68a;
+    background-color: #493714;
+}
+body.dark #btn-compartir-enlace-lumina:hover,
+body.dark #btn-compartir-enlace-lumina:focus-visible {
+    background-color: #604819;
+}
