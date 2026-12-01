@@ -1,4 +1,4 @@
-const VERSION_CACHE = '4.296.059';
+const VERSION_CACHE = '4.296.060';
 // Bump this only when Biblia/Catena/Agustin JSON files change.
 const VERSION_CACHE_DATA = '2026-05-14.1';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
@@ -277,7 +277,7 @@ self.addEventListener('fetch', evento => {
   }
 
   evento.respondWith((async () => {
-    if (urlSolicitud.origin === self.location.origin && /\/traducciones\/(Matt|Mark|Luke|John)\.json$/.test(urlSolicitud.pathname)) {
+    if (urlSolicitud.origin === self.location.origin && /\/traducciones\/(?:pddpt\/)?(Matt|Mark|Luke|John)\.json$/.test(urlSolicitud.pathname)) {
       const cache = await caches.open(CACHE_TRADUCCIONES);
       const guardada = await cache.match(request);
       if (guardada) return guardada;

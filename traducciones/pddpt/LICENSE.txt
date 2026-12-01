@@ -1,0 +1,5 @@
+Palabra de Dios para ti (Biblia Latinoamericana Textual), © 2017-2022 Asociación Bíblica Latinoamericana.
+Fuente de esta edición: https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/spa-pddpt.usfx.xml
+Aviso de licencia de la edición digital: https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/README.md
+CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+Conversión de USFX a JSON por Lumina: se extrajeron los textos de los versículos, sin notas ni encabezados, y se normalizaron los espacios. No se pretende que la entidad titular avale la conversión. Los datos resultantes se distribuyen bajo CC BY-SA 4.0. La licencia de estos datos no modifica la del código de Lumina ni la de otras ediciones.

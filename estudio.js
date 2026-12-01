@@ -7147,13 +7147,14 @@
     // Comparación: textos por libro, cargados a demanda.
     const codigosComparacion=['Matt','Mark','Luke','John'];
     const edicionesComparacion=[
+        {id:'pddpt',nombre:'Palabra de Dios para ti · Español',lang:'es',fuente:'https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/spa-pddpt.usfx.xml',licencia:'© 2017-2022 Asociación Bíblica Latinoamericana; CC BY-SA 4.0 para la edición digital de origen. Se extrajo el texto de los versículos y se normalizaron los espacios; no se incluyen las notas. Traducción independiente desde las lenguas bíblicas, no traducción literal del SBLGNT.',licenciaUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
         {id:'sblgnt',nombre:'Nuevo Testamento griego · SBLGNT',lang:'grc',fuente:'https://github.com/Faithlife/SBLGNT/tree/d7f35adca9ec410e1d1499c63b4dd989d76c8d4d/data/sblgnt/text',licencia:'© 2010 Society of Biblical Literature y Logos Bible Software. Ed. Michael W. Holmes. CC BY 4.0. Conversión a JSON y normalización de espacios; signos críticos conservados.',licenciaUrl:'https://creativecommons.org/licenses/by/4.0/'},
         {id:'vulgata',nombre:'Vulgata Clementina',lang:'la',fuente:'https://github.com/jrichter/ClementineVulgateConverter/tree/38292f3f91e874d3db9e7e9bf7abd23da3217054/latin',licencia:'Dominio público. Transcripción del Clementine Vulgate Project (Michael Tweedale y colaboradores). Conversión a JSON; se retiraron marcas de composición poética y se normalizaron los espacios.'}
     ];
     const cacheComparacion=new Map(), pendientesComparacion=new Map();
-    const clavePreferenciasComparacion='lumina_versiones_comparacion_v1';
+    const clavePreferenciasComparacion='lumina_versiones_comparacion_v2';
     let seleccionComparacion=new Set(edicionesComparacion.map(e=>e.id));
-    try{const v=JSON.parse(localStorage.getItem(clavePreferenciasComparacion)||'null');if(Array.isArray(v))seleccionComparacion=new Set(v.filter(k=>edicionesComparacion.some(e=>e.id===k)));}catch(e){}
+    try{const v=JSON.parse(localStorage.getItem(clavePreferenciasComparacion)||JSON.stringify(['pddpt',...JSON.parse(localStorage.getItem('lumina_versiones_comparacion_v1')||'["sblgnt","vulgata"]')]));if(Array.isArray(v))seleccionComparacion=new Set(v.filter(k=>edicionesComparacion.some(e=>e.id===k)));}catch(e){}
     function cargarComparacion(codigo){
         if(!codigosComparacion.includes(codigo))return Promise.reject(Error('Libro no disponible'));
         if(cacheComparacion.has(codigo))return Promise.resolve(cacheComparacion.get(codigo));
@@ -7164,7 +7165,7 @@
     }
     async function mostrarComparacion(inicial=null){
         pantalla('comparacion','Comparación bíblica');const id=++ticket;
-        body.append(nodo('p','Edición inicial: los cuatro Evangelios en español (Biblia de Lumina), griego y latín. Los textos adicionales se descargan por libro al consultarlos.','estudio-muted'));
+        body.append(nodo('p','Los cuatro Evangelios en dos versiones españolas, griego y latín. Palabra de Dios para ti es una traducción independiente; ayuda a comprender el sentido sin afirmar que corresponda exactamente a la edición griega. Los textos adicionales se descargan por libro al consultarlos.','estudio-muted'));
         let ok=false;try{ok=await asegurarBibliaCargada({mostrar:false});}catch(e){console.error(e);}
         if(id!==ticket||!dialog.open)return;
         if(!ok){body.append(nodo('p','No se pudo cargar la Biblia de Lumina.'));return;}
@@ -7197,9 +7198,15 @@
             let datos;try{datos=await cargarComparacion(codigosComparacion[e]);}catch(err){console.error(err);}
             if(id!==ticket||rid!==renderId||!dialog.open)return;estado.remove();
             if(!datos){resultados.append(nodo('p','Este libro todavía no está disponible. Abrilo con Internet para guardarlo en la caché.'),boton('Reintentar',render));return;}
+            let ayuda=null;
+            if(elegidas.some(ed=>ed.id==='pddpt')){
+                try{const r=await fetch('./traducciones/pddpt/'+codigosComparacion[e]+'.json');if(!r.ok)throw Error('Versión no disponible');ayuda=await r.json();}catch(err){console.error(err);}
+                if(id!==ticket||rid!==renderId||!dialog.open)return;
+            }
             for(const ed of elegidas){
-                const card=nodo('article',null,'estudio-entry'),txt=datos[ed.id]?.[c]?.[v];card.append(nodo('h3',ed.nombre),nodo('p',ref+' · Numeración de esta edición','estudio-muted'));
+                const card=nodo('article',null,'estudio-entry'),txt=ed.id==='pddpt'?ayuda?.versiculos?.[c]?.[v]:datos[ed.id]?.[c]?.[v];card.append(nodo('h3',ed.nombre),nodo('p',ref+' · Numeración de esta edición','estudio-muted'));
                 if(txt){const p=nodo('p',txt,'estudio-prosa');p.lang=ed.lang;p.dir='ltr';card.append(p);}
+                else if(ed.id==='pddpt'&&!ayuda)card.append(nodo('p','La traducción española todavía no está disponible en la caché. Conectate y volvé a intentar.','estudio-muted'),boton('Reintentar',render));
                 else card.append(nodo('p','No hay texto con este número en la edición. Puede corresponder a una variante textual o diferencia de versificación; no se sustituye por otro versículo.','estudio-muted'));
                 card.append(nodo('p',ed.licencia,'estudio-muted'),enlace('Fuente digital',ed.fuente));if(ed.licenciaUrl)card.append(document.createTextNode(' '),enlace('Licencia',ed.licenciaUrl));resultados.append(card);
             }

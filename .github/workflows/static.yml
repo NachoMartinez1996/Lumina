@@ -30,6 +30,8 @@ jobs:
           persist-credentials: false
       - name: Setup Pages
         uses: actions/configure-pages@v6
+      - name: Generate Spanish comparison texts
+        run: python3 tools/import-pddpt.py
       - name: Upload artifact
         id: upload
         uses: actions/upload-pages-artifact@v5
