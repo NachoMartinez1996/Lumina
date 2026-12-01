@@ -1,0 +1,159 @@
+{
+  "ref": "5a72889057f592bb0659629e38337359f94d53b2",
+  "files": [
+    {
+      "source": "fonts/variable/inter/files/inter-cyrillic-ext-standard-normal.woff2",
+      "sha": "cc9d563ba05818c4924f89658bd2a1345583996b",
+      "size": 41520,
+      "target": "files/inter-cyrillic-ext-standard-normal.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/inter/files/inter-cyrillic-standard-normal.woff2",
+      "sha": "fff3b01c9f4df7a02eb6de957ae820d52a1564b8",
+      "size": 29636,
+      "target": "files/inter-cyrillic-standard-normal.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/inter/files/inter-greek-ext-standard-normal.woff2",
+      "sha": "d5d43afcf3aac72abafe47929f4b260ed7b326bf",
+      "size": 17376,
+      "target": "files/inter-greek-ext-standard-normal.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/inter/files/inter-greek-standard-normal.woff2",
+      "sha": "12f574ae21387197674c058c172d37b058cf672b",
+      "size": 30200,
+      "target": "files/inter-greek-standard-normal.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/inter/files/inter-latin-ext-standard-normal.woff2",
+      "sha": "a0125fa05c1b9bd6d9679c949dc58ec26ab71aaf",
+      "size": 133336,
+      "target": "files/inter-latin-ext-standard-normal.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/inter/files/inter-latin-standard-normal.woff2",
+      "sha": "b0d0e2e5c6bc11bf3696f830d73b4f7077cc33a4",
+      "size": 72920,
+      "target": "files/inter-latin-standard-normal.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/inter/files/inter-vietnamese-standard-normal.woff2",
+      "sha": "79ac1ef3d204d84a4e025f4d64ca0f10e7479c77",
+      "size": 15268,
+      "target": "files/inter-vietnamese-standard-normal.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/inter/LICENSE",
+      "sha": "40589daa9de8bc96606292ea0be712ff0f0626eb",
+      "size": 4477,
+      "target": "inter-LICENSE",
+      "type": "license"
+    },
+    {
+      "source": "fonts/variable/inter/standard.css",
+      "sha": "39e865782186b0c31180b753984e7f1bd1782e25",
+      "size": 2470,
+      "target": "inter-standard.css",
+      "type": "css"
+    },
+    {
+      "source": "fonts/variable/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-wght-italic.woff2",
+      "sha": "1b6bd0ee67718a2dd87f0cbcf2c918ea4fd69b85",
+      "size": 25184,
+      "target": "files/cormorant-garamond-cyrillic-ext-wght-italic.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-wght-normal.woff2",
+      "sha": "c56f1793353a30d7eb3833526ae295e84d0e3fa4",
+      "size": 23416,
+      "target": "files/cormorant-garamond-cyrillic-ext-wght-normal.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/cormorant-garamond/files/cormorant-garamond-cyrillic-wght-italic.woff2",
+      "sha": "b7971ec2aac47a9c3e9c07509ea3e330696197d8",
+      "size": 21300,
+      "target": "files/cormorant-garamond-cyrillic-wght-italic.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/cormorant-garamond/files/cormorant-garamond-cyrillic-wght-normal.woff2",
+      "sha": "20114e20b70e0bcdd6c32415145d0860d740c130",
+      "size": 21168,
+      "target": "files/cormorant-garamond-cyrillic-wght-normal.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/cormorant-garamond/files/cormorant-garamond-latin-ext-wght-italic.woff2",
+      "sha": "0f9e9e443fea3e07b9b9d55b0cab6c8bac6d0030",
+      "size": 34392,
+      "target": "files/cormorant-garamond-latin-ext-wght-italic.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/cormorant-garamond/files/cormorant-garamond-latin-ext-wght-normal.woff2",
+      "sha": "e90a82dc012bdf8473bef7ee46a8a84f95c548b4",
+      "size": 33736,
+      "target": "files/cormorant-garamond-latin-ext-wght-normal.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2",
+      "sha": "2457106376bba3cf8ac2dd732d3d936415737a43",
+      "size": 39260,
+      "target": "files/cormorant-garamond-latin-wght-italic.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2",
+      "sha": "a1828a86a4c38e472286918b01774d63f47a54f1",
+      "size": 37640,
+      "target": "files/cormorant-garamond-latin-wght-normal.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/cormorant-garamond/files/cormorant-garamond-vietnamese-wght-italic.woff2",
+      "sha": "e5a2f0736df246e6861b480e8e765dc63e9aec45",
+      "size": 11516,
+      "target": "files/cormorant-garamond-vietnamese-wght-italic.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/cormorant-garamond/files/cormorant-garamond-vietnamese-wght-normal.woff2",
+      "sha": "5c747e5d838184dabd8582db00a906e5f2e69e3d",
+      "size": 11220,
+      "target": "files/cormorant-garamond-vietnamese-wght-normal.woff2",
+      "type": "font"
+    },
+    {
+      "source": "fonts/variable/cormorant-garamond/LICENSE",
+      "sha": "ddb0b853d7eeff136646bbb132edcda9e8afd2ef",
+      "size": 4504,
+      "target": "cormorant-garamond-LICENSE",
+      "type": "license"
+    },
+    {
+      "source": "fonts/variable/cormorant-garamond/wght.css",
+      "sha": "53cef485cfc8ea11710a5a6432a7220f003021c8",
+      "size": 2036,
+      "target": "cormorant-garamond-wght.css",
+      "type": "css"
+    },
+    {
+      "source": "fonts/variable/cormorant-garamond/wght-italic.css",
+      "sha": "cee3b0b2c7833d769549bd93329cd7e03c8224bb",
+      "size": 2036,
+      "target": "cormorant-garamond-wght-italic.css",
+      "type": "css"
+    }
+  ]
+}

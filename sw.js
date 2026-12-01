@@ -1,10 +1,13 @@
-const VERSION_CACHE = '4.296.077';
+const VERSION_CACHE = '4.296.078';
 // Actualizar cuando cambien los JSON de la Biblia o la Tradición.
 const VERSION_CACHE_DATA = '2026-12-01.9';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
 const CACHE_RUNTIME = `lumina-runtime-${VERSION_CACHE}`;
 const CACHE_DATA = `lumina-data-${VERSION_CACHE_DATA}`;
 const CACHE_TRADUCCIONES = 'lumina-traducciones-v2';
+const CACHE_FUENTES = 'lumina-fonts-v1';
+// La publicación incorpora los archivos verificados de tools/fonts-manifest.json.
+const archivosFuentes = [];
 const APP_SHELL = './index.html';
 
 const archivosShellCore = [
@@ -195,6 +198,15 @@ function crearRespuestaOfflineFallback() {
   );
 }
 
+async function prepararFuentesOfflineLumina() {
+  if (!archivosFuentes.length) return;
+  const cache = await caches.open(CACHE_FUENTES);
+  const urls = archivosFuentes.map(ruta => new URL(ruta, self.location.href).href);
+  const estados = await Promise.all(urls.map(url => cache.match(url)));
+  const faltantes = urls.filter((_, i) => !estados[i]?.ok);
+  if (faltantes.length) await cache.addAll(faltantes);
+}
+
 self.addEventListener('install', evento => {
   evento.waitUntil(
     caches.open(CACHE_SHELL)
@@ -205,6 +217,7 @@ self.addEventListener('install', evento => {
         );
       })
       .then(() => prepararNuevaVersionDatosLumina())
+      .then(() => prepararFuentesOfflineLumina())
       .then(() => self.skipWaiting())
   );
 });
@@ -221,7 +234,7 @@ self.addEventListener('activate', evento => {
       .then(async nombres => {
         await Promise.all(nombres.map(nombre => {
           const esCacheLumina = nombre.startsWith('lumina-');
-          const esCacheActual = nombre === CACHE_SHELL || nombre === CACHE_RUNTIME || nombre === CACHE_DATA || nombre === CACHE_TRADUCCIONES;
+          const esCacheActual = nombre === CACHE_SHELL || nombre === CACHE_RUNTIME || nombre === CACHE_DATA || nombre === CACHE_TRADUCCIONES || nombre === CACHE_FUENTES;
           if (esCacheLumina && !esCacheActual) {
             return caches.delete(nombre);
           }

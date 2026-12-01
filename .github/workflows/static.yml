@@ -38,6 +38,8 @@ jobs:
         uses: actions/configure-pages@v6
       - name: Generate Spanish comparison texts
         run: python3 tools/import-pddpt.py
+      - name: Prepare local fonts
+        run: node tools/prepare-fonts.mjs
       - name: Optimize production JavaScript
         run: |
           npm install --prefix "$RUNNER_TEMP/lumina-build" --no-save --package-lock=false --ignore-scripts --no-audit --no-fund terser@5.39.0

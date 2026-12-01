@@ -18020,7 +18020,7 @@ async function limpiarCacheLumina() {
         const cachesLumina = await caches.keys();
         await Promise.all(
             cachesLumina
-                .filter(nombre => nombre.startsWith('lumina-') && !nombre.startsWith('lumina-data-') && nombre !== CACHE_OFFLINE_TRADUCCIONES)
+                .filter(nombre => nombre.startsWith('lumina-') && !nombre.startsWith('lumina-data-') && nombre !== CACHE_OFFLINE_TRADUCCIONES && !nombre.startsWith('lumina-fonts-'))
                 .map(nombre => caches.delete(nombre))
         );
 
