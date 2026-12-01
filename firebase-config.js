@@ -16,6 +16,7 @@ import {
   getDocs,
   getFirestore,
   serverTimestamp,
+  runTransaction,
   writeBatch
 } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore-lite.js";
 
@@ -55,6 +56,8 @@ const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 const BYTES_MAXIMOS_VALOR_DIRECTO_LUMINA = 450 * 1024;
 const MAX_ESCRITURAS_LOTE_LUMINA = 16;
+const MAX_BYTES_TRANSACCION_LUMINA = 7 * 1024 * 1024;
+const MAX_ESCRITURAS_TRANSACCION_LUMINA = 450;
 const SUFIJO_FRAGMENTO_LUMINA = "__chunk__";
 const COLECCION_COMPARTIDOS_LUMINA = "lumina_compartidos";
 const SUBCOLECCION_FRAGMENTOS_COMPARTIDOS_LUMINA = "fragmentos";
@@ -178,7 +181,11 @@ function rearmarEntradaFragmentadaLumina(entrada, fragmentosPorClave) {
 
   const cantidadFragmentos = Number(entrada.chunkCount) || 0;
   const fragmentos = fragmentosPorClave.get(entrada.key) || [];
-  const porIndice = new Map(fragmentos.map(fragmento => [fragmento.chunkIndex, fragmento.chunkValue]));
+  const compatibles = fragmentos.filter(f => entrada.revisionEscritura
+    ? f.revisionEscritura === entrada.revisionEscritura
+    : (!f.revisionEscritura && (!entrada.updatedAtLocal || f.updatedAtLocal === entrada.updatedAtLocal)
+      && (!entrada.deviceId || f.deviceId === entrada.deviceId)));
+  const porIndice = new Map(compatibles.map(fragmento => [fragmento.chunkIndex, fragmento.chunkValue]));
   const partes = [];
 
   for (let indice = 0; indice < cantidadFragmentos; indice++) {
@@ -198,13 +205,61 @@ function rearmarEntradaFragmentadaLumina(entrada, fragmentosPorClave) {
   };
 }
 
+// Identifica la versión que leyó Lumina, también para documentos legados.
+// No depender del reloj local de cada dispositivo para detectar concurrencia.
+function revisionDocumentoNubeLumina(data) {
+  if (!data) return null;
+  const timestamp = data.updatedAtServer;
+  return JSON.stringify([
+    timestamp?.seconds ?? null, timestamp?.nanoseconds ?? null,
+    data.revisionEscritura ?? null, data.updatedAtLocal ?? null, data.deviceId ?? null,
+    data.key ?? null, data.deleted ?? null, data.chunked ?? null, data.chunkCount ?? null,
+    data.chunkParent ?? null, data.chunkIndex ?? null,
+    // Los datos antiguos sin timestamp también tienen una revisión verificable.
+    timestamp ? null : data.value ?? data.chunkValue ?? null
+  ]);
+}
+
+function conflictoNubeLumina() {
+  return Object.assign(new Error("Otro dispositivo modificó los datos. Hay que volver a leer y fusionar."), {
+    code: "lumina/cloud-conflict"
+  });
+}
+
+async function confirmarTransaccionEstadoLumina(uid, operaciones, revisionesEsperadas, clavesVigiladas) {
+  if (!(revisionesEsperadas instanceof Map)) {
+    throw Object.assign(new Error("Falta la versión de la nube utilizada para fusionar."), {code:"lumina/cloud-conflict"});
+  }
+  // La operación debe ser atómica; no dividir en lotes sin protección si
+  // excede los límites de Firestore. Los originales siguen en IndexedDB.
+  const bytes = operaciones.reduce((n,o)=>n+contarBytesTextoLumina(JSON.stringify(o.data)),0);
+  if (bytes > MAX_BYTES_TRANSACCION_LUMINA || operaciones.length > MAX_ESCRITURAS_TRANSACCION_LUMINA) {
+    throw Object.assign(new Error("La actualización supera el tamaño seguro de una transacción."), {code:"lumina/cloud-transaction-too-large"});
+  }
+  const ids = new Set([...clavesVigiladas, ...operaciones.map(o=>o.ref.id)]);
+  await runTransaction(db, async transaction => {
+    // Todas las lecturas deben preceder las escrituras. Si el SDK reintenta
+    // la transacción, esta comparación se repite con la misma instantánea.
+    const documentos = await Promise.all([...ids].map(id=>transaction.get(obtenerDocumentoEstado(uid,id))));
+    for (const documento of documentos) {
+      const actual = revisionDocumentoNubeLumina(documento.exists() ? documento.data() : null);
+      if (actual !== (revisionesEsperadas.get(documento.id) ?? null)) throw conflictoNubeLumina();
+    }
+    for (const operacion of operaciones) {
+      if (operacion.options) transaction.set(operacion.ref,operacion.data,operacion.options);
+      else transaction.set(operacion.ref,operacion.data);
+    }
+  }, {maxAttempts:3});
+}
+
 function crearDatosBaseEntradaLumina(entrada) {
   return {
     key: entrada.key,
     deleted: Boolean(entrada.deleted),
     updatedAtLocal: entrada.updatedAtLocal || new Date().toISOString(),
     updatedAtServer: serverTimestamp(),
-    deviceId: entrada.deviceId || null
+    deviceId: entrada.deviceId || null,
+    revisionEscritura: entrada.revisionEscritura || null
   };
 }
 
@@ -252,7 +307,8 @@ function crearOperacionesEntradaLumina(uid, entrada) {
       chunkValue: fragmento,
       updatedAtLocal: base.updatedAtLocal,
       updatedAtServer: serverTimestamp(),
-      deviceId: base.deviceId
+      deviceId: base.deviceId,
+      revisionEscritura: base.revisionEscritura
     },
     options: { merge: true }
   }));
@@ -484,6 +540,13 @@ async function cargarEntradasLumina(uid) {
       desdeCache: Boolean(snapshot.metadata?.fromCache)
     });
 
+    Object.defineProperty(entradasRearmadas, "revisionesLumina", {
+      value: new Map(documentos.map(item=>[item.id,revisionDocumentoNubeLumina(item)]))
+    });
+    Object.defineProperty(entradasRearmadas, "idsFragmentosActivosLumina", {
+      value: entradas.filter(e=>e.chunked && !e.deleted).flatMap(e=>
+        Array.from({length:Math.max(0,Number(e.chunkCount)||0)},(_,i)=>obtenerIdFragmentoLumina(e.key,i)))
+    });
     return entradasRearmadas;
   } catch (error) {
     console.error("[Lumina Firebase] Fallo leyendo Cloud Firestore", {
@@ -496,11 +559,13 @@ async function cargarEntradasLumina(uid) {
   }
 }
 
-async function guardarEntradasLumina(uid, entradas) {
+async function guardarEntradasLumina(uid, entradas, revisionesEsperadas, clavesVigiladas = []) {
   if (!uid || !Array.isArray(entradas) || entradas.length === 0) return;
 
   const ruta = obtenerRutaColeccionEstado(uid);
-  const operaciones = entradas.flatMap(entrada => crearOperacionesEntradaLumina(uid, entrada));
+  const revisionEscritura = typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+    ? crypto.randomUUID() : generarIdCompartidoLumina();
+  const operaciones = entradas.flatMap(entrada => crearOperacionesEntradaLumina(uid, {...entrada,revisionEscritura}));
   if (operaciones.length === 0) return;
 
   try {
@@ -510,7 +575,7 @@ async function guardarEntradasLumina(uid, entradas) {
       documentos: entradas.filter(entrada => entrada?.key).length,
       escrituras: operaciones.length
     });
-    await confirmarOperacionesLumina(operaciones);
+    await confirmarTransaccionEstadoLumina(uid, operaciones, revisionesEsperadas, clavesVigiladas);
     console.info("[Lumina Firebase] Escritura de Cloud Firestore completada", { proyecto: firebaseConfig.projectId, ruta });
   } catch (error) {
     console.error("[Lumina Firebase] Fallo escribiendo Cloud Firestore", {

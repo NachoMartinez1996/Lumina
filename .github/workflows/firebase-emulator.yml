@@ -29,4 +29,4 @@ jobs:
       - name: Test candidate rules on demo project only
         run: |
           export LUMINA_FIREBASE_TEST_DEPS="$RUNNER_TEMP/lumina-firebase"
-          "$LUMINA_FIREBASE_TEST_DEPS/node_modules/.bin/firebase" emulators:exec --project demo-lumina --only firestore --config tools/firebase-emulator/firebase.json "node tools/firebase-emulator/test-rules.mjs"
+          "$LUMINA_FIREBASE_TEST_DEPS/node_modules/.bin/firebase" emulators:exec --project demo-lumina --only firestore --config tools/firebase-emulator/firebase.json "node tools/firebase-emulator/test-rules.mjs && node tools/firebase-emulator/test-transactions.mjs"

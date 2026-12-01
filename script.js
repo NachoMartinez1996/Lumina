@@ -2414,6 +2414,7 @@ const cambiosPendientesNubeLumina = new Map();
 let promesaSincronizacionNubeLumina = null;
 let revisionSesionNubeLumina = 0;
 let reintentoNubeLumina = 0;
+let ultimaSincronizacionNubeLumina = 0;
 let sincronizacionSolicitadaNubeLumina = false;
 // Esta preferencia solo indica si conviene restaurar Auth en este dispositivo.
 const CLAVE_RESTAURAR_SESION_NUBE = 'lumina_nube_sesion_v1';
@@ -15768,7 +15769,7 @@ function cargarFirebaseLumina() {
 
     if (!promesaCargaFirebaseLumina) {
         actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.conectando);
-        promesaCargaFirebaseLumina = import('./firebase-config.js')
+        promesaCargaFirebaseLumina = import('./firebase-config.js?v=2')
             .then(() => registrarFirebaseLumina(window.LuminaFirebase))
             .catch(error => {
                 console.warn('Firebase no pudo cargarse bajo demanda:', error);
@@ -15958,6 +15959,10 @@ function obtenerMensajeErrorNubeLumina(error) {
                 return 'Cloud Firestore rechazó un dato porque superaba el límite por documento. Actualizá Lumina y volvé a sincronizar: esta versión divide los datos grandes en fragmentos.';
             }
             return `Cloud Firestore rechazó la operación en ${destino}. Detalle técnico: ${error?.message || 'failed-precondition'}.`;
+        case 'lumina/cloud-conflict':
+            return 'Otro dispositivo hizo cambios. Lumina volverá a leerlos y sincronizar automáticamente.';
+        case 'lumina/cloud-transaction-too-large':
+            return 'Los cambios superan el tamaño seguro de una sincronización. Siguen guardados en este dispositivo; exportá un respaldo antes de continuar.';
         case 'lumina/cloud-chunk-missing':
             return 'Lumina encontró datos de nube incompletos. Esperá unos segundos y volvé a sincronizar.';
         case 'not-found':
@@ -16704,13 +16709,21 @@ function sincronizarLuminaConNube({ manual = false } = {}) {
             if (subidas.length) {
                 // No usar Promise.race con un temporizador en las escrituras:
                 // Firestore Lite no cancela un commit ya iniciado.
-                await firebase.guardarEntradasLumina(uid, subidas);
+                const clavesVigiladas = [...new Set([
+                    ...CATEGORIAS_RESPALDO_LUMINA.flatMap(c=>c.claves).filter(esClaveLuminaSincronizable),
+                    CLAVE_EVENTOS_ELEMENTOS_NUBE,
+                    ...claves,
+                    ...instantanea.map(e=>e.key),
+                    ...(raw.idsFragmentosActivosLumina || [])
+                ])];
+                await firebase.guardarEntradasLumina(uid, subidas, raw.revisionesLumina, clavesVigiladas);
             }
             if (!sesionVigente()) return false;
             for (const [clave, entrada] of pendientesConfirmables) {
                 if (cambiosPendientesNubeLumina.get(clave) === entrada) cambiosPendientesNubeLumina.delete(clave);
             }
             reintentoNubeLumina = 0;
+            ultimaSincronizacionNubeLumina = Date.now();
             exito = true;
             actualizarEstadoNubeLumina(cambiosPendientesNubeLumina.size
                 ? ESTADO_NUBE_LUMINA.pendiente : ESTADO_NUBE_LUMINA.sincronizado);
@@ -16719,7 +16732,7 @@ function sincronizarLuminaConNube({ manual = false } = {}) {
         } catch (error) {
             if (!sesionVigente()) return false;
             console.error('No se pudo sincronizar Lumina con la nube:', error);
-            reintentar = !['permission-denied','unauthenticated','resource-exhausted'].includes(error?.code);
+            reintentar = !['permission-denied','unauthenticated','resource-exhausted','lumina/cloud-transaction-too-large'].includes(error?.code);
             reintentoNubeLumina = Math.min(reintentoNubeLumina + 1, 4);
             const mensaje = navigator.onLine ? obtenerMensajeErrorNubeLumina(error) : ESTADO_NUBE_LUMINA.pendiente;
             actualizarEstadoNubeLumina(mensaje);
@@ -17410,6 +17423,12 @@ async function iniciarLumina() {
     diferirInicio(() => actualizarIndicadorConexion());
     diferirInicio(() => inicializarFirebaseLumina({ diferido: true }));
     window.addEventListener('online', reanudarNubeLumina);
+    // Al volver a una pestaña abierta, recuperar cambios de otros equipos.
+    // No consultar en cada foco ni mantener un sondeo continuo de Firestore.
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && usuarioFirebaseLumina &&
+            Date.now() - ultimaSincronizacionNubeLumina >= 60000) reanudarNubeLumina();
+    });
     window.addEventListener('offline', () => {
         if (usuarioFirebaseLumina || leerPreferenciaRestaurarNubeLumina() === 'true') {
             actualizarEstadoNubeLumina(ESTADO_NUBE_LUMINA.pendiente);
