@@ -5,46 +5,426 @@
       "autoria": "Tradicionalmente atribuido a Moisés como parte de la Torá. La investigación distingue tradiciones y estratos de composición; su configuración final suele situarse en época exílica o persa, sin consenso sobre las etapas.",
       "contexto": "Relatos de los orígenes y de los antepasados de Israel, en diálogo con el mundo cultural del antiguo Oriente Próximo; no constituyen una cronología arqueológica.",
       "genero": "Narraciones fundacionales, genealogías y ciclos patriarcales.",
-      "estructura": "1–11: orígenes; 12–25: Abraham; 25–36: Isaac y Jacob; 37–50: José.",
+      "estructura": "1–11: orígenes y genealogías de transición; 12–25,18: Abraham y su familia; 25,19–36: Isaac y Jacob; 37–50: José y sus hermanos. Son grandes bloques narrativos, no límites de todas las genealogías.",
       "teologia": "Creación buena, imagen de Dios, pecado, alianza, bendición y promesa.",
       "tradicion": "Gn 1–3 ocupa un lugar central en la teología de la creación y la antropología cristiana; Rom 4 relee la fe de Abraham.",
-      "fuente": "https://bible.usccb.org/bible/genesis/0"
+      "fuente": "https://bible.usccb.org/bible/genesis/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado con fuentes exegéticas y referencias primarias. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La introducción general distingue atribución mosaica y composición por tradiciones; la de Génesis propone una reelaboración en los siglos VI–V a. C. No es una fecha demostrada.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · thepentateuch introducción",
+                "url": "https://bible.usccb.org/bible/thepentateuch/0"
+              },
+              {
+                "titulo": "NABRE · genesis introducción",
+                "url": "https://bible.usccb.org/bible/genesis/0"
+              },
+              {
+                "titulo": "Luther Seminary · Summary of Genesis",
+                "url": "https://enterthebible.org/courses/genesis/lessons/summary-of-genesis/"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "La introducción compara los relatos de creación y diluvio con literatura mesopotámica y advierte que la evidencia extrabíblica sobre los patriarcas no es decisiva.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · genesis introducción",
+                "url": "https://bible.usccb.org/bible/genesis/0"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "La fuente distingue relatos de orígenes, genealogías y narraciones ancestrales.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · genesis introducción",
+                "url": "https://bible.usccb.org/bible/genesis/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se adopta una división didáctica por ciclos. La NABRE destaca la transición genealógica desde Gn 11,10 y las fórmulas de descendencia.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · genesis introducción",
+                "url": "https://bible.usccb.org/bible/genesis/0"
+              },
+              {
+                "titulo": "NABRE · thepentateuch introducción",
+                "url": "https://bible.usccb.org/bible/thepentateuch/0"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "Síntesis temática de Gn 1–3 y de las promesas patriarcales, no lista exhaustiva.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · genesis introducción",
+                "url": "https://bible.usccb.org/bible/genesis/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "El Catecismo 289 atribuye particular importancia a Gn 1–3; Rom 4 desarrolla explícitamente la fe de Abraham.",
+            "fuentes": [
+              {
+                "titulo": "Catecismo, 279–289",
+                "url": "https://www.vatican.va/archive/catechism_sp/p1s2c1p4_sp.html"
+              },
+              {
+                "titulo": "NABRE · romans 4",
+                "url": "https://bible.usccb.org/bible/romans/4"
+              }
+            ]
+          }
+        }
+      }
     },
     "Éxodo": {
       "autoria": "La tradición lo vincula a Moisés. Los estudios críticos reconocen tradiciones de liberación, relatos y colecciones legales de distintas etapas.",
       "contexto": "El relato sitúa la liberación en Egipto y el camino hacia el Sinaí; su fecha y reconstrucción histórica siguen discutidas.",
       "genero": "Narración fundacional, legislación, himno y prescripciones rituales.",
-      "estructura": "1–18: salida de Egipto; 19–24: alianza; 25–40: santuario, ruptura y renovación.",
+      "estructura": "1–13,16: opresión, vocación de Moisés y plagas; 13,17–18: salida y camino; 19–24: alianza; 25–31: instrucciones del santuario; 32–34: ruptura y renovación; 35–40: construcción y presencia divina.",
       "teologia": "Liberación, nombre divino, Pascua, alianza y presencia de Dios.",
       "tradicion": "La Iglesia proclama el paso del mar en la Vigilia Pascual; 1 Cor 10,1-4 lo relee en relación con el bautismo.",
-      "fuente": "https://bible.usccb.org/bible/exodus/0"
+      "fuente": "https://bible.usccb.org/bible/exodus/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado con fuentes exegéticas y referencias primarias. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La tradición mosaica y la hipótesis de composición progresiva corresponden al conjunto de la Torá.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · thepentateuch introducción",
+                "url": "https://bible.usccb.org/bible/thepentateuch/0"
+              },
+              {
+                "titulo": "Luther Seminary · Background of Exodus",
+                "url": "https://enterthebible.org/courses/exodus/lessons/background-of-exodus/"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "Se distingue el marco narrativo de la reconstrucción histórica y las propuestas de datación.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · exodus introducción",
+                "url": "https://bible.usccb.org/bible/exodus/0"
+              },
+              {
+                "titulo": "Luther Seminary · Background of Exodus",
+                "url": "https://enterthebible.org/courses/exodus/lessons/background-of-exodus/"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "La introducción distingue relato de liberación, legislación y prescripciones del santuario; Ex 15 contiene el cántico.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · exodus introducción",
+                "url": "https://bible.usccb.org/bible/exodus/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "La división revisada sigue los cambios de escena y de materia descritos por la introducción de la NABRE, agrupando algunos bloques.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · exodus introducción",
+                "url": "https://bible.usccb.org/bible/exodus/0"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "El relato vincula la salida de Egipto, la alianza del Sinaí y la presencia divina en el santuario.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · exodus introducción",
+                "url": "https://bible.usccb.org/bible/exodus/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "La lectura litúrgica y su sentido bautismal se documentan directamente.",
+            "fuentes": [
+              {
+                "titulo": "Vigilia Pascual · lectura de Ex 14,15–15,1",
+                "url": "https://bible.usccb.org/es/bible/lecturas/040823.cfm"
+              },
+              {
+                "titulo": "Catecismo, 1217–1222",
+                "url": "https://www.vatican.va/archive/catechism_sp/p2s2c1a1_sp.html"
+              },
+              {
+                "titulo": "NABRE · exodus introducción",
+                "url": "https://bible.usccb.org/bible/exodus/0"
+              }
+            ]
+          }
+        }
+      }
     },
     "Levítico": {
       "autoria": "Atribuido tradicionalmente a Moisés; gran parte del material pertenece a tradiciones sacerdotales, cuya datación y composición se debaten.",
       "contexto": "El marco narrativo es el Sinaí; las leyes reflejan preocupaciones cultuales y comunitarias de Israel.",
       "genero": "Legislación ritual, sacerdotal y ética.",
-      "estructura": "1–7: sacrificios; 8–10: sacerdocio; 11–16: pureza y expiación; 17–27: santidad y votos.",
+      "estructura": "1–7: ofrendas y sacrificios; 8–10: consagración y sacerdocio; 11–15: pureza; 16: día de la expiación; 17–26: legislación de santidad; 27: votos y otras consagraciones.",
       "teologia": "Santidad, reconciliación, vida comunitaria y amor al prójimo.",
       "tradicion": "Jesús cita Lv 19,18 en el mandamiento del amor; Heb 9–10 relee el culto y la expiación a la luz de Cristo.",
-      "fuente": "https://bible.usccb.org/bible/leviticus/0"
+      "fuente": "https://bible.usccb.org/bible/leviticus/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado con fuentes exegéticas y referencias primarias. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La relación con las tradiciones sacerdotales es ampliamente reconocida; los estudios no concuerdan sobre su cronología interna.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · thepentateuch introducción",
+                "url": "https://bible.usccb.org/bible/thepentateuch/0"
+              },
+              {
+                "titulo": "Luther Seminary · Summary of Leviticus",
+                "url": "https://enterthebible.org/courses/leviticus/lessons/summary-of-leviticus/"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "El conjunto está situado narrativamente en el Sinaí; la datación de sus materiales cultuales es una cuestión distinta.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · thepentateuch introducción",
+                "url": "https://bible.usccb.org/bible/thepentateuch/0"
+              },
+              {
+                "titulo": "Luther Seminary · Summary of Leviticus",
+                "url": "https://enterthebible.org/courses/leviticus/lessons/summary-of-leviticus/"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "La diversidad de leyes rituales, sacerdotales y éticas se aprecia en el esquema de la obra.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Outline of Leviticus",
+                "url": "https://enterthebible.org/courses/leviticus/lessons/outline-of-leviticus/"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se distingue la legislación de santidad de Lv 17–26 y se separa el capítulo 27.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Outline of Leviticus",
+                "url": "https://enterthebible.org/courses/leviticus/lessons/outline-of-leviticus/"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "Santidad, culto y relaciones comunitarias; Lv 19,18 explicita el amor al prójimo.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Summary of Leviticus",
+                "url": "https://enterthebible.org/courses/leviticus/lessons/summary-of-leviticus/"
+              },
+              {
+                "titulo": "NABRE · leviticus 19",
+                "url": "https://bible.usccb.org/bible/leviticus/19"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "La recepción neotestamentaria se comprueba en el mandamiento citado por Jesús y en Heb 9, donde se evoca la expiación de Lv 16.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · mark 12",
+                "url": "https://bible.usccb.org/bible/mark/12"
+              },
+              {
+                "titulo": "NABRE · hebrews 9",
+                "url": "https://bible.usccb.org/bible/hebrews/9"
+              }
+            ]
+          }
+        }
+      }
     },
     "Números": {
       "autoria": "La atribución mosaica tradicional convive con el reconocimiento de materiales narrativos, sacerdotales y legales reunidos a lo largo del tiempo.",
-      "contexto": "El relato sigue la generación del desierto hasta las llanuras de Moab; la historicidad de itinerarios y censos no es uniforme ni fácilmente verificable.",
+      "contexto": "Narra el camino desde el Sinaí, a través del desierto, hasta Moab, en dos generaciones. Las listas, censos e itinerarios pertenecen a una composición con distintos tipos de material; no deben tomarse sin más como registros arqueológicos.",
       "genero": "Narración itinerante, listas, leyes y oráculos.",
       "estructura": "1–10: organización; 11–25: crisis y camino; 26–36: nueva generación y preparación de la tierra.",
       "teologia": "Fidelidad de Dios, rebelión, intercesión, bendición y responsabilidad.",
-      "tradicion": "Jn 3,14 vincula la serpiente de bronce con la elevación de Cristo; la tradición espiritual lee el desierto como camino de conversión.",
-      "fuente": "https://bible.usccb.org/bible/numbers/0"
+      "tradicion": "Jn 3,14-15 relaciona la serpiente de bronce con la elevación del Hijo del hombre. 1 Cor 10 evoca las pruebas del desierto y extrae de ellas una exhortación a la comunidad cristiana.",
+      "fuente": "https://bible.usccb.org/bible/numbers/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado con fuentes exegéticas y referencias primarias. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La atribución mosaica es tradicional; la composición reúne material sacerdotal, legal y narrativo.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · thepentateuch introducción",
+                "url": "https://bible.usccb.org/bible/thepentateuch/0"
+              },
+              {
+                "titulo": "Luther Seminary · Background of Numbers",
+                "url": "https://enterthebible.org/courses/numbers/lessons/background-of-numbers/"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "La historia de las dos generaciones constituye el marco de la obra; se evita convertir esa presentación literaria en cronología comprobada.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Summary of Numbers",
+                "url": "https://enterthebible.org/courses/numbers/lessons/summary-of-numbers/"
+              },
+              {
+                "titulo": "NABRE · thepentateuch introducción",
+                "url": "https://bible.usccb.org/bible/thepentateuch/0"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "Se documentan censos, leyes, itinerarios, oráculos y relatos.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Background of Numbers",
+                "url": "https://enterthebible.org/courses/numbers/lessons/background-of-numbers/"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "La agrupación pedagógica distingue preparación, crisis de la primera generación y nueva generación; Nm 10,11 y 26 son puntos de transición.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · thepentateuch introducción",
+                "url": "https://bible.usccb.org/bible/thepentateuch/0"
+              },
+              {
+                "titulo": "Luther Seminary · Summary of Numbers",
+                "url": "https://enterthebible.org/courses/numbers/lessons/summary-of-numbers/"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "La fidelidad de Dios y las respuestas de las generaciones son centrales en el relato.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Summary of Numbers",
+                "url": "https://enterthebible.org/courses/numbers/lessons/summary-of-numbers/"
+              },
+              {
+                "titulo": "NABRE · numbers introducción",
+                "url": "https://bible.usccb.org/bible/numbers/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "Las dos recepciones neotestamentarias están identificadas expresamente en la introducción a Números.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · numbers introducción",
+                "url": "https://bible.usccb.org/bible/numbers/0"
+              },
+              {
+                "titulo": "NABRE · john 3",
+                "url": "https://bible.usccb.org/bible/john/3"
+              }
+            ]
+          }
+        }
+      }
     },
     "Deuteronomio": {
       "autoria": "Tradicionalmente discursos de Moisés; la crítica los relaciona con tradiciones deuteronómicas, reformas de Judá y reelaboraciones exílicas.",
       "contexto": "Moisés se dirige a Israel antes de entrar en la tierra. Se discute la relación entre su núcleo legal y la reforma de Josías en el siglo VII a. C.",
       "genero": "Discursos de despedida, ley y exhortación de alianza.",
-      "estructura": "1–4: memoria; 5–11: exhortaciones; 12–26: leyes; 27–34: alianza y muerte de Moisés.",
+      "estructura": "1,1–4,43: primer discurso; 4,44–11: alianza y exhortación; 12–26: núcleo legislativo; 27–33: bendiciones, maldiciones, renovación y despedida; 34: muerte de Moisés. La división es orientativa.",
       "teologia": "Amar a Dios, escuchar, recordar, elegir la vida y cuidar al vulnerable.",
       "tradicion": "El Shemá (Dt 6,4-5) permanece central en el judaísmo; Jesús lo cita en Mc 12,29-30 y responde a las tentaciones con Deuteronomio.",
-      "fuente": "https://bible.usccb.org/bible/deuteronomy/0"
+      "fuente": "https://bible.usccb.org/bible/deuteronomy/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado con fuentes exegéticas y referencias primarias. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La introducción NABRE distingue discursos atribuidos a Moisés de una composición prolongada, relacionada con tradiciones deuteronómicas.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · deuteronomy introducción",
+                "url": "https://bible.usccb.org/bible/deuteronomy/0"
+              },
+              {
+                "titulo": "NABRE · thepentateuch introducción",
+                "url": "https://bible.usccb.org/bible/thepentateuch/0"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "La asociación con el hallazgo legal durante el reinado de Josías es una hipótesis histórica fundada en 2 Re 22, no una identificación documental demostrada.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · deuteronomy introducción",
+                "url": "https://bible.usccb.org/bible/deuteronomy/0"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "La introducción presenta discursos con narración, legislación y exhortación.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · deuteronomy introducción",
+                "url": "https://bible.usccb.org/bible/deuteronomy/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se precisan las transiciones de los discursos y se distingue Dt 34; se conserva una división temática abreviada.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · deuteronomy introducción",
+                "url": "https://bible.usccb.org/bible/deuteronomy/0"
+              },
+              {
+                "titulo": "Luther Seminary · Outline of Deuteronomy",
+                "url": "https://enterthebible.org/courses/deuteronomy/lessons/outline-of-deuteronomy/"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "La introducción identifica amor y obediencia, elección entre bendición y maldición y centralización del culto.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · deuteronomy introducción",
+                "url": "https://bible.usccb.org/bible/deuteronomy/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "Mc 12,29-30 cita Dt 6,4-5; la nota a Mt 4 identifica las tres respuestas de Jesús en Deuteronomio.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · mark 12",
+                "url": "https://bible.usccb.org/bible/mark/12"
+              },
+              {
+                "titulo": "NABRE · matthew 4",
+                "url": "https://bible.usccb.org/bible/matthew/4"
+              }
+            ]
+          }
+        }
+      }
     },
     "Josué": {
       "autoria": "La tradición asocia el libro con Josué. Se suele estudiar como parte de una historia de orientación deuteronómica, con fuentes y redacciones diversas.",
@@ -168,18 +548,174 @@
       "contexto": "Ambientado en la corte persa de Asuero; la historicidad de los episodios y la datación literaria son discutidas.",
       "genero": "Relato cortesano de amenaza, intriga y salvación.",
       "estructura": "1–2: Ester llega a la corte; 3–7: amenaza y reversión; 8–10: liberación y memoria de Purim.",
-      "teologia": "Providencia, responsabilidad, identidad y defensa de la vida.",
+      "teologia": "Identidad judía, responsabilidad, reversión de la amenaza y defensa de la vida. La providencia se percibe indirectamente en el relato hebreo y se explicita en las versiones griegas.",
       "tradicion": "Purim es central en su recepción judía; la Iglesia católica recibe también las adiciones griegas, donde la oración explicita la acción de Dios.",
-      "fuente": "https://bible.usccb.org/bible/esther/0"
+      "fuente": "https://bible.usccb.org/bible/esther/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado con fuentes exegéticas y referencias primarias. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La relación entre la versión hebrea y las griegas es compleja; las fechas de composición no son seguras.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · esther introducción",
+                "url": "https://bible.usccb.org/bible/esther/0"
+              },
+              {
+                "titulo": "The Additions of the Greek Book(s) of Esther · Oxford Handbook (resumen público)",
+                "url": "https://academic.oup.com/edited-volume/33426/chapter-abstract/290252670"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "La figura de Asuero se relaciona con Jerjes; el relato cortesano no permite demostrar todos sus episodios.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · esther introducción",
+                "url": "https://bible.usccb.org/bible/esther/0"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "El relato forma parte de las novelas bíblicas de intención edificante.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · biblicalnovellas introducción",
+                "url": "https://bible.usccb.org/bible/biblicalnovellas/0"
+              },
+              {
+                "titulo": "NABRE · esther introducción",
+                "url": "https://bible.usccb.org/bible/esther/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "División didáctica de la narración hebrea, cuya conclusión explica Purim.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · esther introducción",
+                "url": "https://bible.usccb.org/bible/esther/0"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "Se distingue el modo indirecto de la providencia en hebreo y el carácter explícitamente religioso de las adiciones.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · esther introducción",
+                "url": "https://bible.usccb.org/bible/esther/0"
+              },
+              {
+                "titulo": "Esther: las seis adiciones · Wesley Center (Northwest Nazarene University)",
+                "url": "https://wesley.nnu.edu/sermons-essays-books/noncanonical-literature/noncanonical-literature-ot-apocrypha/additions-to-esther/"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "La tradición de Purim se explica en la obra; el canon católico recibe Ester con sus partes griegas.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · esther introducción",
+                "url": "https://bible.usccb.org/bible/esther/0"
+              },
+              {
+                "titulo": "Esther: las seis adiciones · Wesley Center (Northwest Nazarene University)",
+                "url": "https://wesley.nnu.edu/sermons-essays-books/noncanonical-literature/noncanonical-literature-ot-apocrypha/additions-to-esther/"
+              },
+              {
+                "titulo": "Catecismo de la Iglesia Católica, 120–123",
+                "url": "https://www.vatican.va/archive/catechism_sp/p1s1c2a3_sp.html"
+              }
+            ]
+          }
+        }
+      }
     },
     "Ester (Suplementos Griegos)": {
-      "autoria": "Autoría de las adiciones griegas desconocida; se transmiten en versiones griegas de Ester, no como un libro canónico independiente.",
+      "autoria": "Los autores de las ampliaciones griegas no se conocen con certeza. Se discute si algunas proceden de fuentes semíticas y cómo se incorporaron a las distintas versiones griegas de Ester.",
       "contexto": "La versión griega reelabora el relato de la corte persa en un contexto judío helenístico.",
       "genero": "Oraciones, sueños, edictos y ampliaciones narrativas.",
-      "estructura": "Seis adiciones tradicionales (A–F), integradas en distintos lugares del relato de Ester.",
+      "estructura": "A: sueño de Mardoqueo y complot; B: edicto de exterminio; C: oraciones de Mardoqueo y Ester; D: comparecencia ante el rey; E: nuevo edicto; F: interpretación del sueño y colofón. Las letras A–F corresponden a una convención editorial; Lumina conserva la numeración de su Biblia.",
       "teologia": "Providencia explícita, plegaria, identidad del pueblo y reversión de la amenaza.",
       "tradicion": "En el canon católico forman parte de Ester. Lumina las presenta aparte por razones de numeración y transmisión textual.",
-      "fuente": "https://bible.usccb.org/bible/esther/0"
+      "fuente": "https://bible.usccb.org/bible/esther/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado con fuentes exegéticas y referencias primarias. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "El resumen del estudio especializado de Oxford confirma que la relación de las adiciones con el texto griego básico es objeto de debate.",
+            "fuentes": [
+              {
+                "titulo": "The Additions of the Greek Book(s) of Esther · Oxford Handbook (resumen público)",
+                "url": "https://academic.oup.com/edited-volume/33426/chapter-abstract/290252670"
+              },
+              {
+                "titulo": "NABRE · esther introducción",
+                "url": "https://bible.usccb.org/bible/esther/0"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "La versión griega pertenece al entorno judío helenístico, aunque no todas las adiciones tienen una datación segura.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · esther introducción",
+                "url": "https://bible.usccb.org/bible/esther/0"
+              },
+              {
+                "titulo": "The Additions of the Greek Book(s) of Esther · Oxford Handbook (resumen público)",
+                "url": "https://academic.oup.com/edited-volume/33426/chapter-abstract/290252670"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "Las seis ampliaciones contienen oraciones, sueños, documentos y narración.",
+            "fuentes": [
+              {
+                "titulo": "Esther: las seis adiciones · Wesley Center (Northwest Nazarene University)",
+                "url": "https://wesley.nnu.edu/sermons-essays-books/noncanonical-literature/noncanonical-literature-ot-apocrypha/additions-to-esther/"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se verificó la secuencia A–F y se hizo explícita su diferencia respecto de la numeración de otras Biblias.",
+            "fuentes": [
+              {
+                "titulo": "Esther: las seis adiciones · Wesley Center (Northwest Nazarene University)",
+                "url": "https://wesley.nnu.edu/sermons-essays-books/noncanonical-literature/noncanonical-literature-ot-apocrypha/additions-to-esther/"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "Las oraciones y el nuevo marco del relato hacen más explícita la acción divina.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · esther introducción",
+                "url": "https://bible.usccb.org/bible/esther/0"
+              },
+              {
+                "titulo": "Esther: las seis adiciones · Wesley Center (Northwest Nazarene University)",
+                "url": "https://wesley.nnu.edu/sermons-essays-books/noncanonical-literature/noncanonical-literature-ot-apocrypha/additions-to-esther/"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "La inclusión católica de las adiciones queda documentada; la separación es solo de navegación.",
+            "fuentes": [
+              {
+                "titulo": "Catecismo de la Iglesia Católica, 120–123",
+                "url": "https://www.vatican.va/archive/catechism_sp/p1s1c2a3_sp.html"
+              },
+              {
+                "titulo": "Esther: las seis adiciones · Wesley Center (Northwest Nazarene University)",
+                "url": "https://wesley.nnu.edu/sermons-essays-books/noncanonical-literature/noncanonical-literature-ot-apocrypha/additions-to-esther/"
+              }
+            ]
+          }
+        }
+      }
     },
     "Primer Libro de los Macabeos": {
       "autoria": "Autor judío anónimo; probablemente compuesto en hebreo y conservado principalmente en griego.",
@@ -290,22 +826,162 @@
       "fuente": "https://bible.usccb.org/bible/lamentations/0"
     },
     "Baruc": {
-      "autoria": "Atribuido a Baruc hijo de Nerías; la crítica considera que reúne composiciones de épocas posteriores, probablemente exílicas y posexílicas en su horizonte literario.",
+      "autoria": "El encabezamiento atribuye la obra a Baruc hijo de Nerías, colaborador de Jeremías. La crítica reconoce una colección de composiciones distintas; su redacción final pudo tener lugar en los últimos dos siglos a. C., sin fecha segura.",
       "contexto": "Reflexiona sobre el exilio, la dispersión y el retorno; no todos sus materiales pueden fecharse con seguridad.",
       "genero": "Confesión, plegaria, poema sapiencial y exhortación.",
-      "estructura": "1–3,8: confesión; 3,9–4,4: sabiduría; 4,5–5,9: consuelo.",
+      "estructura": "1,1-9: marco narrativo; 1,10–3,8: confesión y plegaria; 3,9–4,4: sabiduría; 4,5–5,9: consuelo. La Carta de Jeremías (Bar 6 en muchas ediciones) tiene ficha independiente en Lumina.",
       "teologia": "Conversión, sabiduría, Torá y esperanza de Jerusalén.",
       "tradicion": "Deuterocanónico; Bar 3,9-15.32–4,4 se proclama en la Vigilia Pascual. La Carta de Jeremías suele integrarse como capítulo 6.",
-      "fuente": "https://bible.usccb.org/bible/baruch/0"
+      "fuente": "https://bible.usccb.org/bible/baruch/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado con fuentes exegéticas y referencias primarias. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La introducción NABRE distingue la atribución del encabezamiento y la hipótesis de edición final en los siglos II–I a. C.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · baruch introducción",
+                "url": "https://bible.usccb.org/bible/baruch/0"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "El exilio es el marco literario de la reflexión; no debe confundirse con una datación segura de las composiciones.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · baruch introducción",
+                "url": "https://bible.usccb.org/bible/baruch/0"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "La colección reúne confesión, oración, poema sapiencial, consolación y, en su forma habitual, la Carta de Jeremías.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · baruch introducción",
+                "url": "https://bible.usccb.org/bible/baruch/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se separa el marco narrativo inicial de la confesión; se explica la organización de Bar 6.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · baruch introducción",
+                "url": "https://bible.usccb.org/bible/baruch/0"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "La introducción identifica confesión, restauración y sabiduría vinculada a la Torá.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · baruch introducción",
+                "url": "https://bible.usccb.org/bible/baruch/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "El leccionario de la Vigilia Pascual contiene la lectura indicada; el índice de la NABRE integra la Carta como capítulo 6.",
+            "fuentes": [
+              {
+                "titulo": "Vigilia Pascual · Bar 3,9-15.32–4,4",
+                "url": "https://bible.usccb.org/bible/readings/040415.cfm"
+              },
+              {
+                "titulo": "NABRE · baruch introducción",
+                "url": "https://bible.usccb.org/bible/baruch/0"
+              },
+              {
+                "titulo": "Catecismo de la Iglesia Católica, 120–123",
+                "url": "https://www.vatican.va/archive/catechism_sp/p1s1c2a3_sp.html"
+              }
+            ]
+          }
+        }
+      }
     },
     "Carta de Jeremías": {
       "autoria": "Transmitida bajo el nombre de Jeremías, pero probablemente obra judía posterior, de autor anónimo.",
-      "contexto": "Presenta una exhortación a deportados a Babilonia; el contexto de composición y su lengua original son discutidos.",
+      "contexto": "Se presenta como una carta dirigida a los deportados a Babilonia, distinta de la carta de Jer 29. Su autor, lengua original y fecha concreta no son seguros.",
       "genero": "Carta exhortativa y sátira contra la idolatría.",
-      "estructura": "Un capítulo: exposición repetida de la impotencia de los ídolos y llamada a no temerlos.",
+      "estructura": "Una exhortación que repite la impotencia de los ídolos y la llamada a no temerlos; la introducción de la NABRE distingue diez advertencias.",
       "teologia": "Monoteísmo, fidelidad y libertad frente a la idolatría.",
       "tradicion": "Es parte del libro de Baruc en el cómputo católico habitual (Bar 6); Lumina la presenta con acceso separado.",
-      "fuente": "https://bible.usccb.org/bible/baruch/0"
+      "fuente": "https://bible.usccb.org/bible/baruch/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado con fuentes exegéticas y referencias primarias. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "El encabezamiento presenta la obra bajo el nombre de Jeremías; la transmisión griega separada permite distinguirla de las demás composiciones de Baruc.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · baruch introducción",
+                "url": "https://bible.usccb.org/bible/baruch/0"
+              },
+              {
+                "titulo": "NABRE · baruch 6",
+                "url": "https://bible.usccb.org/bible/baruch/6"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "La introducción y el capítulo confirman el destinatario literario, sin permitir una identificación segura del contexto de composición.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · baruch introducción",
+                "url": "https://bible.usccb.org/bible/baruch/0"
+              },
+              {
+                "titulo": "NABRE · baruch 6",
+                "url": "https://bible.usccb.org/bible/baruch/6"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "La introducción caracteriza el escrito como polémica contra la idolatría.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · baruch introducción",
+                "url": "https://bible.usccb.org/bible/baruch/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se incorpora la observación sobre las advertencias reiteradas y su estribillo.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · baruch introducción",
+                "url": "https://bible.usccb.org/bible/baruch/0"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "El tema se desprende directamente de las advertencias de Bar 6.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · baruch 6",
+                "url": "https://bible.usccb.org/bible/baruch/6"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "Se distingue la transmisión independiente en manuscritos griegos de su integración en el Baruc de muchas Biblias católicas.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · baruch introducción",
+                "url": "https://bible.usccb.org/bible/baruch/0"
+              },
+              {
+                "titulo": "Catecismo de la Iglesia Católica, 120–123",
+                "url": "https://www.vatican.va/archive/catechism_sp/p1s1c2a3_sp.html"
+              }
+            ]
+          }
+        }
+      }
     },
     "Ezequiel": {
       "autoria": "Vinculado al sacerdote y profeta Ezequiel; la investigación reconoce actividad de transmisión y edición en su escuela.",
@@ -317,22 +993,174 @@
       "fuente": "https://bible.usccb.org/bible/ezekiel/0"
     },
     "Daniel": {
-      "autoria": "La tradición lo atribuye al sabio Daniel. Los relatos cortesanos pueden ser antiguos; la forma de las visiones finales suele vincularse a la persecución de Antíoco IV, siglo II a. C.",
+      "autoria": "Tradicionalmente vinculado al sabio Daniel. Los relatos cortesanos pueden recoger tradiciones anteriores; una datación ampliamente aceptada sitúa la composición de la sección apocalíptica en la persecución de Antíoco IV (167–164 a. C.).",
       "contexto": "Ambientado en Babilonia y Persia; las visiones responden a crisis del judaísmo bajo dominación imperial.",
-      "genero": "Relatos cortesanos y apocalíptica, en hebreo y arameo.",
+      "genero": "Relatos cortesanos y apocalíptica; el texto masorético alterna hebreo y arameo. Las versiones griegas transmiten también ampliaciones.",
       "estructura": "1–6: relatos de fidelidad; 7–12: visiones de reinos, juicio y esperanza.",
       "teologia": "Soberanía divina, fidelidad, juicio, resurrección y esperanza.",
       "tradicion": "Dn 7 alimenta el lenguaje neotestamentario del Hijo del hombre; la Iglesia recibe también sus suplementos griegos.",
-      "fuente": "https://bible.usccb.org/bible/daniel/0"
+      "fuente": "https://bible.usccb.org/bible/daniel/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado con fuentes exegéticas y referencias primarias. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La introducción NABRE distingue los relatos tradicionales y el horizonte de la persecución de Antíoco IV.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · daniel introducción",
+                "url": "https://bible.usccb.org/bible/daniel/0"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "Se distinguen el mundo narrado de Babilonia y Persia y la crisis helenística a la que responde la obra.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · daniel introducción",
+                "url": "https://bible.usccb.org/bible/daniel/0"
+              },
+              {
+                "titulo": "NABRE · daniel 9",
+                "url": "https://bible.usccb.org/bible/daniel/9"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "El estudio de las adiciones distingue las versiones griegas del texto hebreo-arameo.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · daniel introducción",
+                "url": "https://bible.usccb.org/bible/daniel/0"
+              },
+              {
+                "titulo": "The Additions to Daniel · Oxford Handbook (resumen público)",
+                "url": "https://academic.oup.com/edited-volume/33426/chapter-abstract/290252184"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "La división en relatos (1–6) y visiones (7–12) sigue la presentación habitual del texto masorético.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · daniel introducción",
+                "url": "https://bible.usccb.org/bible/daniel/0"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "El contexto de persecución explica el énfasis en fidelidad y esperanza; la sección apocalíptica desarrolla el juicio y la resurrección.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · daniel introducción",
+                "url": "https://bible.usccb.org/bible/daniel/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "La recepción del Hijo del hombre se relaciona con Dn 7; la tradición católica recibe también las ampliaciones.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · daniel introducción",
+                "url": "https://bible.usccb.org/bible/daniel/0"
+              },
+              {
+                "titulo": "Society for Old Testament Study · Additions to Daniel",
+                "url": "https://www.sots.ac.uk/wiki/additions-to-daniel"
+              },
+              {
+                "titulo": "Catecismo de la Iglesia Católica, 120–123",
+                "url": "https://www.vatican.va/archive/catechism_sp/p1s1c2a3_sp.html"
+              }
+            ]
+          }
+        }
+      }
     },
     "Daniel (Suplementos Griegos)": {
       "autoria": "Autoría de las ampliaciones desconocida; conservadas en las versiones griegas de Daniel.",
       "contexto": "Tradiciones judías de oración, fidelidad y crítica de la idolatría, de datación no uniforme.",
       "genero": "Oración, himno y relatos de sabiduría y liberación.",
-      "estructura": "Dn 3: oración de Azarías y cántico; 13: Susana; 14: Bel y el dragón.",
+      "estructura": "Oración de Azarías y cántico de los tres jóvenes (Dn 3); Susana (Dn 13 en la numeración occidental); Bel y el dragón (Dn 14). En ciertas tradiciones griegas cambia el lugar de Susana.",
       "teologia": "Inocencia, justicia, alabanza y fidelidad frente a los ídolos.",
-      "tradicion": "Los suplementos forman parte del Daniel católico. El cántico de los tres jóvenes se reza en la Liturgia de las Horas.",
-      "fuente": "https://bible.usccb.org/bible/daniel/0"
+      "tradicion": "Los suplementos forman parte del Daniel católico. La Liturgia de las Horas utiliza el cántico de los tres jóvenes en Laudes dominicales; Juan Pablo II comentó su sentido en la audiencia del 12 de diciembre de 2001.",
+      "fuente": "https://bible.usccb.org/bible/daniel/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado con fuentes exegéticas y referencias primarias. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "El resumen académico describe tres adiciones transmitidas en las versiones griegas, sin asignarles un autor único.",
+            "fuentes": [
+              {
+                "titulo": "The Additions to Daniel · Oxford Handbook (resumen público)",
+                "url": "https://academic.oup.com/edited-volume/33426/chapter-abstract/290252184"
+              },
+              {
+                "titulo": "Society for Old Testament Study · Additions to Daniel",
+                "url": "https://www.sots.ac.uk/wiki/additions-to-daniel"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "Las tradiciones y su relación con las versiones griegas pueden ser de etapas diferentes.",
+            "fuentes": [
+              {
+                "titulo": "Society for Old Testament Study · Additions to Daniel",
+                "url": "https://www.sots.ac.uk/wiki/additions-to-daniel"
+              },
+              {
+                "titulo": "The Additions to Daniel · Oxford Handbook (resumen público)",
+                "url": "https://academic.oup.com/edited-volume/33426/chapter-abstract/290252184"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "Se distingue oración, cántico y dos relatos.",
+            "fuentes": [
+              {
+                "titulo": "The Additions to Daniel · Oxford Handbook (resumen público)",
+                "url": "https://academic.oup.com/edited-volume/33426/chapter-abstract/290252184"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se precisan las convenciones occidentales y la posición variable de Susana.",
+            "fuentes": [
+              {
+                "titulo": "The Additions to Daniel · Oxford Handbook (resumen público)",
+                "url": "https://academic.oup.com/edited-volume/33426/chapter-abstract/290252184"
+              },
+              {
+                "titulo": "Society for Old Testament Study · Additions to Daniel",
+                "url": "https://www.sots.ac.uk/wiki/additions-to-daniel"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "Los relatos y la plegaria desarrollan inocencia, fidelidad, liberación y alabanza.",
+            "fuentes": [
+              {
+                "titulo": "Society for Old Testament Study · Additions to Daniel",
+                "url": "https://www.sots.ac.uk/wiki/additions-to-daniel"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "La audiencia de Juan Pablo II confirma explícitamente la recepción del cántico en Laudes.",
+            "fuentes": [
+              {
+                "titulo": "Juan Pablo II, audiencia del 12-XII-2001",
+                "url": "https://www.vatican.va/content/john-paul-ii/es/audiences/2001/documents/hf_jp-ii_aud_20011212.html"
+              },
+              {
+                "titulo": "Catecismo de la Iglesia Católica, 120–123",
+                "url": "https://www.vatican.va/archive/catechism_sp/p1s1c2a3_sp.html"
+              }
+            ]
+          }
+        }
+      }
     },
     "Oseas": {
       "autoria": "Vinculado al profeta Oseas; contiene oráculos transmitidos y elaborados por discípulos o redactores posteriores.",
@@ -446,37 +1274,349 @@
       "autoria": "La tradición antigua lo atribuye al apóstol Mateo. El texto no identifica a su redactor; muchos investigadores proponen una composición posterior a Marcos, hacia 80–90 d. C.",
       "contexto": "Comunidad cristiana en diálogo con las Escrituras y tradiciones judías después de la destrucción del templo; lugar exacto discutido.",
       "genero": "Evangelio narrativo con discursos y fórmulas de cumplimiento.",
-      "estructura": "1–4: orígenes y comienzo; 5–25: ministerio y discursos; 26–28: pasión y resurrección.",
+      "estructura": "1–2: infancia; 3–7: anuncio del Reino; 8–11,1: misión y ministerio; 11,2–13,53: oposición y parábolas; 13,54–18: Jesús y la comunidad; 19–25: camino a Jerusalén y discursos; 26–28: pasión y resurrección.",
       "teologia": "Emmanuel, Reino, cumplimiento, justicia y comunidad discipular.",
       "tradicion": "La tradición lo lee como testimonio del Mesías prometido y de la vida eclesial; Lumina ofrece su Catena Aurea.",
-      "fuente": "https://bible.usccb.org/bible/matthew/0"
+      "fuente": "https://bible.usccb.org/bible/matthew/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado con fuentes exegéticas y referencias primarias. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La atribución apostólica es antigua; el análisis de las relaciones sinópticas fundamenta la datación posterior a Marcos, sin certeza absoluta.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · matthew introducción",
+                "url": "https://bible.usccb.org/bible/matthew/0"
+              },
+              {
+                "titulo": "Luther Seminary · Summary of Matthew",
+                "url": "https://enterthebible.org/courses/matthew/lessons/summary-of-matthew/"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "Antioquía es una propuesta, no un dato establecido. La relación con el judaísmo y la incorporación de gentiles se estudian en la introducción.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · matthew introducción",
+                "url": "https://bible.usccb.org/bible/matthew/0"
+              },
+              {
+                "titulo": "Luther Seminary · Background of Matthew",
+                "url": "https://enterthebible.org/courses/matthew/lessons/background-of-matthew/"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "La introducción reconoce un relato organizado alrededor de discursos y citas de cumplimiento.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · matthew introducción",
+                "url": "https://bible.usccb.org/bible/matthew/0"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se explicitan los bloques delimitados en la introducción NABRE, abreviando sus títulos.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · matthew introducción",
+                "url": "https://bible.usccb.org/bible/matthew/0"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "Emmanuel, Reino, justicia y discipulado aparecen como ejes en la introducción y en el estudio teológico de Luther Seminary.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · matthew introducción",
+                "url": "https://bible.usccb.org/bible/matthew/0"
+              },
+              {
+                "titulo": "Luther Seminary · Theological Themes in Matthew",
+                "url": "https://enterthebible.org/courses/matthew/lessons/theological-themes-in-matthew/"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "La introducción documenta la particular recepción del Evangelio en los primeros escritos cristianos. La presencia de la Catena se comprueba en el contenido de Lumina.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · matthew introducción",
+                "url": "https://bible.usccb.org/bible/matthew/0"
+              }
+            ]
+          }
+        }
+      }
     },
     "Evangelio según San Marcos": {
       "autoria": "Tradicionalmente relacionado con Marcos, intérprete de Pedro según una noticia antigua de Papías. El texto es anónimo; suele fecharse hacia 65–75 d. C.",
       "contexto": "Ambiente de comunidades cristianas bajo tensiones del siglo I, cerca de la guerra judía; origen romano propuesto, no seguro.",
       "genero": "Evangelio narrativo de ritmo rápido, con controversias y relato de pasión.",
-      "estructura": "1–8,26: ministerio; 8,27–10: camino; 11–16: Jerusalén y Pascua.",
+      "estructura": "1,1-13: preparación; 1,14–8,26: ministerio; 8,27–10,52: camino y enseñanza sobre el seguimiento; 11–15: Jerusalén y pasión; 16: anuncio pascual y final transmitido.",
       "teologia": "Identidad de Jesús, cruz, seguimiento y revelación paradójica.",
       "tradicion": "La tradición conserva el final largo (Mc 16,9-20) dentro del canon, aunque su transmisión textual difiere de los manuscritos más antiguos; Lumina ofrece la Catena.",
-      "fuente": "https://bible.usccb.org/bible/mark/0"
+      "fuente": "https://bible.usccb.org/bible/mark/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado con fuentes exegéticas y referencias primarias. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "Eusebio conserva la noticia de Papías sobre Marcos y Pedro. La identificación personal y la fecha en torno a 70 son cuestiones histórico-críticas.",
+            "fuentes": [
+              {
+                "titulo": "Eusebio, Historia eclesiástica III, 39 (testimonio de Papías)",
+                "url": "https://www.newadvent.org/fathers/250103.htm"
+              },
+              {
+                "titulo": "NABRE · mark introducción",
+                "url": "https://bible.usccb.org/bible/mark/0"
+              },
+              {
+                "titulo": "Luther Seminary · Background of Mark",
+                "url": "https://enterthebible.org/courses/mark/lessons/background-of-mark/"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "La introducción y el estudio de Luther Seminary contemplan distintas propuestas de origen; Roma no se afirma como certeza.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · mark introducción",
+                "url": "https://bible.usccb.org/bible/mark/0"
+              },
+              {
+                "titulo": "Luther Seminary · Background of Mark",
+                "url": "https://enterthebible.org/courses/mark/lessons/background-of-mark/"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "La presentación narrativa de las acciones y enseñanzas de Jesús culmina en la pasión.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · mark introducción",
+                "url": "https://bible.usccb.org/bible/mark/0"
+              },
+              {
+                "titulo": "Luther Seminary · Introductory Issues in Mark",
+                "url": "https://enterthebible.org/courses/mark/lessons/introductory-issues-in-mark/"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se separa el prólogo y se precisan las transiciones de 8,27 y 11,1; el capítulo 16 exige distinguir la historia textual.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Outline of Mark",
+                "url": "https://enterthebible.org/courses/mark/lessons/outline-of-mark/"
+              },
+              {
+                "titulo": "NABRE · mark 16",
+                "url": "https://bible.usccb.org/bible/mark/16"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "La centralidad de la cruz y la identidad de Jesús se documentan en el estudio temático.",
+            "fuentes": [
+              {
+                "titulo": "Luther Seminary · Introductory Issues in Mark",
+                "url": "https://enterthebible.org/courses/mark/lessons/introductory-issues-in-mark/"
+              },
+              {
+                "titulo": "Luther Seminary · Theological Themes in Mark",
+                "url": "https://enterthebible.org/courses/mark/lessons/theological-themes-in-mark/"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "La nota a Mc 16,9-20 confirma la diferencia textual y su recepción canónica católica.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · mark 16",
+                "url": "https://bible.usccb.org/bible/mark/16"
+              },
+              {
+                "titulo": "Catecismo de la Iglesia Católica, 120–123",
+                "url": "https://www.vatican.va/archive/catechism_sp/p1s1c2a3_sp.html"
+              }
+            ]
+          }
+        }
+      }
     },
     "Evangelio según San Lucas": {
       "autoria": "Tradicionalmente atribuido a Lucas, compañero de Pablo. Comparte autor con Hechos; la identificación biográfica y la fecha exacta son discutidas, frecuentemente 80–90 d. C.",
       "contexto": "Cristianismo de lengua griega, con proyección universal y atención a la historia de Israel.",
       "genero": "Evangelio narrativo con prólogo, himnos, parábolas y discursos.",
-      "estructura": "1–2: infancia; 3–9: Galilea; 9,51–19: camino; 19–24: Jerusalén y Pascua.",
+      "estructura": "1,1-4: prólogo; 1,5–2,52: infancia; 3,1–4,13: preparación; 4,14–9,50: Galilea; 9,51–19,27: camino; 19,28–21,38: Jerusalén; 22–24: pasión y resurrección.",
       "teologia": "Misericordia, Espíritu, oración, pobres y salvación universal.",
-      "tradicion": "Sus cánticos estructuran la Liturgia de las Horas; sus parábolas iluminan la tradición de la misericordia. Lumina ofrece la Catena.",
-      "fuente": "https://bible.usccb.org/bible/luke/0"
+      "tradicion": "El Benedictus, el Magníficat y el Nunc dimittis forman parte de la oración diaria de la Iglesia; Francisco lo recordó el 9 de enero de 2019. Las parábolas de Lc 15 iluminan la misericordia. Lumina ofrece la Catena.",
+      "fuente": "https://bible.usccb.org/bible/luke/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado con fuentes exegéticas y referencias primarias. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La introducción distingue la tradición antigua que identifica a Lucas, la autoría común de Lucas-Hechos y la datación probable 80–90.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · luke introducción",
+                "url": "https://bible.usccb.org/bible/luke/0"
+              },
+              {
+                "titulo": "Luther Seminary · Background of Luke",
+                "url": "https://enterthebible.org/courses/luke/lessons/background-of-luke/"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "El prólogo y el conjunto de la obra revelan una recepción de la Escritura griega y la expansión de la salvación a los gentiles.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · luke introducción",
+                "url": "https://bible.usccb.org/bible/luke/0"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "La obra tiene prólogo historiográfico y una intención de historia de la salvación, no de registro cronológico neutral.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · luke introducción",
+                "url": "https://bible.usccb.org/bible/luke/0"
+              },
+              {
+                "titulo": "Luther Seminary · Introductory Issues in Luke",
+                "url": "https://enterthebible.org/courses/luke/lessons/introductory-themes-in-luke/"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "La introducción delimita el viaje a Jerusalén en 9,51–19,27; se evita incluirlo dentro del bloque de Galilea.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · luke introducción",
+                "url": "https://bible.usccb.org/bible/luke/0"
+              },
+              {
+                "titulo": "Luther Seminary · Outline of Luke",
+                "url": "https://enterthebible.org/courses/luke/lessons/outline-of-luke/"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "La introducción ofrece referencias sobre los pobres, misericordia, Espíritu, oración y universalidad.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · luke introducción",
+                "url": "https://bible.usccb.org/bible/luke/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "Francisco identifica los tres cánticos de la oración diaria. Lc 15 figura entre los textos de misericordia en la introducción.",
+            "fuentes": [
+              {
+                "titulo": "Francisco, audiencia del 9-I-2019",
+                "url": "https://www.vatican.va/content/francesco/es/audiences/2019/documents/papa-francesco_20190109_udienza-generale.html"
+              },
+              {
+                "titulo": "NABRE · luke introducción",
+                "url": "https://bible.usccb.org/bible/luke/0"
+              }
+            ]
+          }
+        }
+      }
     },
     "Evangelio según San Juan": {
-      "autoria": "Tradicionalmente vinculado al apóstol Juan y al discípulo amado; el proceso de composición y la identificación del autor son debatidos. Suele datarse hacia fines del siglo I.",
+      "autoria": "La tradición lo vincula al apóstol Juan, identificado con el discípulo amado. La identificación del testigo y del redactor final se discute; la forma final suele situarse hacia 90–100 d. C., con posibles etapas previas.",
       "contexto": "Comunidades cristianas de lengua griega en diálogo con la tradición de Israel; localización y etapas editoriales no seguras.",
       "genero": "Evangelio de signos, diálogos y discursos de revelación.",
-      "estructura": "1,1-18: prólogo; 1,19–12: signos; 13–20: hora y Pascua; 21: epílogo.",
+      "estructura": "1,1-18: prólogo; 1,19–12,50: libro de los signos; 13,1–20,31: libro de la gloria, pasión y Pascua; 21: epílogo.",
       "teologia": "Verbo encarnado, vida, luz, fe, amor y comunión con el Padre.",
       "tradicion": "Jn 1 inspira la teología del Verbo; Jn 6 la reflexión eucarística y Jn 13 la vida de servicio. Lumina ofrece la Catena.",
-      "fuente": "https://bible.usccb.org/bible/john/0"
+      "fuente": "https://bible.usccb.org/bible/john/0",
+      "revision": {
+        "fecha": "2026-12-01",
+        "alcance": "Cotejo editorial inicial por apartado con fuentes exegéticas y referencias primarias. No equivale a revisión académica exhaustiva.",
+        "apartados": {
+          "autoria": {
+            "nota": "La introducción reconoce tradición de testimonio ocular, edición posterior y debate sobre Juan hijo de Zebedeo.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · john introducción",
+                "url": "https://bible.usccb.org/bible/john/0"
+              },
+              {
+                "titulo": "Luther Seminary · Background of John",
+                "url": "https://enterthebible.org/courses/john/lessons/background-of-john/"
+              }
+            ]
+          },
+          "contexto": {
+            "nota": "Éfeso es la localización tradicional; también se han propuesto Siria y otros lugares, sin consenso.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · john introducción",
+                "url": "https://bible.usccb.org/bible/john/0"
+              }
+            ]
+          },
+          "genero": {
+            "nota": "La introducción documenta signos, discursos y una elaboración simbólica singular.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · john introducción",
+                "url": "https://bible.usccb.org/bible/john/0"
+              },
+              {
+                "titulo": "Luther Seminary · Summary of John",
+                "url": "https://enterthebible.org/courses/john/lessons/summary-of-john/"
+              }
+            ]
+          },
+          "estructura": {
+            "nota": "Se precisan los límites del libro de los signos, del libro de la gloria y del epílogo.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · john introducción",
+                "url": "https://bible.usccb.org/bible/john/0"
+              },
+              {
+                "titulo": "Luther Seminary · Outline of John",
+                "url": "https://enterthebible.org/courses/john/lessons/outline-of-john/"
+              }
+            ]
+          },
+          "teologia": {
+            "nota": "Los ejes se desprenden del prólogo, la exposición de los signos y el propósito de 20,30-31.",
+            "fuentes": [
+              {
+                "titulo": "NABRE · john introducción",
+                "url": "https://bible.usccb.org/bible/john/0"
+              }
+            ]
+          },
+          "tradicion": {
+            "nota": "El Catecismo 1338 confirma la recepción eucarística de Jn 6; la introducción relaciona el prólogo con el Verbo encarnado y el relato de la hora con la gloria.",
+            "fuentes": [
+              {
+                "titulo": "Catecismo, 1338",
+                "url": "https://www.vatican.va/archive/catechism_sp/p2s2c1a3_sp.html"
+              },
+              {
+                "titulo": "NABRE · john introducción",
+                "url": "https://bible.usccb.org/bible/john/0"
+              }
+            ]
+          }
+        }
+      }
     },
     "Hechos de los Apóstoles": {
       "autoria": "Segundo volumen de la obra de Lucas, tradicionalmente vinculado al compañero de Pablo. Se discuten la identificación personal y la datación.",

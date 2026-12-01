@@ -1,0 +1,224 @@
+{
+  "fecha": "2026-12-01",
+  "alcance": "Primer cotejo por apartados; las fuentes de acceso parcial se identifican como resúmenes. No es revisión académica exhaustiva. Las demás fichas conservan su primera edición.",
+  "revisadas": [
+    "Génesis",
+    "Éxodo",
+    "Levítico",
+    "Números",
+    "Deuteronomio",
+    "Ester",
+    "Ester (Suplementos Griegos)",
+    "Baruc",
+    "Carta de Jeremías",
+    "Daniel",
+    "Daniel (Suplementos Griegos)",
+    "Evangelio según San Mateo",
+    "Evangelio según San Marcos",
+    "Evangelio según San Lucas",
+    "Evangelio según San Juan"
+  ],
+  "pendientes": [
+    "Josué",
+    "Jueces",
+    "Rut",
+    "Primer Libro de Samuel",
+    "Segundo Libro de Samuel",
+    "Primer Libro de los Reyes",
+    "Segundo Libro de los Reyes",
+    "Primer Libro de las Crónicas",
+    "Segundo Libro de las Crónicas",
+    "Esdras",
+    "Nehemías",
+    "Tobías",
+    "Judit",
+    "Primer Libro de los Macabeos",
+    "Segundo Libro de los Macabeos",
+    "Job",
+    "Salmos",
+    "Proverbios",
+    "Eclesiastés",
+    "Cantar de los Cantares",
+    "Sabiduría",
+    "Eclesiástico",
+    "Isaías",
+    "Jeremías",
+    "Lamentaciones",
+    "Ezequiel",
+    "Oseas",
+    "Joel",
+    "Amos",
+    "Abdías",
+    "Jonás",
+    "Miqueas",
+    "Nahúm",
+    "Habacuc",
+    "Sofonías",
+    "Ageo",
+    "Zacarías",
+    "Malaquías",
+    "Hechos de los Apóstoles",
+    "Carta a los Romanos",
+    "Primera Carta a los Corintios",
+    "Segunda Carta a los Corintios",
+    "Carta a los Gálatas",
+    "Carta a los Efesios",
+    "Carta a los Filipenses",
+    "Carta a los Colosenses",
+    "Primera Carta a los Tesalonicenses",
+    "Segunda Carta a los Tesalonicenses",
+    "Primera Carta a Timoteo",
+    "Segunda Carta a Timoteo",
+    "Carta a Tito",
+    "Carta a Filemón",
+    "Carta a los Hebreos",
+    "Carta de Santiago",
+    "Primera Carta de San Pedro",
+    "Segunda Carta de San Pedro",
+    "Primera Carta de San Juan",
+    "Segunda Carta de San Juan",
+    "Tercera Carta de San Juan",
+    "Carta de San Judas",
+    "Apocalipsis"
+  ],
+  "cambios": [
+    {
+      "libro": "Génesis",
+      "campo": "estructura",
+      "antes": "1–11: orígenes; 12–25: Abraham; 25–36: Isaac y Jacob; 37–50: José.",
+      "despues": "1–11: orígenes y genealogías de transición; 12–25,18: Abraham y su familia; 25,19–36: Isaac y Jacob; 37–50: José y sus hermanos. Son grandes bloques narrativos, no límites de todas las genealogías."
+    },
+    {
+      "libro": "Éxodo",
+      "campo": "estructura",
+      "antes": "1–18: salida de Egipto; 19–24: alianza; 25–40: santuario, ruptura y renovación.",
+      "despues": "1–13,16: opresión, vocación de Moisés y plagas; 13,17–18: salida y camino; 19–24: alianza; 25–31: instrucciones del santuario; 32–34: ruptura y renovación; 35–40: construcción y presencia divina."
+    },
+    {
+      "libro": "Levítico",
+      "campo": "estructura",
+      "antes": "1–7: sacrificios; 8–10: sacerdocio; 11–16: pureza y expiación; 17–27: santidad y votos.",
+      "despues": "1–7: ofrendas y sacrificios; 8–10: consagración y sacerdocio; 11–15: pureza; 16: día de la expiación; 17–26: legislación de santidad; 27: votos y otras consagraciones."
+    },
+    {
+      "libro": "Números",
+      "campo": "contexto",
+      "antes": "El relato sigue la generación del desierto hasta las llanuras de Moab; la historicidad de itinerarios y censos no es uniforme ni fácilmente verificable.",
+      "despues": "Narra el camino desde el Sinaí, a través del desierto, hasta Moab, en dos generaciones. Las listas, censos e itinerarios pertenecen a una composición con distintos tipos de material; no deben tomarse sin más como registros arqueológicos."
+    },
+    {
+      "libro": "Números",
+      "campo": "tradicion",
+      "antes": "Jn 3,14 vincula la serpiente de bronce con la elevación de Cristo; la tradición espiritual lee el desierto como camino de conversión.",
+      "despues": "Jn 3,14-15 relaciona la serpiente de bronce con la elevación del Hijo del hombre. 1 Cor 10 evoca las pruebas del desierto y extrae de ellas una exhortación a la comunidad cristiana."
+    },
+    {
+      "libro": "Deuteronomio",
+      "campo": "estructura",
+      "antes": "1–4: memoria; 5–11: exhortaciones; 12–26: leyes; 27–34: alianza y muerte de Moisés.",
+      "despues": "1,1–4,43: primer discurso; 4,44–11: alianza y exhortación; 12–26: núcleo legislativo; 27–33: bendiciones, maldiciones, renovación y despedida; 34: muerte de Moisés. La división es orientativa."
+    },
+    {
+      "libro": "Ester",
+      "campo": "teologia",
+      "antes": "Providencia, responsabilidad, identidad y defensa de la vida.",
+      "despues": "Identidad judía, responsabilidad, reversión de la amenaza y defensa de la vida. La providencia se percibe indirectamente en el relato hebreo y se explicita en las versiones griegas."
+    },
+    {
+      "libro": "Ester (Suplementos Griegos)",
+      "campo": "autoria",
+      "antes": "Autoría de las adiciones griegas desconocida; se transmiten en versiones griegas de Ester, no como un libro canónico independiente.",
+      "despues": "Los autores de las ampliaciones griegas no se conocen con certeza. Se discute si algunas proceden de fuentes semíticas y cómo se incorporaron a las distintas versiones griegas de Ester."
+    },
+    {
+      "libro": "Ester (Suplementos Griegos)",
+      "campo": "estructura",
+      "antes": "Seis adiciones tradicionales (A–F), integradas en distintos lugares del relato de Ester.",
+      "despues": "A: sueño de Mardoqueo y complot; B: edicto de exterminio; C: oraciones de Mardoqueo y Ester; D: comparecencia ante el rey; E: nuevo edicto; F: interpretación del sueño y colofón. Las letras A–F corresponden a una convención editorial; Lumina conserva la numeración de su Biblia."
+    },
+    {
+      "libro": "Baruc",
+      "campo": "autoria",
+      "antes": "Atribuido a Baruc hijo de Nerías; la crítica considera que reúne composiciones de épocas posteriores, probablemente exílicas y posexílicas en su horizonte literario.",
+      "despues": "El encabezamiento atribuye la obra a Baruc hijo de Nerías, colaborador de Jeremías. La crítica reconoce una colección de composiciones distintas; su redacción final pudo tener lugar en los últimos dos siglos a. C., sin fecha segura."
+    },
+    {
+      "libro": "Baruc",
+      "campo": "estructura",
+      "antes": "1–3,8: confesión; 3,9–4,4: sabiduría; 4,5–5,9: consuelo.",
+      "despues": "1,1-9: marco narrativo; 1,10–3,8: confesión y plegaria; 3,9–4,4: sabiduría; 4,5–5,9: consuelo. La Carta de Jeremías (Bar 6 en muchas ediciones) tiene ficha independiente en Lumina."
+    },
+    {
+      "libro": "Carta de Jeremías",
+      "campo": "contexto",
+      "antes": "Presenta una exhortación a deportados a Babilonia; el contexto de composición y su lengua original son discutidos.",
+      "despues": "Se presenta como una carta dirigida a los deportados a Babilonia, distinta de la carta de Jer 29. Su autor, lengua original y fecha concreta no son seguros."
+    },
+    {
+      "libro": "Carta de Jeremías",
+      "campo": "estructura",
+      "antes": "Un capítulo: exposición repetida de la impotencia de los ídolos y llamada a no temerlos.",
+      "despues": "Una exhortación que repite la impotencia de los ídolos y la llamada a no temerlos; la introducción de la NABRE distingue diez advertencias."
+    },
+    {
+      "libro": "Daniel",
+      "campo": "autoria",
+      "antes": "La tradición lo atribuye al sabio Daniel. Los relatos cortesanos pueden ser antiguos; la forma de las visiones finales suele vincularse a la persecución de Antíoco IV, siglo II a. C.",
+      "despues": "Tradicionalmente vinculado al sabio Daniel. Los relatos cortesanos pueden recoger tradiciones anteriores; una datación ampliamente aceptada sitúa la composición de la sección apocalíptica en la persecución de Antíoco IV (167–164 a. C.)."
+    },
+    {
+      "libro": "Daniel",
+      "campo": "genero",
+      "antes": "Relatos cortesanos y apocalíptica, en hebreo y arameo.",
+      "despues": "Relatos cortesanos y apocalíptica; el texto masorético alterna hebreo y arameo. Las versiones griegas transmiten también ampliaciones."
+    },
+    {
+      "libro": "Daniel (Suplementos Griegos)",
+      "campo": "estructura",
+      "antes": "Dn 3: oración de Azarías y cántico; 13: Susana; 14: Bel y el dragón.",
+      "despues": "Oración de Azarías y cántico de los tres jóvenes (Dn 3); Susana (Dn 13 en la numeración occidental); Bel y el dragón (Dn 14). En ciertas tradiciones griegas cambia el lugar de Susana."
+    },
+    {
+      "libro": "Daniel (Suplementos Griegos)",
+      "campo": "tradicion",
+      "antes": "Los suplementos forman parte del Daniel católico. El cántico de los tres jóvenes se reza en la Liturgia de las Horas.",
+      "despues": "Los suplementos forman parte del Daniel católico. La Liturgia de las Horas utiliza el cántico de los tres jóvenes en Laudes dominicales; Juan Pablo II comentó su sentido en la audiencia del 12 de diciembre de 2001."
+    },
+    {
+      "libro": "Evangelio según San Mateo",
+      "campo": "estructura",
+      "antes": "1–4: orígenes y comienzo; 5–25: ministerio y discursos; 26–28: pasión y resurrección.",
+      "despues": "1–2: infancia; 3–7: anuncio del Reino; 8–11,1: misión y ministerio; 11,2–13,53: oposición y parábolas; 13,54–18: Jesús y la comunidad; 19–25: camino a Jerusalén y discursos; 26–28: pasión y resurrección."
+    },
+    {
+      "libro": "Evangelio según San Marcos",
+      "campo": "estructura",
+      "antes": "1–8,26: ministerio; 8,27–10: camino; 11–16: Jerusalén y Pascua.",
+      "despues": "1,1-13: preparación; 1,14–8,26: ministerio; 8,27–10,52: camino y enseñanza sobre el seguimiento; 11–15: Jerusalén y pasión; 16: anuncio pascual y final transmitido."
+    },
+    {
+      "libro": "Evangelio según San Lucas",
+      "campo": "estructura",
+      "antes": "1–2: infancia; 3–9: Galilea; 9,51–19: camino; 19–24: Jerusalén y Pascua.",
+      "despues": "1,1-4: prólogo; 1,5–2,52: infancia; 3,1–4,13: preparación; 4,14–9,50: Galilea; 9,51–19,27: camino; 19,28–21,38: Jerusalén; 22–24: pasión y resurrección."
+    },
+    {
+      "libro": "Evangelio según San Lucas",
+      "campo": "tradicion",
+      "antes": "Sus cánticos estructuran la Liturgia de las Horas; sus parábolas iluminan la tradición de la misericordia. Lumina ofrece la Catena.",
+      "despues": "El Benedictus, el Magníficat y el Nunc dimittis forman parte de la oración diaria de la Iglesia; Francisco lo recordó el 9 de enero de 2019. Las parábolas de Lc 15 iluminan la misericordia. Lumina ofrece la Catena."
+    },
+    {
+      "libro": "Evangelio según San Juan",
+      "campo": "autoria",
+      "antes": "Tradicionalmente vinculado al apóstol Juan y al discípulo amado; el proceso de composición y la identificación del autor son debatidos. Suele datarse hacia fines del siglo I.",
+      "despues": "La tradición lo vincula al apóstol Juan, identificado con el discípulo amado. La identificación del testigo y del redactor final se discute; la forma final suele situarse hacia 90–100 d. C., con posibles etapas previas."
+    },
+    {
+      "libro": "Evangelio según San Juan",
+      "campo": "estructura",
+      "antes": "1,1-18: prólogo; 1,19–12: signos; 13–20: hora y Pascua; 21: epílogo.",
+      "despues": "1,1-18: prólogo; 1,19–12,50: libro de los signos; 13,1–20,31: libro de la gloria, pasión y Pascua; 21: epílogo."
+    }
+  ]
+}

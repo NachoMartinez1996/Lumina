@@ -7258,8 +7258,8 @@
                 if(filtro.value&&(filtro.value==='nt')!==nt)continue;
                 const items=libros.filter(x=>db[x.nombre]&&norm(x.nombre).includes(q));if(!items.length)continue;
                 total+=items.length;lista.append(nodo('h3',nt?'Nuevo Testamento':'Antiguo Testamento'));const grid=nodo('div',null,'estudio-grid');lista.append(grid);
-                for(const {nombre} of items){const btn=boton('',()=>mostrarIntroduccion(nombre),'estudio-card');btn.append(nodo('strong',nombre),nodo('span',suplementosIntroducciones.has(nombre)?'Entrada complementaria':'Introducción al libro','estudio-muted'));grid.append(btn);}
-            }contador.textContent=total+' fichas';if(!total)lista.append(nodo('p','No se encontraron libros.','estudio-muted'));}
+                for(const {nombre} of items){const btn=boton('',()=>mostrarIntroduccion(nombre),'estudio-card');btn.append(nodo('strong',nombre),nodo('span',suplementosIntroducciones.has(nombre)?'Entrada complementaria':'Introducción al libro','estudio-muted'));if(db[nombre].revision)btn.append(nodo('span','✓ Cotejo bibliográfico inicial','estudio-muted'));grid.append(btn);}
+            }contador.textContent=total+' fichas · '+Object.values(db).filter(f=>f.revision).length+' con cotejo inicial de '+Object.keys(db).length;if(!total)lista.append(nodo('p','No se encontraron libros.','estudio-muted'));}
         input.addEventListener('input',render);filtro.addEventListener('change',render);render();
     }
     async function mostrarIntroduccion(libro){
@@ -7269,8 +7269,9 @@
         const f=db?.[libro];if(!f){body.append(nodo('p','Introducción no disponible.'),boton('Reintentar',()=>mostrarIntroduccion(libro)));return;}
         body.append(nodo('p','Introducción editorial breve · Perspectiva católica y estudio histórico-literario','estudio-muted'));
         if(suplementosIntroducciones.has(libro))body.append(nodo('p','Entrada de navegación complementaria, no un libro adicional al canon de 73 libros.','estudio-muted'));
+        if(f.revision)body.append(nodo('p','Cotejo bibliográfico inicial · '+f.revision.fecha+' · '+f.revision.alcance,'estudio-muted'));else body.append(nodo('p','Primera edición · cotejo individual por apartado pendiente.','estudio-muted'));
         for(const [campo,titulo] of [['autoria','Autoría y composición'],['contexto','Contexto histórico'],['genero','Género literario'],['estructura','Estructura'],['teologia','Ejes teológicos'],['tradicion','Recepción en la Tradición']]){
-            const card=nodo('article',null,'estudio-entry');card.append(nodo('h3',titulo),nodo('p',f[campo]));body.append(card);
+            const card=nodo('article',null,'estudio-entry');card.append(nodo('h3',titulo),nodo('p',f[campo]));const rev=f.revision?.apartados?.[campo];if(rev){const det=nodo('details');det.append(nodo('summary','Fuentes de este apartado'),nodo('p',rev.nota,'estudio-muted'));for(const x of rev.fuentes){const p=nodo('p');p.append(enlace(x.titulo,x.url));det.append(p);}card.append(det);}body.append(card);
         }
         const fuente=nodo('article',null,'estudio-entry');fuente.append(nodo('h3','Fuentes y criterio editorial'),nodo('p','Síntesis original de Lumina. Las referencias bíblicas y las introducciones de la New American Bible (USCCB, en inglés) son puntos de consulta; no se presenta como traducción de esas introducciones ni como revisión académica exhaustiva. Las hipótesis de datación, composición y autoría se distinguen de los datos del propio texto y de la atribución tradicional. La recepción cristiana no elimina el sentido histórico ni la lectura judía de las Escrituras.','estudio-muted'),enlace('Introducción y texto bíblico · USCCB',f.fuente),document.createTextNode(' '),enlace('Índice de la Biblia · USCCB','https://bible.usccb.org/bible'),document.createTextNode(' '),enlace('Dei Verbum, 12 · criterio de interpretación','https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_sp.html'),document.createTextNode(' '),enlace('Verbum Domini, 29–49','https://www.vatican.va/content/benedict-xvi/es/apost_exhortations/documents/hf_ben-xvi_exh_20100930_verbum-domini.html'));body.append(fuente);
         body.append(boton('Ver capítulos del libro',()=>{dialog.close();const caps=obtenerListaCapitulos(libro);if(caps.length)abrirCapitulosV2(libro,caps.length);}));
