@@ -15,6 +15,492 @@
         {nombre:'Orígenes', alias:[], fechas:'c. 185–c. 253', clase:'Autor eclesiástico antiguo', bio:'Exegeta de Alejandría y Cesarea. Investigó las variantes del texto bíblico y desarrolló una interpretación que considera sus dimensiones literal, moral y espiritual. No es un santo canonizado; algunas doctrinas vinculadas a su legado fueron objeto de controversia.', obras:'Hexapla; Sobre los principios; Contra Celso; comentarios y homilías.', fuente:'20070425'},
         {nombre:'Rabano Mauro', alias:['Rábano Mauro','Rabano','Rábano','San Rabano Mauro','San Rábano Mauro'], fechas:'c. 780–856', clase:'Autor eclesiástico medieval', bio:'Monje, abad de Fulda y arzobispo de Maguncia. Transmitió la tradición exegética antigua mediante compilaciones, comentarios y enseñanza en el ámbito carolingio.', obras:'Sobre la formación de los clérigos; comentarios bíblicos; Sobre el universo.', fuente:'20090603'}
     ];
+    // Fichas editoriales: biografías y contextos de fuentes. Las atribuciones originales no se alteran.
+    perfiles.push(...[
+    {
+        "nombre": "Alcuino",
+        "alias": [],
+        "fechas": "c. 735–804",
+        "clase": "Autor eclesiástico medieval",
+        "bio": "Educado en York, fue maestro en la corte de Carlomagno y dirigió la abadía de San Martín de Tours. Su enseñanza y sus escritos ayudaron a transmitir la cultura bíblica y patrística durante la renovación intelectual carolingia.",
+        "obras": "Comentario al Evangelio de Juan; tratados teológicos; cartas.",
+        "fuenteUrl": "https://academic.oup.com/reference/62384/reference-article-abstract/555060455",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "Alcuino y Beda (atribución conjunta)",
+        "alias": [],
+        "fechas": "Tradición medieval",
+        "clase": "Fuente o atribución colectiva",
+        "bio": "Esta etiqueta reúne los nombres de Alcuino de York y Beda el Venerable, dos transmisores de la exégesis latina. No demuestra que redactaran juntos un comentario: Beda murió antes de la actividad literaria de Alcuino. Puede señalar una tradición compartida o una coincidencia de testimonios. Se conserva la atribución conjunta sin duplicar el pasaje.",
+        "obras": "Comentarios bíblicos transmitidos bajo ambos nombres.",
+        "fuenteUrl": "https://gloss-e.irht.cnrs.fr/php/page.php?id=82",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "Ambrosiaster",
+        "alias": [],
+        "fechas": "Segunda mitad del siglo IV",
+        "clase": "Autor latino anónimo",
+        "bio": "Nombre convencional del exegeta que redactó en Roma un comentario a las cartas paulinas durante el pontificado de Dámaso. Sus escritos circularon bajo nombres ajenos; no debe confundirse con san Ambrosio de Milán. Se desconoce su identidad civil.",
+        "obras": "Comentario a trece cartas de Pablo; Cuestiones sobre el Antiguo y el Nuevo Testamento, tradicionalmente vinculadas al mismo autor.",
+        "fuenteUrl": "https://academic.oup.com/edited-volume/61673/chapter-abstract/548069145",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "Concilio de Constantinopla (V ecuménico)",
+        "alias": [],
+        "fechas": "553",
+        "clase": "Fuente conciliar · V concilio ecuménico",
+        "bio": "Celebrado en Constantinopla bajo Justiniano I. Reafirmó la fe de los concilios anteriores y condenó los llamados Tres Capítulos en el contexto de las controversias cristológicas posteriores a Calcedonia. Las citas conciliares son testimonios colectivos, no comentarios de una persona concreta.",
+        "obras": "Decretos y anatematismos del II Concilio de Constantinopla.",
+        "fuenteUrl": "https://adfonteslibrary.org/councils-seven",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "Concilio de Éfeso",
+        "alias": [],
+        "fechas": "431",
+        "clase": "Fuente conciliar · III concilio ecuménico",
+        "bio": "Reunido durante la controversia entre Cirilo de Alejandría y Nestorio, afirmó la unidad personal de Cristo, fundamento de la confesión de María como Theotokos, Madre de Dios. Las actas contienen intervenciones de diversos obispos y documentos recibidos por el concilio.",
+        "obras": "Actas, cartas y decretos conciliares.",
+        "fuenteUrl": "https://www.newadvent.org/fathers/3810.htm",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "Dídimo el Ciego",
+        "alias": [],
+        "fechas": "c. 313–398",
+        "clase": "Autor eclesiástico antiguo",
+        "bio": "Maestro cristiano de Alejandría, ciego desde su infancia, desarrolló una extensa actividad docente y exegética. Su obra testimonia la recepción de Orígenes y la reflexión sobre la Trinidad. Parte de su legado fue cuestionado en las controversias origenistas posteriores a su muerte.",
+        "obras": "Sobre el Espíritu Santo; comentarios a Génesis, Job, Salmos y Zacarías.",
+        "fuenteUrl": "https://ccdl.claremont.edu/digital/collection/cce/id/735/",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "Eusebio de Cesarea",
+        "alias": [],
+        "fechas": "c. 260–339/340",
+        "clase": "Obispo, historiador y autor eclesiástico antiguo",
+        "bio": "Obispo de Cesarea de Palestina, conservó numerosos testimonios del cristianismo anterior a Constantino. Participó en Nicea y su posición teológica debe comprenderse dentro de las controversias trinitarias del siglo IV. Su labor documental resulta fundamental para conocer la Iglesia antigua.",
+        "obras": "Historia eclesiástica; Preparación evangélica; Demostración evangélica; Vida de Constantino.",
+        "fuenteUrl": "https://www.saet.ac.uk/Christianity/EusebiusofCaesarea",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "Expositor griego (anónimo)",
+        "alias": [],
+        "fechas": "Antigüedad tardía y tradición bizantina",
+        "clase": "Atribución anónima o discutida",
+        "bio": "Designación editorial que recoge pasajes procedentes de cadenas exegéticas griegas cuando la identidad del autor no está precisada. No implica que todos los fragmentos pertenezcan a una misma persona. Los textos transmiten interpretaciones de diferentes tradiciones orientales.",
+        "obras": "Cadenas griegas de comentarios bíblicos.",
+        "fuenteUrl": "https://gloss-e.irht.cnrs.fr/php/page.php?id=82",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "Flavio Josefo",
+        "alias": [],
+        "fechas": "37/38–después de 100",
+        "clase": "Historiador judío antiguo · No autor patrístico",
+        "bio": "Sacerdote judío que participó en la guerra contra Roma y posteriormente escribió en griego bajo el patrocinio de los Flavios. Sus obras proporcionan contexto histórico sobre Judea, el Segundo Templo y el entorno del Nuevo Testamento. No fue Padre de la Iglesia ni escritor cristiano.",
+        "obras": "Antigüedades judías; La guerra de los judíos; Contra Apión; Autobiografía.",
+        "fuenteUrl": "https://academic.oup.com/edited-volume/61673/chapter-abstract/549652282",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "Genadio de Marsella",
+        "alias": [],
+        "fechas": "Finales del siglo V",
+        "clase": "Autor eclesiástico antiguo",
+        "bio": "Presbítero de Marsella del que se conocen pocos datos personales. Continuó el catálogo de escritores cristianos iniciado por Jerónimo y participó en los debates doctrinales de su época. Su testimonio permite conocer obras antiguas hoy perdidas.",
+        "obras": "Sobre los hombres ilustres; Sobre los dogmas eclesiásticos (atribuido).",
+        "fuenteUrl": "https://www.newadvent.org/cathen/06417a.htm",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "Glosa",
+        "alias": [],
+        "fechas": "Tradición exegética medieval",
+        "clase": "Fuente o atribución colectiva",
+        "bio": "Una glosa es una explicación breve del texto bíblico transmitida junto a él o reunida en compilaciones. En la Catena, la etiqueta puede remitir a diferentes tradiciones de glosas, sin designar necesariamente un autor único ni una edición determinada.",
+        "obras": "Glosas y comentarios bíblicos medievales.",
+        "fuenteUrl": "https://www.newmanreader.org/works/fathers/catena.html",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "Glosa interlineal",
+        "alias": [],
+        "fechas": "Siglos XI–XIII · desarrollo medieval",
+        "clase": "Fuente o atribución colectiva",
+        "bio": "Conjunto de anotaciones breves dispuestas entre las líneas del texto bíblico latino. Ayudan a precisar palabras, expresiones y relaciones entre pasajes. Su transmisión es colectiva y no debe atribuirse íntegramente a un solo maestro.",
+        "obras": "Tradición de la glosa bíblica interlineal.",
+        "fuenteUrl": "https://gloss-e.irht.cnrs.fr/",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "Glosa ordinaria",
+        "alias": [],
+        "fechas": "Desde fines del siglo XI y siglo XII",
+        "clase": "Fuente o atribución colectiva",
+        "bio": "Compilación medieval de explicaciones bíblicas, formada en ambientes escolares y transmitida en sucesivas versiones. Reúne interpretaciones de los Padres y de maestros medievales. Fue una herramienta central para la enseñanza de la Escritura en Occidente.",
+        "obras": "Glossa ordinaria de la Biblia latina.",
+        "fuenteUrl": "https://gloss-e.irht.cnrs.fr/",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "Haymo (atribución de la Catena)",
+        "alias": [],
+        "fechas": "Siglo IX",
+        "clase": "Atribución de identidad discutida",
+        "bio": "El nombre Haymo aparece en tradiciones de comentarios y homiliarios carolingios. Se ha atribuido parte de este corpus tanto a Haymo de Halberstadt, obispo, como a Haimo de Auxerre, monje y exegeta. Sin cotejar cada pasaje no corresponde escoger una identidad definitiva.",
+        "obras": "Homiliarios y comentarios bíblicos transmitidos bajo el nombre Haymo.",
+        "fuenteUrl": "https://archives.collections.ed.ac.uk/repositories/2/archival_objects/140968",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "Introducción general de la Catena Aurea",
+        "alias": [],
+        "fechas": "Tradición editorial de la obra",
+        "clase": "Fuente editorial",
+        "bio": "Agrupa materiales introductorios de la edición utilizada por Lumina. Presentan el propósito o la organización de la recopilación. La etiqueta por sí sola no demuestra que cada fragmento sea una introducción original escrita por santo Tomás.",
+        "obras": "Materiales introductorios y prefacios de la Catena Aurea.",
+        "fuenteUrl": "https://www.newmanreader.org/works/fathers/catena.html",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "Pedro Alfonso",
+        "alias": [],
+        "fechas": "Activo entre 1106 y 1126",
+        "clase": "Autor medieval · converso del judaísmo",
+        "bio": "Intelectual procedente de la península ibérica, bautizado en Huesca en 1106. Difundió en latín saberes científicos y narrativos de otras tradiciones. Su diálogo apologético refleja las controversias religiosas medievales y debe leerse en su contexto, no como una formulación del magisterio actual.",
+        "obras": "Dialogus contra Iudaeos; Disciplina clericalis; escritos astronómicos.",
+        "fuenteUrl": "https://bibliotequesbh.uab.cat/bicore/publiques/autor.php?autorid=242",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "Próspero (atribución de la Catena)",
+        "alias": [],
+        "fechas": "Probablemente siglo V",
+        "clase": "Atribución de identidad por verificar",
+        "bio": "El nombre recuerda a Próspero de Aquitania, autor relacionado con la defensa de la teología agustiniana de la gracia. Su correspondencia con Agustín está documentada, pero la referencia de la edición de Lumina requiere cotejo antes de identificar definitivamente el pasaje con él.",
+        "obras": "Correspondencia y escritos sobre la gracia vinculados a Próspero de Aquitania.",
+        "fuenteUrl": "https://scholarly.romanletters.org/letters/augustine_hippo/225/",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "Pseudo-Agustín",
+        "alias": [],
+        "fechas": "Antigüedad tardía y tradición posterior",
+        "clase": "Atribución anónima o discutida",
+        "bio": "Designación para textos transmitidos bajo el nombre de Agustín cuya autoría auténtica no se acepta o está en discusión. No constituye una identidad individual. Algunas obras tradicionalmente atribuidas a Agustín se relacionan con Ambrosiaster u otros autores; cada identificación exige un examen particular.",
+        "obras": "Escritos pseudoagustinianos; Cuestiones sobre el Antiguo y el Nuevo Testamento, según las atribuciones de la edición.",
+        "fuenteUrl": "https://gloss-e.irht.cnrs.fr/php/page.php?id=82",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "Pseudo-Crisóstomo",
+        "alias": [],
+        "fechas": "Antigüedad tardía y tradición posterior",
+        "clase": "Atribución anónima o discutida",
+        "bio": "Agrupa obras atribuidas en su transmisión a Juan Crisóstomo que no se consideran auténticas. Una fuente destacada de la Catena es el Opus imperfectum in Matthaeum, comentario latino antiguo transmitido bajo su nombre. Su autor no está identificado con certeza; su contexto doctrinal difiere del de Crisóstomo.",
+        "obras": "Opus imperfectum in Matthaeum y otros textos pseudo-crisostómicos.",
+        "fuenteUrl": "https://gloss-e.irht.cnrs.fr/php/editions_chapitre.php?affichage=&chapitre=55_19&id=catena&numLivre=55",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "Pseudo-Dionisio Areopagita",
+        "alias": [],
+        "fechas": "Fines del siglo V o comienzos del VI",
+        "clase": "Autor cristiano de identidad desconocida",
+        "bio": "Teólogo de lengua griega que escribió bajo el nombre del ateniense mencionado en Hechos 17,34. La investigación histórica sitúa sus tratados varios siglos después del personaje bíblico. Su reflexión sobre los nombres divinos, la liturgia y el conocimiento de Dios influyó profundamente en la teología oriental y occidental, incluido Tomás de Aquino.",
+        "obras": "Sobre los nombres divinos; Jerarquía celeste; Jerarquía eclesiástica; Teología mística; cartas.",
+        "fuenteUrl": "https://plato.stanford.edu/entries/pseudo-dionysius-areopagite/",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "Pseudo-Jerónimo",
+        "alias": [],
+        "fechas": "Antigüedad tardía y Edad Media",
+        "clase": "Atribución anónima o discutida",
+        "bio": "Agrupa textos que circularon con el nombre de Jerónimo pero cuya autenticidad no está establecida o ha sido descartada. Entre las fuentes de la Catena figura una exposición del Evangelio de Marcos atribuida tradicionalmente a él. No se presupone un autor común para todos los fragmentos.",
+        "obras": "Comentarios y textos pseudojeronimianos, entre ellos la exposición sobre Marcos.",
+        "fuenteUrl": "https://gloss-e.irht.cnrs.fr/php/editions_chapitre.php?affichage=&chapitre=56_1&id=catena&numLivre=56",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "Pseudo-Orígenes",
+        "alias": [],
+        "fechas": "Antigüedad tardía y tradición posterior",
+        "clase": "Atribución anónima o discutida",
+        "bio": "Designa textos transmitidos bajo el nombre de Orígenes cuya autenticidad es dudosa o rechazada. La autoridad de su escuela favoreció la circulación de escritos bajo su nombre. No identifica necesariamente a un único autor ni permite atribuirle a Orígenes sus afirmaciones.",
+        "obras": "Escritos exegéticos transmitidos bajo el nombre de Orígenes.",
+        "fuenteUrl": "https://gloss-e.irht.cnrs.fr/php/page.php?id=82",
+        "tipo": "fuente"
+    },
+    {
+        "nombre": "San Anselmo de Canterbury",
+        "alias": [],
+        "fechas": "1033/1034–1109",
+        "clase": "Doctor de la Iglesia · Teólogo medieval",
+        "bio": "Monje y abad de Bec, llegó a ser arzobispo de Canterbury. Buscó comprender racionalmente la fe que profesaba y reflexionó sobre Dios, la libertad y la encarnación redentora. Es una figura decisiva de la teología medieval.",
+        "obras": "Monologion; Proslogion; Cur Deus homo; Sobre la verdad.",
+        "fuenteUrl": "https://www.vatican.va/content/benedict-xvi/es/audiences/2009/documents/hf_ben-xvi_aud_20090923.html",
+        "tipo": "persona",
+        "memoria": "21 de abril"
+    },
+    {
+        "nombre": "San Atanasio",
+        "alias": [],
+        "fechas": "c. 295–373",
+        "clase": "Padre y Doctor de la Iglesia",
+        "bio": "Obispo de Alejandría y defensor de la confesión de Nicea acerca de la plena divinidad del Hijo. Sufrió varios destierros en las controversias arrianas. Su teología de la encarnación vincula la salvación humana con la verdadera divinidad de Cristo.",
+        "obras": "Sobre la encarnación del Verbo; Discursos contra los arrianos; Vida de Antonio.",
+        "fuenteUrl": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070620.html",
+        "tipo": "persona",
+        "memoria": "2 de mayo"
+    },
+    {
+        "nombre": "San Basilio Magno",
+        "alias": [],
+        "fechas": "c. 330–379",
+        "clase": "Padre y Doctor de la Iglesia",
+        "bio": "Obispo de Cesarea de Capadocia, uno de los Padres capadocios. Contribuyó a la teología del Espíritu Santo, la vida monástica comunitaria y la atención organizada a los pobres. Su predicación enlaza la contemplación de la creación con la responsabilidad cristiana.",
+        "obras": "Hexaémeron; Sobre el Espíritu Santo; reglas monásticas; homilías.",
+        "fuenteUrl": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070704.html",
+        "tipo": "persona",
+        "memoria": "2 de enero (junto con san Gregorio Nacianceno)"
+    },
+    {
+        "nombre": "San Cipriano de Cartago",
+        "alias": [],
+        "fechas": "c. 200–258",
+        "clase": "Padre de la Iglesia · Obispo y mártir",
+        "bio": "Obispo de Cartago, afrontó las persecuciones romanas y las controversias sobre la reconciliación de los cristianos que habían renegado de la fe. Su obra insiste en la unidad eclesial, la oración y la responsabilidad episcopal. Murió mártir bajo Valeriano.",
+        "obras": "Sobre la unidad de la Iglesia; Sobre la oración del Señor; Sobre los lapsos; cartas.",
+        "fuenteUrl": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070606.html",
+        "tipo": "persona",
+        "memoria": "16 de septiembre (junto con san Cornelio)"
+    },
+    {
+        "nombre": "San Cirilo de Jerusalén",
+        "alias": [],
+        "fechas": "c. 315–386/387",
+        "clase": "Padre y Doctor de la Iglesia",
+        "bio": "Obispo de Jerusalén durante las controversias trinitarias del siglo IV. Sus catequesis preparan a los candidatos al bautismo y explican la iniciación cristiana mediante las Escrituras, el símbolo de la fe y la liturgia.",
+        "obras": "Catequesis bautismales; catequesis mistagógicas transmitidas en su tradición.",
+        "fuenteUrl": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070627.html",
+        "tipo": "persona",
+        "memoria": "18 de marzo"
+    },
+    {
+        "nombre": "San Dionisio de Alejandría",
+        "alias": [],
+        "fechas": "c. 190–264/265",
+        "clase": "Padre de la Iglesia · Obispo",
+        "bio": "Discípulo de la tradición exegética de Orígenes y obispo de Alejandría. Acompañó a su comunidad durante persecuciones y epidemias y abordó controversias doctrinales y disciplinarias. Comparó el lenguaje del Apocalipsis con el del Evangelio de Juan.",
+        "obras": "Cartas pastorales; fragmentos Sobre las promesas y otros tratados.",
+        "fuenteUrl": "https://www.newadvent.org/cathen/05011a.htm",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "San Epifanio de Salamina",
+        "alias": [],
+        "fechas": "c. 315–403",
+        "clase": "Padre de la Iglesia · Obispo",
+        "bio": "Monje y posteriormente obispo de Salamina, en Chipre. Recopiló información sobre numerosas corrientes religiosas y doctrinas antiguas para defender la fe de la Iglesia. Su obra es históricamente valiosa, aunque sus juicios polémicos requieren contextualización.",
+        "obras": "Panarion; Ancoratus; Sobre los pesos y las medidas.",
+        "fuenteUrl": "https://www.newadvent.org/cathen/13393b.htm",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "San Fulgencio de Ruspe",
+        "alias": [],
+        "fechas": "c. 467–533",
+        "clase": "Padre de la Iglesia · Obispo",
+        "bio": "Obispo norteafricano durante la dominación vándala. Fue desterrado y defendió la teología trinitaria y la tradición agustiniana de la gracia. Su actividad literaria y pastoral ayudó a sostener a las comunidades católicas de su época.",
+        "obras": "Sobre la fe, a Pedro; Contra Fabiano; tratados y cartas.",
+        "fuenteUrl": "https://www.newadvent.org/cathen/06316a.htm",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "San Gregorio de Nisa",
+        "alias": [],
+        "fechas": "c. 335–después de 394",
+        "clase": "Padre de la Iglesia · Obispo capadocio",
+        "bio": "Hermano de Basilio Magno y de Macrina. Participó en el Concilio de Constantinopla de 381 y desarrolló una reflexión sobre la Trinidad, la dignidad humana y el crecimiento espiritual. Su exégesis contempla el itinerario del ser humano hacia Dios.",
+        "obras": "Vida de Moisés; Sobre la creación del hombre; Gran discurso catequético; homilías sobre el Cantar.",
+        "fuenteUrl": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070829.html",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "San Gregorio Nacianceno",
+        "alias": [],
+        "fechas": "c. 329/330–c. 390",
+        "clase": "Padre y Doctor de la Iglesia",
+        "bio": "Amigo de Basilio, fue obispo y dirigió durante un breve período la Iglesia de Constantinopla. Sus discursos teológicos defendieron la divinidad del Hijo y del Espíritu Santo. La poesía y la oración ocupan un lugar importante en su obra.",
+        "obras": "Discursos teológicos; poemas; cartas.",
+        "fuenteUrl": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20070808.html",
+        "tipo": "persona",
+        "memoria": "2 de enero (junto con san Basilio Magno)"
+    },
+    {
+        "nombre": "San Isidoro de Pelusio",
+        "alias": [],
+        "fechas": "c. 360–c. 435/440",
+        "clase": "Autor patrístico · Monje y presbítero",
+        "bio": "Monje de la región de Pelusio, en Egipto. Su extensa correspondencia aborda la interpretación de la Biblia, la vida ascética y los deberes pastorales. Fue testigo de las controversias eclesiales de la primera mitad del siglo V.",
+        "obras": "Colección de cartas exegéticas, espirituales y pastorales.",
+        "fuenteUrl": "https://www.newadvent.org/cathen/08185c.htm",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "San Isidoro de Sevilla",
+        "alias": [],
+        "fechas": "c. 560–636",
+        "clase": "Padre y Doctor de la Iglesia",
+        "bio": "Obispo de Sevilla en la Hispania visigoda. Reunió conocimientos de la cultura antigua y de la tradición cristiana para transmitirlos a las generaciones posteriores. Su labor enciclopédica y exegética contribuyó a la formación intelectual de la Edad Media.",
+        "obras": "Etimologías; Sentencias; Cuestiones sobre el Antiguo Testamento; Sobre los oficios eclesiásticos.",
+        "fuenteUrl": "https://www.vatican.va/content/benedict-xvi/es/audiences/2008/documents/hf_ben-xvi_aud_20080618.html",
+        "tipo": "persona",
+        "memoria": "4 de abril"
+    },
+    {
+        "nombre": "San Juan Casiano",
+        "alias": [],
+        "fechas": "c. 360–c. 435",
+        "clase": "Autor patrístico · Monje y presbítero",
+        "bio": "Conoció las comunidades monásticas de Egipto y Oriente y transmitió su experiencia al Occidente latino, especialmente en Marsella. Sus escritos sobre la oración, el discernimiento y las virtudes influyeron en la tradición monástica; sus posiciones sobre la gracia deben situarse en los debates de su tiempo.",
+        "obras": "Instituciones cenobíticas; Conferencias; Sobre la encarnación del Señor contra Nestorio.",
+        "fuenteUrl": "https://www.newadvent.org/cathen/03404a.htm",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "San Juan Damasceno",
+        "alias": [],
+        "fechas": "c. 675–749",
+        "clase": "Padre y Doctor de la Iglesia",
+        "bio": "Teólogo de lengua griega vinculado al monasterio de San Sabas, cerca de Jerusalén. Sistematizó la tradición doctrinal oriental y defendió las imágenes sagradas en relación con la encarnación del Verbo. Es una figura central de la patrística bizantina.",
+        "obras": "Fuente del conocimiento; Exposición de la fe ortodoxa; discursos sobre las imágenes.",
+        "fuenteUrl": "https://www.vatican.va/content/benedict-xvi/es/audiences/2009/documents/hf_ben-xvi_aud_20090506.html",
+        "tipo": "persona",
+        "memoria": "4 de diciembre"
+    },
+    {
+        "nombre": "San León Magno",
+        "alias": [],
+        "fechas": "c. 400–461",
+        "clase": "Padre y Doctor de la Iglesia · Obispo de Roma",
+        "bio": "Obispo de Roma desde 440. Su enseñanza cristológica sobre la unidad de la persona de Cristo y la integridad de sus naturalezas fue decisiva en el Concilio de Calcedonia. Sus sermones vinculan el misterio de Cristo con la celebración litúrgica y la vida de los fieles.",
+        "obras": "Sermones; cartas, entre ellas el Tomo a Flaviano.",
+        "fuenteUrl": "https://www.vatican.va/content/benedict-xvi/es/audiences/2008/documents/hf_ben-xvi_aud_20080305.html",
+        "tipo": "persona",
+        "memoria": "10 de noviembre"
+    },
+    {
+        "nombre": "San Máximo de Turín",
+        "alias": [],
+        "fechas": "Activo a fines del siglo IV y comienzos del V",
+        "clase": "Padre de la Iglesia · Obispo",
+        "bio": "Obispo de Turín, documentado hacia 398. Su predicación ilumina la vida de una comunidad cristiana en medio de las transformaciones sociales del Imperio romano. Explica los textos y las celebraciones bíblicas con una marcada finalidad pastoral.",
+        "obras": "Sermones y homilías sobre la Escritura y las fiestas cristianas.",
+        "fuenteUrl": "https://www.vatican.va/content/benedict-xvi/es/audiences/2007/documents/hf_ben-xvi_aud_20071031.html",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "San Pedro Crisólogo",
+        "alias": [],
+        "fechas": "Fines del siglo IV–mediados del siglo V",
+        "clase": "Padre y Doctor de la Iglesia",
+        "bio": "Obispo de Rávena, conocido por su predicación concisa y de gran riqueza espiritual. Participó en el contexto de las controversias cristológicas anteriores a Calcedonia. Sus sermones explican el Evangelio y el misterio de la encarnación con sensibilidad pastoral.",
+        "obras": "Colección de sermones; carta a Eutiques.",
+        "fuenteUrl": "https://www.newadvent.org/cathen/11762c.htm",
+        "tipo": "persona",
+        "memoria": "30 de julio"
+    },
+    {
+        "nombre": "Remigio de Auxerre",
+        "alias": [
+            "San Remigio",
+            "Remigio"
+        ],
+        "fechas": "c. 841–c. 908",
+        "clase": "Autor eclesiástico medieval · Monje y exegeta",
+        "bio": "Monje y maestro carolingio vinculado a Auxerre. Comentó la Escritura y textos empleados en la enseñanza medieval. El prefacio de la edición de la Catena Aurea dirigida por John Henry Newman identifica expresamente al Remigio citado en Mateo con este exegeta, no con san Remigio de Reims. Se conservan las etiquetas históricas de la edición.",
+        "obras": "Comentarios bíblicos, incluido el comentario a Mateo transmitido bajo su nombre; glosas escolares.",
+        "fuenteUrl": "https://www.newmanreader.org/works/fathers/catena.html",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "Severiano de Gábala",
+        "alias": [],
+        "fechas": "Fines del siglo IV–comienzos del V",
+        "clase": "Obispo y autor eclesiástico antiguo",
+        "bio": "Obispo de Gábala, en Siria, y predicador en Constantinopla. Participó en los conflictos eclesiales relacionados con Juan Crisóstomo. Sus homilías y comentarios prestan atención al relato bíblico y a la creación; parte de sus escritos circuló bajo otros nombres.",
+        "obras": "Homilías sobre la creación; sermones y fragmentos exegéticos.",
+        "fuenteUrl": "https://www.newadvent.org/cathen/13742b.htm",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "Severo de Antioquía",
+        "alias": [],
+        "fechas": "c. 465–538",
+        "clase": "Patriarca y teólogo de la tradición no calcedoniana",
+        "bio": "Monje y patriarca de Antioquía entre 512 y 518. Fue uno de los principales defensores de la cristología miafisita contraria a la fórmula de Calcedonia. Es venerado en las Iglesias ortodoxas orientales; su legado se transmite especialmente en traducciones siríacas. Su presencia en la Catena no implica identidad confesional con todos los demás autores.",
+        "obras": "Homilías catedralicias; cartas; tratados cristológicos.",
+        "fuenteUrl": "https://ccdl.claremont.edu/digital/collection/cce/id/2209/",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "Teodoreto de Ciro",
+        "alias": [],
+        "fechas": "c. 393–c. 458/466",
+        "clase": "Obispo y autor eclesiástico antiguo",
+        "bio": "Obispo de Ciro, en Siria, y destacado representante de la tradición exegética antioquena. Participó en las controversias cristológicas del siglo V. Fue depuesto en 449 y restituido en Calcedonia; determinados escritos suyos fueron condenados posteriormente en el II Concilio de Constantinopla.",
+        "obras": "Historia eclesiástica; Historia religiosa; comentarios a los Salmos y a las cartas paulinas; Eranistes.",
+        "fuenteUrl": "https://www.newadvent.org/cathen/14574b.htm",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "Teodoto de Ancira",
+        "alias": [],
+        "fechas": "Siglo V · murió hacia 445",
+        "clase": "Obispo y autor eclesiástico antiguo",
+        "bio": "Obispo de Ancira, en Galacia, y participante en el Concilio de Éfeso de 431, donde apoyó a Cirilo de Alejandría. Se conservan homilías relacionadas con la controversia cristológica. No debe confundirse con el mártir homónimo de una época anterior.",
+        "obras": "Homilías de Éfeso; exposición del símbolo de Nicea transmitida bajo su nombre.",
+        "fuenteUrl": "https://museumbollandianum.be/records/40542",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "Teofilacto",
+        "alias": [],
+        "fechas": "c. 1050/1060–después de 1107",
+        "clase": "Exegeta bizantino · Arzobispo de Ohrid",
+        "bio": "Formado en Constantinopla, fue arzobispo de Ohrid y elaboró exposiciones continuas de los Evangelios y de otros libros del Nuevo Testamento. Recogió especialmente la tradición de Juan Crisóstomo y la transmitió en un estilo accesible. Es uno de los autores orientales medievales más citados en la Catena.",
+        "obras": "Comentarios a los cuatro Evangelios, Hechos y cartas apostólicas; cartas y homilías.",
+        "fuenteUrl": "https://czasopisma.kul.pl/index.php/vv/article/view/12965",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "Tito de Bostra",
+        "alias": [],
+        "fechas": "Siglo IV · activo hacia 360",
+        "clase": "Obispo y autor eclesiástico antiguo",
+        "bio": "Obispo de Bostra, en Arabia romana. Su producción literaria incluye una refutación del maniqueísmo y explicaciones bíblicas. Los fragmentos de su exégesis se conservaron, en parte, mediante cadenas de comentarios y traducciones antiguas.",
+        "obras": "Contra los maniqueos; fragmentos exegéticos, especialmente sobre Lucas.",
+        "fuenteUrl": "https://www.newadvent.org/cathen/14746a.htm",
+        "tipo": "persona"
+    },
+    {
+        "nombre": "Víctor de Antioquía",
+        "alias": [],
+        "fechas": "Antigüedad tardía · datación discutida",
+        "clase": "Autor o compilador de identidad poco conocida",
+        "bio": "El nombre se vincula con una antigua cadena griega de comentarios al Evangelio de Marcos, formada mediante el aprovechamiento de obras exegéticas anteriores. Los datos biográficos y la datación exacta del compilador son inseguros. No debe identificarse automáticamente con otros Víctores de la Iglesia antigua.",
+        "obras": "Comentario o cadena exegética sobre Marcos, transmitida bajo su nombre.",
+        "fuenteUrl": "https://gloss-e.irht.cnrs.fr/php/editions_chapitre.php?chapitre=58_1&id=catena&numLivre=58&sidebarCollapseOpen=true",
+        "tipo": "fuente"
+    }
+]);
     const mapaAlias = new Map();
     perfiles.forEach(p => [p.nombre,...p.alias].forEach(a => mapaAlias.set(norm(a), p)));
     // Las etiquetas del JSON mezclan nombres y referencias a obras. No son personas distintas.
@@ -29,7 +515,7 @@
         ['San Cipriano de Cartago','Cipriano','San Cipriano'],['Tertuliano'],['Eusebio de Cesarea','Eusebio Cesariense'],
         ['Eusebio de Emesa'],['San Juan Casiano','Juan Casiano','Casiano'],['San Máximo el Confesor','Máximo el Confesor'],
         ['San Pedro Crisólogo','Pedro Crisólogo'],['San Anselmo de Canterbury','Anselmo de Canterbury'],
-        ['San Bernardo de Claraval','Bernardo de Claraval','San Bernardo'],['San Remigio','Remigio'],
+        ['San Bernardo de Claraval','Bernardo de Claraval','San Bernardo'],['Remigio de Auxerre','San Remigio','Remigio'],
         ['San Isidoro de Pelusio','Isidoro de Pelusio'],['Abad Isidoro'],
         ['Apollinar de Laodicea','Apolinar de Laodicea','Apolinar'],['Dídimo el Ciego','Dídimo'],
         ['Severiano de Gábala','Severiano'],['Tito de Bostra','Tito Bostrense'],
@@ -1975,7 +2461,7 @@
             b.append(icon,nodo('strong',g.nombre));
             if(p?.bio && p.bio.trim()){
                 b.classList.add('estudio-card-biografia');
-                const distintivo=nodo('span','Biografía disponible','estudio-biografia-distintivo');
+                const distintivo=nodo('span',p.tipo==='fuente'?'Contexto disponible':'Biografía disponible','estudio-biografia-distintivo');
                 const marca=nodo('span','✓');marca.setAttribute('aria-hidden','true');distintivo.prepend(marca);
                 b.append(distintivo);
             }
@@ -2006,13 +2492,15 @@
         if(id!==ticket||!dialog.open)return;
         const g=catalogo.find(x=>norm(x.nombre)===norm(claveAutor(nombre)));const p=mapaAlias.get(norm(claveAutor(nombre)));
         title.textContent=g?.nombre||claveAutor(nombre);body.replaceChildren();avisoIncompleto(completa);
-        if(p){body.append(nodo('p',p.fechas+' · '+p.clase,'estudio-muted'),nodo('p',p.bio),nodo('h3','Obras principales'),nodo('p',p.obras));
+        if(p){body.append(nodo('p',p.fechas+' · '+p.clase,'estudio-muted'),nodo('p',p.bio));
+            if(p.obras)body.append(nodo('h3',p.tipo==='fuente'?'Textos y tradición':'Obras principales'),nodo('p',p.obras));
             if(p.memoria)body.append(nodo('p','Memoria en el calendario romano general: '+p.memoria+' (según el rango litúrgico correspondiente).','estudio-muted'));
-            const url='https://www.vatican.va/content/benedict-xvi/es/audiences/'+p.fuente.slice(0,4)+'/documents/hf_ben-xvi_aud_'+p.fuente+'.html';body.append(enlace('Fuente: catequesis de Benedicto XVI',url));
+            const url=p.fuenteUrl||(p.fuente?'https://www.vatican.va/content/benedict-xvi/es/audiences/'+p.fuente.slice(0,4)+'/documents/hf_ben-xvi_aud_'+p.fuente+'.html':null);
+            if(url)body.append(enlace(url.includes('/content/benedict-xvi/')?'Fuente: catequesis de Benedicto XVI':'Fuente de consulta',url));
         }else{body.append(nodo('p',clasificar(nombre)+' · La ficha biográfica todavía no está documentada. Se conserva la atribución de la fuente, sin identificarla por conjetura.','estudio-muted'));}
         if(p?.compilador){body.append(nodo('h3','Su legado en Lumina'),nodo('p','Los comentarios de la Catena Aurea se atribuyen a sus autores originales. Explorá su colección de testimonios desde la biblioteca patrística.'),boton('Explorar los autores de la Catena',()=>mostrarCatalogo()));if(!g)return;}
         if(!g){body.append(nodo('p','No hay comentarios disponibles para esta atribución.'));return;}
-        body.append(nodo('h3','Sus comentarios en Lumina'),nodo('p',g.entries.length+' entradas, sin multiplicar los comentarios que abarcan varios versículos. La atribución original aparece en cada comentario.','estudio-muted'));
+        body.append(nodo('h3',p?.tipo==='fuente'?'Textos de esta atribución en Lumina':'Sus comentarios en Lumina'),nodo('p',g.entries.length+' entradas, sin multiplicar los comentarios que abarcan varios versículos. La atribución original aparece en cada comentario.','estudio-muted'));
         const filtros=nodo('div',null,'estudio-filter');
         const campo=(t)=>{const l=nodo('label',t,'estudio-field'),s=nodo('select');l.append(s);filtros.append(l);return s;};
         const libroSel=campo('Libro'),capSel=campo('Capítulo'),lista=nodo('div',null,'estudio-body'), nav=nodo('div',null,'estudio-filter');lista.style.padding='0';
