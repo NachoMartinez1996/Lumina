@@ -7058,13 +7058,18 @@
     }
     function tituloCitaLiturgica(cita){
         const x=separarCitaLiturgica(cita);if(!x)return cita;
-        return x.libro+' '+x.resto.replace(/\bor\b/gi,'o bien').replace(/:/g,',').replace(/,\s+/g,'.').replace(/;\s*/g,'; ');
+        return x.libro+' '+x.resto.replace(/:\s*/g,':').replace(/\band\b/gi,',').replace(/\bor\b/gi,'o bien').replace(/,\s*/g,'.').replace(/:/g,',').replace(/;\s*/g,'; ');
     }
     // Parse only complete citations; partial verse letters are kept in the displayed reference.
     // Alternatives are offered separately, never joined as though they were a single reading.
     function parsearCitaLiturgica(cita){
         const x=separarCitaLiturgica(cita);if(!x)return [];
-        let {libro,resto}=x;const opciones=resto.split(/\s+or\s+/i);
+        let {libro,resto}=x;
+        // Correct only clear separators and documented typographical irregularities.
+        resto=resto.replace(/:\s+/g,':').replace(/\s+and\s+/gi,', ');
+        if(libro==='Salmos'&&resto==='85:9-10-11-12, 13-14')resto='85:9-12, 13-14';
+        if(libro==='Salmos'&&resto==='23:1-3a, 3b4, 5, 6')resto='23:1-3a, 3b-4, 5, 6';
+        const opciones=resto.split(/\s+or\s+/i);
         return opciones.map(op=>{
             let cap=['Carta de San Judas','Carta a Filemón','Segunda Carta de San Juan','Tercera Carta de San Juan'].includes(libro)?1:null;
             let segmentos=[];
