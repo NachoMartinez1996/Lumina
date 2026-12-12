@@ -63,11 +63,12 @@
     <link rel="stylesheet" href="lumina.css?v=1">
     <link rel="stylesheet" href="style.min.css?v=13">
     <link rel="stylesheet" href="assets/vendor/fontawesome/css/lumina-icons.css?v=1">
+<style>.settings-theme-options{grid-template-columns:repeat(3,minmax(0,1fr))!important}.settings-theme-options .settings-theme-option{min-width:0;padding-inline:5px;flex:1}</style>
 </head>
 <body class="font-sans antialiased h-screen overflow-hidden flex flex-col">
     <script>
         try {
-            if (localStorage.getItem('lumina_darkmode') === 'true') {
+            if ((localStorage.getItem('lumina_darkmode') === 'true' || (localStorage.getItem('lumina_darkmode') === 'system' && matchMedia('(prefers-color-scheme: dark)').matches))) {
                 document.body.classList.add('dark');
             }
         } catch (error) {
@@ -159,6 +160,7 @@
                                         <i class="fas fa-moon" aria-hidden="true"></i>
                                         <span>Oscura</span>
                                     </button>
+                                    <button type="button" id="theme-system-option" class="settings-theme-option" aria-pressed="false" title="Seguir el sistema"><span aria-hidden="true">◐</span><span>Sistema</span></button>
                                 </div>
                             </div>
 
@@ -2193,7 +2195,7 @@
     <audio id="sonido-guardar" src="paperflip.wav" preload="none"></audio>
     <audio id="audio-celebracion-biblia" src="Crown_of_the_Altar.mp3" preload="none"></audio>
     <audio id="audio-celebracion-libro" src="Morning_in_the_Oratory.mp3" preload="none"></audio>
-    <script src="script.js?v=41" defer></script>
+    <script src="script.js?v=42" defer></script>
     <script src="estudio.js?v=18" defer></script>
     <button type="button" id="aviso-nueva-version-lumina" class="aviso-nueva-version-lumina hidden" aria-live="polite">
         <span class="aviso-nueva-version-icon" aria-hidden="true">

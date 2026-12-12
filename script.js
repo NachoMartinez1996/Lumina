@@ -13517,7 +13517,8 @@ function leerLibroEntero(libroNombre) {
     }
 }
 
-function actualizarControlesDarkMode(isDark) {
+const luminaThemeMedia = matchMedia('(prefers-color-scheme: dark)');
+function actualizarControlesDarkMode(isDark, modo) {
     const btnClaro = document.getElementById('theme-light-option');
     const btnOscuro = document.getElementById('theme-dark-option');
     const toggleLegacy = document.getElementById('toggle-darkmode');
@@ -13525,8 +13526,9 @@ function actualizarControlesDarkMode(isDark) {
     if (toggleLegacy) toggleLegacy.checked = isDark;
 
     [
-        { boton: btnClaro, activo: !isDark },
-        { boton: btnOscuro, activo: isDark }
+        { boton: btnClaro, activo: modo === 'false' },
+        { boton: btnOscuro, activo: modo === 'true' },
+        { boton: document.getElementById('theme-system-option'), activo: modo === 'system' }
     ].forEach(({ boton, activo }) => {
         if (!boton) return;
         boton.classList.toggle('settings-theme-option-active', activo);
@@ -13535,12 +13537,14 @@ function actualizarControlesDarkMode(isDark) {
 }
 
 function aplicarDarkMode(activo, { guardar = true } = {}) {
-    const isDark = Boolean(activo);
+    const modo = activo === 'system' ? 'system' : String(activo === true || activo === 'true');
+    const isDark = modo === 'system' ? luminaThemeMedia.matches : modo === 'true';
     document.body.classList.toggle('dark', isDark);
-    actualizarControlesDarkMode(isDark);
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    actualizarControlesDarkMode(isDark, modo);
 
     if (guardar) {
-        escribirPersistencia(CLAVE_DARKMODE, String(isDark));
+        escribirPersistencia(CLAVE_DARKMODE, modo);
     }
 }
 
@@ -13647,11 +13651,13 @@ function initSettingsMenu() {
     window.visualViewport?.addEventListener('resize', actualizarPosicionSiAbierto);
     window.visualViewport?.addEventListener('scroll', actualizarPosicionSiAbierto);
 
-    const darkMode = leerPersistencia(CLAVE_DARKMODE) === 'true';
+    const darkMode = leerPersistencia(CLAVE_DARKMODE);
     aplicarDarkMode(darkMode, { guardar: false });
 
     document.getElementById('theme-light-option')?.addEventListener('click', () => aplicarDarkMode(false));
     document.getElementById('theme-dark-option')?.addEventListener('click', () => aplicarDarkMode(true));
+    document.getElementById('theme-system-option')?.addEventListener('click', () => aplicarDarkMode('system'));
+    luminaThemeMedia.addEventListener('change', () => { if (leerPersistencia(CLAVE_DARKMODE) === 'system') aplicarDarkMode('system', { guardar: false }); });
     document.getElementById('selector-velocidad-lectura')?.addEventListener('change', event => {
         const velocidad = aplicarVelocidadLectura(event.target.value);
         lanzarToast(`Velocidad de lectura: ${velocidad}x`);
@@ -16777,7 +16783,7 @@ function recargarEstadoDesdePersistenciaLumina() {
     cargarConfiguracionVersiculoInicio();
     versiculoInicioActual = null;
 
-    const darkMode = leerPersistencia(CLAVE_DARKMODE) === 'true';
+    const darkMode = leerPersistencia(CLAVE_DARKMODE);
     aplicarDarkMode(darkMode, { guardar: false });
 
     concordanciaActiva = leerPersistencia(CLAVE_CONCORDANCIA) === 'true';
