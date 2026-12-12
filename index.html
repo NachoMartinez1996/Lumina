@@ -64,7 +64,16 @@
     <link rel="stylesheet" href="style.min.css?v=13">
     <link rel="stylesheet" href="assets/vendor/fontawesome/css/lumina-icons.css?v=1">
 <style>.settings-theme-options{grid-template-columns:repeat(3,minmax(0,1fr))!important}.settings-theme-options .settings-theme-option{min-width:0;padding-inline:5px;flex:1}</style>
-</head>
+<style>
+#pwa-install-banner{--ib-accent:#896200;--ib-bg:#fffdf5;--ib-fg:#263544;--ib-border:#d8cbb2;--ib-on:#fff;box-sizing:border-box;flex-shrink:0;width:calc(100% - 24px);max-width:960px;margin:8px auto;padding:10px 12px;border:1px solid var(--ib-border);border-radius:12px;background:var(--ib-bg);color:var(--ib-fg);font:inherit;text-align:left}
+body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3fa;--ib-border:#65583a;--ib-on:#28200e}
+#pwa-install-banner[hidden],#pwa-install-guide[hidden]{display:none!important}
+@media (display-mode:standalone),(display-mode:minimal-ui),(display-mode:window-controls-overlay){#pwa-install-banner{display:none!important}}
+#pwa-install-banner .ib-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#pwa-install-banner .ib-copy{flex:1 1 155px;min-width:0}#pwa-install-banner strong{display:block;font-size:.94rem;color:var(--ib-accent)}#pwa-install-banner p{margin:3px 0;font-size:.8rem;line-height:1.4;color:var(--ib-fg)}
+#pwa-install-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:auto;max-width:100%;margin:0;padding:8px 12px;border-radius:8px;border:1px solid var(--ib-accent);background:var(--ib-accent);color:var(--ib-on);font:inherit;font-size:.85rem;font-weight:700;box-shadow:none;cursor:pointer}
+#pwa-install-action:focus-visible{outline:2px solid var(--ib-accent);outline-offset:3px}#pwa-install-guide{padding-top:8px;border-top:1px solid var(--ib-border);margin-top:8px}
+</style><script>(()=>{let pending=null,installedHere=false,busy=false;const modes=['standalone','minimal-ui','window-controls-overlay'].map(m=>matchMedia('(display-mode: '+m+')'));const installed=()=>installedHere||navigator.standalone===true||modes.some(m=>m.matches);const $=id=>document.getElementById(id);function render(){const b=$('pwa-install-banner');if(b)b.hidden=installed()||!window.isSecureContext||window.top!==window;const a=$('pwa-install-action');if(a)a.disabled=busy}window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pending=e;render()});window.addEventListener('appinstalled',()=>{installedHere=true;pending=null;render()});for(const m of modes){if(m.addEventListener)m.addEventListener('change',render);else m.addListener?.(render)}window.addEventListener('pageshow',render);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});function guide(){const g=$('pwa-install-guide'),a=$('pwa-install-action');const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);$('pwa-install-instructions').textContent=ios?'En Safari, tocá Compartir y elegí Añadir a pantalla de inicio.':'Abrí el menú del navegador y buscá Instalar aplicación o Añadir a pantalla de inicio. Si no aparece, puede que ya esté instalada o que tu navegador no lo admita.';g.hidden=!g.hidden;a.setAttribute('aria-expanded',String(!g.hidden))}document.addEventListener('DOMContentLoaded',()=>{$('pwa-install-action').addEventListener('click',async()=>{if(installed()||busy)return;if(!pending){guide();return}const p=pending;pending=null;busy=true;render();try{await p.prompt();const choice=await p.userChoice;if(choice?.outcome==='accepted'){installedHere=true;$('pwa-install-guide').hidden=true;$('pwa-install-action').setAttribute('aria-expanded','false')}}catch{guide()}finally{busy=false;render()}});render()})})();</script></head>
 <body class="font-sans antialiased h-screen overflow-hidden flex flex-col">
     <script>
         try {
@@ -278,7 +287,7 @@
                 </div>
             </div>
         </div>
-    </header>
+    </header><aside id="pwa-install-banner" hidden aria-label="Instalar Lumina"><div class="ib-row"><div class="ib-copy"><strong>Instalá Lumina</strong><p>Tenela a mano desde tu pantalla de inicio.</p></div><button id="pwa-install-action" type="button" aria-controls="pwa-install-guide" aria-expanded="false">Instalar aplicación</button></div><div id="pwa-install-guide" hidden role="status"><p id="pwa-install-instructions"></p></div></aside>
 
     <button type="button" id="btn-menu-lumina-flotante" onclick="togglePanelLumina()" aria-label="Abrir menú Lumina"
         class="btn-menu-lumina btn-menu-lumina-hoja btn-menu-lumina-flotante inline-flex items-center justify-center text-oro transition-all"
@@ -2181,7 +2190,7 @@
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <span class="footer-firma text-blue-600 font-medium">
                 Ignacio Ariel Martinez. <br>
-                <span class="opacity-90">Rosario (Argentina). 2026.</span><br><small class="opacity-90">Versión 4.296.091</small>
+                <span class="opacity-90">Rosario (Argentina). 2026.</span><br><small class="opacity-90">Versión 4.296.092</small>
             </span>
             <button type="button" onclick="abrirModalCompartir()"
                 class="btn-compartir inline-flex items-center justify-center px-6 py-2 rounded-full border border-oro/20 bg-oro/10 text-oro font-semibold transition hover:bg-oro/20 hover:border-oro/30">
