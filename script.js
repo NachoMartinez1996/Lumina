@@ -17546,7 +17546,7 @@ async function registrarServiceWorker() {
     }
 
     try {
-        const registro = await navigator.serviceWorker.register('./sw.js');
+        const registro = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
         registroServiceWorkerLumina = registro;
         console.log('Service Worker registrado con scope:', registro.scope);
         await navigator.serviceWorker.ready;
@@ -17555,11 +17555,9 @@ async function registrarServiceWorker() {
             marcarNuevaVersionLuminaDisponible(true);
         }
 
-        registro.addEventListener('updatefound', () => {
-            const nuevoWorker = registro.installing;
+        const vigilarActualizacion = (nuevoWorker) => {
             if (!nuevoWorker) return;
-
-            nuevoWorker.addEventListener('statechange', () => {
+            const revisarEstado = () => {
                 if (nuevoWorker.state === 'installed' && navigator.serviceWorker.controller) {
                     marcarNuevaVersionLuminaDisponible(true);
 
@@ -17567,8 +17565,24 @@ async function registrarServiceWorker() {
                         nuevoWorker.postMessage({ type: 'SKIP_WAITING' });
                     }
                 }
-            });
-        });
+            };
+            nuevoWorker.addEventListener('statechange', revisarEstado);
+            revisarEstado();
+        };
+        registro.addEventListener('updatefound', () => vigilarActualizacion(registro.installing));
+        vigilarActualizacion(registro.installing);
+        let ultimaConsultaActualizacion = 0;
+        const comprobarActualizacion = () => {
+            if (!navigator.onLine || Date.now() - ultimaConsultaActualizacion < 30000) return;
+            ultimaConsultaActualizacion = Date.now();
+            void registro.update().then(() => {
+                if (registro.waiting) marcarNuevaVersionLuminaDisponible(true);
+            }).catch(() => {});
+        };
+        window.addEventListener('focus', comprobarActualizacion);
+        window.addEventListener('online', comprobarActualizacion);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) comprobarActualizacion(); });
+        comprobarActualizacion();
 
         navigator.serviceWorker.addEventListener('controllerchange', () => {
             if (!recargaPendientePorActualizacion) {
