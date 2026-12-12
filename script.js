@@ -17183,10 +17183,12 @@ function actualizarAvisoNuevaVersionLumina(actualizando = false) {
     const aviso = document.getElementById('aviso-nueva-version-lumina');
     if (!aviso) return;
 
+    actualizando = actualizando || recargaPendientePorActualizacion;
     const visible = hayNuevaVersionLumina || actualizando;
     const titulo = aviso.querySelector('[data-aviso-version-titulo]');
     const detalle = aviso.querySelector('[data-aviso-version-detalle]');
 
+    aviso.hidden = !visible;
     aviso.classList.toggle('hidden', !visible);
     aviso.disabled = actualizando;
     aviso.dataset.updateState = actualizando ? 'updating' : 'ready';
@@ -17203,17 +17205,25 @@ function actualizarAvisoNuevaVersionLumina(actualizando = false) {
 }
 
 async function actualizarLuminaDesdeAviso() {
-    if (!hayNuevaVersionLumina) return;
-
+    if (recargaPendientePorActualizacion) return;
+    const registro = registroServiceWorkerLumina;
+    if (!registro?.waiting) { marcarNuevaVersionLuminaDisponible(false); return; }
+    if (!navigator.onLine) { lanzarToast('Volvé a conectarte para actualizar Lumina.'); return; }
+    recargaPendientePorActualizacion = true;
     actualizarAvisoNuevaVersionLumina(true);
-
-    try {
-        await limpiarCacheLumina();
-    } finally {
-        if (hayNuevaVersionLumina) {
-            actualizarAvisoNuevaVersionLumina(false);
+    const worker = registro.waiting;
+    worker.postMessage({ type: 'SKIP_WAITING' });
+    // No borrar cachés ni datos para instalar una versión ya preparada.
+    setTimeout(() => {
+        if (!recargaPendientePorActualizacion) return;
+        recargaPendientePorActualizacion = false;
+        marcarNuevaVersionLuminaDisponible(Boolean(registro.waiting));
+        if (worker.state === 'activated' && navigator.serviceWorker.controller === worker) {
+            window.location.reload();
+        } else {
+            lanzarToast('No se completó la actualización. Podés volver a intentarlo.');
         }
-    }
+    }, 20000);
 }
 
 async function estaRecursoDisponibleEnCache(ruta) {
@@ -17555,45 +17565,38 @@ async function registrarServiceWorker() {
             marcarNuevaVersionLuminaDisponible(true);
         }
 
-        const vigilarActualizacion = (nuevoWorker) => {
-            if (!nuevoWorker) return;
-            const revisarEstado = () => {
-                if (nuevoWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                    marcarNuevaVersionLuminaDisponible(true);
-
-                    if (recargaPendientePorActualizacion) {
-                        nuevoWorker.postMessage({ type: 'SKIP_WAITING' });
-                    }
-                }
-            };
-            nuevoWorker.addEventListener('statechange', revisarEstado);
-            revisarEstado();
+        const revisarActualizacion = () => {
+            const disponible = Boolean(registro.waiting && navigator.serviceWorker.controller);
+            marcarNuevaVersionLuminaDisponible(disponible);
+            if (disponible && recargaPendientePorActualizacion) {
+                registro.waiting.postMessage({ type: 'SKIP_WAITING' });
+            }
+        };
+        const vigilarActualizacion = (worker) => {
+            if (worker) worker.addEventListener('statechange', revisarActualizacion);
+            revisarActualizacion();
         };
         registro.addEventListener('updatefound', () => vigilarActualizacion(registro.installing));
         vigilarActualizacion(registro.installing);
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            const recargar = recargaPendientePorActualizacion;
+            recargaPendientePorActualizacion = false;
+            revisarActualizacion();
+            if (recargar) { window.location.reload(); return; }
+            void prepararTraduccionesOfflineLumina();
+            void actualizarIndicadorConexion();
+        });
         let ultimaConsultaActualizacion = 0;
         const comprobarActualizacion = () => {
+            revisarActualizacion();
             if (!navigator.onLine || Date.now() - ultimaConsultaActualizacion < 30000) return;
             ultimaConsultaActualizacion = Date.now();
-            void registro.update().then(() => {
-                if (registro.waiting) marcarNuevaVersionLuminaDisponible(true);
-            }).catch(() => {});
+            void registro.update().then(revisarActualizacion).catch(revisarActualizacion);
         };
         window.addEventListener('focus', comprobarActualizacion);
         window.addEventListener('online', comprobarActualizacion);
         document.addEventListener('visibilitychange', () => { if (!document.hidden) comprobarActualizacion(); });
         comprobarActualizacion();
-
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-            if (!recargaPendientePorActualizacion) {
-                void prepararTraduccionesOfflineLumina();
-                void actualizarIndicadorConexion();
-                return;
-            }
-            recargaPendientePorActualizacion = false;
-            marcarNuevaVersionLuminaDisponible(false);
-            window.location.reload();
-        });
 
         await mostrarEstadoOfflineDisponible();
         void prepararTraduccionesOfflineLumina();

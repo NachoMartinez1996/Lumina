@@ -1,4 +1,4 @@
-const VERSION_CACHE = '4.296.090';
+const VERSION_CACHE = '4.296.091';
 // Actualizar cuando cambien los JSON de la Biblia o la Tradición.
 const VERSION_CACHE_DATA = '2026-12-01.9';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
@@ -15,7 +15,7 @@ const archivosShellCore = [
   './index.html',
   './lumina.css?v=1',
   './style.min.css?v=13',
-  './script.js?v=43',
+  './script.js?v=44',
   './estudio.js?v=18',
   './lecturas-liturgicas.json',
   './introducciones-biblicas.json'
@@ -127,10 +127,8 @@ async function guardarRespuesta(cacheName, request, response) {
 }
 
 async function obtenerShellOffline() {
-  return (
-    await caches.match(APP_SHELL, { ignoreSearch: true }) ||
-    await caches.match('./', { ignoreSearch: true })
-  );
+  const cache = await caches.open(CACHE_SHELL);
+  return (await cache.match(APP_SHELL)) || (await cache.match('./'));
 }
 
 async function prepararNuevaVersionDatosLumina() {
@@ -212,6 +210,8 @@ self.addEventListener('install', evento => {
     caches.open(CACHE_SHELL)
       .then(async cache => {
         await cache.addAll(archivosShellCore.map(ruta => new Request(new URL(ruta, self.location.href), { cache: 'reload' })));
+        const portada = await cache.match(APP_SHELL);
+        if (!portada || !(await portada.text()).includes('Versión '+VERSION_CACHE)) throw new Error('Publicación todavía incompleta');
         await Promise.allSettled(
           archivosShellComplementarios.map(recurso => cache.add(recurso))
         );
@@ -261,6 +261,10 @@ self.addEventListener('fetch', evento => {
       const esPortada = url.origin === self.location.origin
         && (url.pathname === new URL('./', self.location.href).pathname
           || url.pathname === new URL(APP_SHELL, self.location.href).pathname);
+      if (esPortada) {
+        const portada = await obtenerShellOffline();
+        if (portada) return portada;
+      }
       const claveCache = esPortada ? APP_SHELL : request;
       try {
         const respuestaRed = await fetch(request);
@@ -325,12 +329,15 @@ self.addEventListener('fetch', evento => {
     }
 
     if (esRecursoShellActualizable(request)) {
+      const cache = await caches.open(CACHE_SHELL);
+      const recurso = await cache.match(request);
+      if (recurso) return recurso;
       try {
         const respuestaRed = await fetch(request);
         await guardarRespuesta(obtenerCacheDestino(request), request, respuestaRed.clone());
         return respuestaRed;
       } catch (error) {
-        const respuestaCache = await caches.match(request, { ignoreSearch: true });
+        const respuestaCache = await cache.match(request);
         return respuestaCache || Response.error();
       }
     }
