@@ -1,4 +1,4 @@
-const VERSION_CACHE = '4.296.100';
+const VERSION_CACHE = '4.296.101';
 // Actualizar cuando cambien los JSON de la Biblia o la Tradición.
 const VERSION_CACHE_DATA = '2026-12-01.9';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
@@ -14,9 +14,10 @@ const archivosShellCore = [
   './',
   './index.html',
   './pwa-contact.js?v=1',
+  './assets/vendor/qrcodejs/qrcode.min.js',
   './lumina.css?v=1',
   './style.min.css?v=14',
-  './script.js?v=46',
+  './script.js?v=47',
   './estudio.js?v=20',
   './lecturas-liturgicas.json',
   './introducciones-biblicas.json'
@@ -359,4 +360,4 @@ self.addEventListener('fetch', evento => {
 });
 
 // Actualizar estos datos en cada publicación.
-self.addEventListener('message',event=>{if(event.data?.type==='PWA_GET_RELEASE_NOTES'&&event.ports[0])event.ports[0].postMessage({"type":"PWA_RELEASE_NOTES","version":"4.296.100","notes":"Agregamos Contacto y sugerencias para enviar ideas, consultas o informes de errores con el nombre y la versión de la aplicación."});});
+self.addEventListener('message',event=>{if(event.data?.type==='PWA_GET_RELEASE_NOTES'&&event.ports[0])event.ports[0].postMessage({"type":"PWA_RELEASE_NOTES","version":"4.296.101","notes":"Validamos las ocho categorías antes de importar, confirmamos reemplazos y guardamos borradores de notas y Lectio por perfil."});});

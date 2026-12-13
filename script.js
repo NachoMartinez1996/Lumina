@@ -2916,11 +2916,10 @@ function fusionarEventosElementosLumina(...valores) {
     return [...mapa.entries()].sort((a,b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).map(([,e])=>e);
 }
 
-function registrarCambiosElementosLumina(clave, anterior, nuevo, fecha) {
+function calcularCambiosElementosLumina(clave, anterior, nuevo, fecha, valorPrevio) {
     if (![CLAVE_FAVORITOS, CLAVE_COLECCIONES_VERSICULOS].includes(clave)) return null;
     const antes = idsElementosSincronizablesLumina(clave, anterior);
     const despues = idsElementosSincronizablesLumina(clave, nuevo);
-    const valorPrevio = leerPersistencia(CLAVE_EVENTOS_ELEMENTOS_NUBE, '[]');
     const mapa = new Map(fusionarEventosElementosLumina(valorPrevio).map(e => [JSON.stringify([e.clave,e.id]),e]));
     const eventos = [];
     const registrar = (id, eliminado) => {
@@ -2932,6 +2931,13 @@ function registrarCambiosElementosLumina(clave, anterior, nuevo, fecha) {
     for (const id of despues) if (!antes.has(id)) registrar(id,false);
     if (!eventos.length) return null;
     const valor = JSON.stringify(fusionarEventosElementosLumina(valorPrevio,JSON.stringify(eventos)));
+    return valor;
+}
+
+function registrarCambiosElementosLumina(clave, anterior, nuevo, fecha) {
+    const valor = calcularCambiosElementosLumina(clave, anterior, nuevo, fecha,
+        leerPersistencia(CLAVE_EVENTOS_ELEMENTOS_NUBE, '[]'));
+    if (!valor) return null;
     const updatedAt = actualizarMetaPersistencia(CLAVE_EVENTOS_ELEMENTOS_NUBE, fecha);
     persistenciaLuminaCache.set(CLAVE_EVENTOS_ELEMENTOS_NUBE, valor);
     encolarCambioNubeLumina({key:CLAVE_EVENTOS_ELEMENTOS_NUBE,value:valor,updatedAtLocal:updatedAt,deleted:false});
@@ -3028,61 +3034,52 @@ function obtenerMapaPersistenciaLuminaActual() {
     );
 }
 
-async function reemplazarPersistenciaPorCategorias(mapaEntradas, categoriasSeleccionadas) {
-    const clavesSeleccionadas = obtenerClavesCategoriasRespaldo(categoriasSeleccionadas);
-    const registrosAImportar = [];
-    let registroEventos = null;
-    for (const clave of clavesSeleccionadas) {
-        const cambios = registrarCambiosElementosLumina(clave, persistenciaLuminaCache.get(clave),
-            mapaEntradas.has(clave) ? normalizarValorPersistencia(mapaEntradas.get(clave)) : null,
-            obtenerMarcaTiempoPersistencia());
-        if (cambios) registroEventos = cambios;
-    }
-    if (registroEventos) registrosAImportar.push(registroEventos);
-
-    clavesSeleccionadas.forEach(clave => {
-        persistenciaLuminaCache.delete(clave);
-        actualizarMetaPersistencia(clave);
-        encolarCambioNubeLumina({
-            key: clave,
-            value: null,
-            updatedAtLocal: obtenerUpdatedAtPersistencia(clave),
-            deleted: true
-        });
+// Preparar el lote completo, incluidas las marcas de borrado, sin cambiar la
+// vista ni la cola remota hasta que la transacción del perfil haya terminado.
+async function guardarLotePerfilLumina(cambios) {
+    if (!cambios.length) return;
+    if (cambiandoPerfilLumina) throw new Error('Cambio de perfil en curso');
+    const updatedAt = obtenerMarcaTiempoPersistencia();
+    const anterior = leerPersistencia(CLAVE_EVENTOS_ELEMENTOS_NUBE, '[]');
+    let eventos = anterior;
+    const registros = cambios.map(([key, value]) => {
+        eventos = calcularCambiosElementosLumina(key, persistenciaLuminaCache.get(key), value, updatedAt, eventos) || eventos;
+        return {key, value, updatedAt, deleted: value === null};
     });
-
-    mapaEntradas.forEach((valor, clave) => {
-        if (!clavesSeleccionadas.includes(clave)) return;
-        const valorNormalizado = normalizarValorPersistencia(valor);
-        const updatedAt = actualizarMetaPersistencia(clave);
-        persistenciaLuminaCache.set(clave, valorNormalizado);
-        encolarCambioNubeLumina({ key: clave, value: valorNormalizado, updatedAtLocal: updatedAt, deleted: false });
-        registrosAImportar.push({
-            key: clave,
-            value: valorNormalizado,
-            updatedAt
-        });
-    });
-
-    limpiarEntradasLocalStorageLumina(clavesSeleccionadas);
+    if (eventos !== anterior) registros.push({key: CLAVE_EVENTOS_ELEMENTOS_NUBE, value: eventos, updatedAt});
 
     if (persistenciaLuminaUsaFallbackLocal) {
-        registrosAImportar.forEach(({ key, value }) => {
-            try {
-                localStorage.setItem(claveFallbackPerfilLumina(key), value);
-            } catch (error) {
-                console.error(`Lumina no pudo restaurar ${key} en localStorage:`, error);
+        const previos = new Map();
+        try {
+            for (const {key,value,deleted} of registros) {
+                const destino = claveFallbackPerfilLumina(key);
+                previos.set(destino, localStorage.getItem(destino));
+                if (deleted) localStorage.removeItem(destino);
+                else localStorage.setItem(destino, value);
             }
-        });
-        return;
+        } catch (error) {
+            for (const [key,value] of [...previos].reverse()) {
+                if (localStorage.getItem(key) === value) continue;
+                if (value === null) localStorage.removeItem(key);
+                else localStorage.setItem(key, value);
+            }
+            throw error;
+        }
+    } else {
+        await guardarEntradasPersistenciaLuminaDB(registros);
+        limpiarEntradasLocalStorageLumina(registros.map(r => r.key));
     }
+    for (const {key,value,deleted = false} of registros) {
+        if (deleted) persistenciaLuminaCache.delete(key);
+        else persistenciaLuminaCache.set(key, value);
+        actualizarMetaPersistencia(key, updatedAt);
+        encolarCambioNubeLumina({key, value, deleted, updatedAtLocal: updatedAt});
+    }
+}
 
-    await guardarEntradasPersistenciaLuminaDB([
-        ...clavesSeleccionadas.filter(key => !persistenciaLuminaCache.has(key)).map(key => ({
-            key, value: null, deleted: true, updatedAt: obtenerUpdatedAtPersistencia(key)
-        })),
-        ...registrosAImportar
-    ]);
+async function reemplazarPersistenciaPorCategorias(mapaEntradas, categoriasSeleccionadas) {
+    const claves = obtenerClavesCategoriasRespaldo(categoriasSeleccionadas);
+    await guardarLotePerfilLumina(claves.map(key => [key, mapaEntradas.get(key) ?? null]));
 }
 
 async function fusionarPersistenciaPorCategorias(mapaEntradas, categoriasSeleccionadas) {
@@ -3111,7 +3108,7 @@ async function fusionarPersistenciaPorCategorias(mapaEntradas, categoriasSelecci
         cambios.push([clave, valorNormalizado]);
     });
 
-    await Promise.all(cambios.map(([clave, valor]) => escribirPersistencia(clave, valor)));
+    await guardarLotePerfilLumina(cambios);
     return cambios.length;
 }
 
@@ -3468,15 +3465,31 @@ function refrescarBotonesVersiculoInicio() {
         );
     });
 }
-function guardarNota(libro, capitulo, versiculo, texto) {
+// Fuera del prefijo sincronizable y de las copias. Cada perfil y versículo
+// conserva su propia edición, incluso después de cerrar la pestaña.
+function borradorLocalLumina(id, datos) {
+    const key = 'pwa:lumina:borrador:1:' + JSON.stringify([perfilLocalLumina,id]);
+    try {
+        if (datos === undefined) return JSON.parse(localStorage.getItem(key));
+        if (datos === null) localStorage.removeItem(key);
+        else localStorage.setItem(key,JSON.stringify(datos));
+    } catch {
+        lanzarToast('No se pudo acceder al borrador local. Conservá esta pantalla abierta.');
+    }
+}
+
+async function guardarNota(libro, capitulo, versiculo, texto) {
     const key = obtenerClaveNotaPersonal(libro, capitulo, versiculo);
-    if (!notasPersonales[key]) notasPersonales[key] = [];
-
-    // Lógica original
-    notasPersonales[key].push({ id: generarIdNotaPersonal(), texto, fecha: new Date().toLocaleString() });
+    const copia = {...notasPersonales, [key]: [...(notasPersonales[key] || []),
+        { id: generarIdNotaPersonal(), texto, fecha: new Date().toLocaleString() }]};
+    try {
+        await guardarLotePerfilLumina([[CLAVE_NOTAS, JSON.stringify(copia)]]);
+    } catch {
+        lanzarToast('No se pudo guardar la nota. Se conserva el texto.');
+        return false;
+    }
+    notasPersonales = copia;
     if (notaEnEdicion?.key === key) notaEnEdicion = null;
-    escribirPersistencia(CLAVE_NOTAS, JSON.stringify(notasPersonales));
-
     // --- EFECTO DE SONIDO ---
     const sonido = document.getElementById('sonido-guardar');
     if (sonido) {
@@ -3488,6 +3501,7 @@ function guardarNota(libro, capitulo, versiculo, texto) {
     lanzarToast("Nota guardada en el pergamino");
 
     mostrarNotasPersonales(libro, capitulo, versiculo);
+    return true;
 }
 
 function detenerAudioCelebracion(audio) {
@@ -7318,6 +7332,29 @@ function renderizarListaLectioGuardadas() {
     });
 }
 
+const camposBorradorLectio = ['leer','meditar','orar'];
+const claveBorradorLectio = () => 'lectio:' + (lectioRegistroActivoId || 'nueva');
+function conservarLectio() {
+    const textos = camposBorradorLectio.map(id => document.getElementById('lectio-'+id).value);
+    borradorLocalLumina(claveBorradorLectio(), {
+        textos, ...obtenerSeleccionLectioActual(),
+        base: obtenerLectioDivinaPorId(lectioRegistroActivoId)?.updatedAt
+    });
+}
+function recuperarLectio() {
+    const datos = borradorLocalLumina(claveBorradorLectio());
+    if (!Array.isArray(datos?.textos) || datos.textos.length !== 3 || !datos.textos.every(v => typeof v === 'string')) return;
+    if (datos.base !== obtenerLectioDivinaPorId(lectioRegistroActivoId)?.updatedAt) {
+        lanzarToast('Hay un borrador de otra revisión. Se conserva sin reemplazar la Lectio.');
+        return;
+    }
+    aplicarSeleccionLectio(datos.libro,datos.capitulo,datos.desde,datos.hasta);
+    renderizarPasajeLectioSeleccionado();
+    mostrarPreguntasLectio();
+    camposBorradorLectio.forEach((id,i) => document.getElementById('lectio-'+id).value = datos.textos[i]);
+    lanzarToast('Borrador local recuperado. Revisalo antes de guardar.');
+}
+
 function cargarLectioGuardada(registroId) {
     const registro = obtenerLectioDivinaPorId(registroId);
     if (!registro) return;
@@ -7328,6 +7365,7 @@ function cargarLectioGuardada(registroId) {
     document.getElementById('lectio-meditar').value = registro.meditar || '';
     document.getElementById('lectio-orar').value = registro.orar || '';
     lectioRegistroActivoId = registro.id;
+    recuperarLectio();
     actualizarUIRegistroActivoLectio();
     renderizarListaLectioGuardadas();
     mostrarVista('vista-lectio');
@@ -7349,7 +7387,12 @@ function limpiarHojaLectio(mantenerPasaje = true) {
     renderizarListaLectioGuardadas();
 }
 
-function guardarLectioActual() {
+async function guardarLectioActual() {
+    const boton = document.getElementById('btn-guardar-lectio');
+    if (boton.disabled) return;
+    const clave = claveBorradorLectio();
+    const original = lectioDivinaRegistros;
+    const activo = lectioRegistroActivoId;
     const { libro, capitulo, desde, hasta } = obtenerSeleccionLectioActual();
     const leer = normalizarRespuestaLectio('leer', document.getElementById('lectio-leer')?.value || '');
     const meditar = normalizarRespuestaLectio('meditar', document.getElementById('lectio-meditar')?.value || '');
@@ -7365,6 +7408,7 @@ function guardarLectioActual() {
         return;
     }
 
+    lectioDivinaRegistros = original.map(r => ({...r}));
     const ahora = new Date().toISOString();
     const registroExistente = lectioRegistroActivoId ? obtenerLectioDivinaPorId(lectioRegistroActivoId) : null;
 
@@ -7394,7 +7438,22 @@ function guardarLectioActual() {
         lectioRegistroActivoId = nuevoRegistro.id;
     }
 
-    guardarLectioDivinaRegistros();
+    boton.disabled = true;
+    const campos = camposBorradorLectio.map(id => document.getElementById('lectio-'+id));
+    campos.forEach(el => el.readOnly = true);
+    try {
+        await guardarLotePerfilLumina([[CLAVE_LECTIO_DIVINA, JSON.stringify(lectioDivinaRegistros)]]);
+        borradorLocalLumina(clave,null);
+    } catch {
+        lectioDivinaRegistros = original;
+        lectioRegistroActivoId = activo;
+        lanzarToast('No se pudo guardar la Lectio. Se mantiene el borrador.');
+        return;
+    } finally {
+        campos.forEach(el => el.readOnly = false);
+        boton.disabled = false;
+    }
+
     document.getElementById('lectio-leer').value = leer;
     document.getElementById('lectio-meditar').value = meditar;
     document.getElementById('lectio-orar').value = orar;
@@ -7483,6 +7542,7 @@ async function abrirLectioDivina() {
     renderizarListaLectioGuardadas();
     actualizarUIRegistroActivoLectio();
     mostrarVista('vista-lectio');
+    recuperarLectio();
     cerrarPanelLumina();
 }
 
@@ -15551,14 +15611,22 @@ async function abrirPanel(libro, capitulo, versiculo, textoVersiculo, opciones =
     mostrarNotasPersonales(libro, capitulo, versiculo, terminoBusqueda);
     const guardarBtn = document.getElementById('guardar-nota');
     const textarea = document.getElementById('nota-personal');
-    const nuevaNotaHandler = () => {
+    const claveBorrador = 'nota:' + obtenerClaveNotaPersonal(libro,capitulo,versiculo);
+    const pendiente = borradorLocalLumina(claveBorrador);
+    textarea.value = typeof pendiente === 'string' ? pendiente : '';
+    textarea.oninput = () => borradorLocalLumina(claveBorrador,textarea.value || null);
+    guardarBtn.onclick = async () => {
         const nota = textarea.value.trim();
-        if (nota) {
-            guardarNota(libro, capitulo, versiculo, nota);
-            textarea.value = '';
-        }
+        if (!nota || guardarBtn.disabled) return;
+        guardarBtn.disabled = true;
+        const origen = textarea.oninput;
+        try {
+            if (await guardarNota(libro,capitulo,versiculo,nota) && origen === textarea.oninput && textarea.value.trim() === nota) {
+                textarea.value = '';
+                borradorLocalLumina(claveBorrador,null);
+            }
+        } finally { guardarBtn.disabled = false; }
     };
-    guardarBtn.onclick = nuevaNotaHandler;
 
     const tabTrad = document.getElementById('tab-tradicion');
     const tabRel = document.getElementById('tab-relacionadas');
@@ -17796,7 +17864,18 @@ async function iniciarLumina() {
     document.getElementById('btn-guardar-lectio')?.addEventListener('click', () => guardarLectioActual());
     document.getElementById('btn-compartir-lectio-pdf')?.addEventListener('click', () => exportarLectioComoPDF());
     document.getElementById('btn-compartir-lectio-link')?.addEventListener('click', () => abrirModalCompartirLectioActual());
-    document.getElementById('btn-nueva-lectio')?.addEventListener('click', () => limpiarHojaLectio(true));
+    for (const id of camposBorradorLectio) document.getElementById('lectio-'+id)?.addEventListener('input',conservarLectio);
+    for (const id of ['libro','capitulo','desde','hasta']) document.getElementById('selector-lectio-'+id)?.addEventListener('change', () => {
+        if (borradorLocalLumina(claveBorradorLectio())) conservarLectio();
+    });
+    document.getElementById('btn-nueva-lectio')?.addEventListener('click', async () => {
+        if (!lectioRegistroActivoId && borradorLocalLumina(claveBorradorLectio())) {
+            if (!await confirmarLumina('Nueva Lectio','¿Descartar el borrador de esta Lectio?')) return;
+            borradorLocalLumina(claveBorradorLectio(),null);
+        }
+        limpiarHojaLectio(true);
+        recuperarLectio();
+    });
     document.getElementById('btn-lectio-usar-contexto')?.addEventListener('click', () => usarContextoActualEnLectio());
     document.addEventListener('click', () => cerrarMenusAccionesVersiculo());
     document.getElementById('scroll-versiculos')?.addEventListener('scroll', () => cerrarMenusAccionesVersiculo());
@@ -17991,19 +18070,31 @@ function cerrarModalCompartir() {
     document.getElementById('modal-compartir').classList.add('hidden');
 }
 
-// 3. Tu función original, intacta (llamada desde el botón del modal)
+const enlaceAplicacionLumina = 'https://nachomartinez1996.github.io/Lumina/';
+const invitacionLumina = 'Estoy leyendo la Palabra con los comentarios de los Padres de la Iglesia. ¡Te invito a descubrir Lumina!';
+async function copiarInvitacionLumina(conTexto) {
+    const valor = (conTexto ? invitacionLumina+'\n' : '') + enlaceAplicacionLumina;
+    const estado = document.getElementById('estado-invitacion');
+    try {
+        await navigator.clipboard.writeText(valor);
+        estado.textContent = conTexto ? 'Mensaje y enlace copiados.' : 'Enlace copiado.';
+    } catch {
+        estado.textContent = 'Copiá manualmente el texto seleccionado.';
+        const campo = document.createElement('textarea');
+        campo.readOnly = true;
+        campo.value = valor;
+        campo.setAttribute('aria-label','Texto para copiar');
+        estado.append(campo);
+        campo.focus();
+        campo.select();
+    }
+}
 async function compartirEnlaceLumina() {
-    if (navigator.share) {
-        navigator.share({
-            title: 'Lumina - La Tradición Iluminando la Palabra',
-            text: 'Estoy leyendo la Palabra con los comentarios de los Padres de la Iglesia. ¡Te invito a descubrir Lumina!',
-            url: 'https://nachomartinez1996.github.io/Lumina/'
-        })
-            .then(() => console.log('Gracias por compartir la Luz'))
-            .catch((error) => console.log('Error al compartir', error));
-    } else {
-        await navigator.clipboard.writeText('https://nachomartinez1996.github.io/Lumina/');
-        await mostrarAlertaLumina('Enlace copiado', '¡Enlace copiado! Ya podés pegarlo y compartir la Luz.');
+    if (!navigator.share) return copiarInvitacionLumina(true);
+    try {
+        await navigator.share({title:'Lumina', text:invitacionLumina, url:enlaceAplicacionLumina});
+    } catch (error) {
+        if (error.name !== 'AbortError') await copiarInvitacionLumina(true);
     }
 }
 // ========== FUNCIONES PARA RESALTAR VERSÍCULOS EN REPRODUCCIÓN ==========
@@ -18251,38 +18342,77 @@ function obtenerDatosBackupLumina(categoriasSeleccionadas) {
     };
 }
 
-function extraerDatosRespaldoLumina(payload) {
-    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-        throw new Error('Formato inválido');
-    }
-
-    const esFormatoNuevo = payload.format === 'lumina-backup' || payload.app === 'Lumina';
-    const data = esFormatoNuevo ? payload.data : payload;
-    const categoriasExplicitas = esFormatoNuevo && Array.isArray(payload.categories)
-        ? payload.categories.filter(id => obtenerDefinicionCategoriaRespaldo(id))
-        : [];
-
-    if (!data || typeof data !== 'object' || Array.isArray(data)) {
-        throw new Error('Sin datos importables');
-    }
-
-    const mapa = new Map();
-    Object.entries(data).forEach(([clave, valor]) => {
-        if (!esClaveLuminaPersistible(clave) || valor === null || typeof valor === 'undefined') return;
-        mapa.set(clave, normalizarValorPersistencia(valor));
-    });
-
-    const categoriasDisponibles = obtenerCategoriasRespaldoPresentesEnMapa(mapa, categoriasExplicitas);
-    if (categoriasDisponibles.length === 0) {
-        throw new Error('Sin categorías válidas');
-    }
-
-    return {
-        mapa,
-        categoriasDisponibles,
-        categoriasExplicitas,
-        nombreApp: esFormatoNuevo ? String(payload.app || 'Lumina') : 'Lumina'
+function validarEntradaRespaldoLumina(clave, valor) {
+    if (typeof valor !== 'string') return false;
+    const objeto = v => v && typeof v === 'object' && !Array.isArray(v);
+    const texto = v => typeof v === 'string' && v.trim().length > 0;
+    const lista = validar => {
+        const items = JSON.parse(valor);
+        return Array.isArray(items) && items.every(validar);
     };
+    switch (clave) {
+        case CLAVE_LEIDOS:
+        case CLAVE_FAVORITOS: return lista(texto);
+        case CLAVE_NOTAS: {
+            const notas = JSON.parse(valor);
+            return objeto(notas) && Object.entries(notas).every(([id,grupo]) =>
+                id === META_NOTAS_ELIMINADAS
+                    ? objeto(grupo) && Object.values(grupo).every(ids => Array.isArray(ids) && ids.every(texto))
+                    : !Object.hasOwn(Object.prototype,id) && Array.isArray(grupo) &&
+                        grupo.every(n => texto(n) || (objeto(n) && texto(n.texto))));
+        }
+        case CLAVE_COLECCIONES_VERSICULOS:
+            return lista(c => objeto(c) && texto(c.nombre) && Array.isArray(c.versiculos) &&
+                c.versiculos.every(v => normalizarEntradaColeccionVersiculos(v)));
+        case CLAVE_PASAJES_GUARDADOS: return lista(p => texto(p?.libro) && normalizarPasajeGuardado(p));
+        case CLAVE_LECTIO_DIVINA: return lista(l => texto(l?.libro) && normalizarRegistroLectioDivina(l));
+        case CLAVE_BUSQUEDAS_RECIENTES: return lista(b => texto(b?.termino || b?.texto || b?.query));
+        case CLAVE_ULTIMA_COLECCION_VERSICULOS: return texto(valor);
+        case CLAVE_LEIDOS_RESET_AT: return Number.isFinite(Date.parse(valor));
+        case CLAVE_CONTADOR_CELEBRACION_BIBLIA: return /^\d+$/.test(valor);
+        case CLAVE_VELOCIDAD_LECTURA: return Number.isFinite(Number(valor)) && Number(valor) > 0;
+        case CLAVE_VERSICULO_INICIO:
+        case CLAVE_CONFIG_VERSICULO_INICIO:
+        case CLAVE_CONTINUAR_LECTURA: return objeto(JSON.parse(valor));
+        case CLAVE_DARKMODE: return ['true','false','system'].includes(valor);
+        case CLAVE_CONCORDANCIA:
+        case CLAVE_MODO_DESIERTO:
+        case CLAVE_TEXTO_CORRIDO:
+        case CLAVE_BIENVENIDA:
+        case CLAVE_EVENTO_BIBLIA_COMPLETA: return ['true','false'].includes(valor);
+        default: return false;
+    }
+}
+
+function extraerDatosRespaldoLumina(payload) {
+    const valido = v => v && typeof v === 'object' && !Array.isArray(v);
+    if (!valido(payload)) throw new Error('Formato inválido');
+    const moderno = 'format' in payload || 'app' in payload;
+    const data = moderno ? payload.data : payload;
+    if (!valido(data) || (moderno && (
+        (payload.format !== undefined && payload.format !== 'lumina-backup') ||
+        (payload.app !== undefined && payload.app !== 'Lumina') ||
+        ![1, VERSION_RESPALDO_LUMINA].includes(payload.version ?? 1)
+    ))) throw new Error('Formato o versión incompatible');
+    const categoriasExplicitas = moderno ? payload.categories ?? [] : [];
+    if (!Array.isArray(categoriasExplicitas) || !categoriasExplicitas.every(obtenerDefinicionCategoriaRespaldo)) {
+        throw new Error('Categorías inválidas');
+    }
+    const permitidas = new Set(obtenerClavesCategoriasRespaldo(categoriasExplicitas.length
+        ? categoriasExplicitas : CATEGORIAS_RESPALDO_LUMINA.map(c => c.id)));
+    const mapa = new Map();
+    for (const [clave,valor] of Object.entries(data)) {
+        // Las copias antiguas incluían preferencias del dispositivo. Nunca se importan.
+        if (!moderno && !permitidas.has(clave)) continue;
+        if (!permitidas.has(clave) || !validarEntradaRespaldoLumina(clave,valor)) {
+            throw new Error('Datos de respaldo inválidos');
+        }
+        mapa.set(clave,valor);
+    }
+    // Una categoría declarada pero ausente no puede borrar datos locales.
+    const categoriasDisponibles = obtenerCategoriasRespaldoPresentesEnMapa(mapa);
+    if (!categoriasDisponibles.length) throw new Error('Sin categorías válidas');
+    return {mapa, categoriasDisponibles, categoriasExplicitas, nombreApp:'Lumina'};
 }
 
 function descargarBackupLumina(jsonBackup, nombreArchivo = null) {
@@ -18503,7 +18633,12 @@ async function ejecutarImportacionRespaldoLumina(categoriasSeleccionadas) {
         : 'fusionar';
 
     if (estrategiaImportacion === 'reemplazar') {
-        await reemplazarPersistenciaPorCategorias(contextoModalRespaldoLumina.mapa, categoriasSeleccionadas);
+        const contexto = contextoModalRespaldoLumina;
+        const aceptar = await confirmarLumina('¿Reemplazar las categorías seleccionadas?',
+            'Se perderán los datos actuales de esas categorías. Si sincronizás, el cambio puede llegar a otros dispositivos. Podés cancelar y exportar una copia primero.',
+            {textoConfirmar:'Reemplazar', textoCancelar:'Cancelar'});
+        if (!aceptar || contexto !== contextoModalRespaldoLumina) return false;
+        await reemplazarPersistenciaPorCategorias(contexto.mapa, categoriasSeleccionadas);
         lanzarToast('Datos reemplazados. Recargando Lumina...');
     } else {
         await fusionarPersistenciaPorCategorias(contextoModalRespaldoLumina.mapa, categoriasSeleccionadas);

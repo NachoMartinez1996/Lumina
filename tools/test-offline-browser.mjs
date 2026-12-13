@@ -72,6 +72,70 @@ try {
     await page.evaluate(async()=>{await escribirPersistencia(CLAVE_NOTAS,'{}')});
     console.log('Respaldo selectivo: notas, fusión, reemplazo, rechazo y persistencia correctos.');
 
+    const categorias = await page.evaluate(async () => {
+        const ref = {id:'ficticio',libro:'Evangelio según San Juan',capitulo:1,desde:1,hasta:2};
+        const datos = {
+            progreso:[CLAVE_LEIDOS,['test_1_1']],
+            favoritos:[CLAVE_FAVORITOS,['test_1_2']],
+            pasajes:[CLAVE_PASAJES_GUARDADOS,[ref]],
+            colecciones:[CLAVE_COLECCIONES_VERSICULOS,[{id:'c',nombre:'Prueba',versiculos:[]}]],
+            lectio:[CLAVE_LECTIO_DIVINA,[{...ref,leer:'ejemplo'}]],
+            busquedas:[CLAVE_BUSQUEDAS_RECIENTES,[{termino:'ensayo'}]],
+            preferencias:[CLAVE_DARKMODE,'system']
+        };
+        const originales = obtenerMapaPersistenciaLuminaActual();
+        const ids = Object.keys(datos);
+        const pruebas = [];
+        for (const [id,[key,dato]] of Object.entries(datos)) {
+            const value = typeof dato === 'string' ? dato : JSON.stringify(dato);
+            await escribirPersistencia(key,value);
+            const copia = obtenerDatosBackupLumina([id]);
+            if (Object.keys(copia.data).some(k => !obtenerClavesCategoriasRespaldo([id]).includes(k))) throw Error(id);
+            const {mapa} = extraerDatosRespaldoLumina(JSON.parse(JSON.stringify(copia)));
+            await reemplazarPersistenciaPorCategorias(new Map(),[id]);
+            await fusionarPersistenciaPorCategorias(mapa,[id]);
+            if (!leerPersistencia(key,'') || leerPersistencia(key,'') === '[]') throw Error('Fusión '+id);
+            await reemplazarPersistenciaPorCategorias(mapa,[id]);
+            if (leerPersistencia(key,'') !== value) throw Error('Reemplazo '+id);
+            pruebas.push(id);
+        }
+        const copia = obtenerDatosBackupLumina(ids);
+        for (const invalido of [{...copia,version:99},{...copia,data:{}},
+            {...copia,data:{...copia.data,lumina_token:'privado'}},
+            {...copia,data:{...copia.data,[CLAVE_LECTIO_DIVINA]:'[{}]'}}]) {
+            let rechazo = false;
+            try { extraerDatosRespaldoLumina(invalido); } catch { rechazo = true; }
+            if (!rechazo) throw Error('Copia inválida aceptada');
+        }
+        const originalDB = guardarEntradasPersistenciaLuminaDB;
+        const antes = JSON.stringify([...persistenciaLuminaCache]);
+        const cola = JSON.stringify([...cambiosPendientesNubeLumina]);
+        let fallo = false;
+        try {
+            guardarEntradasPersistenciaLuminaDB = async () => { throw Error('Sin espacio'); };
+            await reemplazarPersistenciaPorCategorias(new Map(),ids);
+        } catch { fallo = true; } finally { guardarEntradasPersistenciaLuminaDB = originalDB; }
+        if (!fallo || antes !== JSON.stringify([...persistenciaLuminaCache]) ||
+            cola !== JSON.stringify([...cambiosPendientesNubeLumina])) throw Error('Importación parcial');
+        await reemplazarPersistenciaPorCategorias(originales,ids);
+        return pruebas;
+    });
+    assert.equal(categorias.length,7);
+    console.log('Respaldo selectivo y fallo atómico:',categorias);
+    await page.evaluate(async () => {
+        await abrirLectioDivina();
+        const el = document.getElementById('lectio-leer');
+        el.value = 'Lectio pendiente';
+        el.dispatchEvent(new Event('input'));
+        if (!borradorLocalLumina(claveBorradorLectio())) throw Error('No se guardó el borrador');
+    });
+    await page.reload();
+    await page.evaluate(async () => {await window.luminaInicioPromise; await abrirLectioDivina();});
+    assert.equal(await page.locator('#lectio-leer').inputValue(),'Lectio pendiente');
+    await page.evaluate(() => borradorLocalLumina(claveBorradorLectio(),null));
+    await page.reload();
+    await page.evaluate(()=>window.luminaInicioPromise);
+
     const inicial = await page.evaluate(async () => ({
         traducciones: await obtenerEstadoTraduccionesOfflineLumina(),
         app: await obtenerEstadoShellOfflineLumina(),
