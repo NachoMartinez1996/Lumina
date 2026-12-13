@@ -2235,8 +2235,7 @@ function obtenerGruposTradicionCompartidaCapitulo(libro, capitulo) {
         }
         firmaAnterior = firma;
     }
-    // Los Evangelios y Salmos mantienen el sistema visual existente.
-    if (libro !== 'Hechos de los Apóstoles') return grupos;
+    // El criterio visual es común a todos los libros con Tradición.
     const referencias = rangos.map(rango => ({ desde: Number(rango.desde), hasta: Number(rango.hasta) }));
     for (const v of obtenerVersiculosLeiblesCapitulo(libro, capitulo)) {
         if (comentariosDB[`${libro}_${capitulo}_${v}`]?.length) referencias.push({ desde: v, hasta: v });

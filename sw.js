@@ -1,4 +1,4 @@
-const VERSION_CACHE = '4.296.094';
+const VERSION_CACHE = '4.296.095';
 // Actualizar cuando cambien los JSON de la Biblia o la Tradición.
 const VERSION_CACHE_DATA = '2026-12-01.9';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
@@ -15,7 +15,7 @@ const archivosShellCore = [
   './index.html',
   './lumina.css?v=1',
   './style.min.css?v=14',
-  './script.js?v=45',
+  './script.js?v=46',
   './estudio.js?v=18',
   './lecturas-liturgicas.json',
   './introducciones-biblicas.json'
