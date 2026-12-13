@@ -10558,3 +10558,35 @@ body.dark #btn-compartir-enlace-lumina:focus-visible {
 body.dark .notas-encabezado-borrado { color: #d1d5db; }
 body.dark .notas-borrar-todas { color: #fecaca; background: #472328; }
 body.dark .notas-borrar-todas:hover, body.dark .notas-borrar-todas:focus-visible { background: #602b32; }
+
+
+/* Solo rangos de Tradición con intersecciones. */
+.verse-card.verse-card-tradicion-interseccion {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: .65rem;
+}
+.tradicion-barras {
+    position: relative;
+    display: block;
+    align-self: stretch;
+    min-height: 1.5rem;
+}
+.tradicion-barra {
+    position: absolute;
+    top: -.4rem;
+    bottom: -.4rem;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--tradicion-grupo-acento, #b8860b);
+}
+.tradicion-barra.tradicion-barra-inicio { top: 0; border-radius: 4px 4px 2px 2px; }
+.tradicion-barra.tradicion-barra-fin { bottom: 0; border-radius: 2px 2px 4px 4px; }
+.tradicion-barra.tradicion-barra-inicio.tradicion-barra-fin { border-radius: 4px; }
+body.modo-desierto-texto-corrido #vista-lectura .verse-card-tradicion-interseccion {
+    column-gap: .65rem;
+}
+body.modo-desierto-texto-corrido #vista-lectura .tradicion-barra {
+    top: 0;
+    bottom: 0;
+}

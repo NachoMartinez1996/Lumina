@@ -2162,6 +2162,54 @@ function formatearReferenciaRangoTradicion(libro, capitulo, desde, hasta) {
     return `${libro} ${capitulo},${rango}`;
 }
 
+// Solo los rangos implicados en una intersección cambian a barras.
+function gruposConInterseccionesTradicion(grupos, referencias) {
+    const ordenadas = [...new Map(referencias.map(r => [`${r.desde}-${r.hasta}`, r])).values()]
+        .sort((a, b) => a.desde - b.desde || b.hasta - a.hasta);
+    const componentes = [];
+    for (const rango of ordenadas) {
+        const ultimo = componentes[componentes.length - 1];
+        if (ultimo && rango.desde <= ultimo.hasta) {
+            ultimo.rangos.push(rango);
+            ultimo.hasta = Math.max(ultimo.hasta, rango.hasta);
+        } else {
+            componentes.push({ desde: rango.desde, hasta: rango.hasta, rangos: [rango] });
+        }
+    }
+    const intersecciones = componentes.filter(c => c.rangos.length > 1);
+    if (!intersecciones.length) return grupos;
+    const barras = [];
+    for (const componente of intersecciones) {
+        const finales = [];
+        const asignadas = componente.rangos.map(rango => {
+            let carril = finales.findIndex(hasta => hasta < rango.desde);
+            if (carril === -1) carril = finales.length;
+            finales[carril] = rango.hasta;
+            return { desde: rango.desde, hasta: rango.hasta, carril, tono: (carril % 6) + 1, barras: true };
+        });
+        barras.push(...asignadas.map(rango => ({ ...rango, carriles: finales.length })));
+    }
+    return grupos.filter(grupo => !intersecciones.some(c =>
+        grupo.desde <= c.hasta && c.desde <= grupo.hasta
+    )).concat(barras);
+}
+
+function construirBarrasTradicionHtml(grupos, versiculo) {
+    const activos = grupos.filter(grupo => grupo.barras).sort((a,b) => a.carril-b.carril);
+    const carriles = Math.max(...activos.map(grupo => grupo.carriles));
+    const referencias = activos.map(grupo => grupo.desde === grupo.hasta
+        ? String(grupo.desde) : `${grupo.desde}-${grupo.hasta}`);
+    const barras = activos.map((grupo, i) => {
+        const inicio = versiculo === grupo.desde ? ' tradicion-barra-inicio' : '';
+        const fin = versiculo === grupo.hasta ? ' tradicion-barra-fin' : '';
+        return `<span class="tradicion-barra verse-card-tradicion-tono-${grupo.tono}${inicio}${fin}" style="left:${grupo.carril * 6}px" title="Versículos ${referencias[i]}"></span>`;
+    }).join('');
+    return {
+        clasesCard: 'verse-card-tradicion-interseccion',
+        html: `<span class="tradicion-barras" role="img" aria-label="Rangos de comentarios: ${referencias.join(', ')}" style="width:${carriles * 6 - 2}px">${barras}</span>`
+    };
+}
+
 function obtenerGruposTradicionCompartidaCapitulo(libro, capitulo) {
     const rangos = (comentariosDB.__ranges || []).filter(rango =>
         rango.libro === libro && Number(rango.capitulo) === Number(capitulo)
@@ -2187,7 +2235,13 @@ function obtenerGruposTradicionCompartidaCapitulo(libro, capitulo) {
         }
         firmaAnterior = firma;
     }
-    return grupos;
+    // Los Evangelios y Salmos mantienen el sistema visual existente.
+    if (libro !== 'Hechos de los Apóstoles') return grupos;
+    const referencias = rangos.map(rango => ({ desde: Number(rango.desde), hasta: Number(rango.hasta) }));
+    for (const v of obtenerVersiculosLeiblesCapitulo(libro, capitulo)) {
+        if (comentariosDB[`${libro}_${capitulo}_${v}`]?.length) referencias.push({ desde: v, hasta: v });
+    }
+    return gruposConInterseccionesTradicion(grupos, referencias);
 }
 
 function obtenerGruposTradicionCompartidaVersiculo(grupos, versiculo) {
@@ -2202,6 +2256,10 @@ function construirMarcadorTradicionCompartidaHtml(grupos, versiculo) {
             clasesCard: '',
             html: ''
         };
+    }
+
+    if (gruposVersiculo.some(grupo => grupo.barras)) {
+        return construirBarrasTradicionHtml(gruposVersiculo, versiculo);
     }
 
     const grupo = gruposVersiculo[0];
@@ -14977,8 +15035,10 @@ function actualizarGruposTradicionLectura(libro, capitulo) {
         if (!tarjeta || !tarjeta.classList.contains('verse-card')) continue;
         const anteriores = Array.from(tarjeta.classList).filter(clase => clase.startsWith('verse-card-tradicion-'));
         if (anteriores.length) tarjeta.classList.remove(...anteriores);
-        const clases = construirMarcadorTradicionCompartidaHtml(grupos, versiculo).clasesCard;
-        if (clases) tarjeta.classList.add(...clases.split(' '));
+        const marcador = construirMarcadorTradicionCompartidaHtml(grupos, versiculo);
+        if (marcador.clasesCard) tarjeta.classList.add(...marcador.clasesCard.split(' '));
+        tarjeta.querySelector(':scope > .tradicion-barras')?.remove();
+        if (marcador.html) tarjeta.insertAdjacentHTML('afterbegin', marcador.html);
     }
     actualizarBotonPrefacioLectura(libro, capitulo);
 }
