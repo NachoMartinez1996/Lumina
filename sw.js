@@ -1,4 +1,4 @@
-const VERSION_CACHE = '4.296.097';
+const VERSION_CACHE = '4.296.098';
 // Actualizar cuando cambien los JSON de la Biblia o la Tradición.
 const VERSION_CACHE_DATA = '2026-12-01.9';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
@@ -356,3 +356,6 @@ self.addEventListener('fetch', evento => {
     return respuestaCache || Response.error();
   }));
 });
+
+// Actualizar estos datos en cada publicación.
+self.addEventListener('message',event=>{if(event.data?.type==='PWA_GET_RELEASE_NOTES'&&event.ports[0])event.ports[0].postMessage({"type":"PWA_RELEASE_NOTES","version":"4.296.098","notes":"Ahora podés consultar qué trae una actualización antes de decidir si instalarla o dejarla para más tarde."});});
