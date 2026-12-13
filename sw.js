@@ -8,11 +8,12 @@ const CACHE_TRADUCCIONES = 'lumina-traducciones-v2';
 const CACHE_FUENTES = 'lumina-fonts-v1';
 // La publicación incorpora los archivos verificados de tools/fonts-manifest.json.
 const archivosFuentes = [];
-const APP_SHELL = './index.html','./pwa-contact.js?v=1';
+const APP_SHELL = './index.html';
 
 const archivosShellCore = [
   './',
   './index.html',
+  './pwa-contact.js?v=1',
   './lumina.css?v=1',
   './style.min.css?v=14',
   './script.js?v=46',
