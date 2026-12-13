@@ -309,6 +309,15 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                             class="linea-lectura-portada h-px flex-1 bg-gradient-to-r from-oro/60 to-transparent"></span>
                     </div>
                 </div>
+
+                <form class="mb-5 rounded-2xl border border-oro/30 bg-white dark:bg-gray-800 p-4 shadow-sm" onsubmit="event.preventDefault(); if(window.abrirCitaDirectaLumina)window.abrirCitaDirectaLumina(this.elements.cita.value);">
+                    <label for="cita-directa-portada" class="block font-sans font-bold text-oro mb-2">Ir a una cita bíblica</label>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input id="cita-directa-portada" name="cita" type="text" placeholder="Lucas 5,1-13.17" maxlength="180" required autocomplete="off" enterkeyhint="search" class="flex-1 min-w-0 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 px-3 py-2">
+                        <button type="submit" class="rounded-lg border border-oro px-4 py-2 font-sans font-bold text-oro hover:bg-oro/10">Leer pasaje</button>
+                    </div>
+                    <p class="mt-2 text-xs text-gray-600 dark:text-gray-400">Escribí o pegá una cita. Ej.: Lc 5,1-13.17 o Hch 8:26-39.</p>
+                </form>
                 <div id="progreso-biblia-vista" class="progreso-biblia-vista mb-10 md:mb-12 rounded-3xl p-6 md:p-7">
                     <div class="progreso-biblia-card rounded-3xl p-5 md:p-6">
                         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -2190,7 +2199,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <span class="footer-firma text-blue-600 font-medium">
                 Ignacio Ariel Martinez. <br>
-                <span class="opacity-90">Rosario (Argentina). 2026.</span><br><small class="opacity-90">Versión 4.296.096</small>
+                <span class="opacity-90">Rosario (Argentina). 2026.</span><br><small class="opacity-90">Versión 4.296.097</small>
             </span>
             <button type="button" onclick="abrirModalCompartir()"
                 class="btn-compartir inline-flex items-center justify-center px-6 py-2 rounded-full border border-oro/20 bg-oro/10 text-oro font-semibold transition hover:bg-oro/20 hover:border-oro/30">
@@ -2205,7 +2214,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
     <audio id="audio-celebracion-biblia" src="Crown_of_the_Altar.mp3" preload="none"></audio>
     <audio id="audio-celebracion-libro" src="Morning_in_the_Oratory.mp3" preload="none"></audio>
     <script src="script.js?v=46" defer></script>
-    <script src="estudio.js?v=19" defer></script>
+    <script src="estudio.js?v=20" defer></script>
     <button type="button" id="aviso-nueva-version-lumina" class="aviso-nueva-version-lumina hidden" aria-live="polite">
         <span class="aviso-nueva-version-icon" aria-hidden="true">
             <i class="fas fa-arrows-rotate"></i>

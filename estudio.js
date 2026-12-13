@@ -6852,6 +6852,7 @@
         ticket++;
         if(vista==='ficha')mostrarCatalogo(false);
         else if(vista==='paralelo')mostrarParalelos(false);
+        else if(vista==='cita-directa')inicio();
         else if(vista==='lectura-liturgica')mostrarLiturgia(fechaLiturgica);
         else if(vista==='introduccion')mostrarIndiceIntroducciones(false);
         else inicio();
@@ -6868,6 +6869,7 @@
             ['Conocé a los Padres de la Iglesia','Explorá los autores de la Tradición y todos sus comentarios.',()=>mostrarCatalogo()],
             ['Evangelios en paralelo','Leé los relatos correspondientes y accedé a sus comentarios.',()=>mostrarParalelos()],
             ['Historia de la salvación','Recorré los grandes momentos del relato bíblico.',()=>mostrarHistoria()],
+            ['Ir a una cita bíblica','Escribí una referencia y leé directamente los versículos.',()=>mostrarCitaDirectaLumina()],
             ['La Palabra de hoy','Consultá las lecturas de la misa y sus comentarios.',()=>mostrarLiturgia(hoyLiturgico())],
             ['Comparación bíblica','Leé los Evangelios en español, griego y latín.',()=>mostrarComparacion()],
             ['Introducciones bíblicas','Conocé el contexto, género, estructura y teología de cada libro.',()=>mostrarIndiceIntroducciones()]
@@ -7036,6 +7038,102 @@
     }
     async function abrirPasaje(l,c,v,tradicion=false){dialog.close();try{if(!await asegurarBibliaCargada({mostrar:false})||!referenciaBiblicaDisponible(l,c,v)){lanzarToast('Pasaje no disponible.');return;}await irAVersiculo(l,c,v);if(tradicion)await abrirPanel(l,c,v,obtenerTextoReferenciaBiblica(l,c,v));}catch(e){console.error(e);lanzarToast('No se pudo abrir el pasaje.');}}
     function mostrarHistoria(){pantalla('historia','Historia de la salvación');body.append(nodo('p','Itinerario teológico y narrativo de la Biblia, no una cronología arqueológica. Las referencias son puntos de entrada a cada episodio.','estudio-muted'));for(const [t,desc,refs] of historia){const card=nodo('article',null,'estudio-entry');card.append(nodo('h3',t),nodo('p',desc));const r=nodo('div',null,'estudio-filter');refs.forEach(([l,c,v])=>r.append(boton(l+' '+c+','+v,()=>abrirPasaje(l,c,v))));card.append(r);body.append(card);}}
+
+
+    // Acceso directo a citas, sin conexión.
+    function normalizarLibroCitaLumina(texto){
+        return texto.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+    }
+    const aliasCitaLumina = [
+        'Gn Gen Genesis','Ex Exo Exod Exodo','Lv Lev Levitico','Nm Num Numeros','Dt Deut Deuteronomio',
+        'Jos Josh Josue','Jue Jc Judg Jueces','Rt Rut Ruth','1Sam 1Sa 1S 1Samuel ISam ISamuel','2Sam 2Sa 2S 2Samuel IISam IISamuel',
+        '1Re 1R 1Reyes IRe IReyes','2Re 2R 2Reyes IIRe IIReyes','1Cr 1Cron 1Cronicas ICr','2Cr 2Cron 2Cronicas IICr',
+        'Esd Ezra Esdras','Neh Ne Nehemias','Tob Tb Tobias','Jdt Judit Judith','Est Ester','EstGr EsterGriego',
+        '1Mac 1M 1Macabeos IMac','2Mac 2M 2Macabeos IIMac','Job Jb','Sal Sl Salmo Salmos Ps','Prov Pr Proverbios','Ecl Qo Eclesiastes',
+        'Cant Ct Cantar Cantares','Sab Sb Sabiduria','Eclo Sir Si Siracida Eclesiastico','Is Isa Isaias','Jer Jr Jeremias','Lam Lm Lamentaciones','Bar Ba Baruc',
+        'CJr CartaJeremias','Ez Eze Ezequiel','Dan Dn Daniel','DanGr DanielGriego','Os Oseas','Jl Joel','Am Amos','Abd Ab Ob Abdias','Jon Jonas',
+        'Miq Mi Miqueas','Nah Na Nahum','Hab Ha Habacuc','Sof So Sofonias','Ag Hag Ageo','Zac Za Zacarias','Mal Ml Malaquias',
+        'Mt Mat Mateo SanMateo','Mc Mr Mar Marcos SanMarcos','Lc Lk Luc Lucas SanLucas','Jn JnEv Jua Juan SanJuan','Hch Hech Hechos HechosApostoles',
+        'Rom Ro Rm Romanos','1Cor 1Co 1Corintios ICor','2Cor 2Co 2Corintios IICor','Gal Ga Gálatas','Ef Efe Efesios','Flp Fil Filipenses','Col Colosenses',
+        '1Tes 1Ts 1Tesalonicenses ITes','2Tes 2Ts 2Tesalonicenses IITes','1Tim 1Ti 1Tm 1Timoteo ITim','2Tim 2Ti 2Tm 2Timoteo IITim','Tit Tt Tito','Flm Fmn Filemon',
+        'Heb Hb Hebreos','Sant Stgo St Santiago','1Pe 1Ped 1P 1Pedro IPe','2Pe 2Ped 2P 2Pedro IIPe','1Jn 1Juan 1J IJn','2Jn 2Juan 2J IIJn','3Jn 3Juan 3J IIIJn',
+        'Jds Jud Judas','Ap Apo Apoc Apocalipsis'
+    ];
+    function interpretarCitaDirectaLumina(valor,libros){
+        const entrada=String(valor||'').trim().replace(/[–—−]/g,'-');
+        if(!entrada||entrada.length>180)return {error:'Escribí una cita bíblica, por ejemplo Lucas 5,1-13.17.'};
+        const m=entrada.match(/^(.+?[\p{L})])\s*\.?\s*(\d+)\s*(?:[,:]\s*(.+))?$/u);
+        if(!m)return {error:'Usá un libro y un capítulo, con los versículos después de una coma o dos puntos.'};
+        const clave=normalizarLibroCitaLumina(m[1]);
+        const libro=libros.find((l,i)=>normalizarLibroCitaLumina(l.nombre)===clave ||
+            (aliasCitaLumina[i]||'').split(' ').some(a=>normalizarLibroCitaLumina(a)===clave));
+        if(!libro)return {error:'No se reconoce el libro bíblico. Probá con su nombre completo.'};
+        const capitulo=Number(m[2]);
+        if(!(Array.isArray(libro.caps)?libro.caps.includes(capitulo):capitulo>=1&&capitulo<=libro.caps))return {error:'Ese capítulo no existe en '+libro.nombre+'.'};
+        if(m[3]===undefined)return {libro:libro.nombre,capitulo,rangos:null};
+        const rangos=[];
+        for(const parte of m[3].split(/[.,]/)){
+            const r=parte.trim().match(/^(\d+)\s*(?:-\s*(\d+))?$/);
+            if(!r)return {error:'Separá los versículos no consecutivos con puntos o comas; usá un guion para los rangos.'};
+            const desde=Number(r[1]),hasta=Number(r[2]||r[1]);
+            if(!Number.isSafeInteger(desde)||!Number.isSafeInteger(hasta)||desde<1||hasta<desde)return {error:'Revisá el orden y la numeración de los versículos.'};
+            rangos.push({desde,hasta});
+        }
+        return {libro:libro.nombre,capitulo,rangos};
+    }
+    function seleccionarVersiculosCitaDirectaLumina(rangos,disponibles){
+        if(!disponibles.length)return {error:'Este capítulo no tiene versículos disponibles.'};
+        if(!rangos)return {versiculos:disponibles.slice()};
+        const seleccion=new Set();
+        for(const {desde,hasta} of rangos){
+            if(!disponibles.includes(desde)||!disponibles.includes(hasta))return {error:'Algún versículo solicitado no existe en este capítulo o no está disponible en la numeración de Lumina.'};
+            for(const v of disponibles)if(v>=desde&&v<=hasta)seleccion.add(v);
+        }
+        return {versiculos:[...seleccion].sort((a,b)=>a-b)};
+    }
+
+
+    async function mostrarCitaDirectaLumina(valor=''){
+        pantalla('cita-directa','Ir a una cita bíblica');
+        const id=++ticket;
+        const form=nodo('form',null,'estudio-filter');
+        const label=nodo('label','Cita bíblica','estudio-field'),input=nodo('input');
+        input.type='text';input.value=valor;input.placeholder='Lucas 5,1-13.17';input.maxLength=180;input.required=true;input.autocomplete='off';input.setAttribute('enterkeyhint','search');label.append(input);
+        const enviar=nodo('button','Leer pasaje','estudio-btn');enviar.type='submit';
+        form.append(label,enviar);
+        form.addEventListener('submit',e=>{e.preventDefault();mostrarCitaDirectaLumina(input.value);});
+        body.append(form,nodo('p','Usá el nombre o la abreviatura del libro, coma o dos puntos, guiones y puntos. Ej.: Lc 5,1-13.17 o Hch 8:26-39.','estudio-muted'));
+        const resultado=nodo('div',null,'estudio-body');resultado.style.padding='0';resultado.setAttribute('aria-live','polite');body.append(resultado);
+        if(!valor.trim()){input.focus();return;}
+        const cita=interpretarCitaDirectaLumina(valor,obtenerTodosLosLibros());
+        if(cita.error){resultado.append(nodo('p',cita.error));input.focus();return;}
+        resultado.append(nodo('p','Cargando pasaje…','estudio-muted'));
+        let ok=false;try{ok=await asegurarBibliaCargada({mostrar:false});}catch(e){console.error(e);}
+        if(id!==ticket||!dialog.open)return;
+        resultado.replaceChildren();
+        if(!ok){resultado.append(nodo('p','No se pudo cargar la Biblia. Volvé a intentar cuando esté disponible.'));return;}
+        const {libro,capitulo,rangos}=cita;
+        const seleccion=seleccionarVersiculosCitaDirectaLumina(rangos,obtenerVersiculosLeiblesCapitulo(libro,capitulo));
+        if(seleccion.error){resultado.append(nodo('p',seleccion.error));return;}
+        const versiculos=seleccion.versiculos;
+        const referencia=libro+' '+capitulo+(rangos?','+rangos.map(r=>r.desde===r.hasta?String(r.desde):r.desde+'-'+r.hasta).join('.'):'');
+        resultado.append(nodo('h3',referencia));
+        const card=nodo('article',null,'estudio-entry');
+        const tieneTradicion=!!fuenteTradicionParaLibro(libro);
+        for(const v of versiculos){
+            const texto=obtenerPasajeLectio(libro,capitulo,v,v)[0]?.texto;
+            if(!texto)continue;
+            const p=nodo('p');p.style.marginBottom='.65rem';
+            p.append(nodo('sup',String(v)+' '),document.createTextNode(texto));
+            if(tieneTradicion){
+                const t=boton('Tradición',()=>abrirPasaje(libro,capitulo,v,true));t.setAttribute('aria-label','Tradición de '+libro+' '+capitulo+','+v);
+                p.append(document.createTextNode(' '),t);
+            }
+            card.append(p);
+        }
+        resultado.append(card,boton('Abrir en el capítulo completo',()=>abrirPasaje(libro,capitulo,versiculos[0])));
+    }
+    window.abrirCitaDirectaLumina=(valor='')=>{abrir();mostrarCitaDirectaLumina(String(valor));};
 
     // Leccionario: calendario romano general de Ambo (MIT) y ajustes nacionales.
     const librosLiturgia = {"Num":"Números","Ps":"Salmos","Gal":"Carta a los Gálatas","Luke":"Evangelio según San Lucas","1 John":"Primera Carta de San Juan","John":"Evangelio según San Juan","Sir":"Eclesiástico","Sirach":"Eclesiástico","Eph":"Carta a los Efesios","Matt":"Evangelio según San Mateo","Isa":"Isaías","Mark":"Evangelio según San Marcos","Acts":"Hechos de los Apóstoles","1 Samuel":"Primer Libro de Samuel","1 Cor":"Primera Carta a los Corintios","2 Samuel":"Segundo Libro de Samuel","2 Tim":"Segunda Carta a Timoteo","Zephaniah":"Sofonías","Malachi":"Malaquías","Heb":"Carta a los Hebreos","1 Kings":"Primer Libro de los Reyes","1 Chronicles":"Primer Libro de las Crónicas","James":"Carta de Santiago","Joel":"Joel","2 Cor":"Segunda Carta a los Corintios","Deut":"Deuteronomio","Gen":"Génesis","Rom":"Carta a los Romanos","Lev":"Levítico","Jonah":"Jonás","Esther":"Ester","Ezek":"Ezequiel","Dan":"Daniel","Jer":"Jeremías","Micah":"Miqueas","Exod":"Éxodo","2 Kings":"Segundo Libro de los Reyes","Hosea":"Oseas","Hos":"Oseas","Wisdom":"Sabiduría","Phil":"Carta a los Filipenses","Phiippians":"Carta a los Filipenses","Baruch":"Baruc","Col":"Carta a los Colosenses","1 Pet":"Primera Carta de San Pedro","Jude":"Carta de San Judas","2 Pet":"Segunda Carta de San Pedro","2 Chronicles":"Segundo Libro de las Crónicas","Lamentations":"Lamentaciones","Amos":"Amos","Zechariah":"Zacarías","Song of Songs":"Cantar de los Cantares","Nahum":"Nahúm","Habakkuk":"Habacuc","Rev":"Apocalipsis","2 Thess":"Segunda Carta a los Tesalonicenses","Proverbs":"Proverbios","Ecclesiastes":"Eclesiastés","Job":"Job","1 Thess":"Primera Carta a los Tesalonicenses","Titus":"Carta a Tito","Philemon":"Carta a Filemón","2 John":"Segunda Carta de San Juan","3 John":"Tercera Carta de San Juan","Judg":"Jueces","Tobit":"Tobías","Josh":"Josué","Ruth":"Rut","1 Tim":"Primera Carta a Timoteo","Ezra":"Esdras","Haggai":"Ageo","Nehemiah":"Nehemías","1 Maccabees":"Primer Libro de los Macabeos","2 Maccabees":"Segundo Libro de los Macabeos"};
@@ -7311,5 +7409,5 @@
     window.abrirEstudioLumina=()=>{abrir();inicio();};
     document.addEventListener('click',event=>{const b=event.target.closest?.('.estudio-autor-enlace');if(!b)return;const nombre=b.textContent;abrir();mostrarFicha(claveAutor(nombre));});
     // Pure indexing is exposed only for the test harness when there is no real browser.
-    if(typeof window.__luminaEstudioTest==='function')window.__luminaEstudioTest({indexar,claveAutor,separarAtribucion,paralelos,historia,perfiles,agruparPasajes,coincidenciasParalelos,parsearCitaLiturgica,tituloCitaLiturgica,primerDomingoAdviento,moverFechaLiturgica});
+    if(typeof window.__luminaEstudioTest==='function')window.__luminaEstudioTest({indexar,claveAutor,separarAtribucion,paralelos,historia,perfiles,agruparPasajes,coincidenciasParalelos,parsearCitaLiturgica,tituloCitaLiturgica,primerDomingoAdviento,moverFechaLiturgica,interpretarCitaDirectaLumina,seleccionarVersiculosCitaDirectaLumina});
 })();
