@@ -1,4 +1,4 @@
-const VERSION_CACHE = '4.296.099';
+const VERSION_CACHE = '4.296.100';
 // Actualizar cuando cambien los JSON de la Biblia o la Tradición.
 const VERSION_CACHE_DATA = '2026-12-01.9';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
@@ -8,7 +8,7 @@ const CACHE_TRADUCCIONES = 'lumina-traducciones-v2';
 const CACHE_FUENTES = 'lumina-fonts-v1';
 // La publicación incorpora los archivos verificados de tools/fonts-manifest.json.
 const archivosFuentes = [];
-const APP_SHELL = './index.html';
+const APP_SHELL = './index.html','./pwa-contact.js?v=1';
 
 const archivosShellCore = [
   './',
@@ -358,4 +358,4 @@ self.addEventListener('fetch', evento => {
 });
 
 // Actualizar estos datos en cada publicación.
-self.addEventListener('message',event=>{if(event.data?.type==='PWA_GET_RELEASE_NOTES'&&event.ports[0])event.ports[0].postMessage({"type":"PWA_RELEASE_NOTES","version":"4.296.099","notes":"Se unificó la versión visible con la actualización y se incorporaron controles automáticos de publicación."});});
+self.addEventListener('message',event=>{if(event.data?.type==='PWA_GET_RELEASE_NOTES'&&event.ports[0])event.ports[0].postMessage({"type":"PWA_RELEASE_NOTES","version":"4.296.100","notes":"Agregamos Contacto y sugerencias para enviar ideas, consultas o informes de errores con el nombre y la versión de la aplicación."});});

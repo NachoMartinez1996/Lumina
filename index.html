@@ -1370,7 +1370,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                         <p><strong>Feedback y Contacto:</strong> Si encontrás un error, tenés una sugerencia o
                             simplemente querés saludar, podés escribirme a <a
                                 href="mailto:ignaciomartinez21@hotmail.com"
-                                class="panel-lumina-link-texto">ignaciomartinez21@hotmail.com</a></p>
+                                class="panel-lumina-link-texto">ignaciomartinez21@hotmail.com</a></p><button type="button" data-pwa-contact-open>Contacto y sugerencias</button>
                         <blockquote>
                             "Cada aporte es un efecto mágico que permite que <em>Lumina</em> siga brillando. ¡Gracias
                             por ser parte de esta expedición!"
@@ -2199,7 +2199,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <span class="footer-firma text-blue-600 font-medium">
                 Ignacio Ariel Martinez. <br>
-                <span class="opacity-90">Rosario (Argentina). 2026.</span><br><small class="opacity-90">Versión 4.296.099</small>
+                <span class="opacity-90">Rosario (Argentina). 2026.</span><br><small class="opacity-90">Versión 4.296.100</small>
             </span>
             <button type="button" onclick="abrirModalCompartir()"
                 class="btn-compartir inline-flex items-center justify-center px-6 py-2 rounded-full border border-oro/20 bg-oro/10 text-oro font-semibold transition hover:bg-oro/20 hover:border-oro/30">
@@ -2209,7 +2209,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                 </span>
             </button>
         </div>
-    </footer>
+    <button type="button" data-pwa-contact-open>Contacto y sugerencias</button></footer>
     <audio id="sonido-guardar" src="paperflip.wav" preload="none"></audio>
     <audio id="audio-celebracion-biblia" src="Crown_of_the_Altar.mp3" preload="none"></audio>
     <audio id="audio-celebracion-libro" src="Morning_in_the_Oratory.mp3" preload="none"></audio>
@@ -2278,6 +2278,6 @@ later.onclick=()=>{deferred=worker;details.open=false;void sync();};reopen.oncli
 details.addEventListener('toggle',()=>{if(!details.open)return;const w=worker,id=++request;note.textContent='Consultando novedades…';if(!w){note.textContent='No hay una versión pendiente.';return;}const channel=new MessageChannel();const finish=value=>{channel.port1.close();if(id===request&&worker===w)note.textContent=value;};const timer=setTimeout(()=>finish('No hay novedades detalladas disponibles para esta versión.'),2500);channel.port1.onmessage=e=>{clearTimeout(timer);const d=e.data;finish(d?.type==='PWA_RELEASE_NOTES'&&typeof d.notes==='string'&&d.notes.trim()?'Versión '+d.version+' · '+d.notes:'No hay novedades detalladas disponibles para esta versión.');};try{w.postMessage({type:'PWA_GET_RELEASE_NOTES'},[channel.port2]);}catch{clearTimeout(timer);finish('No se pudieron consultar las novedades.');}});
 new MutationObserver(()=>void sync()).observe(button,{attributes:true,attributeFilter:['hidden','class','data-update-state','disabled']});window.addEventListener('focus',()=>void sync());navigator.serviceWorker?.addEventListener('controllerchange',()=>void sync());void sync();})();
 </script>
-</body>
+<script defer src="./pwa-contact.js?v=1" data-app="Lumina" data-version="4.296.100" data-whatsapp="5493413504208" data-telegram="+5493413504208" data-email="ignaciomartinez21@hotmail.com"></script></body>
 
 </html>
