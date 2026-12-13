@@ -22,3 +22,5 @@ SOFTWARE.
 
 
 Lumina: selección de campos, referencias y ajustes para Argentina; fuentes: https://github.com/igorlaguiar/ambo-liturgical-calendars ; https://gcatholic.org/calendar/2027/AR-es ; https://www.curas.com.ar/Leccionarios/Santoral/05mayo/Lnsdelujan.htm ; https://curas.com.ar/Leccionarios/Santoral/08agosto/Lsrosa.htm
+
+Calendario romano general 2026–2027: data/v1/ordinary/general-roman/{year}.json de Ambo. Adaptación argentina parcial: Comisión Episcopal de Liturgia, Calendario litúrgico para la Argentina 2026, https://curas.com.ar/Calendario/Calendario_lit%C3%BArgico_2026_para_la_Argentina.pdf . Las referencias bíblicas se almacenan sin reproducir el texto del leccionario. La adaptación no constituye una edición oficial de la CEA.

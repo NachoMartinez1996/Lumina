@@ -7037,14 +7037,26 @@
     async function abrirPasaje(l,c,v,tradicion=false){dialog.close();try{if(!await asegurarBibliaCargada({mostrar:false})||!referenciaBiblicaDisponible(l,c,v)){lanzarToast('Pasaje no disponible.');return;}await irAVersiculo(l,c,v);if(tradicion)await abrirPanel(l,c,v,obtenerTextoReferenciaBiblica(l,c,v));}catch(e){console.error(e);lanzarToast('No se pudo abrir el pasaje.');}}
     function mostrarHistoria(){pantalla('historia','Historia de la salvación');body.append(nodo('p','Itinerario teológico y narrativo de la Biblia, no una cronología arqueológica. Las referencias son puntos de entrada a cada episodio.','estudio-muted'));for(const [t,desc,refs] of historia){const card=nodo('article',null,'estudio-entry');card.append(nodo('h3',t),nodo('p',desc));const r=nodo('div',null,'estudio-filter');refs.forEach(([l,c,v])=>r.append(boton(l+' '+c+','+v,()=>abrirPasaje(l,c,v))));card.append(r);body.append(card);}}
 
-    // Leccionario: referencias de Ambo (MIT), ajustadas al calendario argentino.
+    // Leccionario: calendario romano general de Ambo (MIT) y ajustes nacionales.
     const librosLiturgia = {"Num":"Números","Ps":"Salmos","Gal":"Carta a los Gálatas","Luke":"Evangelio según San Lucas","1 John":"Primera Carta de San Juan","John":"Evangelio según San Juan","Sir":"Eclesiástico","Sirach":"Eclesiástico","Eph":"Carta a los Efesios","Matt":"Evangelio según San Mateo","Isa":"Isaías","Mark":"Evangelio según San Marcos","Acts":"Hechos de los Apóstoles","1 Samuel":"Primer Libro de Samuel","1 Cor":"Primera Carta a los Corintios","2 Samuel":"Segundo Libro de Samuel","2 Tim":"Segunda Carta a Timoteo","Zephaniah":"Sofonías","Malachi":"Malaquías","Heb":"Carta a los Hebreos","1 Kings":"Primer Libro de los Reyes","1 Chronicles":"Primer Libro de las Crónicas","James":"Carta de Santiago","Joel":"Joel","2 Cor":"Segunda Carta a los Corintios","Deut":"Deuteronomio","Gen":"Génesis","Rom":"Carta a los Romanos","Lev":"Levítico","Jonah":"Jonás","Esther":"Ester","Ezek":"Ezequiel","Dan":"Daniel","Jer":"Jeremías","Micah":"Miqueas","Exod":"Éxodo","2 Kings":"Segundo Libro de los Reyes","Hosea":"Oseas","Hos":"Oseas","Wisdom":"Sabiduría","Phil":"Carta a los Filipenses","Phiippians":"Carta a los Filipenses","Baruch":"Baruc","Col":"Carta a los Colosenses","1 Pet":"Primera Carta de San Pedro","Jude":"Carta de San Judas","2 Pet":"Segunda Carta de San Pedro","2 Chronicles":"Segundo Libro de las Crónicas","Lamentations":"Lamentaciones","Amos":"Amos","Zechariah":"Zacarías","Song of Songs":"Cantar de los Cantares","Nahum":"Nahúm","Habakkuk":"Habacuc","Rev":"Apocalipsis","2 Thess":"Segunda Carta a los Tesalonicenses","Proverbs":"Proverbios","Ecclesiastes":"Eclesiastés","Job":"Job","1 Thess":"Primera Carta a los Tesalonicenses","Titus":"Carta a Tito","Philemon":"Carta a Filemón","2 John":"Segunda Carta de San Juan","3 John":"Tercera Carta de San Juan","Judg":"Jueces","Tobit":"Tobías","Josh":"Josué","Ruth":"Rut","1 Tim":"Primera Carta a Timoteo","Ezra":"Esdras","Haggai":"Ageo","Nehemiah":"Nehemías","1 Maccabees":"Primer Libro de los Macabeos","2 Maccabees":"Segundo Libro de los Macabeos"};
     const prefijosLiturgia=Object.keys(librosLiturgia).sort((a,b)=>b.length-a.length);
     let datosLiturgia=null, cargaLiturgia=null, fechaLiturgica='';
+    const claveCalendarioLiturgico='lumina_calendario_liturgico_v1';
+    let calendarioLiturgico='general';
+    try { if(localStorage.getItem(claveCalendarioLiturgico)==='argentina')calendarioLiturgico='argentina'; } catch(e){}
+    function diaCalendarioLiturgico(datos,fecha,calendario){
+        if(calendario==='argentina')return datos.calendarios?.argentina?.ajustes?.[fecha] || datos.dias[fecha];
+        return datos.dias[fecha];
+    }
+    function elegirCalendarioLiturgico(valor){
+        calendarioLiturgico=valor==='argentina'?'argentina':'general';
+        try {localStorage.setItem(claveCalendarioLiturgico,calendarioLiturgico);} catch(e){}
+        mostrarLiturgia(fechaLiturgica || hoyLiturgico());
+    }
     const hoyLiturgico=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
     function moverFechaLiturgica(fecha,delta){const d=new Date(fecha+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+delta);return d.toISOString().slice(0,10);}
     function fechaTextoLiturgico(fecha){return new Intl.DateTimeFormat('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(fecha+'T12:00:00Z'));}
-    function cargarLiturgia(){if(datosLiturgia)return Promise.resolve(datosLiturgia);if(!cargaLiturgia)cargaLiturgia=fetch('./lecturas-liturgicas.json').then(r=>{if(!r.ok)throw Error('Calendario no disponible');return r.json();}).then(d=>{if(!d.dias)throw Error('Calendario inválido');datosLiturgia=d;return d;}).finally(()=>{cargaLiturgia=null;});return cargaLiturgia;}
+    function cargarLiturgia(){if(datosLiturgia)return Promise.resolve(datosLiturgia);if(!cargaLiturgia)cargaLiturgia=fetch('./lecturas-liturgicas.json').then(r=>{if(!r.ok)throw Error('Calendario no disponible');return r.json();}).then(d=>{if(d.version!==2||!d.dias||!d.calendarios?.argentina?.ajustes)throw Error('Calendario inválido o desactualizado');datosLiturgia=d;return d;}).finally(()=>{cargaLiturgia=null;});return cargaLiturgia;}
     function nombreLecturaLiturgica(id){
         const nombres={'first-reading':'Primera lectura','responsorial-psalm':'Salmo responsorial / cántico','second-reading':'Segunda lectura','gospel':'Evangelio','epistle':'Epístola'};
         if(nombres[id])return nombres[id];
@@ -7088,24 +7100,34 @@
         const sig=boton('Día siguiente ›',()=>mostrarLiturgia(moverFechaLiturgica(fecha,1)));
         const hoy=boton('Hoy',()=>mostrarLiturgia(hoyLiturgico()));
         const l=nodo('label','Fecha','estudio-field'),input=nodo('input');input.type='date';input.value=fecha;input.min='2026-01-01';input.max='2027-12-31';input.addEventListener('change',()=>{if(input.value)mostrarLiturgia(input.value);});l.append(input);
-        ant.disabled=fecha<='2026-01-01';sig.disabled=fecha>='2027-12-31';nav.append(ant,l,hoy,sig);body.append(nav,nodo('h3',fechaTextoLiturgico(fecha)));
+        ant.disabled=fecha<='2026-01-01';sig.disabled=fecha>='2027-12-31';nav.append(ant,l,hoy,sig);body.append(nav);
+        const campoCalendario=nodo('label','Calendario litúrgico','estudio-field'),selectorCalendario=nodo('select');
+        for(const [valor,nombre] of [['general','Calendario romano general'],['argentina','Argentina (CEA) · adaptación parcial']]){
+            const opcion=nodo('option',nombre);opcion.value=valor;selectorCalendario.append(opcion);
+        }
+        selectorCalendario.value=calendarioLiturgico;
+        selectorCalendario.addEventListener('change',()=>elegirCalendarioLiturgico(selectorCalendario.value));
+        campoCalendario.append(selectorCalendario);body.append(campoCalendario,nodo('h3',fechaTextoLiturgico(fecha)));
         const cont=nodo('div',null,'estudio-body');cont.style.padding='0';body.append(cont);cont.append(nodo('p','Cargando referencias litúrgicas…','estudio-muted'));
         let d;try{d=await cargarLiturgia();}catch(e){console.error(e);}
         if(id!==ticket||!dialog.open)return;cont.replaceChildren();
         if(!d){cont.append(nodo('p','No se pudo cargar el calendario. Conectate una vez para descargar la nueva versión de Lumina.'),boton('Reintentar',()=>mostrarLiturgia(fecha)));return;}
-        const dia=d.dias[fecha];
+        const dia=diaCalendarioLiturgico(d,fecha,calendarioLiturgico);
         if(!dia){cont.append(nodo('p','No hay referencias verificadas para esta fecha. La cobertura actual es 2026–2027. No se extrapolan los ciclos.'));return;}
         const cicloAnio=Number(fecha.slice(0,4))+(fecha>=primerDomingoAdviento(Number(fecha.slice(0,4)))?1:0);
         const card=nodo('article',null,'estudio-entry');
         const colores={white:'Blanco',red:'Rojo',green:'Verde',violet:'Morado',rose:'Rosa',black:'Negro',gold:'Dorado'};
         card.append(nodo('h3',dia.nombre),nodo('p',[dia.grado,dia.tiempo,colores[dia.color]||'', 'Ciclo '+['C','A','B'][cicloAnio%3],'Ferial '+(cicloAnio%2?'I':'II')].filter(Boolean).join(' · '),'estudio-muted'));
-        if(dia.local)card.append(nodo('p','Referencia del calendario local: '+dia.local,'estudio-muted'));
+        if(calendarioLiturgico==='argentina'){
+            card.append(nodo('p','Calendario argentino: adaptación parcial en revisión. Las fechas sin ajuste nacional utilizan las referencias del calendario romano general.','estudio-muted'));
+            if(dia.local)card.append(nodo('p','Celebración nacional a revisar: '+dia.local,'estudio-muted'));
+        }
         if(dia.opciones?.length)card.append(nodo('p','Otras celebraciones del calendario base: '+dia.opciones.join('; '),'estudio-muted'));
         cont.append(card);
         for(const [tipo,cita] of dia.lecturas){
             const item=nodo('article',null,'estudio-entry');item.append(nodo('h3',nombreLecturaLiturgica(tipo)),nodo('p',tituloCitaLiturgica(cita)),boton('Leer en Lumina',()=>mostrarLecturaLiturgica(tipo,cita)));cont.append(item);
         }
-        const info=nodo('details',null,'estudio-entry');info.append(nodo('summary','Calendario y alcance'),nodo('p','Referencias de la misa del calendario romano general, adaptadas en determinadas fechas al calendario argentino. No es un leccionario oficial ni incluye todos los propios diocesanos, las vigilias, las distintas misas de Navidad, las opciones de cada memoria o las aclamaciones. Las citas se leen en la Biblia de Lumina; el texto proclamado, las divisiones de versículos y la numeración litúrgica pueden diferir. Las referencias de salmos siguen la numeración bíblica de la fuente.','estudio-muted'),nodo('p','Datos de Ambo Liturgical Calendars, licencia MIT; adaptaciones al calendario argentino por Lumina.','estudio-muted'));cont.append(info);
+        const info=nodo('details',null,'estudio-entry');info.append(nodo('summary','Calendario y alcance'),nodo('p','Elegí el calendario romano general o la adaptación parcial al calendario argentino de la CEA. La elección se conserva en este dispositivo y puede cambiarse sin conexión. La adaptación argentina aún no está cotejada día por día. No es un leccionario oficial ni incluye todos los propios diocesanos, las vigilias, las distintas misas de Navidad, las opciones de cada memoria o las aclamaciones. Las citas se leen en la Biblia de Lumina; el texto proclamado, las divisiones de versículos y la numeración litúrgica pueden diferir. Las referencias de salmos siguen la numeración bíblica de la fuente.','estudio-muted'),nodo('p','Datos de Ambo Liturgical Calendars, licencia MIT; adaptaciones argentinas por Lumina. Para 2026 se consultó el Calendario litúrgico para la Argentina de la Comisión Episcopal de Liturgia de la CEA.','estudio-muted'));cont.append(info);
     }
     function primerDomingoAdviento(y){const d=new Date(Date.UTC(y,10,27,12));d.setUTCDate(27+(7-d.getUTCDay())%7);return d.toISOString().slice(0,10);}
     async function mostrarLecturaLiturgica(tipo,cita){
