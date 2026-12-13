@@ -47,6 +47,31 @@ try {
     await page.waitForFunction(() => !!navigator.serviceWorker.controller && typeof obtenerDisponibilidadOfflineLumina === 'function', { }, {timeout:90000});
     await page.evaluate(() => window.luminaInicioPromise);
     assert.ok(await page.locator('#contenedor-libros button').count() > 60);
+    // Copia de seguridad selectiva en un perfil de navegador ficticio, sin Auth real.
+    const respaldo = await page.evaluate(async()=>{
+        const originales = obtenerMapaPersistenciaLuminaActual();
+        const clave = CLAVE_NOTAS;
+        await escribirPersistencia(clave,JSON.stringify({'test_1_1':[{id:'respaldo-a',texto:'Nota ficticia de respaldo'}]}));
+        const copia=obtenerDatosBackupLumina(['notas']);
+        const datos=extraerDatosRespaldoLumina(JSON.parse(JSON.stringify(copia)));
+        const soloNotas=Object.keys(copia.data).every(k=>k===clave)&&datos.categoriasDisponibles.includes('notas');
+        let rechaza=false;try{extraerDatosRespaldoLumina({format:'lumina-backup',data:{claveAjena:'no'}})}catch{rechaza=true}
+        await escribirPersistencia(clave,JSON.stringify({'test_1_1':[{id:'respaldo-b',texto:'Nota ficticia local'}]}));
+        await fusionarPersistenciaPorCategorias(datos.mapa,['notas']);
+        const fusion=leerPersistencia(clave,'{}');
+        await reemplazarPersistenciaPorCategorias(datos.mapa,['notas']);
+        const reemplazo=leerPersistencia(clave,'{}');
+        const ajenas=Object.entries(copia.data).some(([k])=>k!==clave);
+        return {soloNotas,rechaza,fusion,reemplazo,ajenas};
+    });
+    assert.ok(respaldo.soloNotas&&respaldo.rechaza&&!respaldo.ajenas);
+    assert.ok(respaldo.fusion.includes('Nota ficticia de respaldo')&&respaldo.fusion.includes('Nota ficticia local'),JSON.stringify(respaldo));
+    assert.ok(respaldo.reemplazo.includes('Nota ficticia de respaldo')&&!respaldo.reemplazo.includes('Nota ficticia local'));
+    await page.reload();await page.evaluate(()=>window.luminaInicioPromise);
+    assert.ok(await page.evaluate(()=>leerPersistencia(CLAVE_NOTAS,'{}').includes('Nota ficticia de respaldo')));
+    await page.evaluate(async()=>{await escribirPersistencia(CLAVE_NOTAS,'{}')});
+    console.log('Respaldo selectivo: notas, fusión, reemplazo, rechazo y persistencia correctos.');
+
     const inicial = await page.evaluate(async () => ({
         traducciones: await obtenerEstadoTraduccionesOfflineLumina(),
         app: await obtenerEstadoShellOfflineLumina(),
