@@ -17058,13 +17058,17 @@ const RECURSOS_OFFLINE_APP_SHELL = [
     './index.html'
 ];
 const RECURSOS_OFFLINE_APP_NUCLEO = [
-    './estudio.js',
-    './lumina.css',
-    './style.min.css',
-    './script.js'
+    './estudio.js?v=20',
+    './lumina.css?v=1',
+    './style.min.css?v=14',
+    './script.js?v=48',
+    './pwa-latest.js?v=1',
+    './pwa-contact.js?v=1',
+    './lecturas-liturgicas.json',
+    './introducciones-biblicas.json'
 ];
 const RECURSOS_OFFLINE_APP_COMPLEMENTARIOS = [
-    './assets/vendor/fontawesome/css/lumina-icons.css',
+    './assets/vendor/fontawesome/css/lumina-icons.css?v=1',
     './assets/vendor/fontawesome/webfonts/lumina-icons-solid.woff2',
     './assets/vendor/fontawesome/webfonts/lumina-icons-brands.woff2'
 ];
@@ -17288,28 +17292,34 @@ async function actualizarLuminaDesdeAviso() {
     }, 20000);
 }
 
+let cacheInfoWorkerLumina=null,cacheInfoPromiseLumina=null;
+async function obtenerCachesOfflineActivasLumina(){
+    const worker=navigator.serviceWorker?.controller;
+    const version=document.querySelector('meta[name="pwa-version"]')?.content;
+    if(!worker||!version)return null;
+    if(cacheInfoWorkerLumina===worker&&cacheInfoPromiseLumina)return cacheInfoPromiseLumina;
+    cacheInfoWorkerLumina=worker;
+    cacheInfoPromiseLumina=new Promise(resolve=>{
+        const channel=new MessageChannel();let timer;
+        const done=value=>{clearTimeout(timer);channel.port1.close();resolve(value);};
+        channel.port1.onmessage=e=>done(e.data?.version===version?e.data:null);
+        timer=setTimeout(()=>done(null),2500);
+        try{worker.postMessage({type:'LUMINA_OFFLINE_CACHES'},[channel.port2]);}catch{done(null);}
+    }).then(info=>{if(!info&&cacheInfoWorkerLumina===worker)cacheInfoPromiseLumina=null;return info;});
+    return cacheInfoPromiseLumina;
+}
 async function estaRecursoDisponibleEnCache(ruta) {
     if (!('caches' in window)) return false;
-
-    const scope = registroServiceWorkerLumina?.scope || navigator.serviceWorker?.controller?.scriptURL || window.location.href;
-    const candidatos = [
-        ruta,
-        String(ruta || '').replace(/^\.\//, ''),
-        new URL(ruta, window.location.href).href,
-        new URL(ruta, document.baseURI || window.location.href).href,
-        new URL(ruta, scope).href
-    ];
-
-    for (const candidato of candidatos) {
-        if (!candidato) continue;
-        const respuesta = await caches.match(candidato, { ignoreSearch: true });
-        if (respuesta) return true;
+    const info=await obtenerCachesOfflineActivasLumina();
+    if(!info)return false;
+    const scope=registroServiceWorkerLumina?.scope||document.baseURI;
+    const url=new URL(ruta,scope);
+    const esBiblioteca=/\/(?:biblia_catolica_completa|catena_aurea_completa|agustin_salmos)\.json$/i.test(url.pathname)||/\/tradicion\/[^/]+\.json$/i.test(url.pathname);
+    const nombres=esBiblioteca?[info.data]:[info.shell,info.runtime,info.fonts];
+    for(const cacheName of nombres.filter(Boolean)){
+        const respuesta=await caches.match(url.href,{cacheName,ignoreSearch:esBiblioteca});
+        if(respuesta?.ok)return true;
     }
-
-    const inventario = await obtenerInventarioCacheLumina();
-    const rutaNormalizada = normalizarRutaCacheLumina(ruta);
-    if (rutaNormalizada && inventario.rutas.has(rutaNormalizada)) return true;
-
     return false;
 }
 

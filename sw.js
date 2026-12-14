@@ -1,4 +1,4 @@
-const VERSION_CACHE = '4.296.101';
+const VERSION_CACHE = '4.296.102';
 // Actualizar cuando cambien los JSON de la Biblia o la Tradición.
 const VERSION_CACHE_DATA = '2026-12-01.9';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
@@ -16,7 +16,7 @@ const archivosShellCore = ["./pwa-latest.js?v=1",
   './pwa-contact.js?v=1',
   './lumina.css?v=1',
   './style.min.css?v=14',
-  './script.js?v=47',
+  './script.js?v=48',
   './estudio.js?v=20',
   './lecturas-liturgicas.json',
   './introducciones-biblicas.json'
@@ -359,4 +359,6 @@ self.addEventListener('fetch', evento => {if(new URL(evento.request.url).pathnam
 });
 
 // Actualizar estos datos en cada publicación.
-self.addEventListener('message',event=>{if(event.data?.type==='PWA_GET_RELEASE_NOTES'&&event.ports[0])event.ports[0].postMessage({"type":"PWA_RELEASE_NOTES","version":"4.296.101","notes":"La búsqueda comprueba la última publicación, permite saltar versiones intermedias y muestra las novedades acumuladas disponibles antes de instalar. Se conservan los datos.","history":[["4.296.100","Agregamos Contacto y sugerencias para enviar ideas, consultas o informes de errores con el nombre y la versión de la aplicación."],["4.296.101","La búsqueda comprueba la última publicación, permite saltar versiones intermedias y muestra las novedades acumuladas disponibles antes de instalar. Se conservan los datos."]]});});
+self.addEventListener('message',event=>{if(event.data?.type==='PWA_GET_RELEASE_NOTES'&&event.ports[0])event.ports[0].postMessage({"type":"PWA_RELEASE_NOTES","version":"4.296.102","notes":"El indicador de preparación sin conexión comprueba los archivos de la versión activa, sin confundirlos con cachés anteriores; conserva el detalle de biblioteca y traducciones.","history":[["4.296.100","Agregamos Contacto y sugerencias para enviar ideas, consultas o informes de errores con el nombre y la versión de la aplicación."],["4.296.101","La búsqueda comprueba la última publicación, permite saltar versiones intermedias y muestra las novedades acumuladas disponibles antes de instalar. Se conservan los datos."],["4.296.102","El indicador de preparación sin conexión comprueba los archivos de la versión activa, sin confundirlos con cachés anteriores; conserva el detalle de biblioteca y traducciones."]]});});
+
+self.addEventListener('message',event=>{if(event.data?.type==='LUMINA_OFFLINE_CACHES'&&event.ports[0])event.ports[0].postMessage({version:VERSION_CACHE,shell:CACHE_SHELL,runtime:CACHE_RUNTIME,data:CACHE_DATA,fonts:CACHE_FUENTES});});
