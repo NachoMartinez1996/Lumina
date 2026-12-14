@@ -1,4 +1,4 @@
-const VERSION_CACHE = '4.296.100';
+const VERSION_CACHE = '4.296.101';
 // Actualizar cuando cambien los JSON de la Biblia o la Tradición.
 const VERSION_CACHE_DATA = '2026-12-01.9';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
@@ -10,13 +10,13 @@ const CACHE_FUENTES = 'lumina-fonts-v1';
 const archivosFuentes = [];
 const APP_SHELL = './index.html';
 
-const archivosShellCore = [
+const archivosShellCore = ["./pwa-latest.js?v=1",
   './',
   './index.html',
   './pwa-contact.js?v=1',
   './lumina.css?v=1',
   './style.min.css?v=14',
-  './script.js?v=46',
+  './script.js?v=47',
   './estudio.js?v=20',
   './lecturas-liturgicas.json',
   './introducciones-biblicas.json'
@@ -245,7 +245,7 @@ self.addEventListener('activate', evento => {
   );
 });
 
-self.addEventListener('fetch', evento => {
+self.addEventListener('fetch', evento => {if(new URL(evento.request.url).pathname===new URL("pwa-release.json",self.registration.scope).pathname)return;
   const { request } = evento;
 
   if (request.method !== 'GET' || !esSolicitudHttp(request)) {
@@ -359,4 +359,4 @@ self.addEventListener('fetch', evento => {
 });
 
 // Actualizar estos datos en cada publicación.
-self.addEventListener('message',event=>{if(event.data?.type==='PWA_GET_RELEASE_NOTES'&&event.ports[0])event.ports[0].postMessage({"type":"PWA_RELEASE_NOTES","version":"4.296.100","notes":"Agregamos Contacto y sugerencias para enviar ideas, consultas o informes de errores con el nombre y la versión de la aplicación."});});
+self.addEventListener('message',event=>{if(event.data?.type==='PWA_GET_RELEASE_NOTES'&&event.ports[0])event.ports[0].postMessage({"type":"PWA_RELEASE_NOTES","version":"4.296.101","notes":"La búsqueda comprueba la última publicación, permite saltar versiones intermedias y muestra las novedades acumuladas disponibles antes de instalar. Se conservan los datos.","history":[["4.296.100","Agregamos Contacto y sugerencias para enviar ideas, consultas o informes de errores con el nombre y la versión de la aplicación."],["4.296.101","La búsqueda comprueba la última publicación, permite saltar versiones intermedias y muestra las novedades acumuladas disponibles antes de instalar. Se conservan los datos."]]});});

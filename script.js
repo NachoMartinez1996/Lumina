@@ -17263,14 +17263,17 @@ function actualizarAvisoNuevaVersionLumina(actualizando = false) {
     }
 }
 
+let comprobandoActualizacionLumina=false;
 async function actualizarLuminaDesdeAviso() {
-    if (recargaPendientePorActualizacion) return;
+    if (recargaPendientePorActualizacion||comprobandoActualizacionLumina) return;
     const registro = registroServiceWorkerLumina;
     if (!registro?.waiting) { marcarNuevaVersionLuminaDisponible(false); return; }
     if (!navigator.onLine) { lanzarToast('Volvé a conectarte para actualizar Lumina.'); return; }
+    const ofrecido=registro.waiting;comprobandoActualizacionLumina=true;
+    let worker;try{worker=await PWALatest.check(registro)}catch{lanzarToast('No se pudo comprobar la última publicación. Reintentá.');return}finally{comprobandoActualizacionLumina=false}
+    if(worker!==ofrecido){marcarNuevaVersionLuminaDisponible(Boolean(worker));lanzarToast('La versión pendiente cambió. Consultá sus novedades.');return;}
     recargaPendientePorActualizacion = true;
     actualizarAvisoNuevaVersionLumina(true);
-    const worker = registro.waiting;
     worker.postMessage({ type: 'SKIP_WAITING' });
     // No borrar cachés ni datos para instalar una versión ya preparada.
     setTimeout(() => {
@@ -17627,9 +17630,6 @@ async function registrarServiceWorker() {
         const revisarActualizacion = () => {
             const disponible = Boolean(registro.waiting && navigator.serviceWorker.controller);
             marcarNuevaVersionLuminaDisponible(disponible);
-            if (disponible && recargaPendientePorActualizacion) {
-                registro.waiting.postMessage({ type: 'SKIP_WAITING' });
-            }
         };
         const vigilarActualizacion = (worker) => {
             if (worker) worker.addEventListener('statechange', revisarActualizacion);
@@ -17650,7 +17650,7 @@ async function registrarServiceWorker() {
             revisarActualizacion();
             if (!navigator.onLine || Date.now() - ultimaConsultaActualizacion < 30000) return;
             ultimaConsultaActualizacion = Date.now();
-            void registro.update().then(revisarActualizacion).catch(revisarActualizacion);
+            void PWALatest.check(registro).then(revisarActualizacion).catch(revisarActualizacion);
         };
         window.addEventListener('focus', comprobarActualizacion);
         window.addEventListener('online', comprobarActualizacion);
@@ -18577,50 +18577,17 @@ function abrirSelectorImportacionLumina() {
 }
 
 async function limpiarCacheLumina() {
-    try {
-        if (!('serviceWorker' in navigator)) {
-            window.location.reload();
-            return;
-        }
-
-        const registro = registroServiceWorkerLumina || await navigator.serviceWorker.getRegistration('./');
-
-        if (registro) {
-            registroServiceWorkerLumina = registro;
-            recargaPendientePorActualizacion = true;
-
-            await registro.update();
-
-            if (registro.waiting) {
-                marcarNuevaVersionLuminaDisponible(true);
-                registro.waiting.postMessage({ type: 'SKIP_WAITING' });
-                lanzarToast('Actualizando Lumina a la versión más reciente...');
-                return;
-            }
-
-            if (registro.installing) {
-                lanzarToast('Buscando la versión más reciente de Lumina...');
-                return;
-            }
-        }
-
-        const cachesLumina = await caches.keys();
-        await Promise.all(
-            cachesLumina
-                .filter(nombre => nombre.startsWith('lumina-') && !nombre.startsWith('lumina-data-') && nombre !== CACHE_OFFLINE_TRADUCCIONES && !nombre.startsWith('lumina-fonts-'))
-                .map(nombre => caches.delete(nombre))
-        );
-
-        marcarNuevaVersionLuminaDisponible(false);
-        recargaPendientePorActualizacion = false;
-        lanzarToast('Caché de Lumina refrescado. Recargando...');
-        window.location.reload();
-    } catch (error) {
-        console.error('No se pudo limpiar/actualizar la caché de Lumina:', error);
-        recargaPendientePorActualizacion = false;
-        lanzarToast('No se pudo actualizar automáticamente. Recargando la app...');
-        window.location.reload();
-    }
+    if(comprobandoActualizacionLumina||recargaPendientePorActualizacion)return;
+    comprobandoActualizacionLumina=true;
+    try{
+        const registro=registroServiceWorkerLumina||await navigator.serviceWorker?.getRegistration('./');
+        if(!registro){lanzarToast('No está preparado el sistema de actualizaciones.');return;}
+        registroServiceWorkerLumina=registro;
+        const worker=await PWALatest.check(registro);
+        marcarNuevaVersionLuminaDisponible(Boolean(worker));
+        lanzarToast(worker?'Hay una versión nueva disponible. Consultá sus novedades antes de actualizar.':'No hay una versión pendiente en la última publicación comprobada.');
+    }catch{lanzarToast('No se pudo comprobar la última publicación. Reintentá con conexión.');}
+    finally{comprobandoActualizacionLumina=false;}
 }
 
 async function importarProgreso(evento) {
