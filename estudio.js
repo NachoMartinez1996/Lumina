@@ -6855,6 +6855,7 @@
         else if(vista==='cita-directa')inicio();
         else if(vista==='lectura-liturgica')mostrarLiturgia(fechaLiturgica);
         else if(vista==='introduccion')mostrarIndiceIntroducciones(false);
+        else if(vista==='historia-lectura')mostrarHistoria(false);
         else inicio();
     }
     function abrir() {
@@ -7037,7 +7038,39 @@
         body.append(grid);
     }
     async function abrirPasaje(l,c,v,tradicion=false){dialog.close();try{if(!await asegurarBibliaCargada({mostrar:false})||!referenciaBiblicaDisponible(l,c,v)){lanzarToast('Pasaje no disponible.');return;}await irAVersiculo(l,c,v);if(tradicion)await abrirPanel(l,c,v,obtenerTextoReferenciaBiblica(l,c,v));}catch(e){console.error(e);lanzarToast('No se pudo abrir el pasaje.');}}
-    function mostrarHistoria(){pantalla('historia','Historia de la salvación');body.append(nodo('p','Itinerario teológico y narrativo de la Biblia, no una cronología arqueológica. Las referencias son puntos de entrada a cada episodio.','estudio-muted'));for(const [t,desc,refs] of historia){const card=nodo('article',null,'estudio-entry');card.append(nodo('h3',t),nodo('p',desc));const r=nodo('div',null,'estudio-filter');refs.forEach(([l,c,v])=>r.append(boton(l+' '+c+','+v,()=>abrirPasaje(l,c,v))));card.append(r);body.append(card);}}
+    function mostrarHistoria(guardar=true){pantalla('historia','Historia de la salvación',guardar);body.append(nodo('p','Itinerario teológico y narrativo de la Biblia, no una cronología arqueológica. Las referencias son puntos de entrada a cada episodio.','estudio-muted'));for(const [t,desc,refs] of historia){const card=nodo('article',null,'estudio-entry');card.append(nodo('h3',t),nodo('p',desc));const r=nodo('div',null,'estudio-filter');refs.forEach(([l,c,v])=>r.append(boton(l+' '+c+','+v,()=>mostrarPasajeHistoria(l,c,v))));card.append(r);body.append(card);}}
+    async function mostrarPasajeHistoria(libro,capitulo,versiculo){
+        pantalla('historia-lectura',libro+' '+capitulo+','+versiculo);
+        const id=++ticket;
+        body.append(nodo('p','Cargando el texto bíblico…','estudio-muted'));
+        let ok=false;
+        try{ok=await asegurarBibliaCargada({mostrar:false});}catch(e){console.error(e);}
+        if(id!==ticket||!dialog.open)return;
+        body.replaceChildren();
+        body.append(nodo('p','Texto de la Biblia de Lumina. Estás leyendo dentro del itinerario; usá «Volver» para regresar a las etapas y elegir otro pasaje.','estudio-muted'));
+        if(!ok){body.append(nodo('p','No se pudo cargar la Biblia. Volvé a intentar cuando esté disponible.'));return;}
+        const disponibles=obtenerVersiculosLeiblesCapitulo(libro,capitulo);
+        if(!disponibles.includes(versiculo)){body.append(nodo('p','El versículo solicitado no está disponible en esta edición.'));return;}
+        const versos=obtenerPasajeLectio(libro,capitulo,1,Math.max(...disponibles));
+        if(!versos.length){body.append(nodo('p','No se pudo recuperar el texto de este capítulo.'));return;}
+        const card=nodo('article',null,'estudio-entry');
+        card.append(nodo('h3',libro+' '+capitulo));
+        for(const v of versos){
+            const p=nodo('p');
+            p.append(nodo('sup',String(v.versiculo)+' '),document.createTextNode(v.texto));
+            if(v.versiculo===versiculo){
+                p.style.background='var(--estudio-acento-suave, rgba(190,150,70,.14))';
+                p.style.borderRadius='.45rem';
+                p.style.padding='.45rem .55rem';
+                p.style.scrollMarginTop='1rem';
+                p.setAttribute('aria-current','location');
+            }
+            card.append(p);
+        }
+        body.append(card);
+        const nota=nodo('p','El versículo de referencia está resaltado.','estudio-muted');
+        body.append(nota);
+    }
 
 
     // Acceso directo a citas, sin conexión.
