@@ -7047,7 +7047,6 @@
         try{ok=await asegurarBibliaCargada({mostrar:false});}catch(e){console.error(e);}
         if(id!==ticket||!dialog.open)return;
         body.replaceChildren();
-        body.append(nodo('p','Texto de la Biblia de Lumina. Estás leyendo dentro del itinerario; usá «Volver» para regresar a las etapas y elegir otro pasaje.','estudio-muted'));
         if(!ok){body.append(nodo('p','No se pudo cargar la Biblia. Volvé a intentar cuando esté disponible.'));return;}
         const disponibles=obtenerVersiculosLeiblesCapitulo(libro,capitulo);
         if(!disponibles.includes(versiculo)){body.append(nodo('p','El versículo solicitado no está disponible en esta edición.'));return;}
@@ -7058,6 +7057,11 @@
         for(const v of versos){
             const p=nodo('p');
             p.append(nodo('sup',String(v.versiculo)+' '),document.createTextNode(v.texto));
+            if(fuenteTradicionParaLibro(libro)){
+                const t=boton('Tradición',()=>abrirPasaje(libro,capitulo,v.versiculo,true));
+                t.setAttribute('aria-label','Tradición de '+libro+' '+capitulo+','+v.versiculo);
+                p.append(document.createTextNode(' '),t);
+            }
             if(v.versiculo===versiculo){
                 p.style.background='var(--estudio-acento-suave, rgba(190,150,70,.14))';
                 p.style.borderRadius='.45rem';
