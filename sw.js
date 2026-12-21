@@ -1,4 +1,4 @@
-const VERSION_CACHE = '4.296.103';
+const VERSION_CACHE = '4.296.104';
 // Actualizar cuando cambien los JSON de la Biblia o la Tradición.
 const VERSION_CACHE_DATA = '2026-12-01.9';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
@@ -17,7 +17,7 @@ const archivosShellCore = ["./pwa-latest.js?v=1",
   './lumina.css?v=1',
   './style.min.css?v=14',
   './script.js?v=48',
-  './estudio.js?v=21',
+  './estudio.js?v=22',
   './lecturas-liturgicas.json',
   './introducciones-biblicas.json'
 ];
@@ -359,6 +359,6 @@ self.addEventListener('fetch', evento => {if(new URL(evento.request.url).pathnam
 });
 
 // Actualizar estos datos en cada publicación.
-self.addEventListener('message',event=>{if(event.data?.type==='PWA_GET_RELEASE_NOTES'&&event.ports[0])event.ports[0].postMessage({"type":"PWA_RELEASE_NOTES","version":"4.296.103","notes":"Ahora podés leer los capítulos vinculados desde Historia de la salvación sin salir del modal y volver al itinerario para elegir otro pasaje.","history":[["4.296.100","Agregamos Contacto y sugerencias para enviar ideas, consultas o informes de errores con el nombre y la versión de la aplicación."],["4.296.101","La búsqueda comprueba la última publicación, permite saltar versiones intermedias y muestra las novedades acumuladas disponibles antes de instalar. Se conservan los datos."],["4.296.102","El indicador de preparación sin conexión comprueba los archivos de la versión activa, sin confundirlos con cachés anteriores; conserva el detalle de biblioteca y traducciones."],["4.296.103","Ahora podés leer los capítulos vinculados desde Historia de la salvación sin salir del modal y volver al itinerario para elegir otro pasaje."]]});});
+self.addEventListener('message',event=>{if(event.data?.type==='PWA_GET_RELEASE_NOTES'&&event.ports[0])event.ports[0].postMessage({"type":"PWA_RELEASE_NOTES","version":"4.296.104","notes":"Se eliminó el texto aclaratorio redundante del lector de Historia de la salvación y se añadieron enlaces a la Tradición en los versículos que tienen comentarios disponibles.","history":[["4.296.104","Se eliminó el texto aclaratorio redundante del lector de Historia de la salvación y se añadieron enlaces a la Tradición en los versículos que tienen comentarios disponibles."],["4.296.100","Agregamos Contacto y sugerencias para enviar ideas, consultas o informes de errores con el nombre y la versión de la aplicación."],["4.296.101","La búsqueda comprueba la última publicación, permite saltar versiones intermedias y muestra las novedades acumuladas disponibles antes de instalar. Se conservan los datos."],["4.296.102","El indicador de preparación sin conexión comprueba los archivos de la versión activa, sin confundirlos con cachés anteriores; conserva el detalle de biblioteca y traducciones."]]});});
 
 self.addEventListener('message',event=>{if(event.data?.type==='LUMINA_OFFLINE_CACHES'&&event.ports[0])event.ports[0].postMessage({version:VERSION_CACHE,shell:CACHE_SHELL,runtime:CACHE_RUNTIME,data:CACHE_DATA,fonts:CACHE_FUENTES});});
