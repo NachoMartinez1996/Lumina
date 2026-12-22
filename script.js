@@ -17061,9 +17061,9 @@ const RECURSOS_OFFLINE_APP_NUCLEO = [
     './estudio.js?v=22',
     './lumina.css?v=1',
     './style.min.css?v=14',
-    './script.js?v=48',
+    './script.js?v=49',
     './pwa-latest.js?v=1',
-    './pwa-contact.js?v=1',
+    './pwa-contact.js?v=3',
     './lecturas-liturgicas.json',
     './introducciones-biblicas.json'
 ];

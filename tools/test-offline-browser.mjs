@@ -117,7 +117,7 @@ try {
     assert.equal(inicial.traducciones.evangeliosListos,0,'La descarga completa debe ser voluntaria');
     assert.equal(inicial.elegida,null);
     assert.equal(inicial.fuentes,17);
-    assert.equal(inicial.app.disponible,true);
+    assert.equal(inicial.app.disponible,true, 'Archivos esenciales ausentes en la caché activa: ' + JSON.stringify(inicial.app.faltantes));
     // El botón de compartir debe conservar contraste en ambos temas.
     const compartir = await page.evaluate(() => {
         const boton = document.getElementById('btn-compartir-enlace-lumina');

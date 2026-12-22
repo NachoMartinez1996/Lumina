@@ -74,6 +74,26 @@ if sw:
             if not re.search(r'\.(?:html|css|js|mjs|json|webmanifest|svg|png|webp|ico|woff2?|gif)(?:\?|$)',path,re.I): continue
             f=local_file(path)
             if f is not None: require(f.is_file(),'Recurso offline inexistente: '+path)
+
+    # La comprobación de la caché en la app debe pedir exactamente los mismos
+    # archivos que el worker instala, incluidos los parámetros de versión.
+    def recursos_lista(js, nombre):
+        match = re.search(r'\bconst\s+'+nombre+r'\s*=\s*\[([^\]]*)\]', js, re.S)
+        return set(re.findall(r'["\x27]([^"\x27\n]+)["\x27]', match.group(1))) if match else set()
+    script = (ROOT/'script.js').read_text(encoding='utf-8-sig')
+    shell = recursos_lista(script, 'RECURSOS_OFFLINE_APP_SHELL')
+    nucleo = recursos_lista(script, 'RECURSOS_OFFLINE_APP_NUCLEO')
+    worker = recursos_lista(source, 'archivosShellCore')
+    require(bool(shell and nucleo and worker), 'No se encontraron las listas de recursos offline esenciales')
+    require(shell | nucleo == worker,
+            'Desajuste de recursos esenciales entre script.js y sw.js: app='+str(sorted((shell | nucleo)-worker))+
+            '; worker='+str(sorted(worker-(shell | nucleo))))
+    html = (ROOT/'index.html').read_text(encoding='utf-8-sig')
+    referencias = set(re.findall(r'(?:src|href)="(?:\./)?([^"]+)"', html))
+    for ruta in worker:
+        if re.search(r'\.(?:js|css)\?v=', ruta):
+            require(ruta.removeprefix('./') in referencias,
+                    'Referencia de portada desactualizada para la caché: '+ruta)
 for w in warnings: print('AVISO:',w)
 for e in errors: print('ERROR:',e,file=sys.stderr)
 if errors: sys.exit(1)
