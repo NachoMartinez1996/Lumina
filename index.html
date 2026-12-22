@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="es-ar" class="lumina-full-ui">
 
-<head><meta name="pwa-version" content="4.296.109"><script src="./pwa-latest.js?v=1"></script>
+<head><meta name="pwa-version" content="4.296.110"><script src="./pwa-latest.js?v=1"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <meta name="description"
-        content="Lumina: Biblia católica con introducciones, Tradición, Catena Aurea, san Agustín y san Juan Crisóstomo, comparación de Evangelios, lecturas litúrgicas, Lectio Divina y modo sin conexión.">
+        content="Lumina: Biblia católica, búsqueda de conceptos y citas bíblicas, introducciones, Catena Aurea, san Agustín y san Juan Crisóstomo, Evangelios en paralelo, comparación de traducciones, lecturas litúrgicas, Lectio Divina y lectura sin conexión.">
     <title>Lumina - La Tradición Iluminando la Palabra</title>
     <link rel="icon" href="Favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="Favicon/favicon-32x32.png">
@@ -655,8 +655,8 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                     <div class="tutorial-hero-copy">
                         <p class="tutorial-kicker">Primer recorrido</p>
                         <h2 id="tutorial-titulo" class="tutorial-title">Guía práctica de Lumina</h2>
-                        <p class="tutorial-lead">Un recorrido por lo esencial: leer, escuchar, descubrir la Tradición, guardar hallazgos,
-                            estudiar la Escritura y rezar con Lectio o con las lecturas de la misa. Empezá por donde
+                        <p class="tutorial-lead">Un recorrido por lo esencial: leer un capítulo o una cita, escuchar, descubrir la Tradición,
+                            guardar hallazgos, estudiar la Escritura y rezar con Lectio o con las lecturas de la misa. Empezá por donde
                             quieras: no necesitás aprender todas las herramientas de una vez.</p>
                         <div class="tutorial-hero-actions">
                             <button type="button" class="tutorial-primary-button"
@@ -675,7 +675,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                     <ul class="tutorial-map">
                         <li class="tutorial-map-row">
                             <span class="tutorial-map-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span>
-                            <span>Elegí libro y capítulo</span>
+                            <span>Elegí libro y capítulo o buscá una cita</span>
                         </li>
                         <li class="tutorial-map-row">
                             <span class="tutorial-map-icon"><i class="fas fa-comment-dots" aria-hidden="true"></i></span>
@@ -705,7 +705,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                         <article class="tutorial-step-card">
                             <span class="tutorial-step-number">1</span>
                             <h4>Leé un capítulo</h4>
-                            <p>La portada te lleva por los libros. En la vista de capítulos podés abrir la introducción de cualquiera de los 73 libros, con autoría, contexto, género, estructura, teología y Tradición, o empezar a leer directamente. Dentro de cada capítulo podés avanzar, retroceder y marcar lectura.</p>
+                            <p>La portada te lleva por los libros o directamente a una cita bíblica. En la vista de capítulos podés abrir la introducción del libro o empezar a leer. Las 76 entradas de navegación corresponden a los 73 libros del canon católico y tres secciones complementarias. Dentro de cada capítulo podés avanzar, retroceder y marcar lo leído.</p>
                             <button type="button" onclick="abrirTutorialLecturaBasica()">
                                 <i class="fas fa-book-open" aria-hidden="true"></i>
                                 Abrir ejemplo
@@ -728,7 +728,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                             <span class="tutorial-step-number">3</span>
                             <h4>Guardá lo importante</h4>
                             <p>Usá la estrella para favoritos, el signo más para colecciones y el menú de tres puntos
-                                para escuchar, sumar a la cola, compartir, marcar o fijar una bienvenida.</p>
+                                para guardar un pasaje, escuchar, sumar a la cola, compartir, marcar o fijar una bienvenida. Abrí Guardados para consultar favoritos, pasajes y colecciones.</p>
                             <button type="button" onclick="abrirTutorialGuardadosLumina()">
                                 <i class="fas fa-floppy-disk" aria-hidden="true"></i>
                                 Abrir guardados
@@ -737,12 +737,15 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
 
                         <article class="tutorial-step-card">
                             <span class="tutorial-step-number">4</span>
-                            <h4>Buscá un hilo</h4>
-                            <p>Buscá palabras en versículos, comentarios y notas; después filtrá por libro o retomá una
-                                búsqueda reciente.</p>
+                            <h4>Buscá conceptos o citas</h4>
+                            <p>En el buscador del encabezado, del celular o del panel de búsqueda, escribí una palabra o frase para buscar en versículos, comentarios y notas. Filtrá por libro y retomá búsquedas recientes. También podés escribir una cita como <strong>Lc 5,1-13.17</strong> para leer solo esos versículos. Se admiten nombres completos, abreviaturas, coma o dos puntos, rangos y versículos no consecutivos.</p>
                             <button type="button" onclick="abrirTutorialBusquedaLumina()">
                                 <i class="fas fa-search" aria-hidden="true"></i>
                                 Buscar misericordia
+                            </button>
+                            <button type="button" onclick="abrirCitaDirectaLumina('Lucas 5,1-13.17')">
+                                <i class="fas fa-book-open" aria-hidden="true"></i>
+                                Probar una cita
                             </button>
                         </article>
 
@@ -783,7 +786,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                             <span class="tutorial-step-number">8</span>
                             <h4>Ubicá los ajustes</h4>
                             <p>La tuerca del header controla tema, voz, velocidad, temporizador y cola. En la pluma,
-                                Ajustes y Resguardo reúne nube, respaldos, caché y progreso. Si usás Google, la sesión se restaura cuando es posible y los cambios se sincronizan automáticamente.</p>
+                                Ajustes y Resguardo reúne nube, respaldos, búsqueda de actualizaciones y progreso. Si usás Google, la sesión se restaura cuando es posible y los cambios se sincronizan automáticamente.</p>
                             <button type="button" onclick="abrirTutorialAjustesLumina()">
                                 <i class="fas fa-cloud" aria-hidden="true"></i>
                                 Abrir resguardo
@@ -805,8 +808,22 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                                 consultá su biografía o el contexto de la fuente y filtrá sus comentarios por libro y capítulo.
                                 Desde cada comentario podés ir al pasaje bíblico. Santo Tomás de Aquino tiene una ficha
                                 especial como compilador de la <em>Catena Aurea</em>.</p>
-                            <button type="button" onclick="abrirEstudioLumina()">
-                                <i class="fas fa-book-open" aria-hidden="true"></i> Abrir Estudio bíblico
+                            <button type="button" onclick="abrirEstudioLumina('catalogo')">
+                                <i class="fas fa-book-open" aria-hidden="true"></i> Abrir biblioteca de autores
+                            </button>
+                        </article>
+                        <article class="tutorial-step-card">
+                            <h4>Ir a una cita bíblica</h4>
+                            <p>Desde Estudio bíblico, la portada o el buscador común, escribí la referencia y leé el pasaje elegido. Podés abrir el capítulo completo o consultar la Tradición del versículo cuando haya comentarios disponibles.</p>
+                            <button type="button" onclick="abrirCitaDirectaLumina('')">
+                                <i class="fas fa-book-open" aria-hidden="true"></i> Abrir lector de citas
+                            </button>
+                        </article>
+                        <article class="tutorial-step-card">
+                            <h4>Introducciones bíblicas</h4>
+                            <p>Consultá las fichas de los 73 libros y las tres entradas complementarias desde Estudio bíblico o la vista de capítulos. Son introducciones editoriales sobre autoría, contexto, género, estructura, teología y recepción en la Tradición; su revisión continúa.</p>
+                            <button type="button" onclick="abrirEstudioLumina('introducciones')">
+                                <i class="fas fa-book-open" aria-hidden="true"></i> Abrir introducciones
                             </button>
                         </article>
                         <article class="tutorial-step-card">
@@ -814,7 +831,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                             <p>Elegí Evangelios en paralelo dentro de Estudio bíblico. Buscá un acontecimiento,
                                 una enseñanza o una referencia, y combiná filtros de temática, tipo de relación,
                                 evangelista y cantidad de Evangelios. Leé los textos y accedé a la Tradición de cada versículo.</p>
-                            <button type="button" onclick="abrirEstudioLumina()">
+                            <button type="button" onclick="abrirEstudioLumina('paralelos')">
                                 <i class="fas fa-link" aria-hidden="true"></i> Explorar los paralelos
                             </button>
                         </article>
@@ -822,8 +839,8 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                             <h4>Compará traducciones bíblicas</h4>
                             <p>En Estudio bíblico, abrí Comparación bíblica, o tocá Comparar traducciones en el panel de un versículo de los Evangelios. Elegí las ediciones disponibles: Biblia de Lumina, Palabra de Dios para ti, texto griego (SBLGNT) y Vulgata Clementina en latín.</p>
                             <p>Usá Descargar para usar sin conexión en esa sección si querés disponer de todas las ediciones sin internet. La descarga es opcional y no hace falta para leer la Biblia habitual.</p>
-                            <button type="button" onclick="abrirEstudioLumina()">
-                                <i class="fas fa-book-open" aria-hidden="true"></i> Abrir Estudio bíblico
+                            <button type="button" onclick="abrirComparacionLumina()">
+                                <i class="fas fa-book-open" aria-hidden="true"></i> Abrir comparación bíblica
                             </button>
                         </article>
                         <article class="tutorial-step-card">
@@ -831,7 +848,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                             <p>En Estudio bíblico encontrás ocho etapas con referencias navegables, desde la creación
                                 hasta la Iglesia apostólica. Es un itinerario teológico y narrativo, no una cronología
                                 histórica exhaustiva.</p>
-                            <button type="button" onclick="abrirEstudioLumina()">
+                            <button type="button" onclick="abrirEstudioLumina('historia')">
                                 <i class="fas fa-route" aria-hidden="true"></i> Explorar el itinerario
                             </button>
                         </article>
@@ -840,8 +857,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                             <p>En Modos y Oración, elegí La Palabra de hoy para consultar la celebración y las
                                 referencias de la misa. Cambiá de fecha y abrí las lecturas en la Biblia de Lumina;
                                 cuando haya comentarios disponibles, podés acceder a ellos desde el versículo.</p>
-                            <p>El calendario de referencia cubre 2026 y 2027, con ajustes argentinos y algunas
-                                particularidades locales pendientes. No sustituye al leccionario oficial.</p>
+                            <p>Elegí el calendario romano general o la adaptación parcial al calendario argentino (CEA) en el selector de La Palabra de hoy. Podés cambiarlo en cualquier momento; la elección se conserva en este dispositivo. Cubre 2026 y 2027 y no sustituye al leccionario oficial.</p>
                             <button type="button" onclick="abrirLiturgiaLumina()">
                                 <i class="fas fa-book-open" aria-hidden="true"></i> Abrir La Palabra de hoy
                             </button>
@@ -857,7 +873,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                     <div class="tutorial-steps-grid">
                         <article class="tutorial-step-card">
                             <h4>Prepará Lumina sin conexión</h4>
-                            <p>Abrí Lumina con internet y dejá que se prepare el contenido esencial. Después podés leer, estudiar, rezar y guardar tus datos localmente. Consultá el indicador de conexión para conocer el estado de la descarga; las traducciones adicionales se preparan aparte. La escucha depende de las voces disponibles en tu dispositivo.</p>
+                            <p>Abrí Lumina con internet y esperá a que el indicador del encabezado confirme que está lista sin conexión. Después podés leer, estudiar, buscar, rezar y guardar tus datos localmente. Las traducciones adicionales se descargan por separado desde Comparación bíblica; la escucha offline depende de las voces disponibles en tu dispositivo. La nube, la búsqueda de nuevas versiones y el envío por servicios externos requieren conexión.</p>
                         </article>
                         <article class="tutorial-step-card">
                             <h4>Entrá con Google si lo necesitás</h4>
@@ -865,7 +881,21 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                         </article>
                         <article class="tutorial-step-card">
                             <h4>Cuidá tus perfiles y respaldos</h4>
-                            <p>Si cambiás de cuenta, cada perfil conserva sus propios datos. Los datos locales anteriores solo se vinculan con tu consentimiento; si quedan sin vincular, podés volver a ellos desde Ajustes y Resguardo cuando aparezca esa opción. Exportá un respaldo antes de restablecer Lumina.</p>
+                            <p>Si cambiás de cuenta, cada perfil conserva sus propios datos. Los datos locales anteriores solo se vinculan con tu consentimiento; si quedan sin vincular, podés volver a ellos desde Ajustes y Resguardo cuando aparezca esa opción. Exportá un respaldo por categorías antes de restablecer Lumina. Al restaurarlo, podés elegir qué recuperar y si fusionar o reemplazar las categorías seleccionadas.</p>
+                        </article>
+                        <article class="tutorial-step-card">
+                            <h4>Instalá y actualizá Lumina</h4>
+                            <p>Usá la invitación de instalación o el menú del navegador para añadir Lumina a tu dispositivo. Cuando haya una nueva versión, consultá sus novedades y elegí cuándo actualizar. También podés buscar actualizaciones manualmente desde Ajustes y Resguardo. Actualizar no equivale a restablecer ni requiere borrar tus datos.</p>
+                            <button type="button" onclick="abrirTutorialAjustesLumina()">
+                                <i class="fas fa-arrows-rotate" aria-hidden="true"></i> Ver ajustes
+                            </button>
+                        </article>
+                        <article class="tutorial-step-card">
+                            <h4>Contacto y sugerencias</h4>
+                            <p>En la pluma, elegí Contacto y sugerencias. Podés preparar una consulta, idea o informe de error con la versión de Lumina y elegir WhatsApp, Telegram, correo electrónico o copiar el mensaje para enviarlo después.</p>
+                            <button type="button" data-pwa-contact-open aria-haspopup="dialog" aria-controls="pwa-contact-dialog">
+                                <i class="fas fa-comment-dots" aria-hidden="true"></i> Abrir contacto
+                            </button>
                         </article>
                     </div>
                 </section>
@@ -889,7 +919,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                         <div class="tutorial-gesture-item">
                             <span><i class="fas fa-feather-alt" aria-hidden="true"></i></span>
                             <strong>Pluma</strong>
-                            <p>Reúne la guía, Modos y Oración, Estudio bíblico, La Palabra de hoy y el resguardo de datos.</p>
+                            <p>Reúne la guía, Modos y Oración, Estudio bíblico, La Palabra de hoy, contacto y resguardo de datos.</p>
                         </div>
                         <div class="tutorial-gesture-item">
                             <span><i class="fas fa-star" aria-hidden="true"></i></span>
@@ -911,6 +941,11 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                             <strong>Tuerca</strong>
                             <p>Cambia tema, voz, velocidad, temporizador, cola y detención global del audio.</p>
                         </div>
+                        <div class="tutorial-gesture-item">
+                            <span><i class="fas fa-search" aria-hidden="true"></i></span>
+                            <strong>Lupa</strong>
+                            <p>Busca una palabra o abre una cita bíblica; no hace falta volver a la portada.</p>
+                        </div>
                     </div>
                 </section>
 
@@ -918,7 +953,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                     <div>
                         <p class="tutorial-kicker">Para acompañar a alguien nuevo</p>
                         <h3>Un recorrido de cinco minutos</h3>
-                        <p>Abrí un capítulo, tocá un versículo para mostrar Tradición, Referencias y notas; después
+                        <p>Abrí un capítulo o buscá una cita, tocá un versículo para mostrar Tradición, Referencias y notas; después
                             mostrá cómo conocer a un autor y guardar un hallazgo. Desde la pluma, abrí La Palabra de hoy
                             o Estudio bíblico según lo que le interese. Con eso la persona ya entiende el corazón de Lumina;
                             las demás herramientas pueden descubrirse a su ritmo.</p>
@@ -1021,7 +1056,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                         <p>Esta guía no intenta explicar todo de golpe: abre un recorrido práctico para leer un
                             capítulo, tocar un versículo, ver Tradición, Referencias y notas, escuchar con cola y
                             temporizador, guardar hallazgos, buscar, activar concordancias, rezar con Lectio y
-                            descubrir las introducciones bíblicas, la biblioteca patrística, los Evangelios en paralelo, la comparación de traducciones, la historia de la salvación y las lecturas litúrgicas. También explica cómo preparar la lectura sin conexión, sincronizar y cuidar tus datos.</p>
+                            descubrir las introducciones bíblicas, la biblioteca patrística, los Evangelios en paralelo, la comparación de traducciones, la historia de la salvación y las lecturas litúrgicas. También explica cómo buscar citas desde cualquier vista, preparar la lectura sin conexión, actualizar, sincronizar y cuidar tus datos.</p>
 
                         <div class="panel-lumina-herramientas">
                             <button type="button"
@@ -1052,7 +1087,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                         <div class="panel-lumina-bloque">
                             <h3>Recorrido mínimo</h3>
                             <ul class="panel-lumina-glosario">
-                                <li><strong>Leé:</strong> elegí libro y capítulo desde la portada.</li>
+                                <li><strong>Leé:</strong> elegí libro y capítulo o escribí una cita, como Lucas 5,1-13.17, en el buscador común.</li>
                                 <li><strong>Explorá:</strong> tocá un versículo para abrir Tradición, Referencias y
                                     notas.</li>
                                 <li><strong>Estudiá y rezá:</strong> en Modos y Oración, explorá Estudio bíblico, La Palabra de hoy
@@ -1064,7 +1099,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                                 <li><strong>Compartí:</strong> convertí un versículo, una colección o una Lectio en algo
                                     enviable.</li>
                                 <li><strong>Cuidá:</strong> entrá en la pluma, sección Ajustes y Resguardo, para nube,
-                                    respaldos, caché para modo sin conexión y progreso de lectura.</li>
+                                    respaldos, actualizaciones y progreso de lectura. El indicador del encabezado te informa si la biblioteca ya está preparada sin conexión.</li>
                             </ul>
                         </div>
                     </div>
@@ -1137,14 +1172,14 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                                 <span class="panel-lumina-cta-icon" aria-hidden="true">📖</span>
                                 <span class="panel-lumina-cta-copy">
                                     <strong>La Palabra de hoy</strong>
-                                    <span>Consultá las referencias de la misa por fecha, leé la Biblia y profundizá con la Tradición.</span>
+                                    <span>Consultá las referencias de la misa por fecha, elegí el calendario romano general o la adaptación argentina y profundizá con la Tradición.</span>
                                 </span>
                             </button>
                             <button type="button" class="panel-lumina-cta panel-lumina-cta-stack" onclick="abrirEstudioLumina()">
                                 <span class="panel-lumina-cta-icon" aria-hidden="true">📚</span>
                                 <span class="panel-lumina-cta-copy">
                                     <strong>Estudio bíblico</strong>
-                                    <span>Conocé a los Padres de la Iglesia, explorá Evangelios en paralelo, compará traducciones y recorré la historia de la salvación.</span>
+                                    <span>Explorá autores y comentarios de la Tradición, Evangelios en paralelo, historia de la salvación, citas directas, introducciones, comparación bíblica y lecturas litúrgicas.</span>
                                 </span>
                             </button>
 
@@ -1177,7 +1212,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                         <p>Hoy <em>Lumina</em> reúne la Biblia católica, una biblioteca de la Tradición y herramientas
                             para el estudio y la oración. Podés partir de un versículo, de un autor, de una enseñanza
                             evangélica o de la celebración litúrgica del día, y volver siempre a la Escritura.
-                            También podés escuchar, anotar, guardar, compartir y continuar tu camino de lectura.</p>
+                            También podés escuchar, anotar, guardar, compartir y continuar tu camino de lectura. Lumina es una aplicación web que podés instalar desde un navegador compatible, sin necesidad de una tienda de aplicaciones.</p>
 
                         <h3>Una Biblia acompañada por la Tradición</h3>
                         <p>El centro sigue siendo la Escritura. Alrededor de ella aparecen ayudas que buscan servir al
@@ -1186,7 +1221,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                             imagen o una promesa resuenan en otros pasajes. Los comentarios de la Tradición, especialmente la <em>Catena Aurea</em> de santo Tomás de
                             Aquino para los cuatro Evangelios, los comentarios de san Agustín para los Salmos y las selecciones de san Juan Crisóstomo para los Hechos de los Apóstoles, ayudan a leer con compañía, con memoria y con Iglesia.
                         </p>
-                        <p>La Biblia está disponible en su totalidad, mientras que el acompañamiento de la Tradición se amplía progresivamente. En Hechos están representadas las 55 homilías de san Juan Crisóstomo mediante una selección en castellano, con la primera homilía íntegra según la edición histórica inglesa y una revisión exegética inicial de las homilías II–IV. No es aún una edición integral ni crítica del conjunto. Las atribuciones y la documentación bibliográfica se conservan;
+                        <p>La Biblia católica está disponible en su totalidad: 73 libros y tres entradas complementarias para los suplementos de Ester, Daniel y la Carta de Jeremías. El acompañamiento de la Tradición se amplía progresivamente; no todos los libros ni versículos incluyen comentarios. En Hechos están representadas las 55 homilías de san Juan Crisóstomo mediante una selección en castellano, con la primera homilía íntegra según la edición histórica inglesa y una revisión exegética inicial de las homilías II–IV. No es aún una edición integral ni crítica del conjunto. Las atribuciones y la documentación bibliográfica se conservan;
                             cuando una identidad es discutida o desconocida, se presenta como tal. No todos los
                             autores citados son Padres de la Iglesia ni todos sus escritos tienen la misma autoridad
                             doctrinal.</p>
@@ -1213,16 +1248,14 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                         <p>La Palabra de hoy permite acercarte a las lecturas de la misa, consultar la celebración
                             y el tiempo litúrgico, cambiar de fecha y leer los pasajes desde la Biblia de Lumina.
                             Cuando hay comentarios disponibles, podés profundizar en ellos de la mano de la Tradición.
-                            Su calendario de referencia cubre 2026 y 2027, con ajustes argentinos. Los textos que se
+                            Su calendario de referencia cubre 2026 y 2027. Podés elegir el calendario romano general (predeterminado) o la adaptación parcial argentina de la CEA desde el selector de la sección; la elección queda guardada en el dispositivo y puede cambiarse sin conexión. Los textos que se
                             muestran son los de la Biblia de Lumina, no una transcripción del leccionario oficial;
                             pueden faltar celebraciones propias, vigilias y variantes. La sección indica sus fuentes
                             y su alcance, y está preparada para consultarse sin conexión.</p>
 
                         <h3>Herramientas para estudiar, rezar y volver</h3>
                         <ul>
-                            <li><strong>Búsqueda con memoria:</strong> Buscá palabras o frases en versículos,
-                                comentarios y notas. Filtrá por libro o por Evangelios, y retomá tus búsquedas
-                                recientes cuando quieras seguir un hilo.</li>
+                            <li><strong>Búsqueda de conceptos y citas:</strong> El mismo buscador del encabezado, del celular y del panel reconoce palabras o frases en versículos, comentarios y notas, o una cita como Lucas 5,1-13.17. Las búsquedas de conceptos pueden filtrarse por libro o por Evangelios y retomarse desde el historial. Las citas abren un lector con los versículos seleccionados; también está disponible desde la portada y Estudio bíblico.</li>
                             <li><strong>Concordancias vivas:</strong> Activá las concordancias y tocá una palabra para
                                 descubrir cómo ese concepto aparece y se ilumina en otros pasajes.</li>
                             <li><strong>Panel del versículo:</strong> Tocá un versículo para pasar de la lectura al
@@ -1232,7 +1265,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                                 comentarios de la Tradición y pasajes elegidos para Lectio Divina. También podés
                                 ajustar la velocidad, armar una cola, ver qué queda pendiente, usar temporizador para
                                 dormir y continuar desde el último versículo escuchado.</li>
-                            <li><strong>Diario espiritual integrado:</strong> Guardá favoritos, escribí notas
+                            <li><strong>Diario espiritual integrado:</strong> Guardá favoritos y pasajes, escribí notas
                                 personales, armá colecciones temáticas y conservá tus Lectios dentro de la misma
                                 experiencia.</li>
                             <li><strong>Lectio Divina con memoria:</strong> Elegí un pasaje, rezalo en las etapas de
@@ -1268,7 +1301,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                         <p>La tuerca del header reúne los ajustes inmediatos de experiencia: tema, voz, velocidad,
                             temporizador, cola y detener lectura. La pluma, en cambio, guarda los modos contemplativos,
                             la Palabra de bienvenida, Lectio Divina, Estudio bíblico, La Palabra de hoy y Ajustes y
-                            Resguardo: nube, exportación, restauración, caché y reinicio del progreso de lectura. La idea es que tu camino espiritual siga siendo tuyo:
+                            Resguardo: nube, exportación por categorías, restauración por fusión o reemplazo, búsqueda manual de actualizaciones y reinicio del progreso de lectura. El indicador del encabezado distingue la aplicación preparada, la biblioteca y las traducciones adicionales. Cuando hay una actualización, podés consultar sus novedades antes de instalarla, sin borrar tus datos. En la pluma también encontrás Contacto y sugerencias. La idea es que tu camino espiritual siga siendo tuyo:
                             Lumina lo acompaña, lo resguarda y lo deja disponible para volver.</p>
 
                         <p>La Biblia no necesita volverse nueva; nosotros sí necesitamos nuevas puertas para entrar en
@@ -1322,15 +1355,15 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                             <em>Lumina</em>.
                         </p>
                         <ul class="panel-lumina-glosario">
+                            <li><strong>Calendario litúrgico:</strong> Organiza las celebraciones y tiempos del año litúrgico. En La Palabra de hoy podés elegir el calendario romano general o la adaptación parcial argentina.</li>
                             <li><strong>Canon bíblico:</strong> Conjunto de libros reconocidos por la Iglesia como Sagrada Escritura. El canon católico comprende 73 libros.</li>
                             <li><strong>Catena Aurea:</strong> Es una "cadena de oro". Una obra donde Santo Tomás de
                                 Aquino seleccionó y entrelazó comentarios de los Padres y otros autores eclesiásticos
                                 sobre los cuatro Evangelios. Es compilador de la obra, no autor de todos los textos citados.</li>
                             <li><strong>Cf:</strong> Significa "confróntese" o "comparar con", una invitación a ver la
                                 armonía entre dos pasajes.</li>
-                            <li><strong>Concordancias:</strong> Son los puentes entre versículos. Si un texto te remite
-                                a otro, <em>Lumina</em> te permite viajar entre ellos para descubrir cómo la Escritura
-                                se explica a sí misma.</li>
+                            <li><strong>Cita bíblica:</strong> Identifica el libro, el capítulo y los versículos. En Lucas 5,1-13.17, el 5 es el capítulo, el guion señala el rango y el punto añade el versículo 17. Lumina acepta también abreviaturas y dos puntos.</li>
+                            <li><strong>Concordancias:</strong> Son puentes entre versículos mediante palabras y conceptos. Al activarlas, podés tocar palabras resaltadas para seguir un hilo de lectura. Las Referencias relacionadas del panel de un versículo ofrecen otro camino para consultar textos vinculados.</li>
                             <li><strong>Doctor de la Iglesia:</strong> Título que la Iglesia concede a determinados santos
                                 por el valor eminente de su enseñanza. Un Doctor no es necesariamente un Padre de la Iglesia:
                                 santo Tomás de Aquino, por ejemplo, pertenece a la Edad Media.</li>
@@ -1396,7 +1429,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                             eso, el funcionamiento principal sigue viviendo en tu dispositivo mediante una base local
                             robusta (<i>IndexedDB</i>).</p>
                         <p>Si iniciás sesión con Google, Lumina puede guardar una copia cifrada en tránsito dentro de tu
-                            espacio de Firebase para sincronizar notas, favoritos, progreso, pasajes, colecciones, Lectio y
+                            espacio de Firebase para sincronizar notas, favoritos, progreso, pasajes, colecciones, Lectio, búsquedas recientes y
                             preferencias compatibles entre tus dispositivos. Si la sesión sigue disponible, Lumina intenta restaurarla al abrirse y sincroniza los cambios pendientes cuando hay conexión. Podés sincronizar manualmente si lo necesitás.</p>
                         <p>Al cambiar de cuenta, los datos de cada perfil se mantienen separados. Si hay datos locales anteriores sin vincular, Lumina te pide autorización antes de asociarlos a una cuenta. Algunas preferencias, como la voz y las traducciones descargadas, son propias de cada dispositivo.</p>
 
@@ -1452,8 +1485,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                                 <span class="panel-lumina-cta-icon" aria-hidden="true">📂</span>
                                 <span class="panel-lumina-cta-copy">
                                     <strong>Restaurar datos</strong>
-                                    <span>Cargá un respaldo y decidí qué partes de Lumina querés recuperar en este o en
-                                        otro dispositivo.</span>
+                                    <span>Cargá un respaldo, elegí qué categorías recuperar y decidí si fusionarlas con tus datos o reemplazar esas categorías.</span>
                                 </span>
                             </button>
 
@@ -1461,9 +1493,8 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                                 onclick="limpiarCacheLumina()">
                                 <span class="panel-lumina-cta-icon" aria-hidden="true">🧹</span>
                                 <span class="panel-lumina-cta-copy">
-                                    <strong>Limpiar caché</strong>
-                                    <span>Refrescá la aplicación para asegurarte de estar usando la versión más
-                                        reciente. No elimina tu actividad, solo actualiza el sistema.</span>
+                                    <strong>Buscar actualizaciones</strong>
+                                    <span>Comprobá la última publicación con conexión. Si hay una versión nueva, podés consultar sus novedades y decidir cuándo instalarla. No borra tu actividad ni la caché manualmente.</span>
                                 </span>
                             </button>
 
@@ -1486,8 +1517,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                                 <span class="panel-lumina-cta-icon" aria-hidden="true">⚠️</span>
                                 <span class="panel-lumina-cta-copy">
                                     <strong>Restablecer Lumina</strong>
-                                    <span>Borrá todo el contenido local para empezar desde cero. <b>Solo usalo si ya
-                                            hiciste una copia de seguridad.</b></span>
+                                    <span>Borrá tus datos locales y los recursos descargados para empezar desde cero en este dispositivo. <b>Hacé primero una copia de seguridad; necesitarás conexión para volver a preparar la biblioteca.</b></span>
                                 </span>
                             </button>
                         </div>
@@ -1781,7 +1811,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
             class="bg-[#fcfaf7] dark:bg-[#1a1d23] p-6 rounded-xl border-2 border-oro max-w-sm w-full mx-4 shadow-2xl transform transition-all">
             <h3 class="text-xl font-bold text-oro mb-2">¿Restablecer Lumina?</h3>
             <p class="text-gray-600 dark:text-gray-400 text-sm mb-6">Esta acción no se puede deshacer. Se borrarán tus
-                notas, favoritos, pasajes, progreso, preferencias y el contenido local de Lumina en este dispositivo.</p>
+                notas, favoritos, pasajes, colecciones, Lectio, progreso, preferencias y recursos descargados de Lumina en este dispositivo. Hacé un respaldo antes de continuar; necesitarás conexión para volver a preparar la biblioteca.</p>
             <div class="flex gap-3 justify-end">
                 <button type="button" onclick="cerrarModalConfirmacionResetLumina()"
                     class="px-4 py-2 text-gray-500 hover:text-gray-700 dark:hover:text-white transition-colors font-semibold">
@@ -1835,28 +1865,26 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                     profundidad y sentido eclesial: Biblia, Tradición, estudio, oración, escucha y memoria personal
                     en un mismo lugar.</p>
                 <p>No hace falta conocer todas sus herramientas desde el primer día. Empezá leyendo un capítulo; cuando
-                    un versículo te llame, tocalo para abrir Tradición, Referencias y notas. O entrá en la pluma,
-                    elegí Modos y Oración y comenzá por La Palabra de hoy. La Escritura sigue siendo el centro.</p>
+                    un versículo te llame, tocalo para abrir Tradición, Referencias y notas. Si ya sabés qué pasaje necesitás, escribí una cita como Lucas 5,1-13.17 en el buscador común. O entrá en la pluma, elegí Modos y Oración y comenzá por La Palabra de hoy. La Escritura sigue siendo el centro.</p>
                 <h3>Para empezar</h3>
                 <ul>
                     <li><strong>Leé con compañía:</strong> Recorré la Biblia católica y descubrí la
-                        <em>Catena Aurea</em> en los Evangelios, a san Agustín en los Salmos y a san Juan Crisóstomo en Hechos. Las introducciones de los 73 libros te ayudan a situar la lectura.
+                        <em>Catena Aurea</em> en los Evangelios, a san Agustín en los Salmos y selecciones de san Juan Crisóstomo en Hechos. Las introducciones de los 73 libros te ayudan a situar la lectura.
                     </li>
                     <li><strong>Entrá en el versículo:</strong> Tocá el texto para ver Tradición, Referencias
                         relacionadas y tus notas personales en un mismo panel.</li>
                     <li><strong>Profundizá:</strong> En Estudio bíblico conocé a los Padres y otros autores de la
                         Tradición, leé los Evangelios en paralelo, compará ediciones en español, griego y latín, y recorré la historia de la salvación.</li>
-                    <li><strong>Rezá con la Iglesia:</strong> Consultá La Palabra de hoy o elegí un pasaje para
-                        Lectio Divina.</li>
+                    <li><strong>Rezá con la Iglesia:</strong> Consultá La Palabra de hoy, con calendario romano general y una adaptación argentina, o rezá un pasaje con Lectio Divina.</li>
                     <li><strong>Escuchá a tu ritmo:</strong> Ajustá la voz y la velocidad, organizá tu cola
                         y retomá la escucha cuando quieras.</li>
-                    <li><strong>Guardá y rezá:</strong> Conservá favoritos, notas, pasajes, colecciones, Lectios y progreso de lectura.</li>
+                    <li><strong>Guardá y rezá:</strong> Conservá favoritos, notas, pasajes, colecciones, Lectios y progreso de lectura. Personalizá la Palabra de bienvenida desde Modos y Oración.</li>
                     <li><strong>Compartí y resguardá:</strong> Enviá textos, tarjetas, PDFs o enlaces importables, y
                         respaldá tus datos cuando lo necesites. Si elegís entrar con Google, podés continuar tu camino en otros dispositivos mediante sincronización automática.</li>
                 </ul>
-                <p>Podés usar Lumina sin cuenta y, una vez preparado el contenido esencial, sin conexión. Las traducciones adicionales tienen una descarga opcional. Instalá la app desde tu navegador si querés tenerla siempre a mano.</p>
+                <p>Podés usar Lumina sin cuenta y, cuando el indicador confirme que la biblioteca está preparada, sin conexión. Las ediciones adicionales tienen una descarga opcional. Instalá la app desde un navegador compatible si querés tenerla siempre a mano.</p>
                 <p>La <strong>guía práctica</strong> te lleva paso a paso. <strong>Sobre Lumina</strong> explica el
-                    espíritu del proyecto y cómo se ordenan sus herramientas.</p>
+                    espíritu del proyecto y cómo se ordenan sus herramientas. Si tenés ideas o encontrás un error, abrí Contacto y sugerencias en la pluma.</p>
             </div>
 
             <!-- Botones de inicio -->
@@ -2212,7 +2240,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <span class="footer-firma text-blue-600 font-medium">
                 Ignacio Ariel Martinez. <br>
-                <span class="opacity-90">Rosario (Argentina). 2026.</span><br><small class="opacity-90">Versión 4.296.109</small>
+                <span class="opacity-90">Rosario (Argentina). 2026.</span><br><small class="opacity-90">Versión 4.296.110</small>
             </span>
             <button type="button" onclick="abrirModalCompartir()"
                 class="btn-compartir inline-flex items-center justify-center px-6 py-2 rounded-full border border-oro/20 bg-oro/10 text-oro font-semibold transition hover:bg-oro/20 hover:border-oro/30">
@@ -2226,8 +2254,8 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
     <audio id="sonido-guardar" src="paperflip.wav" preload="none"></audio>
     <audio id="audio-celebracion-biblia" src="Crown_of_the_Altar.mp3" preload="none"></audio>
     <audio id="audio-celebracion-libro" src="Morning_in_the_Oratory.mp3" preload="none"></audio>
-    <script src="script.js?v=50" defer></script>
-    <script src="estudio.js?v=23" defer></script>
+    <script src="script.js?v=51" defer></script>
+    <script src="estudio.js?v=24" defer></script>
     <div id="lumina-release-panel" hidden>
     <button type="button" id="aviso-nueva-version-lumina" class="aviso-nueva-version-lumina hidden" aria-live="polite">
         <span class="aviso-nueva-version-icon" aria-hidden="true">
@@ -2291,6 +2319,6 @@ later.onclick=()=>{deferred=worker;details.open=false;void sync();};reopen.oncli
 details.addEventListener('toggle',()=>{if(!details.open)return;const w=worker,id=++request;note.textContent='Consultando novedades…';if(!w){note.textContent='No hay una versión pendiente.';return;}const channel=new MessageChannel();const finish=value=>{channel.port1.close();if(id===request&&worker===w)note.textContent=value;};const timer=setTimeout(()=>finish('No hay novedades detalladas disponibles para esta versión.'),2500);channel.port1.onmessage=e=>{clearTimeout(timer);const d=e.data;finish(PWALatest.format(d));};try{w.postMessage({type:'PWA_GET_RELEASE_NOTES'},[channel.port2]);}catch{clearTimeout(timer);finish('No se pudieron consultar las novedades.');}});
 new MutationObserver(()=>void sync()).observe(button,{attributes:true,attributeFilter:['hidden','class','data-update-state','disabled']});window.addEventListener('focus',()=>void sync());navigator.serviceWorker?.addEventListener('controllerchange',()=>void sync());void sync();})();
 </script>
-<script defer src="./pwa-contact.js?v=3" data-app="Lumina" data-version="4.296.109" data-whatsapp="5493413504208" data-telegram="+5493413504208" data-email="ignaciomartinez21@hotmail.com"></script></body>
+<script defer src="./pwa-contact.js?v=3" data-app="Lumina" data-version="4.296.110" data-whatsapp="5493413504208" data-telegram="+5493413504208" data-email="ignaciomartinez21@hotmail.com"></script></body>
 
 </html>

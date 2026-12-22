@@ -17058,10 +17058,10 @@ const RECURSOS_OFFLINE_APP_SHELL = [
     './index.html'
 ];
 const RECURSOS_OFFLINE_APP_NUCLEO = [
-    './estudio.js?v=23',
+    './estudio.js?v=24',
     './lumina.css?v=1',
     './style.min.css?v=14',
-    './script.js?v=50',
+    './script.js?v=51',
     './pwa-latest.js?v=1',
     './pwa-contact.js?v=3',
     './lecturas-liturgicas.json',
@@ -17474,7 +17474,7 @@ function obtenerEstadoIndicadorConexion(disponibilidad) {
         if (appLista && !bibliotecaLista) {
             return {
                 texto: "App offline lista, guardando biblioteca...",
-                tooltip: "La app ya quedó guardada para abrirse sin internet. Lumina está terminando de conservar Biblia, Catena y Agustín.",
+                tooltip: "La app ya quedó guardada para abrirse sin internet. Lumina está terminando de conservar la Biblia y los comentarios de la Tradición.",
                 toast: "La app offline ya está lista. La biblioteca todavía se está guardando.",
                 estado: "online-data-syncing"
             };
@@ -17509,7 +17509,7 @@ function obtenerEstadoIndicadorConexion(disponibilidad) {
     if (appLista && !bibliotecaLista) {
         return {
             texto: "Sin conexión: falta biblioteca guardada",
-            tooltip: "La app está guardada, pero faltan Biblia, Catena o Agustín para usar Lumina plenamente sin internet.",
+            tooltip: "La app está guardada, pero todavía faltan textos de la Biblia o comentarios de la Tradición para usar Lumina plenamente sin internet.",
             toast: "Sin conexión. La app abre, pero todavía falta guardar la biblioteca completa.",
             estado: "offline-data-missing"
         };

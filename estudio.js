@@ -6867,13 +6867,13 @@
         body.append(nodo('p','Profundizá en la Escritura de la mano de la Tradición.','estudio-muted'));
         const grid=nodo('div',null,'estudio-grid');
         for(const [nombre,desc,accion] of [
-            ['Conocé a los Padres de la Iglesia','Explorá los autores de la Tradición y todos sus comentarios.',()=>mostrarCatalogo()],
-            ['Evangelios en paralelo','Leé los relatos correspondientes y accedé a sus comentarios.',()=>mostrarParalelos()],
-            ['Historia de la salvación','Recorré los grandes momentos del relato bíblico.',()=>mostrarHistoria()],
-            ['Ir a una cita bíblica','Escribí una referencia y leé directamente los versículos.',()=>mostrarCitaDirectaLumina()],
-            ['La Palabra de hoy','Consultá las lecturas de la misa y sus comentarios.',()=>mostrarLiturgia(hoyLiturgico())],
-            ['Comparación bíblica','Leé los Evangelios en español, griego y latín.',()=>mostrarComparacion()],
-            ['Introducciones bíblicas','Conocé el contexto, género, estructura y teología de cada libro.',()=>mostrarIndiceIntroducciones()]
+            ['Conocé a los Padres de la Iglesia','Consultá las fichas de autores y fuentes y los comentarios disponibles.',()=>mostrarCatalogo()],
+            ['Evangelios en paralelo','Compará relatos y enseñanzas de los Evangelios, con filtros y acceso a la Tradición.',()=>mostrarParalelos()],
+            ['Historia de la salvación','Recorré ocho etapas del relato bíblico con referencias navegables.',()=>mostrarHistoria()],
+            ['Ir a una cita bíblica','Escribí una cita, como Lc 5,1-13.17, y leé los versículos elegidos.',()=>mostrarCitaDirectaLumina()],
+            ['La Palabra de hoy','Consultá las lecturas por fecha y elegí el calendario romano general o la adaptación argentina.',()=>mostrarLiturgia(hoyLiturgico())],
+            ['Comparación bíblica','Compará los cuatro Evangelios en dos ediciones españolas, griego y latín; descargalos para leer sin conexión.',()=>mostrarComparacion()],
+            ['Introducciones bíblicas','Conocé el contexto, género, estructura, teología y Tradición de los 73 libros y las entradas complementarias.',()=>mostrarIndiceIntroducciones()]
         ]){const b=boton('',accion,'estudio-card');b.append(nodo('strong',nombre),nodo('span',desc,'estudio-muted'));grid.append(b);}
         body.append(grid);
     }
@@ -7455,7 +7455,14 @@
     }
     window.abrirIntroduccionLumina=(libro)=>{abrir();mostrarIntroduccion(libro);};
 
-    window.abrirEstudioLumina=()=>{abrir();inicio();};
+    window.abrirEstudioLumina=(seccion='inicio')=>{
+        abrir();
+        if(seccion==='catalogo')return mostrarCatalogo();
+        if(seccion==='paralelos')return mostrarParalelos();
+        if(seccion==='historia')return mostrarHistoria();
+        if(seccion==='introducciones')return mostrarIndiceIntroducciones();
+        inicio();
+    };
     document.addEventListener('click',event=>{const b=event.target.closest?.('.estudio-autor-enlace');if(!b)return;const nombre=b.textContent;abrir();mostrarFicha(claveAutor(nombre));});
     // Pure indexing is exposed only for the test harness when there is no real browser.
     if(typeof window.__luminaEstudioTest==='function')window.__luminaEstudioTest({indexar,claveAutor,separarAtribucion,paralelos,historia,perfiles,agruparPasajes,coincidenciasParalelos,parsearCitaLiturgica,tituloCitaLiturgica,primerDomingoAdviento,moverFechaLiturgica,interpretarCitaDirectaLumina,seleccionarVersiculosCitaDirectaLumina,esEntradaCitaDirectaLumina});

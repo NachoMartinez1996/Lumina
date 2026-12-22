@@ -193,6 +193,32 @@ try {
     await page.setViewportSize({width:393,height:851});
     console.log('Búsqueda común offline: citas, rangos discontinuos, errores, conceptos y panel de resultados correctos.');
 
+    // Ayuda actualizada y accesos directos a las herramientas desde la guía.
+    assert.ok((await page.locator('#modal-bienvenida').textContent()).includes('Lucas 5,1-13.17'));
+    assert.ok((await page.locator('#lumina-seccion-sobre').textContent()).includes('Búsqueda de conceptos y citas'));
+    assert.ok((await page.locator('#lumina-seccion-sobre').textContent()).includes('calendario romano general'));
+    assert.ok((await page.locator('#lumina-seccion-ajustes').textContent()).includes('Buscar actualizaciones'));
+    await page.evaluate(() => abrirTutorialLumina());
+    const guia = page.locator('#vista-tutorial');
+    const estudioAyuda = page.locator('dialog.estudio-dialog[open]');
+    for (const [boton, titulo] of [
+        ['Abrir biblioteca de autores','Conocé a los Padres de la Iglesia'],
+        ['Explorar los paralelos','Evangelios en paralelo'],
+        ['Explorar el itinerario','Historia de la salvación'],
+        ['Abrir introducciones','Introducciones bíblicas'],
+        ['Abrir comparación bíblica','Comparación bíblica'],
+        ['Abrir lector de citas','Ir a una cita bíblica']
+    ]) {
+        await guia.getByRole('button',{name:boton,exact:true}).click();
+        await estudioAyuda.getByRole('heading',{name:titulo,exact:true}).waitFor();
+        await estudioAyuda.evaluate(d=>d.close());
+    }
+    await guia.getByRole('button',{name:'Abrir contacto',exact:true}).click();
+    assert.equal(await page.locator('#pwa-contact-dialog').isVisible(),true);
+    await page.locator('#pwa-contact-close').click();
+    await page.evaluate(()=>volverDesdeTutorial());
+    console.log('Ayuda: bienvenida, Sobre Lumina, actualizaciones y accesos de la guía comprobados sin conexión.');
+
     // Abrir un Evangelio distinto del que se consultó al solicitar la descarga.
     await page.evaluate(() => abrirComparacionLumina('Evangelio según San Lucas',1,1));
     await page.waitForFunction(() => document.querySelectorAll('dialog[open] article p.estudio-prosa').length >= 4, {}, {timeout:90000});
