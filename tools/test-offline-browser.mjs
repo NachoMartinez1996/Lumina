@@ -161,6 +161,38 @@ try {
     assert.ok(await page.locator('#contenedor-libros button').count() > 60);
     assert.equal(await page.evaluate(async () => (await obtenerDisponibilidadOfflineLumina()).listoParaOffline),true);
     assert.equal(await page.evaluate(async () => (await obtenerEstadoTraduccionesOfflineLumina()).disponible),true);
+    // El buscador común distingue citas de conceptos incluso después de reabrir offline.
+    const lectorCita = page.locator('dialog.estudio-dialog[open]');
+    await page.locator('#btn-buscar-movil').click();
+    await page.locator('#busqueda-input-movil').fill('Lc 5,1-13.17');
+    await page.locator('#btn-ejecutar-busqueda-movil').click();
+    await page.waitForFunction(() => document.querySelectorAll('dialog.estudio-dialog[open] article sup').length === 14);
+    assert.deepEqual(await lectorCita.locator('article sup').allTextContents(), [1,2,3,4,5,6,7,8,9,10,11,12,13,17].map(v=>v+' '));
+    await lectorCita.evaluate(d => d.close());
+    await page.locator('#busqueda-input-movil').fill('Lucas 99,1');
+    await page.locator('#busqueda-input-movil').press('Enter');
+    await lectorCita.getByText('Ese capítulo no existe', {exact:false}).waitFor();
+    await lectorCita.evaluate(d => d.close());
+    await page.setViewportSize({width:1366,height:768});
+    await page.locator('#busqueda-input').fill('Lucas 5: 1-13');
+    await page.locator('#busqueda-input').press('Enter');
+    await page.waitForFunction(() => document.querySelectorAll('dialog.estudio-dialog[open] article sup').length===13);
+    await lectorCita.evaluate(d=>d.close());
+    await page.locator('#busqueda-input').fill('misericordia');
+    await page.locator('#btn-ejecutar-busqueda-desktop').click();
+    await page.waitForFunction(() => document.getElementById('contador-busqueda').textContent.includes('misericordia') &&
+        !document.getElementById('panel-busqueda').classList.contains('translate-x-full'));
+    assert.equal(await lectorCita.count(),0);
+    await page.locator('#busqueda-panel-input').fill('Jn 3,16');
+    await page.locator('#btn-ejecutar-busqueda-panel').click();
+    await page.waitForFunction(() => document.querySelectorAll('dialog.estudio-dialog[open] article sup').length===1);
+    assert.equal((await lectorCita.locator('article sup').textContent()).trim(),'16');
+    await lectorCita.evaluate(d=>d.close());
+    assert.equal(await page.locator('#busqueda-panel-input').inputValue(),'misericordia');
+    await page.evaluate(()=>{limpiarBusqueda(true);mostrarBuscadorMovil(false);});
+    await page.setViewportSize({width:393,height:851});
+    console.log('Búsqueda común offline: citas, rangos discontinuos, errores, conceptos y panel de resultados correctos.');
+
     // Abrir un Evangelio distinto del que se consultó al solicitar la descarga.
     await page.evaluate(() => abrirComparacionLumina('Evangelio según San Lucas',1,1));
     await page.waitForFunction(() => document.querySelectorAll('dialog[open] article p.estudio-prosa').length >= 4, {}, {timeout:90000});

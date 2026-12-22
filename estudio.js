@@ -7096,14 +7096,25 @@
         'Heb Hb Hebreos','Sant Stgo St Santiago','1Pe 1Ped 1P 1Pedro IPe','2Pe 2Ped 2P 2Pedro IIPe','1Jn 1Juan 1J IJn','2Jn 2Juan 2J IIJn','3Jn 3Juan 3J IIIJn',
         'Jds Jud Judas','Ap Apo Apoc Apocalipsis'
     ];
+    function resolverLibroCitaLumina(nombre,libros){
+        const clave=normalizarLibroCitaLumina(nombre);
+        return libros.find((l,i)=>normalizarLibroCitaLumina(l.nombre)===clave ||
+            (aliasCitaLumina[i]||'').split(' ').some(a=>normalizarLibroCitaLumina(a)===clave));
+    }
+    // Distingue una referencia de una búsqueda libre. Las citas con un libro
+    // reconocido y una numeración inválida también llegan al lector para dar
+    // el mismo diagnóstico que en la portada.
+    function esEntradaCitaDirectaLumina(valor,libros){
+        const entrada=String(valor||'').trim().replace(/[–—−]/g,'-');
+        const m=entrada.match(/^(.+?[\p{L})])\s*\.?\s*\d+(?=\s*(?:[,:]|$))/u);
+        return !!m && !!resolverLibroCitaLumina(m[1],libros);
+    }
     function interpretarCitaDirectaLumina(valor,libros){
         const entrada=String(valor||'').trim().replace(/[–—−]/g,'-');
         if(!entrada||entrada.length>180)return {error:'Escribí una cita bíblica, por ejemplo Lucas 5,1-13.17.'};
         const m=entrada.match(/^(.+?[\p{L})])\s*\.?\s*(\d+)\s*(?:[,:]\s*(.+))?$/u);
         if(!m)return {error:'Usá un libro y un capítulo, con los versículos después de una coma o dos puntos.'};
-        const clave=normalizarLibroCitaLumina(m[1]);
-        const libro=libros.find((l,i)=>normalizarLibroCitaLumina(l.nombre)===clave ||
-            (aliasCitaLumina[i]||'').split(' ').some(a=>normalizarLibroCitaLumina(a)===clave));
+        const libro=resolverLibroCitaLumina(m[1],libros);
         if(!libro)return {error:'No se reconoce el libro bíblico. Probá con su nombre completo.'};
         const capitulo=Number(m[2]);
         if(!(Array.isArray(libro.caps)?libro.caps.includes(capitulo):capitulo>=1&&capitulo<=libro.caps))return {error:'Ese capítulo no existe en '+libro.nombre+'.'};
@@ -7170,6 +7181,7 @@
         }
         resultado.append(card,boton('Abrir en el capítulo completo',()=>abrirPasaje(libro,capitulo,versiculos[0])));
     }
+    window.esCitaDirectaLumina=valor=>esEntradaCitaDirectaLumina(valor,obtenerTodosLosLibros());
     window.abrirCitaDirectaLumina=(valor='')=>{abrir();mostrarCitaDirectaLumina(String(valor));};
 
     // Leccionario: calendario romano general de Ambo (MIT) y ajustes nacionales.
@@ -7446,5 +7458,5 @@
     window.abrirEstudioLumina=()=>{abrir();inicio();};
     document.addEventListener('click',event=>{const b=event.target.closest?.('.estudio-autor-enlace');if(!b)return;const nombre=b.textContent;abrir();mostrarFicha(claveAutor(nombre));});
     // Pure indexing is exposed only for the test harness when there is no real browser.
-    if(typeof window.__luminaEstudioTest==='function')window.__luminaEstudioTest({indexar,claveAutor,separarAtribucion,paralelos,historia,perfiles,agruparPasajes,coincidenciasParalelos,parsearCitaLiturgica,tituloCitaLiturgica,primerDomingoAdviento,moverFechaLiturgica,interpretarCitaDirectaLumina,seleccionarVersiculosCitaDirectaLumina});
+    if(typeof window.__luminaEstudioTest==='function')window.__luminaEstudioTest({indexar,claveAutor,separarAtribucion,paralelos,historia,perfiles,agruparPasajes,coincidenciasParalelos,parsearCitaLiturgica,tituloCitaLiturgica,primerDomingoAdviento,moverFechaLiturgica,interpretarCitaDirectaLumina,seleccionarVersiculosCitaDirectaLumina,esEntradaCitaDirectaLumina});
 })();

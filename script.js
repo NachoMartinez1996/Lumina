@@ -17058,10 +17058,10 @@ const RECURSOS_OFFLINE_APP_SHELL = [
     './index.html'
 ];
 const RECURSOS_OFFLINE_APP_NUCLEO = [
-    './estudio.js?v=22',
+    './estudio.js?v=23',
     './lumina.css?v=1',
     './style.min.css?v=14',
-    './script.js?v=49',
+    './script.js?v=50',
     './pwa-latest.js?v=1',
     './pwa-contact.js?v=3',
     './lecturas-liturgicas.json',
@@ -17832,9 +17832,17 @@ async function iniciarLumina() {
     poblarSelectorFiltroLibroFavoritos();
 
     const realizarBusqueda = (terminoPreferido = '') => {
+        const termino = normalizarTerminoBusqueda(terminoPreferido || obtenerTerminoBusquedaActual());
+        if (window.esCitaDirectaLumina?.(termino) && typeof window.abrirCitaDirectaLumina === 'function') {
+            // El lector de citas y los resultados de conceptos son independientes.
+            // Conservamos el término anterior del panel y su filtro; la nueva cita
+            // queda editable en el mismo lector que se abre desde la portada.
+            sincronizarInputsBusqueda(terminoBusquedaActual);
+            window.abrirCitaDirectaLumina(termino);
+            return;
+        }
         filtroLibroBusquedaActual = normalizarFiltroLibroBusqueda(filtroLibroBusquedaSelect?.value || filtroLibroBusquedaActual);
         sincronizarSelectorFiltroLibroBusqueda();
-        const termino = normalizarTerminoBusqueda(terminoPreferido || obtenerTerminoBusquedaActual());
         mostrarResultadosBusqueda(termino);
     };
 
@@ -17856,6 +17864,8 @@ async function iniciarLumina() {
     if (btnBuscarMovil) {
         btnBuscarMovil.addEventListener('click', () => mostrarBuscadorMovil());
     }
+
+    document.getElementById('btn-ejecutar-busqueda-desktop')?.addEventListener('click', () => realizarBusqueda(busquedaInput?.value));
 
     if (btnEjecutarBusquedaMovil) {
         btnEjecutarBusquedaMovil.addEventListener('click', () => realizarBusqueda(busquedaInputMovil?.value));
