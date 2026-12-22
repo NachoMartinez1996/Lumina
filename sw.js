@@ -1,4 +1,4 @@
-const VERSION_CACHE = '4.296.106';
+const VERSION_CACHE = '4.296.107';
 // Actualizar cuando cambien los JSON de la Biblia o la Tradición.
 const VERSION_CACHE_DATA = '2026-12-01.9';
 const CACHE_SHELL = `lumina-shell-${VERSION_CACHE}`;
@@ -13,7 +13,7 @@ const APP_SHELL = './index.html';
 const archivosShellCore = ["./pwa-latest.js?v=1",
   './',
   './index.html',
-  './pwa-contact.js?v=2',
+  './pwa-contact.js?v=3',
   './lumina.css?v=1',
   './style.min.css?v=14',
   './script.js?v=48',
@@ -359,6 +359,6 @@ self.addEventListener('fetch', evento => {if(new URL(evento.request.url).pathnam
 });
 
 // Actualizar estos datos en cada publicación.
-self.addEventListener('message',event=>{if(event.data?.type==='PWA_GET_RELEASE_NOTES'&&event.ports[0])event.ports[0].postMessage({"type":"PWA_RELEASE_NOTES","version":"4.296.106","notes":"Se corrigió la referencia de estudio.js en la portada para que coincida con la caché del service worker y evitar fallos en la optimización de producción.","history":[["4.296.106","Se corrigió la referencia de estudio.js en la portada para que coincida con la caché del service worker y evitar fallos en la optimización de producción."],["4.296.100","Agregamos Contacto y sugerencias para enviar ideas, consultas o informes de errores con el nombre y la versión de la aplicación."],["4.296.101","La búsqueda comprueba la última publicación, permite saltar versiones intermedias y muestra las novedades acumuladas disponibles antes de instalar. Se conservan los datos."],["4.296.102","El indicador de preparación sin conexión comprueba los archivos de la versión activa, sin confundirlos con cachés anteriores; conserva el detalle de biblioteca y traducciones."]]});});
+self.addEventListener('message',event=>{if(event.data?.type==='PWA_GET_RELEASE_NOTES'&&event.ports[0])event.ports[0].postMessage({"type":"PWA_RELEASE_NOTES","version":"4.296.107","notes":"Rediseñamos Contacto y sugerencias con la identidad visual de Lumina en ambos temas y trasladamos su acceso al menú de la pluma para recuperar el espacio del pie de página.","history":[["4.296.107","Rediseñamos Contacto y sugerencias con la identidad visual de Lumina en ambos temas y trasladamos su acceso al menú de la pluma para recuperar el espacio del pie de página."],["4.296.106","Se corrigió la referencia de estudio.js en la portada para que coincida con la caché del service worker y evitar fallos en la optimización de producción."],["4.296.100","Agregamos Contacto y sugerencias para enviar ideas, consultas o informes de errores con el nombre y la versión de la aplicación."],["4.296.101","La búsqueda comprueba la última publicación, permite saltar versiones intermedias y muestra las novedades acumuladas disponibles antes de instalar. Se conservan los datos."],["4.296.102","El indicador de preparación sin conexión comprueba los archivos de la versión activa, sin confundirlos con cachés anteriores; conserva el detalle de biblioteca y traducciones."]]});});
 
 self.addEventListener('message',event=>{if(event.data?.type==='LUMINA_OFFLINE_CACHES'&&event.ports[0])event.ports[0].postMessage({version:VERSION_CACHE,shell:CACHE_SHELL,runtime:CACHE_RUNTIME,data:CACHE_DATA,fonts:CACHE_FUENTES});});

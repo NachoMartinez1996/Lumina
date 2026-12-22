@@ -47,6 +47,42 @@ try {
     await page.waitForFunction(() => !!navigator.serviceWorker.controller && typeof obtenerDisponibilidadOfflineLumina === 'function', { }, {timeout:90000});
     await page.evaluate(() => window.luminaInicioPromise);
     assert.ok(await page.locator('#contenedor-libros button').count() > 60);
+    // Contacto integrado al menú de Lumina, adaptable y con el tema activo.
+    assert.equal(await page.locator('footer [data-pwa-contact-open]').count(),0);
+    const abrirContacto = page.locator('.panel-lumina-nav [data-pwa-contact-open]');
+    assert.equal(await abrirContacto.count(),1);
+    const contacto = page.locator('#pwa-contact-dialog');
+    await page.evaluate(() => abrirPanelLumina());
+    await abrirContacto.click();
+    assert.equal(await contacto.isVisible(),true);
+    const aspectoContacto = await contacto.evaluate(d => {
+        const oscuro = document.body.classList.contains('dark');
+        const medir = () => {
+            const estilo = getComputedStyle(d);
+            const r = d.getBoundingClientRect();
+            const cierre = d.querySelector('#pwa-contact-close').getBoundingClientRect();
+            return { fondo: estilo.backgroundColor, ajustado: r.width <= innerWidth && r.height <= innerHeight &&
+                d.scrollWidth <= d.clientWidth + 1 && cierre.top >= r.top && cierre.bottom <= r.bottom };
+        };
+        document.body.classList.remove('dark');
+        const claro = medir();
+        document.body.classList.add('dark');
+        const noche = medir();
+        document.body.classList.toggle('dark', oscuro);
+        return { claro, noche };
+    });
+    assert.equal(aspectoContacto.claro.fondo,'rgb(252, 250, 247)');
+    assert.equal(aspectoContacto.noche.fondo,'rgb(26, 29, 35)');
+    assert.ok(aspectoContacto.claro.ajustado && aspectoContacto.noche.ajustado);
+    await contacto.locator('#pwa-contact-kind').selectOption('Consulta');
+    await contacto.locator('#pwa-contact-message').fill('Mensaje ficticio de prueba');
+    const correoContacto = new URL(await contacto.locator('#pwa-contact-mail').getAttribute('href'));
+    assert.ok(correoContacto.searchParams.get('body').includes('Motivo: Consulta\n\nMensaje ficticio de prueba'));
+    await contacto.locator('#pwa-contact-close').click();
+    assert.equal(await contacto.isVisible(),false);
+    await page.waitForFunction(() => document.activeElement === document.querySelector('.panel-lumina-nav [data-pwa-contact-open]'));
+    await page.evaluate(() => cerrarPanelLumina());
+    console.log('Contacto: menú, temas, tamaño, enlace de mensaje y retorno de foco correctos.');
     // Copia de seguridad selectiva en un perfil de navegador ficticio, sin Auth real.
     const respaldo = await page.evaluate(async()=>{
         const originales = obtenerMapaPersistenciaLuminaActual();
