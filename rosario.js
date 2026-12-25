@@ -25,12 +25,15 @@ const MYSTERIES=[
 const GROUPS=["joy","light","sorrow","glory"];
 const I18N={
 es:{
+voiceSettings:"Voces del Rosario",voiceChoice:"Voz de la oración",voiceAutomatic:"Automática (según el idioma)",voiceUnavailable:"No hay voces de este idioma instaladas. Revisá la síntesis de voz de tu dispositivo.",voiceLatinMissing:"No hay una voz latina instalada. Si aparece una italiana, podés elegirla como aproximación al latín eclesiástico; no es una voz latina.",voiceItalian:"Italiano (aproximación al latín eclesiástico)",voiceSavedMissing:"La voz guardada no está disponible en este dispositivo.",voiceHelp:"Cada idioma conserva su propia voz en este dispositivo. Las voces sin conexión dependen del sistema.",
 title:"Santo Rosario",tag:"La Tradición iluminando la Palabra",back:"Volver a Lumina",settings:"Prepará tu oración",
 language:"Idioma de las oraciones",mysteries:"Misterios",suggestion:"Sugeridos para hoy",all:"Los veinte misterios",begin:"Comenzar a rezar",continue:"Continuar donde quedé",restart:"Comenzar de nuevo",stop:"Volver a elegir",prev:"Anterior",next:"Siguiente",finish:"Terminar y guardar",listen:"Escuchar",silence:"Detener voz",noVoice:"La voz no está disponible en este dispositivo.",pause:"Pausa contemplativa",prayers:"Oraciones",progress:"Progreso",completed:"Rosario concluido",doneText:"Que la contemplación de Cristo dé fruto en tu vida.",history:"Rosarios concluidos en este dispositivo",saveHistory:"Guardar un historial local de oración (opcional)",optional:"Opciones de oración",bible:"Leer la Biblia de Lumina en cada misterio",patristic:"Meditación en diálogo con la Tradición",litanies:"Letanías lauretanas completas",fatima:"Jaculatoria de Fátima",voc:"Jaculatoria por las vocaciones",open:"Comenzar con",credo:"Credo de los Apóstoles",psalm:"Invocación sálmica",psalmHint:"Invocación sálmica: Sal 70 (69), 2",psalmRef:"Sal 70 (69), 2",mode:"Modalidad de oración",solo:"Individual",together:"Acompañado",modeHelp:"En la oración acompañada se distinguen la primera parte y la respuesta de las tres oraciones principales.",leader:"Guía",response:"Respuesta",finale:"Oración mariana final",angelus:"Ángelus con sus tres Avemarías",regina:"Regina Caeli y tres Avemarías",paschal:"En Pascua se acostumbra rezar el Regina Caeli. Podés elegirlo, sin cambio automático.",pope:"Por las intenciones del Santo Padre",intention:"Intención personal (queda en este dispositivo)",intentionHelp:"Opcional. No se sincroniza ni se envía a ningún servicio.",intentionShow:"Intención ofrecida",pet:"Pedimos el fruto de este misterio:",verse:"Pasaje bíblico",verseEdition:"Biblia de Lumina (en español)",bibleMissing:"No se pudo cargar el pasaje. Podés continuar rezando sin conexión.",trad:"Para contemplar",tradText:"Meditá esta petición a la luz de la Escritura y de la Tradición viva de la Iglesia. Los comentarios patrísticos verificables se consultan en la biblioteca de Lumina.",noteMarian:"Esta referencia evoca la alabanza bíblica a María; no relata directamente el dogma de la Asunción.",noteCrown:"Esta imagen apocalíptica se aplica tradicionalmente a María, sin ser una narración literal de su coronación.",prayerCross:"Señal de la Cruz",prayerFather:"Padrenuestro",prayerMary:"Avemaría",prayerGlory:"Gloria",prayerFatima:"Jaculatoria de Fátima",prayerVoc:"Oración por las vocaciones",prayerSalve:"Salve Regina",prayerLit:"Letanías lauretanas",prayerAngelus:"Ángelus",prayerRegina:"Regina Caeli",prayerCreed:"Símbolo de los Apóstoles",prayerPsalm:"Invocación sálmica",prayerClose:"Señal de la Cruz",mysteryNumber:"Misterio",of:"de",readFull:"Leer el pasaje completo",notSynced:"La oración y el progreso se guardan solamente en este dispositivo. La lectura bíblica utiliza el texto local de Lumina.",voiceInfo:"La lectura por voz depende de las voces instaladas. No se descargan grabaciones.",shortMyst:"Misterio",faith:"Por la fe, la esperanza y la caridad",explanation:"Las peticiones de cada misterio son propuestas de meditación; no forman parte de una fórmula obligatoria.",choose:"Elegí",saved:"Se guardó el avance",resumed:"Avance recuperado",full:"Rosario completo"},
 en:{
+voiceSettings:"Rosary voices",voiceChoice:"Prayer voice",voiceAutomatic:"Automatic (by language)",voiceUnavailable:"No voices for this language are installed. Check your device’s text-to-speech settings.",voiceLatinMissing:"No Latin voice is installed. If an Italian voice is listed, you may select it as an approximation of ecclesiastical Latin; it is not a Latin voice.",voiceItalian:"Italian (approximate ecclesiastical Latin)",voiceSavedMissing:"The saved voice is unavailable on this device.",voiceHelp:"Each language keeps its own voice on this device. Offline voices depend on the system.",
 title:"Holy Rosary",tag:"Tradition illuminating the Word",back:"Back to Lumina",settings:"Prepare your prayer",
 language:"Prayer language",mysteries:"Mysteries",suggestion:"Suggested for today",all:"All twenty mysteries",begin:"Begin praying",continue:"Resume prayer",restart:"Start again",stop:"Change selection",prev:"Previous",next:"Next",finish:"Finish and save",listen:"Read aloud",silence:"Stop voice",noVoice:"Speech is unavailable on this device.",pause:"A moment of contemplation",prayers:"Prayers",progress:"Progress",completed:"Rosary completed",doneText:"May contemplation of Christ bear fruit in your life.",history:"Rosaries completed on this device",saveHistory:"Keep a local prayer history (optional)",optional:"Prayer options",bible:"Read Lumina's Bible for each mystery",patristic:"Meditation in dialogue with Tradition",litanies:"Complete Litany of Loreto",fatima:"Fatima prayer",voc:"Prayer for vocations",open:"Opening prayer",credo:"Apostles' Creed",psalm:"Psalm invocation",psalmHint:"Psalm invocation: Ps 70 (69):2",psalmRef:"Ps 70 (69):2",mode:"Prayer mode",solo:"Individual",together:"Together",modeHelp:"In group prayer the opening part and the response of the three main prayers are shown separately.",leader:"Leader",response:"Response",finale:"Closing Marian prayer",angelus:"Angelus with its three Hail Marys",regina:"Regina Caeli and three Hail Marys",paschal:"During Eastertide the Regina Caeli is customary. You may choose it; nothing changes automatically.",pope:"For the intentions of the Holy Father",intention:"Personal intention (stored only here)",intentionHelp:"Optional. Never sent or synced.",intentionShow:"Intention offered",pet:"Suggested fruit of this mystery:",verse:"Scripture passage",verseEdition:"Lumina Bible (Spanish)",bibleMissing:"Scripture could not be loaded. You can keep praying offline.",trad:"For contemplation",tradText:"Contemplate this intention in the light of Scripture and the living Tradition of the Church. Verified patristic commentaries can be explored in Lumina's library.",noteMarian:"This verse evokes biblical praise of Mary; it does not directly narrate the dogma of the Assumption.",noteCrown:"This apocalyptic image is traditionally associated with Mary; it is not a literal account of her coronation.",prayerCross:"Sign of the Cross",prayerFather:"Our Father",prayerMary:"Hail Mary",prayerGlory:"Glory Be",prayerFatima:"Fatima prayer",prayerVoc:"Prayer for vocations",prayerSalve:"Hail, Holy Queen",prayerLit:"Litany of Loreto",prayerAngelus:"Angelus",prayerRegina:"Regina Caeli",prayerCreed:"Apostles' Creed",prayerPsalm:"Psalm invocation",prayerClose:"Sign of the Cross",mysteryNumber:"Mystery",of:"of",readFull:"Read the entire passage",notSynced:"Prayer progress is saved only on this device. Scripture is read from Lumina's own offline Bible.",voiceInfo:"Speech depends on locally available voices; no recordings are downloaded.",shortMyst:"Mystery",faith:"For faith, hope and charity",explanation:"The intentions offered for each mystery are meditation aids, not obligatory prayers.",choose:"Choose",saved:"Progress saved",resumed:"Prayer resumed",full:"Complete Rosary"},
 la:{
+voiceSettings:"Voces Rosarii",voiceChoice:"Vox orationis",voiceAutomatic:"Automatice (secundum linguam)",voiceUnavailable:"Vox huius linguae non praesto est. Optiones vocis machinae inspice.",voiceLatinMissing:"Vox Latina non praesto est. Vox Italica, si adest, ad pronunciationem ecclesiasticam approximandam eligi potest; non est vox Latina.",voiceItalian:"Italice (approximatio pronunciationis ecclesiasticae)",voiceSavedMissing:"Vox servata in hac machina non praesto est.",voiceHelp:"Vox cuiusque linguae hic servatur. Voces sine rete a machina pendent.",
 title:"Sanctum Rosarium",tag:"Traditio Verbum illuminans",back:"Ad Luminam redire",settings:"Orationem para",
 language:"Lingua precum",mysteries:"Mysteria",suggestion:"Hodie proposita",all:"Omnia viginti mysteria",begin:"Orationem incipe",continue:"Orationem resume",restart:"De integro incipe",stop:"Electionem muta",prev:"Praecedens",next:"Sequens",finish:"Perfice et serva",listen:"Voce recita",silence:"Vox sistatur",noVoice:"Vox apta in hac machina non praesto est.",pause:"Silentium ad meditandum",prayers:"Preces",progress:"Progressus",completed:"Rosarium absolutum",doneText:"Contemplatio Christi fructum in vita tua afferat.",history:"Rosaria in hac machina completa",saveHistory:"Historiam orationis hic servare (ad libitum)",optional:"Preces ad libitum",bible:"Scripturam ex Lumina legere",patristic:"Meditatio cum Traditione",litanies:"Litaniae Lauretanae",fatima:"Precatio Fatimae",voc:"Precatio pro vocationibus",open:"Oratio initialis",credo:"Symbolum Apostolorum",psalm:"Invocatio psalmica",psalmHint:"Invocatio psalmica: Ps 70 (69), 2",psalmRef:"Ps 70 (69), 2",mode:"Modus orandi",solo:"Singillatim",together:"Una cum aliis",modeHelp:"In oratione communi prima pars et responsum trium precum principalium distinguuntur.",leader:"Dux",response:"Responsum",finale:"Precatio Mariana finalis",angelus:"Angelus cum tribus salutationibus",regina:"Regina caeli et tres salutationes",paschal:"Tempore paschali Regina caeli dici solet; tu eligere potes.",pope:"Pro intentionibus Summi Pontificis",intention:"Intentio propria (hic tantum servata)",intentionHelp:"Ad libitum; numquam mittitur.",intentionShow:"Intentio oblata",pet:"Fructum huius mysterii petimus:",verse:"Locus Sacrae Scripturae",verseEdition:"Biblia Luminae (Hispanice)",bibleMissing:"Locus Scripturae legi non potest. Orationem prosequi licet.",trad:"Ad contemplandum",tradText:"Hanc petitionem secundum Scripturam et Traditionem Ecclesiae meditare. Commentarii Patrum in bibliotheca Luminae reperiuntur.",noteMarian:"Hic locus laudem Mariae exprimit, non narrationem directam Assumptionis.",noteCrown:"Haec imago apocalyptica ad Mariam traditionaliter refertur; coronationem directe non narrat.",prayerCross:"Signum crucis",prayerFather:"Pater noster",prayerMary:"Ave Maria",prayerGlory:"Gloria Patri",prayerFatima:"Precatio Fatimae",prayerVoc:"Pro vocationibus",prayerSalve:"Salve Regina",prayerLit:"Litaniae Lauretanae",prayerAngelus:"Angelus Domini",prayerRegina:"Regina caeli",prayerCreed:"Symbolum Apostolorum",prayerPsalm:"Invocatio psalmica",prayerClose:"Signum crucis",mysteryNumber:"Mysterium",of:"ex",readFull:"Locum integrum legere",notSynced:"Progressus tantum in hac machina servatur. Textus biblicus Hispanicus ex Lumina sumitur.",voiceInfo:"Vox a machina pendet; nullus sonus externus requiritur.",shortMyst:"Mysterium",faith:"Pro fide, spe et caritate",explanation:"Fructus mysteriorum ad meditationem proponuntur; non sunt preces obligatoriae.",choose:"Elige",saved:"Progressus servatus",resumed:"Oratio resumpta",full:"Rosarium integrum"}
 };
@@ -122,7 +125,66 @@ const t=(k)=>I18N[state?.lang||U("lang").value][k];
 const p=(k)=>PRAYERS[state?.lang||U("lang").value][k];
 const pick=(tri)=>tri[langIndex()];
 function store(){if(state){try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch{}}}
-function clean(){if("speechSynthesis" in window)window.speechSynthesis.cancel();voiceActive=false;}
+
+const VOICE_LANGS=["es","en","la"], VOICE_DEFAULT={es:"es-AR",en:"en-US",la:"la"};
+function voiceLanguage(v){return String(v?.lang||"").toLowerCase().split(/[-_]/)[0];}
+function voiceKey(v){return JSON.stringify([v.voiceURI||"",v.name||"",v.lang||""]);}
+function availableVoices(){try{return Array.from(window.speechSynthesis?.getVoices()||[]);}catch{return [];}}
+function voicePreferenceKey(){
+  try {
+    const profile=localStorage.getItem("lumina_perfil_activo_v1");
+    if(profile?.startsWith("cuenta:"))return "lumina-rosario-voices-v1:"+encodeURIComponent(profile.slice(7));
+  }catch{}
+  return "lumina-rosario-voices-v1";
+}
+let voicePrefs={},voiceProfile="";
+function loadVoicePrefs(){
+  const key=voicePreferenceKey();
+  if(key===voiceProfile)return;
+  voiceProfile=key; voicePrefs={};
+  try{const saved=JSON.parse(localStorage.getItem(key)||"{}"); for(const lang of VOICE_LANGS)if(typeof saved?.[lang]==="string")voicePrefs[lang]=saved[lang];}catch{}
+}
+function voiceChoices(lang,voices=availableVoices()){
+  const exact=voices.filter(v=>voiceLanguage(v)===lang);
+  const approx=lang==="la"?voices.filter(v=>voiceLanguage(v)==="it"):[];
+  return {exact,approx};
+}
+function resolveVoice(lang,selection,voices=availableVoices()){
+  const {exact,approx}=voiceChoices(lang,voices);
+  if(selection){const found=[...exact,...approx].find(v=>voiceKey(v)===selection);if(found)return found;}
+  return exact.find(v=>v.default)||exact.find(v=>v.lang.toLowerCase()===VOICE_DEFAULT[lang].toLowerCase())||exact[0]||null;
+}
+function displayVoiceSelect(select,hint,lang){
+  const {exact,approx}=voiceChoices(lang);
+  const selected=voicePrefs[lang]||"";
+  const choices=[...exact,...approx];
+  clear(select);
+  const auto=el("option","",t("voiceAutomatic"));auto.value="";select.append(auto);
+  for(const v of choices){
+    const o=el("option","",v.name+" ("+v.lang+")"+(voiceLanguage(v)==="it"?" · "+t("voiceItalian"):""));
+    o.value=voiceKey(v);select.append(o);
+  }
+  const missing=selected&&!choices.some(v=>voiceKey(v)===selected);
+  if(missing){const o=el("option","",t("voiceSavedMissing"));o.value=selected;o.disabled=true;select.append(o);}
+  select.value=selected;
+  select.disabled=!choices.length;
+  hint.textContent=(lang==="la"&&!exact.length?t("voiceLatinMissing"):!exact.length?t("voiceUnavailable"):"")+(missing?" "+t("voiceSavedMissing"):"");
+}
+function refreshVoiceSelectors(){
+  loadVoicePrefs();
+  for(const lang of VOICE_LANGS)displayVoiceSelect(U("voice-"+lang),U("voice-"+lang+"-hint"),lang);
+  const lang=state?.lang||U("lang").value;
+  displayVoiceSelect(U("voice-in-prayer"),U("voice-in-prayer-hint"),lang);
+}
+function saveVoice(lang,value){
+  loadVoicePrefs();
+  if(value&&! [...voiceChoices(lang).exact,...voiceChoices(lang).approx].some(v=>voiceKey(v)===value))return;
+  if(value)voicePrefs[lang]=value;else delete voicePrefs[lang];
+  try{localStorage.setItem(voiceProfile,JSON.stringify(voicePrefs));}catch{}
+  clean();refreshVoiceSelectors();
+}
+let voiceGeneration=0;
+function clean(){++voiceGeneration;voiceActive=false;window.speechSynthesis?.cancel();U("read-aloud").textContent=t("listen");U("voice-status").textContent="";}
 const el=(tag,css,text)=>{const x=document.createElement(tag);if(css)x.className=css;if(text!==undefined)x.textContent=text;return x;};
 function clear(x){x.replaceChildren();}
 function optionText(){document.documentElement.lang=U("lang").value;document.querySelectorAll("[data-i18n]").forEach(x=>x.textContent=I18N[U("lang").value][x.dataset.i18n]);}
@@ -133,7 +195,7 @@ const y=new Date().getFullYear(),a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor
 const easter=new Date(y,month-1,day),pentecost=new Date(y,month-1,day+49),now=new Date();now.setHours(0,0,0,0);return now>=easter&&now<=pentecost;
 }
 function displayGroups(){const sel=U("group");const previous=sel.value||defaultGroup();clear(sel);for(const g of [...GROUPS,"all"]){const o=el("option","",g==="all"?t("all"):groupName(g)+(g===defaultGroup()?" · "+t("suggestion"):""));o.value=g;sel.append(o);}sel.value=previous;U("easter-hint").hidden=!isEasterSeason();U("easter-hint").textContent=isEasterSeason()?t("paschal"):"";}
-function configure(){state=null;U("setup").hidden=false;U("reader").hidden=true;U("complete").hidden=true;optionText();displayGroups();const h=JSON.parse(localStorage.getItem(HISTORY)||"[]");U("historyCount").textContent=h.length?String(h.length):"0";try{U("resume").hidden=!localStorage.getItem(STORAGE);}catch{U("resume").hidden=true;}clean();}
+function configure(){state=null;U("setup").hidden=false;U("reader").hidden=true;U("complete").hidden=true;optionText();displayGroups();const h=JSON.parse(localStorage.getItem(HISTORY)||"[]");U("historyCount").textContent=h.length?String(h.length):"0";try{U("resume").hidden=!localStorage.getItem(STORAGE);}catch{U("resume").hidden=true;}clean();refreshVoiceSelectors();}
 function buildSteps(){
 const a=[{type:"cross"},{type:state.open}];
 const indexes=state.group==="all"?MYSTERIES.map((_,i)=>i):MYSTERIES.map((m,i)=>m[0]===state.group?i:-1).filter(i=>i>=0);
@@ -150,7 +212,7 @@ function start(resume=false){
 if(resume){try{state=JSON.parse(localStorage.getItem(STORAGE));if(!state||!GROUPS.concat("all").includes(state.group)||!["es","en","la"].includes(state.lang))throw Error("invalid");}catch{return configure();}}
 else{state={lang:U("lang").value,group:U("group").value,open:U("opening").value,mode:U("prayer-mode").value,finale:U("finale").value,readBible:U("bible").checked,trad:U("trad").checked,litanies:U("litanies").checked,fatima:U("fatima").checked,voc:U("voc").checked,intention:U("intention").value.slice(0,300),saveHistory:U("save-history").checked,position:0,started:new Date().toISOString()};store();}
 if(state.mode!=="together")state.mode="solo"; // Old saved prayers stay individual without changing position.
-if(!Number.isInteger(state.position))state.position=0;optionText();U("setup").hidden=true;U("reader").hidden=false;U("complete").hidden=true;U("lang-in-prayer").value=state.lang;render();
+if(!Number.isInteger(state.position))state.position=0;optionText();U("setup").hidden=true;U("reader").hidden=false;U("complete").hidden=true;U("lang").value=state.lang;optionText();U("lang-in-prayer").value=state.lang;refreshVoiceSelectors();render();
 }
 function finish(){
 clean();const history=JSON.parse(localStorage.getItem(HISTORY)||"[]");if(state.saveHistory)history.push({date:new Date().toISOString(),group:state.group,lang:state.lang,count:state.group==="all"?20:5});try{localStorage.setItem(HISTORY,JSON.stringify(history.slice(-100)));localStorage.removeItem(STORAGE);}catch{}
@@ -236,12 +298,21 @@ if(parts){
 if(s.type==="voc")main.append(el("p","source-warning",state.lang==="es"?"Oración vocacional de uso devocional, no fórmula obligatoria.":state.lang==="en"?"Devotional vocational prayer; English adaptation, not a prescribed formula.":"Precatio devotionis; versio Latina accommodata, non formula praescripta."));
 }
 function voice(){
-if(!state||!("speechSynthesis" in window)){U("voice-status").textContent=t("noVoice");return;}
-if(voiceActive){clean();U("voice-status").textContent="";return;}
-const text=U("prayer-content").innerText;const utterance=new SpeechSynthesisUtterance(text);utterance.lang={es:"es-AR",en:"en-US",la:"la"}[state.lang];utterance.rate=.88;utterance.onend=()=>{voiceActive=false;};utterance.onerror=()=>{voiceActive=false;U("voice-status").textContent=t("noVoice");};speechSynthesis.cancel();voiceActive=true;speechSynthesis.speak(utterance);
+if(!state||!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined"){U("voice-status").textContent=t("noVoice");return;}
+if(voiceActive){clean();return;}
+refreshVoiceSelectors();
+const selected=resolveVoice(state.lang,voicePrefs[state.lang]);
+if(!selected){U("voice-status").textContent=state.lang==="la"?t("voiceLatinMissing"):t("voiceUnavailable");return;}
+clean();const generation=voiceGeneration;
+const utterance=new SpeechSynthesisUtterance(U("prayer-content").innerText);
+utterance.voice=selected;utterance.lang=selected.lang;utterance.rate=.88;
+const done=error=>{if(generation!==voiceGeneration)return;voiceActive=false;U("read-aloud").textContent=t("listen");if(error)U("voice-status").textContent=t("noVoice");};
+utterance.onend=()=>done(false);utterance.onerror=()=>done(true);
+voiceActive=true;U("read-aloud").textContent=t("silence");
+try{window.speechSynthesis.speak(utterance);}catch{done(true);}
 }
 function navigate(delta){if(!state)return;const steps=buildSteps();const next=state.position+delta;if(next>=steps.length){finish();return;}if(next<0)return;state.position=next;store();render();}
-function changeLang(lang){if(!I18N[lang])return;const previous=state?.lang;if(state){state.lang=lang;store();}U("lang").value=lang;optionText();displayGroups();if(state)render();}
+function changeLang(lang){if(!I18N[lang])return;const previous=state?.lang;if(state){state.lang=lang;store();}U("lang").value=lang;optionText();displayGroups();refreshVoiceSelectors();if(state)render();}
 U("lang").addEventListener("change",()=>changeLang(U("lang").value));
 U("lang-in-prayer").addEventListener("change",()=>changeLang(U("lang-in-prayer").value));
 U("begin").addEventListener("click",()=>start());
@@ -253,3 +324,10 @@ U("stop").addEventListener("click",()=>{clean();configure();});
 U("again").addEventListener("click",configure);
 U("group").value=defaultGroup();optionText();displayGroups();U("historyCount").textContent=String((JSON.parse(localStorage.getItem(HISTORY)||"[]")).length);
 U("resume").hidden=!localStorage.getItem(STORAGE);
+for(const lang of VOICE_LANGS)U("voice-"+lang).addEventListener("change",e=>saveVoice(lang,e.target.value));
+U("voice-in-prayer").addEventListener("change",e=>saveVoice(state?.lang||U("lang").value,e.target.value));
+window.speechSynthesis?.addEventListener?.("voiceschanged",refreshVoiceSelectors);
+window.addEventListener("pageshow",refreshVoiceSelectors);
+window.addEventListener("focus",refreshVoiceSelectors);
+window.addEventListener("storage",e=>{if(!e.key||e.key===voicePreferenceKey()||e.key==="lumina_perfil_activo_v1"){voiceProfile="";refreshVoiceSelectors();}});
+refreshVoiceSelectors();
