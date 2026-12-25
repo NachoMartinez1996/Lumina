@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-ar" class="lumina-full-ui">
 
-<head><meta name="pwa-version" content="4.296.116"><script src="./pwa-latest.js?v=1"></script>
+<head><meta name="pwa-version" content="4.296.117"><script src="./pwa-latest.js?v=1"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <meta name="description"
@@ -1176,16 +1176,9 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                                     <span>Consultá las referencias de la misa por fecha, elegí el calendario romano general o la adaptación argentina y profundizá con la Tradición.</span>
                                 </span>
                             </button>
-                            <button type="button" class="panel-lumina-cta panel-lumina-cta-stack" onclick="abrirEstudioLumina()">
-                                <span class="panel-lumina-cta-icon" aria-hidden="true">📚</span>
-                                <span class="panel-lumina-cta-copy">
-                                    <strong>Estudio bíblico</strong>
-                                    <span>Explorá autores y comentarios de la Tradición, Evangelios en paralelo, historia de la salvación, citas directas, introducciones, comparación bíblica y lecturas litúrgicas.</span>
-                                </span>
-                            </button>
+                            <button type="button" class="panel-lumina-cta panel-lumina-cta-stack" onclick="window.location.href='./rosario.html'"><span class="panel-lumina-cta-icon" aria-hidden="true">📿</span><span class="panel-lumina-cta-copy"><strong>Santo Rosario</strong><span>Rezá el Rosario en español, inglés o latín, solo o acompañado. Elegí los misterios que quieras contemplar con la Biblia de Lumina y sus comentarios patrísticos, y configurá las jaculatorias. El avance se guarda en el dispositivo, incluso sin conexión.</span></span></button>
 
-                            <button type="button" class="panel-lumina-cta panel-lumina-cta-stack" onclick="window.location.href='./rosario.html'"><span class="panel-lumina-cta-icon" aria-hidden="true">📿</span><span class="panel-lumina-cta-copy"><strong>Santo Rosario</strong><span>Rezá los veinte misterios en español, inglés o latín; elegí el día, meditá con la Biblia de Lumina y sus comentarios patrísticos, pedí el fruto de cada misterio y configurá las jaculatorias. Se guarda el avance sin conexión.</span></span></button>
-<button type="button" id="btn-abrir-lectio"
+                            <button type="button" id="btn-abrir-lectio"
                                 class="panel-lumina-cta panel-lumina-cta-stack panel-lumina-cta-lectio"
                                 onclick="abrirLectioDivina()">
                                 <span class="panel-lumina-cta-icon" aria-hidden="true">🕯️</span>
@@ -1193,6 +1186,14 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                                     <strong>Lectio Divina</strong>
                                     <span>Elegí un pasaje, rezalo en formato corrido y guardá tu lectura orante para
                                         volver a ella cuando quieras.</span>
+                                </span>
+                            </button>
+
+                            <button type="button" class="panel-lumina-cta panel-lumina-cta-stack" onclick="abrirEstudioLumina()">
+                                <span class="panel-lumina-cta-icon" aria-hidden="true">📚</span>
+                                <span class="panel-lumina-cta-copy">
+                                    <strong>Estudio bíblico</strong>
+                                    <span>Explorá autores y comentarios de la Tradición, Evangelios en paralelo, historia de la salvación, citas directas, introducciones, comparación bíblica y lecturas litúrgicas.</span>
                                 </span>
                             </button>
                         </div>
@@ -2242,7 +2243,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <span class="footer-firma text-blue-600 font-medium">
                 Ignacio Ariel Martinez. <br>
-                <span class="opacity-90">Rosario (Argentina). 2026.</span><br><small class="opacity-90">Versión 4.296.116</small>
+                <span class="opacity-90">Rosario (Argentina). 2026.</span><br><small class="opacity-90">Versión 4.296.117</small>
             </span>
             <button type="button" onclick="abrirModalCompartir()"
                 class="btn-compartir inline-flex items-center justify-center px-6 py-2 rounded-full border border-oro/20 bg-oro/10 text-oro font-semibold transition hover:bg-oro/20 hover:border-oro/30">
@@ -2321,6 +2322,6 @@ later.onclick=()=>{deferred=worker;details.open=false;void sync();};reopen.oncli
 details.addEventListener('toggle',()=>{if(!details.open)return;const w=worker,id=++request;note.textContent='Consultando novedades…';if(!w){note.textContent='No hay una versión pendiente.';return;}const channel=new MessageChannel();const finish=value=>{channel.port1.close();if(id===request&&worker===w)note.textContent=value;};const timer=setTimeout(()=>finish('No hay novedades detalladas disponibles para esta versión.'),2500);channel.port1.onmessage=e=>{clearTimeout(timer);const d=e.data;finish(PWALatest.format(d));};try{w.postMessage({type:'PWA_GET_RELEASE_NOTES'},[channel.port2]);}catch{clearTimeout(timer);finish('No se pudieron consultar las novedades.');}});
 new MutationObserver(()=>void sync()).observe(button,{attributes:true,attributeFilter:['hidden','class','data-update-state','disabled']});window.addEventListener('focus',()=>void sync());navigator.serviceWorker?.addEventListener('controllerchange',()=>void sync());void sync();})();
 </script>
-<script defer src="./pwa-contact.js?v=3" data-app="Lumina" data-version="4.296.116" data-whatsapp="5493413504208" data-telegram="+5493413504208" data-email="ignaciomartinez21@hotmail.com"></script></body>
+<script defer src="./pwa-contact.js?v=3" data-app="Lumina" data-version="4.296.117" data-whatsapp="5493413504208" data-telegram="+5493413504208" data-email="ignaciomartinez21@hotmail.com"></script></body>
 
 </html>
