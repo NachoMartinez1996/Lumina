@@ -26,3 +26,5 @@ html[data-lumina-theme=dark]{color-scheme:dark;--paper:#1b1e24;--ink:#f3e9d5;--s
 
 /* The two traditional parts remain on a single prayer step. */
 .prayer-responses{display:grid;gap:16px}.prayer-part{border-left:3px solid var(--gold);padding:10px 16px;background:var(--surface);border-radius:0 12px 12px 0}.prayer-part:nth-child(2){border-left-color:var(--line);background:transparent}.prayer-role{font-family:inherit;font-size:.82rem;font-weight:750;color:var(--sub);margin:0 0 8px;letter-spacing:.04em}.prayer-part .prayer-text{margin:0}
+
+.voice-settings{min-width:0;padding:13px 16px 16px;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;scroll-margin-top:20px}.voice-settings legend{padding:0 8px;color:var(--gold)}.voice-settings p{margin:0}.voice-settings select,#voice-in-prayer{min-width:0;max-width:100%}.reader-tools+.field{margin-top:16px}@media(max-width:640px){.voice-settings{grid-template-columns:1fr}}
