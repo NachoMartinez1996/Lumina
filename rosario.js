@@ -1,0 +1,227 @@
+"use strict";
+/* Santo Rosario de Lumina: recursos locales, sin servicios externos. */
+const MYSTERIES=[
+["joy","Lc 1,26-38",["La Anunciación del Señor","The Annunciation","Annuntiatio Domini"],["Humildad y confianza","Humility and trust","Humilitas et fiducia"]],
+["joy","Lc 1,39-56",["La Visitación de María a Isabel","The Visitation","Visitatio Mariae"],["Caridad y servicio","Charity and service","Caritas et ministerium"]],
+["joy","Lc 2,1-20",["El Nacimiento del Señor","The Nativity of the Lord","Nativitas Domini"],["Pobreza de espíritu","Poverty of spirit","Paupertas spiritus"]],
+["joy","Lc 2,22-40",["La Presentación de Jesús en el Templo","The Presentation in the Temple","Praesentatio Domini"],["Obediencia y ofrecimiento","Obedience and self-offering","Oboedientia et oblatio"]],
+["joy","Lc 2,41-52",["Jesús perdido y hallado en el Templo","The Finding in the Temple","Inventio Iesu in templo"],["Buscar fielmente a Cristo","To seek Christ faithfully","Christum fideliter quaerere"]],
+["light","Mt 3,13-17",["El Bautismo de Jesús en el Jordán","The Baptism in the Jordan","Baptisma Iesu in Iordane"],["Vivir como hijos de Dios","To live as children of God","Ut filii Dei vivere"]],
+["light","Jn 2,1-11",["Las bodas de Caná","The Wedding at Cana","Nuptiae Canae"],["Confianza en la intercesión de María","Trust in Mary's intercession","Fiducia in intercessione Mariae"]],
+["light","Mc 1,14-15",["El anuncio del Reino y la conversión","The Proclamation of the Kingdom","Annuntiatio Regni Dei"],["Conversión del corazón","Conversion of heart","Conversio cordis"]],
+["light","Lc 9,28-36",["La Transfiguración del Señor","The Transfiguration","Transfiguratio Domini"],["Escuchar a Cristo","To listen to Christ","Christum audire"]],
+["light","Lc 22,14-20",["La institución de la Eucaristía","The Institution of the Eucharist","Institutio Eucharistiae"],["Amor eucarístico","Eucharistic love","Amor eucharisticus"]],
+["sorrow","Lc 22,39-46",["La oración de Jesús en Getsemaní","The Agony in the Garden","Agonia Iesu in horto"],["Aceptar la voluntad del Padre","To accept the Father's will","Voluntatem Patris accipere"]],
+["sorrow","Mc 15,15",["La flagelación de Jesús","The Scourging at the Pillar","Flagellatio Domini"],["Pureza y reparación","Purity and reparation","Puritas et reparatio"]],
+["sorrow","Mt 27,27-31",["La coronación de espinas","The Crowning with Thorns","Coronatio spinis"],["Humildad en la humillación","Humility in humiliation","Humilitas in humiliatione"]],
+["sorrow","Jn 19,16-17",["Jesús lleva la cruz","The Carrying of the Cross","Baiulatio Crucis"],["Perseverancia","Perseverance","Perseverantia"]],
+["sorrow","Lc 23,33-46",["La crucifixión y muerte de Jesús","The Crucifixion","Crucifixio et mors Domini"],["Perdón y entrega","Forgiveness and self-offering","Venia et oblatio"]],
+["glory","Mt 28,1-10",["La Resurrección del Señor","The Resurrection","Resurrectio Domini"],["Fe viva","Living faith","Fides viva"]],
+["glory","Hch 1,6-11",["La Ascensión del Señor","The Ascension","Ascensio Domini"],["Esperanza del cielo","Hope of heaven","Spes caelestis"]],
+["glory","Hch 2,1-4",["La venida del Espíritu Santo","The Descent of the Holy Spirit","Descensus Spiritus Sancti"],["Docilidad al Espíritu","Docility to the Spirit","Docilitas Spiritui Sancto"]],
+["glory","Lc 1,46-55",["La Asunción de María","The Assumption of Mary","Assumptio Beatae Mariae"],["Deseo de santidad","Desire for holiness","Desiderium sanctitatis"]],
+["glory","Ap 12,1",["La Coronación de María","The Coronation of Mary","Coronatio Beatae Mariae"],["Confianza filial","Filial trust","Fiducia filialis"]]
+];
+const GROUPS=["joy","light","sorrow","glory"];
+const I18N={
+es:{
+title:"Santo Rosario",tag:"La Tradición iluminando la Palabra",back:"Volver a Lumina",settings:"Prepará tu oración",
+language:"Idioma de las oraciones",mysteries:"Misterios",suggestion:"Sugeridos para hoy",all:"Los veinte misterios",begin:"Comenzar a rezar",continue:"Continuar donde quedé",restart:"Comenzar de nuevo",stop:"Volver a elegir",prev:"Anterior",next:"Siguiente",finish:"Terminar y guardar",listen:"Escuchar",silence:"Detener voz",noVoice:"La voz no está disponible en este dispositivo.",pause:"Pausa contemplativa",prayers:"Oraciones",progress:"Progreso",completed:"Rosario concluido",doneText:"Que la contemplación de Cristo dé fruto en tu vida.",history:"Rosarios concluidos en este dispositivo",optional:"Opciones de oración",bible:"Leer la Biblia de Lumina en cada misterio",patristic:"Meditación en diálogo con la Tradición",litanies:"Letanías lauretanas completas",fatima:"Jaculatoria de Fátima",voc:"Jaculatoria por las vocaciones",open:"Comenzar con",credo:"Credo de los Apóstoles",psalm:"Invocación sálmica",finale:"Oración mariana final",angelus:"Ángelus con sus tres Avemarías",regina:"Regina Caeli y tres Avemarías",paschal:"En Pascua se acostumbra rezar el Regina Caeli. Podés elegirlo, sin cambio automático.",pope:"Por las intenciones del Santo Padre",intention:"Intención personal (queda en este dispositivo)",intentionHelp:"Opcional. No se sincroniza ni se envía a ningún servicio.",intentionShow:"Intención ofrecida",pet:"Pedimos el fruto de este misterio:",verse:"Pasaje bíblico",verseEdition:"Biblia de Lumina (en español)",bibleMissing:"No se pudo cargar el pasaje. Podés continuar rezando sin conexión.",trad:"Para contemplar",tradText:"Meditá esta petición a la luz de la Escritura y de la Tradición viva de la Iglesia. Los comentarios patrísticos verificables se consultan en la biblioteca de Lumina.",noteMarian:"Esta referencia evoca la alabanza bíblica a María; no relata directamente el dogma de la Asunción.",noteCrown:"Esta imagen apocalíptica se aplica tradicionalmente a María, sin ser una narración literal de su coronación.",prayerCross:"Señal de la Cruz",prayerFather:"Padrenuestro",prayerMary:"Avemaría",prayerGlory:"Gloria",prayerFatima:"Jaculatoria de Fátima",prayerVoc:"Oración por las vocaciones",prayerSalve:"Salve Regina",prayerLit:"Letanías lauretanas",prayerAngelus:"Ángelus",prayerRegina:"Regina Caeli",prayerCreed:"Símbolo de los Apóstoles",prayerPsalm:"Invocación sálmica",prayerClose:"Señal de la Cruz",mysteryNumber:"Misterio",of:"de",readFull:"Leer el pasaje completo",notSynced:"La oración y el progreso se guardan solamente en este dispositivo. La lectura bíblica utiliza el texto local de Lumina.",voiceInfo:"La lectura por voz depende de las voces instaladas. No se descargan grabaciones.",shortMyst:"Misterio",faith:"Por la fe, la esperanza y la caridad",explanation:"Las peticiones de cada misterio son propuestas de meditación; no forman parte de una fórmula obligatoria.",choose:"Elegí",saved:"Se guardó el avance",resumed:"Avance recuperado",full:"Rosario completo"},
+en:{
+title:"Holy Rosary",tag:"Tradition illuminating the Word",back:"Back to Lumina",settings:"Prepare your prayer",
+language:"Prayer language",mysteries:"Mysteries",suggestion:"Suggested for today",all:"All twenty mysteries",begin:"Begin praying",continue:"Resume prayer",restart:"Start again",stop:"Change selection",prev:"Previous",next:"Next",finish:"Finish and save",listen:"Read aloud",silence:"Stop voice",noVoice:"Speech is unavailable on this device.",pause:"A moment of contemplation",prayers:"Prayers",progress:"Progress",completed:"Rosary completed",doneText:"May contemplation of Christ bear fruit in your life.",history:"Rosaries completed on this device",optional:"Prayer options",bible:"Read Lumina's Bible for each mystery",patristic:"Meditation in dialogue with Tradition",litanies:"Complete Litany of Loreto",fatima:"Fatima prayer",voc:"Prayer for vocations",open:"Opening prayer",credo:"Apostles' Creed",psalm:"Psalm invocation",finale:"Closing Marian prayer",angelus:"Angelus with its three Hail Marys",regina:"Regina Caeli and three Hail Marys",paschal:"During Eastertide the Regina Caeli is customary. You may choose it; nothing changes automatically.",pope:"For the intentions of the Holy Father",intention:"Personal intention (stored only here)",intentionHelp:"Optional. Never sent or synced.",intentionShow:"Intention offered",pet:"Suggested fruit of this mystery:",verse:"Scripture passage",verseEdition:"Lumina Bible (Spanish)",bibleMissing:"Scripture could not be loaded. You can keep praying offline.",trad:"For contemplation",tradText:"Contemplate this intention in the light of Scripture and the living Tradition of the Church. Verified patristic commentaries can be explored in Lumina's library.",noteMarian:"This verse evokes biblical praise of Mary; it does not directly narrate the dogma of the Assumption.",noteCrown:"This apocalyptic image is traditionally associated with Mary; it is not a literal account of her coronation.",prayerCross:"Sign of the Cross",prayerFather:"Our Father",prayerMary:"Hail Mary",prayerGlory:"Glory Be",prayerFatima:"Fatima prayer",prayerVoc:"Prayer for vocations",prayerSalve:"Hail, Holy Queen",prayerLit:"Litany of Loreto",prayerAngelus:"Angelus",prayerRegina:"Regina Caeli",prayerCreed:"Apostles' Creed",prayerPsalm:"Psalm invocation",prayerClose:"Sign of the Cross",mysteryNumber:"Mystery",of:"of",readFull:"Read the entire passage",notSynced:"Prayer progress is saved only on this device. Scripture is read from Lumina's own offline Bible.",voiceInfo:"Speech depends on locally available voices; no recordings are downloaded.",shortMyst:"Mystery",faith:"For faith, hope and charity",explanation:"The intentions offered for each mystery are meditation aids, not obligatory prayers.",choose:"Choose",saved:"Progress saved",resumed:"Prayer resumed",full:"Complete Rosary"},
+la:{
+title:"Sanctum Rosarium",tag:"Traditio Verbum illuminans",back:"Ad Luminam redire",settings:"Orationem para",
+language:"Lingua precum",mysteries:"Mysteria",suggestion:"Hodie proposita",all:"Omnia viginti mysteria",begin:"Orationem incipe",continue:"Orationem resume",restart:"De integro incipe",stop:"Electionem muta",prev:"Praecedens",next:"Sequens",finish:"Perfice et serva",listen:"Voce recita",silence:"Vox sistatur",noVoice:"Vox apta in hac machina non praesto est.",pause:"Silentium ad meditandum",prayers:"Preces",progress:"Progressus",completed:"Rosarium absolutum",doneText:"Contemplatio Christi fructum in vita tua afferat.",history:"Rosaria in hac machina completa",optional:"Preces ad libitum",bible:"Scripturam ex Lumina legere",patristic:"Meditatio cum Traditione",litanies:"Litaniae Lauretanae",fatima:"Precatio Fatimae",voc:"Precatio pro vocationibus",open:"Oratio initialis",credo:"Symbolum Apostolorum",psalm:"Invocatio psalmica",finale:"Precatio Mariana finalis",angelus:"Angelus cum tribus salutationibus",regina:"Regina caeli et tres salutationes",paschal:"Tempore paschali Regina caeli dici solet; tu eligere potes.",pope:"Pro intentionibus Summi Pontificis",intention:"Intentio propria (hic tantum servata)",intentionHelp:"Ad libitum; numquam mittitur.",intentionShow:"Intentio oblata",pet:"Fructum huius mysterii petimus:",verse:"Locus Sacrae Scripturae",verseEdition:"Biblia Luminae (Hispanice)",bibleMissing:"Locus Scripturae legi non potest. Orationem prosequi licet.",trad:"Ad contemplandum",tradText:"Hanc petitionem secundum Scripturam et Traditionem Ecclesiae meditare. Commentarii Patrum in bibliotheca Luminae reperiuntur.",noteMarian:"Hic locus laudem Mariae exprimit, non narrationem directam Assumptionis.",noteCrown:"Haec imago apocalyptica ad Mariam traditionaliter refertur; coronationem directe non narrat.",prayerCross:"Signum crucis",prayerFather:"Pater noster",prayerMary:"Ave Maria",prayerGlory:"Gloria Patri",prayerFatima:"Precatio Fatimae",prayerVoc:"Pro vocationibus",prayerSalve:"Salve Regina",prayerLit:"Litaniae Lauretanae",prayerAngelus:"Angelus Domini",prayerRegina:"Regina caeli",prayerCreed:"Symbolum Apostolorum",prayerPsalm:"Invocatio psalmica",prayerClose:"Signum crucis",mysteryNumber:"Mysterium",of:"ex",readFull:"Locum integrum legere",notSynced:"Progressus tantum in hac machina servatur. Textus biblicus Hispanicus ex Lumina sumitur.",voiceInfo:"Vox a machina pendet; nullus sonus externus requiritur.",shortMyst:"Mysterium",faith:"Pro fide, spe et caritate",explanation:"Fructus mysteriorum ad meditationem proponuntur; non sunt preces obligatoriae.",choose:"Elige",saved:"Progressus servatus",resumed:"Oratio resumpta",full:"Rosarium integrum"}
+};
+const PRAYERS={
+es:{
+cross:"En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.",
+father:"Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu Reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.",
+mary:"Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+glory:"Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.",
+credo:"Creo en Dios, Padre todopoderoso, Creador del cielo y de la tierra. Creo en Jesucristo, su único Hijo, Nuestro Señor, que fue concebido por obra y gracia del Espíritu Santo, nació de Santa María Virgen, padeció bajo el poder de Poncio Pilato, fue crucificado, muerto y sepultado, descendió a los infiernos; al tercer día resucitó de entre los muertos, subió a los cielos y está sentado a la derecha de Dios, Padre todopoderoso. Desde allí ha de venir a juzgar a vivos y muertos. Creo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.",
+psalm:"Dios mío, ven en mi auxilio. Señor, date prisa en socorrerme. Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.",
+fatima:"Oh Jesús mío, perdona nuestros pecados, líbranos del fuego del infierno, lleva al cielo a todas las almas, especialmente a las más necesitadas de tu divina misericordia. Amén.",
+voc:"Manda, Padre, muchos y santos obreros a Tu mies; conserva y santifica a los que estamos. Amén.",
+salve:"Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve. A ti clamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando en este valle de lágrimas. Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro muéstranos a Jesús, fruto bendito de tu vientre. Oh clemente, oh piadosa, oh dulce Virgen María. Ruega por nosotros, santa Madre de Dios, para que seamos dignos de alcanzar las promesas de Nuestro Señor Jesucristo. Amén.",
+angelus:[
+"V. El Ángel del Señor anunció a María.\nR. Y concibió por obra y gracia del Espíritu Santo.",
+"V. He aquí la esclava del Señor.\nR. Hágase en mí según tu palabra.",
+"V. Y el Verbo se hizo carne.\nR. Y habitó entre nosotros."
+],
+angelusEnd:"V. Ruega por nosotros, santa Madre de Dios.\nR. Para que seamos dignos de alcanzar las promesas de Nuestro Señor Jesucristo.\n\nInfunde, Señor, tu gracia en nuestras almas, para que quienes hemos conocido, por el anuncio del Ángel, la encarnación de tu Hijo Jesucristo, lleguemos por su pasión y su cruz a la gloria de la resurrección. Por Jesucristo, nuestro Señor. Amén.",
+regina:"Reina del cielo, alégrate, aleluya. Porque el Señor, a quien mereciste llevar, aleluya, ha resucitado según su palabra, aleluya. Ruega al Señor por nosotros, aleluya. Gózate y alégrate, Virgen María, aleluya, porque verdaderamente ha resucitado el Señor, aleluya.\n\nOh Dios, que por la resurrección de tu Hijo, nuestro Señor Jesucristo, has llenado el mundo de alegría, concédenos, por intercesión de su Madre, la Virgen María, llegar a los gozos eternos. Por Jesucristo, nuestro Señor. Amén."
+},
+en:{
+cross:"In the name of the Father, and of the Son, and of the Holy Spirit. Amen.",
+father:"Our Father, who art in heaven, hallowed be Thy name; Thy kingdom come; Thy will be done on earth as it is in heaven. Give us this day our daily bread, and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.",
+mary:"Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
+glory:"Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen.",
+credo:"I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, His only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried; He descended into hell; on the third day He rose again from the dead; He ascended into heaven, and is seated at the right hand of God the Father almighty; from there He will come to judge the living and the dead. I believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.",
+psalm:"O God, come to my assistance. O Lord, make haste to help me. Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen.",
+fatima:"O my Jesus, forgive us our sins, save us from the fires of hell, lead all souls to heaven, especially those most in need of Thy mercy. Amen.",
+voc:"Father, send many holy laborers into Your harvest; preserve and sanctify those of us already serving. Amen.",
+salve:"Hail, holy Queen, Mother of mercy, our life, our sweetness and our hope. To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us; and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary. Pray for us, O holy Mother of God, that we may be made worthy of the promises of Christ. Amen.",
+angelus:[
+"V. The Angel of the Lord declared unto Mary.\nR. And she conceived of the Holy Spirit.",
+"V. Behold the handmaid of the Lord.\nR. Be it done unto me according to thy word.",
+"V. And the Word was made flesh.\nR. And dwelt among us."
+],
+angelusEnd:"V. Pray for us, O holy Mother of God.\nR. That we may be made worthy of the promises of Christ.\n\nPour forth, we beseech Thee, O Lord, Thy grace into our hearts, that we, to whom the Incarnation of Christ Thy Son was made known by the message of an angel, may by His Passion and Cross be brought to the glory of His Resurrection. Through the same Christ our Lord. Amen.",
+regina:"Queen of Heaven, rejoice, alleluia. For He whom you were worthy to bear, alleluia, has risen as He said, alleluia. Pray for us to God, alleluia. Rejoice and be glad, O Virgin Mary, alleluia, for the Lord has truly risen, alleluia.\n\nO God, who gave joy to the world through the Resurrection of Your Son, our Lord Jesus Christ, grant that through the intercession of the Virgin Mary, His Mother, we may attain the joys of eternal life. Through Christ our Lord. Amen."
+},
+la:{
+cross:"In nomine Patris, et Filii, et Spiritus Sancti. Amen.",
+father:"Pater noster, qui es in caelis, sanctificetur nomen tuum. Adveniat regnum tuum. Fiat voluntas tua, sicut in caelo et in terra. Panem nostrum quotidianum da nobis hodie, et dimitte nobis debita nostra, sicut et nos dimittimus debitoribus nostris. Et ne nos inducas in tentationem, sed libera nos a malo. Amen.",
+mary:"Ave Maria, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.",
+glory:"Gloria Patri, et Filio, et Spiritui Sancto. Sicut erat in principio, et nunc, et semper, et in saecula saeculorum. Amen.",
+credo:"Credo in Deum, Patrem omnipotentem, Creatorem caeli et terrae. Et in Iesum Christum, Filium eius unicum, Dominum nostrum, qui conceptus est de Spiritu Sancto, natus ex Maria Virgine, passus sub Pontio Pilato, crucifixus, mortuus et sepultus, descendit ad inferos, tertia die resurrexit a mortuis, ascendit ad caelos, sedet ad dexteram Dei Patris omnipotentis, inde venturus est iudicare vivos et mortuos. Credo in Spiritum Sanctum, sanctam Ecclesiam catholicam, sanctorum communionem, remissionem peccatorum, carnis resurrectionem, vitam aeternam. Amen.",
+psalm:"Deus, in adiutorium meum intende. Domine, ad adiuvandum me festina. Gloria Patri, et Filio, et Spiritui Sancto. Sicut erat in principio, et nunc, et semper, et in saecula saeculorum. Amen.",
+fatima:"O Iesu mi, dimitte nobis debita nostra, libera nos ab igne inferni, perduc in caelum omnes animas, praesertim eas quae misericordiae tuae maxime indigent. Amen.",
+voc:"Pater, mitte multos sanctosque operarios in messem tuam; conserva et sanctifica nos qui iam in ea laboramus. Amen.",
+salve:"Salve, Regina, mater misericordiae, vita, dulcedo et spes nostra, salve. Ad te clamamus exsules filii Hevae. Ad te suspiramus gementes et flentes in hac lacrimarum valle. Eia ergo, advocata nostra, illos tuos misericordes oculos ad nos converte. Et Iesum, benedictum fructum ventris tui, nobis post hoc exsilium ostende. O clemens, O pia, O dulcis Virgo Maria. Ora pro nobis, sancta Dei Genetrix, ut digni efficiamur promissionibus Christi. Amen.",
+angelus:[
+"V. Angelus Domini nuntiavit Mariae.\nR. Et concepit de Spiritu Sancto.",
+"V. Ecce ancilla Domini.\nR. Fiat mihi secundum verbum tuum.",
+"V. Et Verbum caro factum est.\nR. Et habitavit in nobis."
+],
+angelusEnd:"V. Ora pro nobis, sancta Dei Genetrix.\nR. Ut digni efficiamur promissionibus Christi.\n\nGratiam tuam, quaesumus, Domine, mentibus nostris infunde, ut qui, angelo nuntiante, Christi Filii tui incarnationem cognovimus, per passionem eius et crucem ad resurrectionis gloriam perducamur. Per eundem Christum Dominum nostrum. Amen.",
+regina:"Regina caeli, laetare, alleluia. Quia quem meruisti portare, alleluia, resurrexit sicut dixit, alleluia. Ora pro nobis Deum, alleluia. Gaude et laetare, Virgo Maria, alleluia, quia surrexit Dominus vere, alleluia.\n\nDeus, qui per resurrectionem Filii tui, Domini nostri Iesu Christi, mundum laetificare dignatus es: praesta, quaesumus, ut per eius Genetricem Virginem Mariam perpetuae capiamus gaudia vitae. Per eundem Christum Dominum nostrum. Amen."
+}
+};
+/* Invocaciones de la Letanía de Loreto, incluidas las incorporaciones de 2020.
+   Se mantienen locales para preservar la disponibilidad sin conexión. */
+const LITANY={
+es:["Señor, ten piedad de nosotros","Cristo, ten piedad de nosotros","Señor, ten piedad de nosotros","Cristo, óyenos","Cristo, escúchanos","Dios, Padre celestial","Dios, Hijo Redentor del mundo","Dios, Espíritu Santo","Santísima Trinidad, un solo Dios","Santa María","Santa Madre de Dios","Santa Virgen de las vírgenes","Madre de Cristo","Madre de la Iglesia","Madre de misericordia","Madre de la divina gracia","Madre de la esperanza","Madre purísima","Madre castísima","Madre siempre virgen","Madre inmaculada","Madre amable","Madre admirable","Madre del buen consejo","Madre del Creador","Madre del Salvador","Virgen prudentísima","Virgen digna de veneración","Virgen digna de alabanza","Virgen poderosa","Virgen clemente","Virgen fiel","Espejo de justicia","Trono de sabiduría","Causa de nuestra alegría","Vaso espiritual","Vaso digno de honor","Vaso insigne de devoción","Rosa mística","Torre de David","Torre de marfil","Casa de oro","Arca de la alianza","Puerta del cielo","Estrella de la mañana","Salud de los enfermos","Refugio de los pecadores","Consuelo de los migrantes","Consoladora de los afligidos","Auxilio de los cristianos","Reina de los Ángeles","Reina de los Patriarcas","Reina de los Profetas","Reina de los Apóstoles","Reina de los Mártires","Reina de los Confesores","Reina de las Vírgenes","Reina de todos los Santos","Reina concebida sin pecado original","Reina asunta al cielo","Reina del Santísimo Rosario","Reina de la familia","Reina de la paz"],
+en:["Lord, have mercy","Christ, have mercy","Lord, have mercy","Christ, hear us","Christ, graciously hear us","God, the Father of heaven","God the Son, Redeemer of the world","God the Holy Spirit","Holy Trinity, one God","Holy Mary","Holy Mother of God","Holy Virgin of virgins","Mother of Christ","Mother of the Church","Mother of mercy","Mother of divine grace","Mother of hope","Mother most pure","Mother most chaste","Mother ever virgin","Mother immaculate","Mother most lovable","Mother most admirable","Mother of good counsel","Mother of our Creator","Mother of our Savior","Virgin most prudent","Virgin most venerable","Virgin most renowned","Virgin most powerful","Virgin most merciful","Virgin most faithful","Mirror of justice","Seat of wisdom","Cause of our joy","Spiritual vessel","Vessel of honor","Singular vessel of devotion","Mystical rose","Tower of David","Tower of ivory","House of gold","Ark of the covenant","Gate of heaven","Morning star","Health of the sick","Refuge of sinners","Solace of migrants","Comforter of the afflicted","Help of Christians","Queen of Angels","Queen of Patriarchs","Queen of Prophets","Queen of Apostles","Queen of Martyrs","Queen of Confessors","Queen of Virgins","Queen of all Saints","Queen conceived without original sin","Queen assumed into heaven","Queen of the most holy Rosary","Queen of families","Queen of peace"],
+la:["Kyrie, eleison","Christe, eleison","Kyrie, eleison","Christe, audi nos","Christe, exaudi nos","Pater de caelis, Deus","Fili, Redemptor mundi, Deus","Spiritus Sancte, Deus","Sancta Trinitas, unus Deus","Sancta Maria","Sancta Dei Genetrix","Sancta Virgo virginum","Mater Christi","Mater Ecclesiae","Mater misericordiae","Mater divinae gratiae","Mater spei","Mater purissima","Mater castissima","Mater semper Virgo","Mater immaculata","Mater amabilis","Mater admirabilis","Mater boni consilii","Mater Creatoris","Mater Salvatoris","Virgo prudentissima","Virgo veneranda","Virgo praedicanda","Virgo potens","Virgo clemens","Virgo fidelis","Speculum iustitiae","Sedes sapientiae","Causa nostrae laetitiae","Vas spirituale","Vas honorabile","Vas insigne devotionis","Rosa mystica","Turris Davidica","Turris eburnea","Domus aurea","Foederis arca","Ianua caeli","Stella matutina","Salus infirmorum","Refugium peccatorum","Solacium migrantium","Consolatrix afflictorum","Auxilium Christianorum","Regina Angelorum","Regina Patriarcharum","Regina Prophetarum","Regina Apostolorum","Regina Martyrum","Regina Confessorum","Regina Virginum","Regina Sanctorum omnium","Regina sine labe originali concepta","Regina in caelum assumpta","Regina sacratissimi Rosarii","Regina familiae","Regina pacis"]
+};
+const LIT_END={
+es:"Cordero de Dios, que quitas el pecado del mundo, perdónanos, Señor.\nCordero de Dios, que quitas el pecado del mundo, escúchanos, Señor.\nCordero de Dios, que quitas el pecado del mundo, ten piedad de nosotros.\nRuega por nosotros, santa Madre de Dios, para que seamos dignos de alcanzar las promesas de Nuestro Señor Jesucristo. Amén.",
+en:"Lamb of God, who takes away the sins of the world, spare us, O Lord.\nLamb of God, who takes away the sins of the world, graciously hear us, O Lord.\nLamb of God, who takes away the sins of the world, have mercy on us.\nPray for us, O holy Mother of God, that we may be made worthy of the promises of Christ. Amen.",
+la:"Agnus Dei, qui tollis peccata mundi, parce nobis, Domine.\nAgnus Dei, qui tollis peccata mundi, exaudi nos, Domine.\nAgnus Dei, qui tollis peccata mundi, miserere nobis.\nOra pro nobis, sancta Dei Genetrix, ut digni efficiamur promissionibus Christi. Amen."
+};
+const U=(id)=>document.getElementById(id);
+const STORAGE="lumina-rosario-v1",HISTORY="lumina-rosario-history-v1";
+let state=null,scripture=null,tradition=null,voiceActive=false;
+const langIndex=()=>["es","en","la"].indexOf(state?.lang||U("lang").value);
+const t=(k)=>I18N[state?.lang||U("lang").value][k];
+const p=(k)=>PRAYERS[state?.lang||U("lang").value][k];
+const pick=(tri)=>tri[langIndex()];
+function store(){if(state){try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch{}}}
+function clean(){if("speechSynthesis" in window)window.speechSynthesis.cancel();voiceActive=false;}
+const el=(tag,css,text)=>{const x=document.createElement(tag);if(css)x.className=css;if(text!==undefined)x.textContent=text;return x;};
+function clear(x){x.replaceChildren();}
+function optionText(){document.documentElement.lang=U("lang").value;document.querySelectorAll("[data-i18n]").forEach(x=>x.textContent=I18N[U("lang").value][x.dataset.i18n]);}
+function defaultGroup(){const d=new Date().getDay();return {0:"glory",1:"joy",2:"sorrow",3:"glory",4:"light",5:"sorrow",6:"joy"}[d];}
+function groupName(id){return {joy:["Gozosos","Joyful","Gaudiosa"],light:["Luminosos","Luminous","Luminosa"],sorrow:["Dolorosos","Sorrowful","Dolorosa"],glory:["Gloriosos","Glorious","Gloriosa"]}[id][langIndex()];}
+function displayGroups(){const sel=U("group");const previous=sel.value||defaultGroup();clear(sel);for(const g of [...GROUPS,"all"]){const o=el("option","",g==="all"?t("all"):groupName(g)+(g===defaultGroup()?" · "+t("suggestion"):""));o.value=g;sel.append(o);}sel.value=previous;U("easter-hint").textContent=t("paschal");}
+function configure(){state=null;U("setup").hidden=false;U("reader").hidden=true;U("complete").hidden=true;optionText();displayGroups();const h=JSON.parse(localStorage.getItem(HISTORY)||"[]");U("historyCount").textContent=h.length?String(h.length):"0";try{U("resume").hidden=!localStorage.getItem(STORAGE);}catch{U("resume").hidden=true;}clean();}
+function buildSteps(){
+const a=[{type:"cross"},{type:state.open}];
+const indexes=state.group==="all"?MYSTERIES.map((_,i)=>i):MYSTERIES.map((m,i)=>m[0]===state.group?i:-1).filter(i=>i>=0);
+for(const i of indexes){a.push({type:"mystery",index:i});a.push({type:"father",index:i});for(let n=1;n<=10;n++)a.push({type:"mary",index:i,n});a.push({type:"glory",index:i});if(state.fatima)a.push({type:"fatima",index:i});if(state.voc)a.push({type:"voc",index:i});}
+a.push({type:"salve"});
+if(state.litanies)a.push({type:"litany"});
+a.push({type:"pope"},{type:"father",closing:true});
+if(state.finale==="angelus"){for(let i=0;i<3;i++)a.push({type:"angelus",n:i},{type:"mary",closing:true,n:i+1});a.push({type:"angelusEnd"});}
+else {a.push({type:"regina"});for(let i=1;i<=3;i++)a.push({type:"mary",closing:true,n:i});}
+a.push({type:"glory",closing:true});if(state.fatima)a.push({type:"fatima",closing:true});if(state.voc)a.push({type:"voc",closing:true});a.push({type:"end"});
+return a;
+}
+function start(resume=false){
+if(resume){try{state=JSON.parse(localStorage.getItem(STORAGE));if(!state||!GROUPS.concat("all").includes(state.group)||!["es","en","la"].includes(state.lang))throw Error("invalid");}catch{return configure();}}
+else{state={lang:U("lang").value,group:U("group").value,open:U("opening").value,finale:U("finale").value,readBible:U("bible").checked,trad:U("trad").checked,litanies:U("litanies").checked,fatima:U("fatima").checked,voc:U("voc").checked,intention:U("intention").value.slice(0,300),position:0,started:new Date().toISOString()};store();}
+if(!Number.isInteger(state.position))state.position=0;optionText();U("setup").hidden=true;U("reader").hidden=false;U("complete").hidden=true;U("lang-in-prayer").value=state.lang;render();
+}
+function finish(){
+clean();const history=JSON.parse(localStorage.getItem(HISTORY)||"[]");history.push({date:new Date().toISOString(),group:state.group,lang:state.lang,count:state.group==="all"?20:5});try{localStorage.setItem(HISTORY,JSON.stringify(history.slice(-100)));localStorage.removeItem(STORAGE);}catch{}
+U("reader").hidden=true;U("complete").hidden=false;U("complete-title").textContent=t("completed");U("complete-text").textContent=t("doneText");U("complete-count").textContent=String(history.length);state=null;
+}
+async function readBible(m,placeholder){
+if(!state.readBible)return;
+const title=el("h3","",t("verse")+" · "+m[1]);placeholder.append(title);
+const para=el("p","bible-content",t("verseEdition")+" · …");placeholder.append(para);
+try{
+if(!scripture){const response=await fetch("./Biblia_Catolica_Completa.json");if(!response.ok)throw Error("Bible unavailable");scripture=await response.json();}
+if(!document.contains(para))return;
+const match=m[1].match(/^(\w+)\s+(\d+),(\d+)(?:-(\d+))?/);
+const books={Lc:["LUCAS","EVANGELIO SEGÚN SAN LUCAS","SAN LUCAS"],Mt:["MATEO","EVANGELIO SEGÚN SAN MATEO","SAN MATEO"],Mc:["MARCOS","EVANGELIO SEGÚN SAN MARCOS","SAN MARCOS"],Jn:["JUAN","EVANGELIO SEGÚN SAN JUAN","SAN JUAN"],Hch:["HECHOS","HECHOS DE LOS APOSTOLES","HECHOS DE LOS APÓSTOLES"],Ap:["APOCALIPSIS"]};
+if(!match)throw Error("ref");let [ref,book,chapter,first,last]=match;first=+first;last=+(last||first);let verses=scripture.filter(x=>books[book]?.some(k=>x.Libro.toUpperCase().includes(k))&&+x.Capitulo===+chapter&&+x.Versiculo>=first&&+x.Versiculo<=Math.min(first+4,last));if(!verses.length)throw Error("verse");para.textContent=verses.map(v=>v.Versiculo+" "+v.Texto).join(" ");if(last>first+4)para.textContent+=" …";
+}catch{if(document.contains(para))para.textContent=t("bibleMissing");}
+}
+async function readTrad(m,placeholder){
+  const heading=el("h3","",t("trad")+" · "+t("verseEdition"));placeholder.append(heading);
+  const para=el("p","trad-content",state.lang==="es"?"Buscando un comentario de la Catena Aurea…":"Catena Aurea (texto original en español)…");placeholder.append(para);
+  try{
+    const ref=m[1].match(/^(\w+)\s+(\d+),(\d+)(?:-(\d+))?/);
+    const names={Lc:"lucas",Mt:"mateo",Mc:"marcos",Jn:"juan"};
+    if(!ref||!names[ref[1]])throw Error("Not in Catena");
+    if(!tradition){const response=await fetch("./Catena_Aurea_Completa.json");if(!response.ok)throw Error("Unavailable");tradition=await response.json();}
+    if(!document.contains(para))return;
+    const chap=Number(ref[2]),start=Number(ref[3]),end=Number(ref[4]||ref[3]);
+    const relevant=tradition.filter(x=>{
+      const name=(x.Referencia_Biblica||"").toLowerCase();
+      if(!name.includes("san "+names[ref[1]]))return false;
+      const match=name.match(/,\s*(\d+):(\d+)(?:-(\d+))?/);
+      if(!match||Number(match[1])!==chap)return false;
+      const a=Number(match[2]),b=Number(match[3]||match[2]);
+      return a<=end&&b>=start;
+    });
+    const item=relevant.find(x=>/san |orígenes|jerónimo|ambrosio|agustín|beda|cirilo|gregorio/i.test(x.Autor||"")&&x.Texto_Comentario?.length>90)||relevant.find(x=>x.Texto_Comentario?.length>90);
+    if(!item)throw Error("No matching comment");
+    const source=(item.Texto_Comentario||"").replace(/\s+/g," ").trim();
+    const sentences=source.match(/^.{70,450}?[.!?](?=\s|$)/);
+    const excerpt=sentences?sentences[0]:(source.length<420?source:source.slice(0,400).trim()+"…");
+    para.textContent=excerpt;
+    placeholder.append(el("p","source-warning",(item.Autor||"Tradición")+" · Catena Aurea · "+item.Referencia_Biblica+" (fragmento)"));
+  }catch{
+    if(document.contains(para))para.textContent=state.lang==="es"?"No hay comentario patrístico comprobado para este pasaje en la Catena Aurea. Podés seguir contemplando el misterio.":state.lang==="en"?"No matching patristic commentary in the available Catena Aurea for this passage.":"Commentarius Patrum huic loco in Catena Aurea non invenitur.";
+  }
+}
+function render(){
+if(!state)return;clean();const steps=buildSteps();if(state.position>=steps.length)return finish();
+const s=steps[state.position],main=U("prayer-content");clear(main);document.documentElement.lang=state.lang;
+U("counter").textContent=(state.position+1)+" / "+steps.length;U("fill").style.width=(100*(state.position+1)/steps.length).toFixed(2)+"%";
+U("previous").disabled=state.position===0;U("advance").textContent=state.position===steps.length-1?t("finish"):t("next");
+const heading=el("p","prayer-kicker",t("title"));main.append(heading);
+let title="",text="",intro="";
+if(s.type==="mystery"){
+const m=MYSTERIES[s.index];title=groupName(m[0])+" · "+t("mysteryNumber")+" "+(s.index%5+1);main.append(el("h2","mystery-title",title));main.append(el("h3","mystery-name",pick(m[2])));main.append(el("p","petition",t("pet")+" "+pick(m[3])+"."));
+if(state.intention)main.append(el("p","personal-intention",t("intentionShow")+": "+state.intention));
+if(state.readBible){const place=el("section","bible-box");main.append(place);readBible(m,place);}
+if(state.trad){const ct=el("section","trad-box");main.append(ct);readTrad(m,ct);if(s.index===18)ct.append(el("p","source-warning",t("noteMarian")));if(s.index===19)ct.append(el("p","source-warning",t("noteCrown")));}
+main.append(el("p","meditative",t("pause")));return;
+}
+if(s.type==="pope"){title=t("pope");text=t("faith");}
+else if(s.type==="angelus"){title=t("prayerAngelus")+" · "+(s.n+1)+"/3";text=p("angelus")[s.n];}
+else if(s.type==="angelusEnd"){title=t("prayerAngelus");text=p("angelusEnd");}
+else if(s.type==="litany"){
+title=t("prayerLit");const lit=el("div","litany-lines");LITANY[state.lang].forEach((x,i)=>{const response=i<5?"":i<9?(state.lang==="la"?"Miserere nobis.":state.lang==="es"?"Ten piedad de nosotros.":"Have mercy on us."):(state.lang==="la"?"Ora pro nobis.":state.lang==="es"?"Ruega por nosotros.":"Pray for us.");lit.append(el("p","",x+(response?" — "+response:"")));});lit.append(el("p","",LIT_END[state.lang]));main.append(el("h2","prayer-title",title));main.append(lit);return;
+}
+else if(s.type==="end"){title=t("prayerClose");text=p("cross");}
+else if(s.type==="regina"){title=t("prayerRegina");text=p("regina");}
+else{const mapping={cross:"prayerCross",credo:"prayerCreed",psalm:"prayerPsalm",father:"prayerFather",mary:"prayerMary",glory:"prayerGlory",fatima:"prayerFatima",voc:"prayerVoc",salve:"prayerSalve"};title=t(mapping[s.type]);text=p(s.type);if(s.n){intro=s.closing?t("pope")+" · "+s.n+"/3":t("mysteryNumber")+" "+((s.index%5)+1)+" · "+s.n+"/10";}}
+if(intro)main.append(el("p","counter-label",intro));
+main.append(el("h2","prayer-title",title));main.append(el("p","prayer-text",text));
+if(s.type==="voc")main.append(el("p","source-warning",state.lang==="es"?"Oración vocacional de uso devocional, no fórmula obligatoria.":state.lang==="en"?"Devotional vocational prayer; English adaptation, not a prescribed formula.":"Precatio devotionis; versio Latina accommodata, non formula praescripta."));
+}
+function voice(){
+if(!state||!("speechSynthesis" in window)){U("voice-status").textContent=t("noVoice");return;}
+if(voiceActive){clean();U("voice-status").textContent="";return;}
+const text=U("prayer-content").innerText;const utterance=new SpeechSynthesisUtterance(text);utterance.lang={es:"es-AR",en:"en-US",la:"la"}[state.lang];utterance.rate=.88;utterance.onend=()=>{voiceActive=false;};utterance.onerror=()=>{voiceActive=false;U("voice-status").textContent=t("noVoice");};speechSynthesis.cancel();voiceActive=true;speechSynthesis.speak(utterance);
+}
+function navigate(delta){if(!state)return;const steps=buildSteps();const next=state.position+delta;if(next>=steps.length){finish();return;}if(next<0)return;state.position=next;store();render();}
+function changeLang(lang){if(!I18N[lang])return;const previous=state?.lang;if(state){state.lang=lang;store();}U("lang").value=lang;optionText();displayGroups();if(state)render();}
+U("lang").addEventListener("change",()=>changeLang(U("lang").value));
+U("lang-in-prayer").addEventListener("change",()=>changeLang(U("lang-in-prayer").value));
+U("begin").addEventListener("click",()=>start());
+U("resume").addEventListener("click",()=>start(true));
+U("previous").addEventListener("click",()=>navigate(-1));
+U("advance").addEventListener("click",()=>navigate(1));
+U("read-aloud").addEventListener("click",voice);
+U("stop").addEventListener("click",()=>{clean();configure();});
+U("again").addEventListener("click",configure);
+U("group").value=defaultGroup();optionText();displayGroups();U("historyCount").textContent=String((JSON.parse(localStorage.getItem(HISTORY)||"[]")).length);
+U("resume").hidden=!localStorage.getItem(STORAGE);

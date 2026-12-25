@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b8860b">
+<title>Santo Rosario · Lumina</title>
+<meta name="description" content="Santo Rosario bíblico y contemplativo de Lumina: veinte misterios, español, inglés y latín, con oración a tu ritmo y sin conexión.">
+<link rel="icon" href="Favicon/favicon.ico">
+<link rel="stylesheet" href="./rosario.css?v=1">
+<script defer src="./rosario.js?v=1"></script>
+</head>
+<body>
+<header class="top">
+  <div class="header-content"><a href="./index.html" class="brand"><span class="feather" aria-hidden="true">✦</span><strong>Lumina</strong><span>La Tradición iluminando la Palabra</span></a><a href="./index.html" class="back" data-i18n="back">Volver a Lumina</a></div>
+</header>
+<main class="shell">
+<section id="setup" class="paper">
+ <div class="hero"><p class="eyebrow">LUMINA · ORACIÓN</p><div class="rosary-art" aria-hidden="true">✣ <span>◦ ◦ ◦ ◦ ◦ ◦ ◦ ◦ ◦ ◦</span> ✣</div><h1 data-i18n="title">Santo Rosario</h1><p class="subtitle">Contemplar con María el rostro de Cristo</p></div>
+ <div class="fields">
+  <label class="field"><span data-i18n="language">Idioma de las oraciones</span><select id="lang"><option value="es">Español</option><option value="en">English</option><option value="la">Latine</option></select></label>
+  <label class="field"><span data-i18n="mysteries">Misterios</span><select id="group"></select></label>
+  <label class="field"><span data-i18n="open">Comenzar con</span><select id="opening"><option value="credo" data-i18n="credo">Credo de los Apóstoles</option><option value="psalm" data-i18n="psalm">Invocación sálmica</option></select></label>
+  <label class="field"><span data-i18n="finale">Oración mariana final</span><select id="finale"><option value="angelus" data-i18n="angelus">Ángelus con sus tres Avemarías</option><option value="regina" data-i18n="regina">Regina Caeli y tres Avemarías</option></select></label>
+  <p id="easter-hint" class="hint full"></p>
+  <fieldset class="options full"><legend data-i18n="optional">Opciones de oración</legend>
+   <label><input type="checkbox" id="bible" checked><span data-i18n="bible">Leer la Biblia de Lumina en cada misterio</span></label>
+   <label><input type="checkbox" id="trad"><span data-i18n="patristic">Meditaciones patrísticas</span></label>
+   <label><input type="checkbox" id="fatima" checked><span data-i18n="fatima">Jaculatoria de Fátima</span></label>
+   <label><input type="checkbox" id="voc"><span data-i18n="voc">Jaculatoria por las vocaciones</span></label>
+   <label><input type="checkbox" id="litanies"><span data-i18n="litanies">Letanías lauretanas completas</span></label>
+  </fieldset>
+  <label class="field full"><span data-i18n="intention">Intención personal (queda en este dispositivo)</span><textarea id="intention" rows="2" maxlength="300" placeholder="Por…"></textarea><small data-i18n="intentionHelp">Opcional. No se sincroniza ni se envía a ningún servicio.</small></label>
+ </div>
+ <p class="hint" data-i18n="explanation">Las peticiones de cada misterio son propuestas de meditación; no forman parte de una fórmula obligatoria.</p>
+ <div class="actions"><button type="button" id="begin" class="primary" data-i18n="begin">Comenzar a rezar</button><button type="button" id="resume" class="secondary" hidden data-i18n="continue">Continuar donde quedé</button></div>
+ <div class="bottom-hint"><span data-i18n="history">Rosarios concluidos en este dispositivo</span>: <strong id="historyCount">0</strong><p data-i18n="notSynced">La oración y el progreso se guardan solamente en este dispositivo. La lectura bíblica utiliza el texto local de Lumina.</p></div>
+</section>
+<section id="reader" class="paper" hidden>
+ <div class="reader-top"><div class="reader-label"><span class="eyebrow" data-i18n="progress">Progreso</span><strong id="counter" aria-live="polite">1 / 1</strong></div><label class="lang-switch"><span data-i18n="language">Idioma</span><select id="lang-in-prayer"><option value="es">ES</option><option value="en">EN</option><option value="la">LA</option></select></label></div>
+ <div class="bar" role="progressbar" aria-label="Progreso del Rosario"><span id="fill"></span></div>
+ <article id="prayer-content" aria-live="polite" aria-atomic="true"></article>
+ <div class="reader-actions"><button type="button" id="previous" class="secondary" data-i18n="prev">Anterior</button><button type="button" id="advance" class="primary" data-i18n="next">Siguiente</button></div>
+ <div class="reader-tools"><button type="button" id="read-aloud" class="secondary" data-i18n="listen">Escuchar</button><button type="button" id="stop" class="text-button" data-i18n="stop">Volver a elegir</button></div>
+ <p id="voice-status" class="hint" role="status" aria-live="polite"></p>
+ <p class="hint" data-i18n="voiceInfo">La lectura por voz depende de las voces instaladas. No se descargan grabaciones.</p>
+</section>
+<section id="complete" class="paper complete" hidden><div class="finish-symbol" aria-hidden="true">✣</div><h1 id="complete-title">Rosario concluido</h1><p id="complete-text">Que la contemplación de Cristo dé fruto en tu vida.</p><p><span data-i18n="history">Rosarios concluidos en este dispositivo</span>: <strong id="complete-count">0</strong></p><button type="button" id="again" class="primary" data-i18n="restart">Comenzar de nuevo</button></section>
+</main>
+<footer><span>Ignacio Ariel Martínez · Rosario (Argentina) · Lumina</span><a href="./index.html" data-i18n="back">Volver a Lumina</a></footer>
+</body>
+</html>

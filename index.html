@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="es-ar" class="lumina-full-ui">
 
-<head><meta name="pwa-version" content="4.296.110"><script src="./pwa-latest.js?v=1"></script>
+<head><meta name="pwa-version" content="4.296.111"><script src="./pwa-latest.js?v=1"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <meta name="description"
-        content="Lumina: Biblia católica, búsqueda de conceptos y citas bíblicas, introducciones, Catena Aurea, san Agustín y san Juan Crisóstomo, Evangelios en paralelo, comparación de traducciones, lecturas litúrgicas, Lectio Divina y lectura sin conexión.">
+        content="Lumina: Biblia católica, búsqueda de conceptos y citas bíblicas, introducciones, Catena Aurea, san Agustín y san Juan Crisóstomo, Evangelios en paralelo, comparación de traducciones, lecturas litúrgicas, Lectio Divina, Santo Rosario trilingüe y lectura sin conexión.">
     <title>Lumina - La Tradición Iluminando la Palabra</title>
     <link rel="icon" href="Favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="Favicon/favicon-32x32.png">
@@ -775,7 +775,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                             <span class="tutorial-step-number">7</span>
                             <h4>Ajustá el modo</h4>
                             <p>Desde la pluma podés usar modo desierto, texto corrido y Palabra de bienvenida para
-                                entrar con más foco. En Modos y Oración también están el Estudio bíblico y La Palabra de hoy.</p>
+                                entrar con más foco. En Modos y Oración también están el Santo Rosario, el Estudio bíblico y La Palabra de hoy.</p>
                             <button type="button" onclick="abrirTutorialModosLumina()">
                                 <i class="fas fa-sliders" aria-hidden="true"></i>
                                 Ver modos
@@ -1183,7 +1183,8 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
                                 </span>
                             </button>
 
-                            <button type="button" id="btn-abrir-lectio"
+                            <button type="button" class="panel-lumina-cta panel-lumina-cta-stack" onclick="window.location.href='./rosario.html'"><span class="panel-lumina-cta-icon" aria-hidden="true">📿</span><span class="panel-lumina-cta-copy"><strong>Santo Rosario</strong><span>Rezá los veinte misterios en español, inglés o latín; elegí el día, meditá con la Biblia de Lumina y sus comentarios patrísticos, pedí el fruto de cada misterio y configurá las jaculatorias. Se guarda el avance sin conexión.</span></span></button>
+<button type="button" id="btn-abrir-lectio"
                                 class="panel-lumina-cta panel-lumina-cta-stack panel-lumina-cta-lectio"
                                 onclick="abrirLectioDivina()">
                                 <span class="panel-lumina-cta-icon" aria-hidden="true">🕯️</span>
@@ -2240,7 +2241,7 @@ body.dark #pwa-install-banner{--ib-accent:#f0ce76;--ib-bg:#23252d;--ib-fg:#edf3f
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <span class="footer-firma text-blue-600 font-medium">
                 Ignacio Ariel Martinez. <br>
-                <span class="opacity-90">Rosario (Argentina). 2026.</span><br><small class="opacity-90">Versión 4.296.110</small>
+                <span class="opacity-90">Rosario (Argentina). 2026.</span><br><small class="opacity-90">Versión 4.296.111</small>
             </span>
             <button type="button" onclick="abrirModalCompartir()"
                 class="btn-compartir inline-flex items-center justify-center px-6 py-2 rounded-full border border-oro/20 bg-oro/10 text-oro font-semibold transition hover:bg-oro/20 hover:border-oro/30">
@@ -2319,6 +2320,6 @@ later.onclick=()=>{deferred=worker;details.open=false;void sync();};reopen.oncli
 details.addEventListener('toggle',()=>{if(!details.open)return;const w=worker,id=++request;note.textContent='Consultando novedades…';if(!w){note.textContent='No hay una versión pendiente.';return;}const channel=new MessageChannel();const finish=value=>{channel.port1.close();if(id===request&&worker===w)note.textContent=value;};const timer=setTimeout(()=>finish('No hay novedades detalladas disponibles para esta versión.'),2500);channel.port1.onmessage=e=>{clearTimeout(timer);const d=e.data;finish(PWALatest.format(d));};try{w.postMessage({type:'PWA_GET_RELEASE_NOTES'},[channel.port2]);}catch{clearTimeout(timer);finish('No se pudieron consultar las novedades.');}});
 new MutationObserver(()=>void sync()).observe(button,{attributes:true,attributeFilter:['hidden','class','data-update-state','disabled']});window.addEventListener('focus',()=>void sync());navigator.serviceWorker?.addEventListener('controllerchange',()=>void sync());void sync();})();
 </script>
-<script defer src="./pwa-contact.js?v=3" data-app="Lumina" data-version="4.296.110" data-whatsapp="5493413504208" data-telegram="+5493413504208" data-email="ignaciomartinez21@hotmail.com"></script></body>
+<script defer src="./pwa-contact.js?v=3" data-app="Lumina" data-version="4.296.111" data-whatsapp="5493413504208" data-telegram="+5493413504208" data-email="ignaciomartinez21@hotmail.com"></script></body>
 
 </html>
