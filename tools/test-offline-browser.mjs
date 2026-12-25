@@ -350,11 +350,11 @@ try {
     const cacheCheck=await page.evaluate(async()=>{
         const info=await obtenerCachesOfflineActivasLumina();
         const cache=await caches.open(info.shell);
-        const url=new URL('./rosario.js?v=5',location.href).href;
+        const url=new URL('./rosario.js?v=6',location.href).href;
         const response=await cache.match(url);
         if(!response)return false;
         await cache.delete(url);
-        try{const estado=await obtenerDisponibilidadOfflineLumina();return !estado.appLista && !estado.rosario.oraciones && estado.app.faltantes.includes('./rosario.js?v=5')}
+        try{const estado=await obtenerDisponibilidadOfflineLumina();return !estado.appLista && !estado.rosario.oraciones && estado.app.faltantes.includes('./rosario.js?v=6')}
         finally{await cache.put(url,response)}
     });
     assert.equal(cacheCheck,true,'Rosario debe formar parte de la caché esencial comprobada');
@@ -405,8 +405,39 @@ try {
     await page.evaluate(()=>{state.position=buildSteps().length-1;render()});
     await page.locator('#advance').click();
     assert.equal(await page.locator('#complete-count').textContent(),'1');
-    await setProfile('cuenta:rosario-prueba-b');
+    // Cancelar desde la pantalla final preserva el contador.
+    await page.locator('#clear-history-complete').click();
+    await page.locator('#history-cancel').click();
+    assert.equal(await page.locator('#complete-count').textContent(),'1');
+    await page.locator('#again').click();
+    // Existe una oración pendiente y también cinco sesiones registradas en A.
+    await page.locator('#intention').fill('Oración pendiente que debe conservarse');
+    await page.locator('#begin').click();
+    await page.locator('#advance').click();
+    await page.locator('#stop').click();
+    const pendiente=await page.evaluate(()=>{
+        const history=historyFor();
+        localStorage.setItem(prayerKey(HISTORY),JSON.stringify(Array.from({length:5},()=>history[0])));
+        localStorage.setItem(prayerKey(HISTORY,"cuenta:rosario-prueba-b"),JSON.stringify([history[0],history[0]]));
+        showLocalState();
+        return localStorage.getItem(prayerKey(STORAGE));
+    });
+    assert.equal(await page.locator('#historyCount').textContent(),'5');
+    await page.locator('#clear-history').click();
+    assert.equal(await page.locator('#history-dialog').isVisible(),true);
+    await page.locator('#history-cancel').click();
+    assert.equal(await page.locator('#historyCount').textContent(),'5');
+    await page.locator('#clear-history').click();
+    await page.locator('#history-confirm').click();
     assert.equal(await page.locator('#historyCount').textContent(),'0');
+    assert.equal(await page.evaluate(()=>localStorage.getItem(prayerKey(STORAGE))),pendiente);
+    assert.equal(await page.locator('#resume').isVisible(),true);
+    assert.equal(await page.locator('#clear-history').isDisabled(),true);
+    await page.reload();
+    assert.equal(await page.locator('#historyCount').textContent(),'0');
+    assert.equal(await page.locator('#resume').isVisible(),true);
+    await setProfile('cuenta:rosario-prueba-b');
+    assert.equal(await page.locator('#historyCount').textContent(),'2');
     assert.equal(await page.locator('#resume').isVisible(),true);
     await setProfile('legado');
     assert.equal(await page.locator('#resume').isVisible(),true);
