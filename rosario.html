@@ -7,8 +7,8 @@
 <title>Santo Rosario · Lumina</title>
 <meta name="description" content="Santo Rosario bíblico y contemplativo de Lumina: veinte misterios, español, inglés y latín, con oración a tu ritmo y sin conexión.">
 <link rel="icon" href="Favicon/favicon.ico">
-<link rel="stylesheet" href="./rosario.css?v=1">
-<script defer src="./rosario.js?v=2"></script>
+<link rel="stylesheet" href="./rosario.css?v=2">
+<script defer src="./rosario.js?v=3"></script>
 </head>
 <body>
 <header class="top">
@@ -20,7 +20,8 @@
  <div class="fields">
   <label class="field"><span data-i18n="language">Idioma de las oraciones</span><select id="lang"><option value="es">Español</option><option value="en">English</option><option value="la">Latine</option></select></label>
   <label class="field"><span data-i18n="mysteries">Misterios</span><select id="group"></select></label>
-  <label class="field"><span data-i18n="open">Comenzar con</span><select id="opening"><option value="credo" data-i18n="credo">Credo de los Apóstoles</option><option value="psalm" data-i18n="psalm">Invocación sálmica</option></select></label>
+  <label class="field"><span data-i18n="open">Comenzar con</span><select id="opening" aria-describedby="psalm-reference"><option value="credo" data-i18n="credo">Credo de los Apóstoles</option><option value="psalm" data-i18n="psalm">Invocación sálmica</option></select><small id="psalm-reference" data-i18n="psalmHint">Invocación sálmica: Sal 70 (69), 2</small></label>
+  <label class="field"><span data-i18n="mode">Modalidad de oración</span><select id="prayer-mode" aria-describedby="mode-help"><option value="solo" data-i18n="solo">Individual</option><option value="together" data-i18n="together">Acompañado</option></select><small id="mode-help" data-i18n="modeHelp">En la oración acompañada se distinguen la primera parte y la respuesta de las tres oraciones principales.</small></label>
   <label class="field"><span data-i18n="finale">Oración mariana final</span><select id="finale"><option value="angelus" data-i18n="angelus">Ángelus con sus tres Avemarías</option><option value="regina" data-i18n="regina">Regina Caeli y tres Avemarías</option></select></label>
   <p id="easter-hint" class="hint full"></p>
   <fieldset class="options full"><legend data-i18n="optional">Opciones de oración</legend>
