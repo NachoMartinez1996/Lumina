@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#b8860b">
 <title>Santo Rosario · Lumina</title>
-<meta name="description" content="Santo Rosario bíblico y contemplativo de Lumina: veinte misterios, español, inglés y latín, con oración a tu ritmo y sin conexión.">
+<meta name="description" content="Santo Rosario de Lumina: elegí los misterios, rezá en español, inglés o latín, individualmente o acompañado, con lecturas bíblicas y sin conexión.">
 <link rel="icon" href="Favicon/favicon.ico">
+<link rel="manifest" href="manifest.json">
+<meta name="pwa-version" content="4.296.118">
 <script>
 /* Inherit Lumina's active profile appearance without writing its preferences. */
 (() => {
@@ -70,8 +72,8 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 })();
 </script>
-<link rel="stylesheet" href="./rosario.css?v=4">
-<script defer src="./rosario.js?v=4"></script>
+<link rel="stylesheet" href="./rosario.css?v=5">
+<script defer src="./rosario.js?v=5"></script>
 </head>
 <body>
 <header class="top">
@@ -80,6 +82,7 @@
 <main class="shell">
 <section id="setup" class="paper">
  <div class="hero"><p class="eyebrow">LUMINA · ORACIÓN</p><div class="rosary-art" aria-hidden="true">✣ <span>◦ ◦ ◦ ◦ ◦ ◦ ◦ ◦ ◦ ◦</span> ✣</div><h1 data-i18n="title">Santo Rosario</h1><p class="subtitle">Contemplar con María el rostro de Cristo</p></div>
+ <details class="rosary-help"><summary data-i18n="helpTitle">Cómo rezar con Lumina</summary><p data-i18n="helpIntro">Elegí los misterios del día, otro grupo o los veinte. Configurá el idioma, el modo individual o acompañado y las oraciones opcionales. Avanzá con Siguiente, retrocedé con Anterior y usá Continuar donde quedé al volver.</p><p data-i18n="helpBible">El idioma cambia las oraciones. La Biblia y los fragmentos de la Tradición disponibles se muestran en español. Las voces dependen del dispositivo.</p><p data-i18n="helpOffline">Si llegaste desde un enlace directo, abrí Lumina para comprobar que sus recursos estén preparados antes de quedarte sin conexión.</p></details>
  <div class="fields">
   <label class="field"><span data-i18n="language">Idioma de las oraciones</span><select id="lang"><option value="es">Español</option><option value="en">English</option><option value="la">Latine</option></select></label>
   <label class="field"><span data-i18n="mysteries">Misterios</span><select id="group"></select></label>
@@ -105,11 +108,11 @@
  </div>
  <p class="hint" data-i18n="explanation">Las peticiones de cada misterio son propuestas de meditación; no forman parte de una fórmula obligatoria.</p>
  <div class="actions"><button type="button" id="begin" class="primary" data-i18n="begin">Comenzar a rezar</button><button type="button" id="resume" class="secondary" hidden data-i18n="continue">Continuar donde quedé</button></div>
- <div class="bottom-hint"><span data-i18n="history">Rosarios concluidos en este dispositivo</span>: <strong id="historyCount">0</strong><p data-i18n="notSynced">La oración y el progreso se guardan solamente en este dispositivo. La lectura bíblica utiliza el texto local de Lumina.</p></div>
+ <div class="bottom-hint"><span data-i18n="history">Sesiones de Rosario registradas en este perfil</span>: <strong id="historyCount">0</strong><p data-i18n="notSynced">La intención, el progreso y el historial opcional se guardan en este perfil de este dispositivo, no se sincronizan ni forman parte del respaldo general.</p><button type="button" id="legacy-copy" class="secondary" hidden data-i18n="legacyCopy">Recuperar datos locales anteriores</button><p id="local-status" role="status"></p></div>
 </section>
 <section id="reader" class="paper" hidden>
  <div class="reader-top"><div class="reader-label"><span class="eyebrow" data-i18n="progress">Progreso</span><strong id="counter" aria-live="polite">1 / 1</strong></div><label class="lang-switch"><span data-i18n="language">Idioma</span><select id="lang-in-prayer"><option value="es">ES</option><option value="en">EN</option><option value="la">LA</option></select></label></div>
- <div class="bar" role="progressbar" aria-label="Progreso del Rosario"><span id="fill"></span></div>
+ <div class="bar" id="prayer-progress" role="progressbar" aria-label="Progreso del Rosario" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span id="fill"></span></div>
  <article id="prayer-content" aria-live="polite" aria-atomic="true"></article>
  <div class="reader-actions"><button type="button" id="previous" class="secondary" data-i18n="prev">Anterior</button><button type="button" id="advance" class="primary" data-i18n="next">Siguiente</button></div>
  <div class="reader-tools"><button type="button" id="read-aloud" class="secondary" data-i18n="listen">Escuchar</button><button type="button" id="stop" class="text-button" data-i18n="stop">Volver a elegir</button></div>
@@ -117,8 +120,9 @@
  <p id="voice-status" class="hint" role="status" aria-live="polite"></p>
  <p class="hint" data-i18n="voiceInfo">La lectura por voz depende de las voces instaladas. No se descargan grabaciones.</p>
 </section>
-<section id="complete" class="paper complete" hidden><div class="finish-symbol" aria-hidden="true">✣</div><h1 id="complete-title">Rosario concluido</h1><p id="complete-text">Que la contemplación de Cristo dé fruto en tu vida.</p><p><span data-i18n="history">Rosarios concluidos en este dispositivo</span>: <strong id="complete-count">0</strong></p><button type="button" id="again" class="primary" data-i18n="restart">Comenzar de nuevo</button></section>
+<section id="complete" class="paper complete" hidden><div class="finish-symbol" aria-hidden="true">✣</div><h1 id="complete-title">Rosario concluido</h1><p id="complete-text">Que la contemplación de Cristo dé fruto en tu vida.</p><p><span data-i18n="history">Sesiones de Rosario registradas en este perfil</span>: <strong id="complete-count">0</strong></p><button type="button" id="again" class="primary" data-i18n="restart">Comenzar de nuevo</button></section>
 </main>
+<dialog id="legacy-dialog" aria-labelledby="legacy-title"><h2 id="legacy-title" data-i18n="legacyCopy">Recuperar datos locales anteriores</h2><p data-i18n="legacyWarning">Antes, estos datos se guardaban en el dispositivo sin distinguir cuentas. Solo si son tuyos, copiá la oración pendiente y el historial al perfil activo. No se enviarán a la nube ni se borrará la copia local anterior.</p><div class="actions"><button type="button" id="legacy-cancel" class="secondary" data-i18n="cancel">Cancelar</button><button type="button" id="legacy-confirm" class="primary" data-i18n="legacyAccept">Copiar a este perfil</button></div></dialog>
 <footer><span>Ignacio Ariel Martínez · Rosario (Argentina) · Lumina</span><a href="./index.html" data-i18n="back">Volver a Lumina</a></footer>
 </body>
 </html>

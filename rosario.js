@@ -37,6 +37,10 @@ voiceSettings:"Voces Rosarii",voiceChoice:"Vox orationis",voiceAutomatic:"Automa
 title:"Sanctum Rosarium",tag:"Traditio Verbum illuminans",back:"Ad Luminam redire",settings:"Orationem para",
 language:"Lingua precum",mysteries:"Mysteria",suggestion:"Hodie proposita",all:"Omnia viginti mysteria",begin:"Orationem incipe",continue:"Orationem resume",restart:"De integro incipe",stop:"Electionem muta",prev:"Praecedens",next:"Sequens",finish:"Perfice et serva",listen:"Voce recita",silence:"Vox sistatur",noVoice:"Vox apta in hac machina non praesto est.",pause:"Silentium ad meditandum",prayers:"Preces",progress:"Progressus",completed:"Rosarium absolutum",doneText:"Contemplatio Christi fructum in vita tua afferat.",history:"Rosaria in hac machina completa",saveHistory:"Historiam orationis hic servare (ad libitum)",optional:"Preces ad libitum",bible:"Scripturam ex Lumina legere",patristic:"Meditatio cum Traditione",litanies:"Litaniae Lauretanae",fatima:"Precatio Fatimae",voc:"Precatio pro vocationibus",open:"Oratio initialis",credo:"Symbolum Apostolorum",psalm:"Invocatio psalmica",psalmHint:"Invocatio psalmica: Ps 70 (69), 2",psalmRef:"Ps 70 (69), 2",mode:"Modus orandi",solo:"Singillatim",together:"Una cum aliis",modeHelp:"In oratione communi prima pars et responsum trium precum principalium distinguuntur.",leader:"Dux",response:"Responsum",finale:"Precatio Mariana finalis",angelus:"Angelus cum tribus salutationibus",regina:"Regina caeli et tres salutationes",paschal:"Tempore paschali Regina caeli dici solet; tu eligere potes.",pope:"Pro intentionibus Summi Pontificis",intention:"Intentio propria (hic tantum servata)",intentionHelp:"Ad libitum; numquam mittitur.",intentionShow:"Intentio oblata",pet:"Fructum huius mysterii petimus:",verse:"Locus Sacrae Scripturae",verseEdition:"Biblia Luminae (Hispanice)",bibleMissing:"Locus Scripturae legi non potest. Orationem prosequi licet.",trad:"Ad contemplandum",tradText:"Hanc petitionem secundum Scripturam et Traditionem Ecclesiae meditare. Commentarii Patrum in bibliotheca Luminae reperiuntur.",noteMarian:"Hic locus laudem Mariae exprimit, non narrationem directam Assumptionis.",noteCrown:"Haec imago apocalyptica ad Mariam traditionaliter refertur; coronationem directe non narrat.",prayerCross:"Signum crucis",prayerFather:"Pater noster",prayerMary:"Ave Maria",prayerGlory:"Gloria Patri",prayerFatima:"Precatio Fatimae",prayerVoc:"Pro vocationibus",prayerSalve:"Salve Regina",prayerLit:"Litaniae Lauretanae",prayerAngelus:"Angelus Domini",prayerRegina:"Regina caeli",prayerCreed:"Symbolum Apostolorum",prayerPsalm:"Invocatio psalmica",prayerClose:"Signum crucis",mysteryNumber:"Mysterium",of:"ex",readFull:"Locum integrum legere",notSynced:"Progressus tantum in hac machina servatur. Textus biblicus Hispanicus ex Lumina sumitur.",voiceInfo:"Vox a machina pendet; nullus sonus externus requiritur.",shortMyst:"Mysterium",faith:"Pro fide, spe et caritate",explanation:"Fructus mysteriorum ad meditationem proponuntur; non sunt preces obligatoriae.",choose:"Elige",saved:"Progressus servatus",resumed:"Oratio resumpta",full:"Rosarium integrum"}
 };
+// Las lecturas de la Escritura y la Tradición no se traducen automáticamente; los datos del Rosario son locales.
+Object.assign(I18N.es,{helpTitle:"Cómo rezar con Lumina",helpIntro:"Elegí los misterios del día, otro grupo o los veinte. Configurá el idioma, el modo individual o acompañado y las oraciones opcionales. Avanzá con Siguiente, retrocedé con Anterior y usá Continuar donde quedé al volver.",helpBible:"El idioma cambia las oraciones. La Biblia y los fragmentos de la Tradición disponibles se muestran en español. Las voces dependen del dispositivo.",helpOffline:"Si llegaste desde un enlace directo, abrí Lumina para comprobar que sus recursos estén preparados antes de quedarte sin conexión.",history:"Sesiones de Rosario registradas en este perfil",notSynced:"La intención, el progreso y el historial opcional quedan en este perfil de este dispositivo. No se sincronizan ni se incluyen en el respaldo general.",legacyCopy:"Recuperar datos locales anteriores",legacyWarning:"Antes, estos datos se guardaban en el dispositivo sin distinguir cuentas. Solo si son tuyos, copiá la oración pendiente y el historial al perfil activo. No se enviarán a la nube ni se borrará la copia local anterior.",legacyAccept:"Copiar a este perfil",cancel:"Cancelar",copied:"Datos anteriores copiados a este perfil.",storageError:"No se pudo guardar en este dispositivo."});
+Object.assign(I18N.en,{helpTitle:"How to pray with Lumina",helpIntro:"Choose today's mysteries, another group or all twenty. Select the language, individual or accompanied prayer, and optional prayers. Use Next and Previous, or Resume prayer when you return.",helpBible:"The language changes the prayers. The available Bible readings and extracts from Tradition are in Spanish. Voices depend on your device.",helpOffline:"If you opened a direct link, open Lumina to check that its resources are ready before going offline.",history:"Rosary sessions recorded in this profile",notSynced:"Your intention, progress and optional history remain in this profile on this device. They are not synced or included in the general backup.",legacyCopy:"Recover previous local data",legacyWarning:"Previously, this data was stored on the device without distinguishing accounts. Only if it is yours, copy the unfinished prayer and history to the active profile. It will not be sent to the cloud or removed from local storage.",legacyAccept:"Copy to this profile",cancel:"Cancel",copied:"Previous data copied to this profile.",storageError:"The data could not be saved on this device."});
+Object.assign(I18N.la,{helpTitle:"Quomodo cum Lumina orare",helpIntro:"Elige mysteria hodierna, alium ordinem vel omnia viginti. Elige linguam, modum orationis et preces ad libitum. Perge aut redi; orationem postea resume.",helpBible:"Lingua preces mutat. Lectiones biblicae et excerpta Traditionis Hispanice praebentur. Voces a machina pendent.",helpOffline:"Si per nexum directum venisti, Luminam aperi ut cognoscas num subsidia sine rete parata sint.",history:"Rosaria in hoc profilo descripta",notSynced:"Intentio, progressus et historia ad libitum in hoc profilo huius machinae servantur. Neque synchronizantur neque in exemplari generali servantur.",legacyCopy:"Data localia priora recuperare",legacyWarning:"Antehac data in machina sine distinctione rationum servabantur. Si tua sunt, orationem pendentem historiamque in hoc profilum copia. Neque ad nubem mittuntur neque priora delentur.",legacyAccept:"In hoc profilum copiare",cancel:"Revoca",copied:"Data priora in hoc profilo copiata sunt.",storageError:"Data in hac machina servari non potuerunt."});
 const PRAYERS={
 es:{
 cross:"En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.",
@@ -120,23 +124,38 @@ function prayerParts(type,lang,text){
 const U=(id)=>document.getElementById(id);
 const STORAGE="lumina-rosario-v1",HISTORY="lumina-rosario-history-v1";
 let state=null,scripture=null,tradition=null,voiceActive=false;
+function activeProfile(){try{const v=localStorage.getItem("lumina_perfil_activo_v1");return typeof v==="string"&&v.startsWith("cuenta:")&&v.length>7&&v.length<=135?v:"legado"}catch{return "legado"}}
+let prayerProfile=activeProfile();
+const prayerKey=(base,profile=prayerProfile)=>profile==="legado"?base:base+":"+encodeURIComponent(profile.slice(7));
+function rawValue(key){try{return localStorage.getItem(key)}catch{return null}}
+function readLocal(base,profile=prayerProfile){try{return JSON.parse(rawValue(prayerKey(base,profile))||"null")}catch{return null}}
+function historyFor(profile=prayerProfile){const data=readLocal(HISTORY,profile);return Array.isArray(data)?data:[]}
+function savedPrayer(profile=prayerProfile){
+ const data=readLocal(STORAGE,profile);
+ return data&&GROUPS.concat("all").includes(data.group)&&["es","en","la"].includes(data.lang)&&["credo","psalm"].includes(data.open)&&["angelus","regina"].includes(data.finale)?data:null;
+}
+function canCopyLegacy(){return prayerProfile!=="legado"&&rawValue(prayerKey(STORAGE))===null&&rawValue(prayerKey(HISTORY))===null&&(!!savedPrayer("legado")||!!historyFor("legado").length)}
+function showLocalState(){U("historyCount").textContent=String(historyFor().length);U("resume").hidden=!savedPrayer();U("legacy-copy").hidden=!canCopyLegacy();}
+let copyProfile=null;
+function changeProfile(){
+ const next=activeProfile();
+ if(next===prayerProfile)return false;
+ clean();if(U("legacy-dialog").open)U("legacy-dialog").close();
+ copyProfile=null;state=null;prayerProfile=next;clear(U("prayer-content"));U("intention").value="";U("save-history").checked=false;U("local-status").textContent="";
+ configure();return true;
+}
+
 const langIndex=()=>["es","en","la"].indexOf(state?.lang||U("lang").value);
 const t=(k)=>I18N[state?.lang||U("lang").value][k];
 const p=(k)=>PRAYERS[state?.lang||U("lang").value][k];
 const pick=(tri)=>tri[langIndex()];
-function store(){if(state){try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch{}}}
+function store(){if(state){try{localStorage.setItem(prayerKey(STORAGE),JSON.stringify(state));}catch{U("local-status").textContent=t("storageError")}}}
 
 const VOICE_LANGS=["es","en","la"], VOICE_DEFAULT={es:"es-AR",en:"en-US",la:"la"};
 function voiceLanguage(v){return String(v?.lang||"").toLowerCase().split(/[-_]/)[0];}
 function voiceKey(v){return JSON.stringify([v.voiceURI||"",v.name||"",v.lang||""]);}
 function availableVoices(){try{return Array.from(window.speechSynthesis?.getVoices()||[]);}catch{return [];}}
-function voicePreferenceKey(){
-  try {
-    const profile=localStorage.getItem("lumina_perfil_activo_v1");
-    if(profile?.startsWith("cuenta:"))return "lumina-rosario-voices-v1:"+encodeURIComponent(profile.slice(7));
-  }catch{}
-  return "lumina-rosario-voices-v1";
-}
+function voicePreferenceKey(){return prayerKey("lumina-rosario-voices-v1",activeProfile());}
 let voicePrefs={},voiceProfile="";
 function loadVoicePrefs(){
   const key=voicePreferenceKey();
@@ -195,7 +214,7 @@ const y=new Date().getFullYear(),a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor
 const easter=new Date(y,month-1,day),pentecost=new Date(y,month-1,day+49),now=new Date();now.setHours(0,0,0,0);return now>=easter&&now<=pentecost;
 }
 function displayGroups(){const sel=U("group");const previous=sel.value||defaultGroup();clear(sel);for(const g of [...GROUPS,"all"]){const o=el("option","",g==="all"?t("all"):groupName(g)+(g===defaultGroup()?" · "+t("suggestion"):""));o.value=g;sel.append(o);}sel.value=previous;U("easter-hint").hidden=!isEasterSeason();U("easter-hint").textContent=isEasterSeason()?t("paschal"):"";}
-function configure(){state=null;U("setup").hidden=false;U("reader").hidden=true;U("complete").hidden=true;optionText();displayGroups();const h=JSON.parse(localStorage.getItem(HISTORY)||"[]");U("historyCount").textContent=h.length?String(h.length):"0";try{U("resume").hidden=!localStorage.getItem(STORAGE);}catch{U("resume").hidden=true;}clean();refreshVoiceSelectors();}
+function configure(){state=null;U("setup").hidden=false;U("reader").hidden=true;U("complete").hidden=true;optionText();displayGroups();showLocalState();clean();refreshVoiceSelectors();}
 function buildSteps(){
 const a=[{type:"cross"},{type:state.open}];
 const indexes=state.group==="all"?MYSTERIES.map((_,i)=>i):MYSTERIES.map((m,i)=>m[0]===state.group?i:-1).filter(i=>i>=0);
@@ -209,14 +228,14 @@ a.push({type:"glory",closing:true});if(state.fatima)a.push({type:"fatima",closin
 return a;
 }
 function start(resume=false){
-if(resume){try{state=JSON.parse(localStorage.getItem(STORAGE));if(!state||!GROUPS.concat("all").includes(state.group)||!["es","en","la"].includes(state.lang))throw Error("invalid");}catch{return configure();}}
+if(changeProfile())return;if(resume){state=savedPrayer();if(!state)return configure();}
 else{state={lang:U("lang").value,group:U("group").value,open:U("opening").value,mode:U("prayer-mode").value,finale:U("finale").value,readBible:U("bible").checked,trad:U("trad").checked,litanies:U("litanies").checked,fatima:U("fatima").checked,voc:U("voc").checked,intention:U("intention").value.slice(0,300),saveHistory:U("save-history").checked,position:0,started:new Date().toISOString()};store();}
 if(state.mode!=="together")state.mode="solo"; // Old saved prayers stay individual without changing position.
-if(!Number.isInteger(state.position))state.position=0;optionText();U("setup").hidden=true;U("reader").hidden=false;U("complete").hidden=true;U("lang").value=state.lang;optionText();U("lang-in-prayer").value=state.lang;refreshVoiceSelectors();render();
+if(!Number.isInteger(state.position)||state.position<0||state.position>=buildSteps().length)state.position=0;optionText();U("setup").hidden=true;U("reader").hidden=false;U("complete").hidden=true;U("lang").value=state.lang;optionText();U("lang-in-prayer").value=state.lang;refreshVoiceSelectors();render();
 }
 function finish(){
-clean();const history=JSON.parse(localStorage.getItem(HISTORY)||"[]");if(state.saveHistory)history.push({date:new Date().toISOString(),group:state.group,lang:state.lang,count:state.group==="all"?20:5});try{localStorage.setItem(HISTORY,JSON.stringify(history.slice(-100)));localStorage.removeItem(STORAGE);}catch{}
-U("reader").hidden=true;U("complete").hidden=false;U("complete-title").textContent=t("completed");U("complete-text").textContent=t("doneText");U("complete-count").textContent=String(history.length);state=null;
+clean();const history=historyFor();let count=history.length;try{if(state.saveHistory){history.push({date:new Date().toISOString(),group:state.group,lang:state.lang,count:state.group==="all"?20:5});localStorage.setItem(prayerKey(HISTORY),JSON.stringify(history.slice(-100)));count=Math.min(history.length,100)}localStorage.removeItem(prayerKey(STORAGE));}catch{U("local-status").textContent=t("storageError");}
+U("reader").hidden=true;U("complete").hidden=false;U("complete-title").textContent=t("completed");U("complete-text").textContent=t("doneText");U("complete-count").textContent=String(count);state=null;
 }
 async function readBible(m,placeholder){
 if(!state.readBible)return;
@@ -226,8 +245,8 @@ try{
 if(!scripture){const response=await fetch("./Biblia_Catolica_Completa.json");if(!response.ok)throw Error("Bible unavailable");scripture=await response.json();}
 if(!document.contains(para))return;
 const match=m[1].match(/^(\w+)\s+(\d+),(\d+)(?:-(\d+))?/);
-const books={Lc:["LUCAS","EVANGELIO SEGÚN SAN LUCAS","SAN LUCAS"],Mt:["MATEO","EVANGELIO SEGÚN SAN MATEO","SAN MATEO"],Mc:["MARCOS","EVANGELIO SEGÚN SAN MARCOS","SAN MARCOS"],Jn:["JUAN","EVANGELIO SEGÚN SAN JUAN","SAN JUAN"],Hch:["HECHOS","HECHOS DE LOS APOSTOLES","HECHOS DE LOS APÓSTOLES"],Ap:["APOCALIPSIS"]};
-if(!match)throw Error("ref");let [ref,book,chapter,first,last]=match;first=+first;last=+(last||first);let verses=scripture.filter(x=>books[book]?.some(k=>x.Libro.toUpperCase().includes(k))&&+x.Capitulo===+chapter&&+x.Versiculo>=first&&+x.Versiculo<=last);if(!verses.length)throw Error("verse");para.textContent=verses.slice(0,5).map(v=>v.Versiculo+" "+v.Texto).join(" ");if(verses.length>5){para.textContent+=" …";const details=el("details","full-scripture");details.append(el("summary","",t("readFull")));details.append(el("p","bible-content",verses.map(v=>v.Versiculo+" "+v.Texto).join(" ")));placeholder.append(details);}
+const books={Lc:"EVANGELIO SEGUN SAN LUCAS",Mt:"EVANGELIO SEGUN SAN MATEO",Mc:"EVANGELIO SEGUN SAN MARCOS",Jn:"EVANGELIO SEGUN SAN JUAN",Hch:"HECHOS DE LOS APOSTOLES",Ap:"APOCALIPSIS"};const normalizeBook=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().trim();
+if(!match)throw Error("ref");let [ref,book,chapter,first,last]=match;first=+first;last=+(last||first);let verses=scripture.filter(x=>normalizeBook(x.Libro)===books[book]&&+x.Capitulo===+chapter&&+x.Versiculo>=first&&+x.Versiculo<=last);if(!verses.length)throw Error("verse");para.textContent=verses.slice(0,5).map(v=>v.Versiculo+" "+v.Texto).join(" ");if(verses.length>5){para.textContent+=" …";const details=el("details","full-scripture");details.append(el("summary","",t("readFull")));details.append(el("p","bible-content",verses.map(v=>v.Versiculo+" "+v.Texto).join(" ")));placeholder.append(details);}
 }catch{if(document.contains(para))para.textContent=t("bibleMissing");}
 }
 async function readTrad(m,placeholder){
@@ -262,7 +281,7 @@ async function readTrad(m,placeholder){
 function render(){
 if(!state)return;clean();const steps=buildSteps();if(state.position>=steps.length)return finish();
 const s=steps[state.position],main=U("prayer-content");clear(main);document.documentElement.lang=state.lang;
-U("counter").textContent=(state.position+1)+" / "+steps.length;U("fill").style.width=(100*(state.position+1)/steps.length).toFixed(2)+"%";
+U("counter").textContent=(state.position+1)+" / "+steps.length;U("fill").style.width=(100*(state.position+1)/steps.length).toFixed(2)+"%";U("prayer-progress").setAttribute("aria-valuemax",steps.length);U("prayer-progress").setAttribute("aria-valuenow",state.position+1);U("prayer-progress").setAttribute("aria-label",t("progress"));
 U("previous").disabled=state.position===0;U("advance").textContent=state.position===steps.length-1?t("finish"):t("next");
 const heading=el("p","prayer-kicker",t("title"));main.append(heading);
 let title="",text="",intro="";
@@ -311,8 +330,8 @@ utterance.onend=()=>done(false);utterance.onerror=()=>done(true);
 voiceActive=true;U("read-aloud").textContent=t("silence");
 try{window.speechSynthesis.speak(utterance);}catch{done(true);}
 }
-function navigate(delta){if(!state)return;const steps=buildSteps();const next=state.position+delta;if(next>=steps.length){finish();return;}if(next<0)return;state.position=next;store();render();}
-function changeLang(lang){if(!I18N[lang])return;const previous=state?.lang;if(state){state.lang=lang;store();}U("lang").value=lang;optionText();displayGroups();refreshVoiceSelectors();if(state)render();}
+function navigate(delta){if(changeProfile()||!state)return;const steps=buildSteps();const next=state.position+delta;if(next>=steps.length){finish();return;}if(next<0)return;state.position=next;store();render();}
+function changeLang(lang){if(changeProfile()||!I18N[lang])return;const previous=state?.lang;if(state){state.lang=lang;store();}U("lang").value=lang;optionText();displayGroups();refreshVoiceSelectors();if(state)render();}
 U("lang").addEventListener("change",()=>changeLang(U("lang").value));
 U("lang-in-prayer").addEventListener("change",()=>changeLang(U("lang-in-prayer").value));
 U("begin").addEventListener("click",()=>start());
@@ -322,12 +341,26 @@ U("advance").addEventListener("click",()=>navigate(1));
 U("read-aloud").addEventListener("click",voice);
 U("stop").addEventListener("click",()=>{clean();configure();});
 U("again").addEventListener("click",configure);
-U("group").value=defaultGroup();optionText();displayGroups();U("historyCount").textContent=String((JSON.parse(localStorage.getItem(HISTORY)||"[]")).length);
-U("resume").hidden=!localStorage.getItem(STORAGE);
+U("group").value=defaultGroup();optionText();displayGroups();showLocalState();
 for(const lang of VOICE_LANGS)U("voice-"+lang).addEventListener("change",e=>saveVoice(lang,e.target.value));
 U("voice-in-prayer").addEventListener("change",e=>saveVoice(state?.lang||U("lang").value,e.target.value));
 window.speechSynthesis?.addEventListener?.("voiceschanged",refreshVoiceSelectors);
-window.addEventListener("pageshow",refreshVoiceSelectors);
-window.addEventListener("focus",refreshVoiceSelectors);
-window.addEventListener("storage",e=>{if(!e.key||e.key===voicePreferenceKey()||e.key==="lumina_perfil_activo_v1"){voiceProfile="";refreshVoiceSelectors();}});
+const refreshProfile=()=>{if(!changeProfile())refreshVoiceSelectors()};
+window.addEventListener("pageshow",refreshProfile);
+window.addEventListener("focus",refreshProfile);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshProfile()});
+window.addEventListener("storage",e=>{if(!e.key||e.key==="lumina_perfil_activo_v1"){refreshProfile();return}if(e.key===voicePreferenceKey()){voiceProfile="";refreshVoiceSelectors()}if(!state&&(e.key===prayerKey(STORAGE)||e.key===prayerKey(HISTORY)||e.key===STORAGE||e.key===HISTORY))showLocalState()});
+U("legacy-copy").addEventListener("click",()=>{if(changeProfile()||!canCopyLegacy())return;copyProfile=prayerProfile;U("legacy-dialog").showModal();U("legacy-cancel").focus()});
+U("legacy-cancel").addEventListener("click",()=>U("legacy-dialog").close());
+U("legacy-dialog").addEventListener("close",()=>{copyProfile=null;if(!U("legacy-copy").hidden)U("legacy-copy").focus()});
+U("legacy-confirm").addEventListener("click",()=>{
+ if(changeProfile()||copyProfile!==prayerProfile||!canCopyLegacy())return U("legacy-dialog").close();
+ try{
+  const saved=savedPrayer("legado"),history=historyFor("legado");
+  if(saved)localStorage.setItem(prayerKey(STORAGE),JSON.stringify(saved));
+  if(history.length)localStorage.setItem(prayerKey(HISTORY),JSON.stringify(history));
+  U("local-status").textContent=t("copied");
+ }catch{U("local-status").textContent=t("storageError")}
+ U("legacy-dialog").close();showLocalState();
+});
 refreshVoiceSelectors();
