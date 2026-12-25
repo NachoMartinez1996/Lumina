@@ -7,7 +7,70 @@
 <title>Santo Rosario · Lumina</title>
 <meta name="description" content="Santo Rosario bíblico y contemplativo de Lumina: veinte misterios, español, inglés y latín, con oración a tu ritmo y sin conexión.">
 <link rel="icon" href="Favicon/favicon.ico">
-<link rel="stylesheet" href="./rosario.css?v=2">
+<script>
+/* Inherit Lumina's active profile appearance without writing its preferences. */
+(() => {
+  const media = matchMedia("(prefers-color-scheme: dark)");
+  const valid = value => ["true", "false", "system"].includes(value);
+  const getLocal = key => { try { return localStorage.getItem(key); } catch (_) { return null; } };
+  function profile() {
+    const value = getLocal("lumina_perfil_activo_v1");
+    return typeof value === "string" && value.startsWith("cuenta:") && value.length > 7 && value.length <= 135 ? value : "legado";
+  }
+  function config() {
+    const current = profile();
+    const suffix = current === "legado" ? "" : encodeURIComponent(current.slice(7));
+    return {name: current, db: suffix ? "lumina_persistencia_cuenta_" + suffix : "lumina_persistencia",
+      key: suffix ? "lumina-perfil:" + suffix + ":lumina_darkmode" : "lumina_darkmode"};
+  }
+  let mode = "false", requestId = 0, lastProfile = profile();
+  function apply(value) {
+    mode = valid(value) ? value : "false";
+    document.documentElement.dataset.luminaTheme = mode === "true" || (mode === "system" && media.matches) ? "dark" : "light";
+  }
+  function getStoredTheme(dbName) {
+    return new Promise(resolve => {
+      let request;
+      try { request = indexedDB.open(dbName); } catch (_) { resolve(undefined); return; }
+      // Do not create a database or modify a schema on the prayer page.
+      request.onupgradeneeded = () => { request.transaction.abort(); resolve(undefined); };
+      request.onerror = request.onblocked = () => resolve(undefined);
+      request.onsuccess = () => {
+        const db = request.result;
+        try {
+          if (!db.objectStoreNames.contains("estado")) { db.close(); resolve(undefined); return; }
+          const transaction = db.transaction("estado", "readonly");
+          const query = transaction.objectStore("estado").get("lumina_darkmode");
+          query.onsuccess = () => resolve(query.result?.deleted ? undefined : query.result?.value);
+          query.onerror = transaction.onabort = () => resolve(undefined);
+          transaction.oncomplete = () => db.close();
+          transaction.onabort = () => { db.close(); resolve(undefined); };
+        } catch (_) { db.close(); resolve(undefined); }
+      };
+    });
+  }
+  async function refresh() {
+    const id = ++requestId, current = config();
+    if (current.name !== lastProfile) { lastProfile = current.name; apply("false"); }
+    const fallback = getLocal(current.key);
+    if (valid(fallback)) { apply(fallback); return; }
+    // A new profile may temporarily have no settings; never inherit another profile's.
+    const data = await getStoredTheme(current.db);
+    if (id === requestId && profile() === current.name) apply(data);
+  }
+  apply(getLocal(config().key));
+  refresh();
+  if (media.addEventListener) media.addEventListener("change", () => { if (mode === "system") apply(mode); });
+  else media.addListener?.(() => { if (mode === "system") apply(mode); });
+  window.addEventListener("pageshow", refresh);
+  window.addEventListener("focus", refresh);
+  window.addEventListener("storage", event => {
+    if (event.key === null || event.key === "lumina_perfil_activo_v1" || event.key === config().key) refresh();
+  });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+})();
+</script>
+<link rel="stylesheet" href="./rosario.css?v=3">
 <script defer src="./rosario.js?v=3"></script>
 </head>
 <body>
