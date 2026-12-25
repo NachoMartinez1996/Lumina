@@ -70,8 +70,8 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 })();
 </script>
-<link rel="stylesheet" href="./rosario.css?v=3">
-<script defer src="./rosario.js?v=3"></script>
+<link rel="stylesheet" href="./rosario.css?v=4">
+<script defer src="./rosario.js?v=4"></script>
 </head>
 <body>
 <header class="top">
@@ -95,6 +95,12 @@
    <label><input type="checkbox" id="save-history"><span data-i18n="saveHistory">Guardar historial local de oración (opcional)</span></label>
    <label><input type="checkbox" id="litanies"><span data-i18n="litanies">Letanías lauretanas completas</span></label>
   </fieldset>
+  <fieldset id="voice-settings" class="voice-settings full"><legend data-i18n="voiceSettings">Voces del Rosario</legend>
+    <label class="field"><span>Español</span><select id="voice-es" aria-describedby="voice-es-hint"></select><small id="voice-es-hint"></small></label>
+    <label class="field"><span>English</span><select id="voice-en" aria-describedby="voice-en-hint"></select><small id="voice-en-hint"></small></label>
+    <label class="field"><span>Latine</span><select id="voice-la" aria-describedby="voice-la-hint"></select><small id="voice-la-hint"></small></label>
+    <p class="hint full" data-i18n="voiceHelp">Cada idioma conserva su propia voz en este dispositivo. Las voces sin conexión dependen del sistema.</p>
+  </fieldset>
   <label class="field full"><span data-i18n="intention">Intención personal (queda en este dispositivo)</span><textarea id="intention" rows="2" maxlength="300" placeholder="Por…"></textarea><small data-i18n="intentionHelp">Opcional. No se sincroniza ni se envía a ningún servicio.</small></label>
  </div>
  <p class="hint" data-i18n="explanation">Las peticiones de cada misterio son propuestas de meditación; no forman parte de una fórmula obligatoria.</p>
@@ -107,6 +113,7 @@
  <article id="prayer-content" aria-live="polite" aria-atomic="true"></article>
  <div class="reader-actions"><button type="button" id="previous" class="secondary" data-i18n="prev">Anterior</button><button type="button" id="advance" class="primary" data-i18n="next">Siguiente</button></div>
  <div class="reader-tools"><button type="button" id="read-aloud" class="secondary" data-i18n="listen">Escuchar</button><button type="button" id="stop" class="text-button" data-i18n="stop">Volver a elegir</button></div>
+ <label class="field"><span data-i18n="voiceChoice">Voz de la oración</span><select id="voice-in-prayer" aria-describedby="voice-in-prayer-hint"></select><small id="voice-in-prayer-hint"></small></label>
  <p id="voice-status" class="hint" role="status" aria-live="polite"></p>
  <p class="hint" data-i18n="voiceInfo">La lectura por voz depende de las voces instaladas. No se descargan grabaciones.</p>
 </section>
