@@ -41,6 +41,9 @@ language:"Lingua precum",mysteries:"Mysteria",suggestion:"Hodie proposita",all:"
 Object.assign(I18N.es,{helpTitle:"Cómo rezar con Lumina",helpIntro:"Elegí los misterios del día, otro grupo o los veinte. Configurá el idioma, el modo individual o acompañado y las oraciones opcionales. Avanzá con Siguiente, retrocedé con Anterior y usá Continuar donde quedé al volver.",helpBible:"El idioma cambia las oraciones. La Biblia y los fragmentos de la Tradición disponibles se muestran en español. Las voces dependen del dispositivo.",helpOffline:"Si llegaste desde un enlace directo, abrí Lumina para comprobar que sus recursos estén preparados antes de quedarte sin conexión.",history:"Sesiones de Rosario registradas en este perfil",notSynced:"La intención, el progreso y el historial opcional quedan en este perfil de este dispositivo. No se sincronizan ni se incluyen en el respaldo general.",legacyCopy:"Recuperar datos locales anteriores",legacyWarning:"Antes, estos datos se guardaban en el dispositivo sin distinguir cuentas. Solo si son tuyos, copiá la oración pendiente y el historial al perfil activo. No se enviarán a la nube ni se borrará la copia local anterior.",legacyAccept:"Copiar a este perfil",cancel:"Cancelar",copied:"Datos anteriores copiados a este perfil.",storageError:"No se pudo guardar en este dispositivo."});
 Object.assign(I18N.en,{helpTitle:"How to pray with Lumina",helpIntro:"Choose today's mysteries, another group or all twenty. Select the language, individual or accompanied prayer, and optional prayers. Use Next and Previous, or Resume prayer when you return.",helpBible:"The language changes the prayers. The available Bible readings and extracts from Tradition are in Spanish. Voices depend on your device.",helpOffline:"If you opened a direct link, open Lumina to check that its resources are ready before going offline.",history:"Rosary sessions recorded in this profile",notSynced:"Your intention, progress and optional history remain in this profile on this device. They are not synced or included in the general backup.",legacyCopy:"Recover previous local data",legacyWarning:"Previously, this data was stored on the device without distinguishing accounts. Only if it is yours, copy the unfinished prayer and history to the active profile. It will not be sent to the cloud or removed from local storage.",legacyAccept:"Copy to this profile",cancel:"Cancel",copied:"Previous data copied to this profile.",storageError:"The data could not be saved on this device."});
 Object.assign(I18N.la,{helpTitle:"Quomodo cum Lumina orare",helpIntro:"Elige mysteria hodierna, alium ordinem vel omnia viginti. Elige linguam, modum orationis et preces ad libitum. Perge aut redi; orationem postea resume.",helpBible:"Lingua preces mutat. Lectiones biblicae et excerpta Traditionis Hispanice praebentur. Voces a machina pendent.",helpOffline:"Si per nexum directum venisti, Luminam aperi ut cognoscas num subsidia sine rete parata sint.",history:"Rosaria in hoc profilo descripta",notSynced:"Intentio, progressus et historia ad libitum in hoc profilo huius machinae servantur. Neque synchronizantur neque in exemplari generali servantur.",legacyCopy:"Data localia priora recuperare",legacyWarning:"Antehac data in machina sine distinctione rationum servabantur. Si tua sunt, orationem pendentem historiamque in hoc profilum copia. Neque ad nubem mittuntur neque priora delentur.",legacyAccept:"In hoc profilum copiare",cancel:"Revoca",copied:"Data priora in hoc profilo copiata sunt.",storageError:"Data in hac machina servari non potuerunt."});
+Object.assign(I18N.es,{clearHistory:"Borrar historial",clearHistoryWarning:"¿Querés poner en cero las sesiones de Rosario registradas en este perfil? No se borra la oración pendiente, la intención ni las voces. No afecta a otros perfiles ni al progreso de lectura bíblica.",historyCleared:"Historial borrado. El contador vuelve a cero."});
+Object.assign(I18N.en,{clearHistory:"Clear history",clearHistoryWarning:"Reset Rosary sessions recorded in this profile to zero? This does not delete your unfinished prayer, intention or voices, and does not affect other profiles or Bible reading progress.",historyCleared:"History cleared. The counter is back to zero."});
+Object.assign(I18N.la,{clearHistory:"Historiam delere",clearHistoryWarning:"Visne numerum Rosariorum in hoc profilo descriptorum ad nihilum reducere? Oratio pendens, intentio et voces non delentur. Alia profila et progressus lectionis biblicae non mutantur.",historyCleared:"Historia deleta est; numerus ad nihilum rediit."});
 const PRAYERS={
 es:{
 cross:"En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.",
@@ -135,13 +138,17 @@ function savedPrayer(profile=prayerProfile){
  return data&&GROUPS.concat("all").includes(data.group)&&["es","en","la"].includes(data.lang)&&["credo","psalm"].includes(data.open)&&["angelus","regina"].includes(data.finale)?data:null;
 }
 function canCopyLegacy(){return prayerProfile!=="legado"&&rawValue(prayerKey(STORAGE))===null&&rawValue(prayerKey(HISTORY))===null&&(!!savedPrayer("legado")||!!historyFor("legado").length)}
-function showLocalState(){U("historyCount").textContent=String(historyFor().length);U("resume").hidden=!savedPrayer();U("legacy-copy").hidden=!canCopyLegacy();}
-let copyProfile=null;
+function updateHistoryCount(count=historyFor().length){
+ U("historyCount").textContent=U("complete-count").textContent=String(count);
+ for(const id of ["clear-history","clear-history-complete"])U(id).disabled=count===0;
+}
+function showLocalState(){updateHistoryCount();U("resume").hidden=!savedPrayer();U("legacy-copy").hidden=!canCopyLegacy();}
+let copyProfile=null,historyProfile=null,historyOpener=null;
 function changeProfile(){
  const next=activeProfile();
  if(next===prayerProfile)return false;
- clean();if(U("legacy-dialog").open)U("legacy-dialog").close();
- copyProfile=null;state=null;prayerProfile=next;clear(U("prayer-content"));U("intention").value="";U("save-history").checked=false;U("local-status").textContent="";
+ clean();if(U("legacy-dialog").open)U("legacy-dialog").close();if(U("history-dialog").open)U("history-dialog").close();historyProfile=null;historyOpener=null;
+ copyProfile=null;state=null;prayerProfile=next;clear(U("prayer-content"));U("intention").value="";U("save-history").checked=false;U("local-status").textContent=U("complete-local-status").textContent="";
  configure();return true;
 }
 
@@ -235,7 +242,7 @@ if(!Number.isInteger(state.position)||state.position<0||state.position>=buildSte
 }
 function finish(){
 clean();const history=historyFor();let count=history.length;try{if(state.saveHistory){history.push({date:new Date().toISOString(),group:state.group,lang:state.lang,count:state.group==="all"?20:5});localStorage.setItem(prayerKey(HISTORY),JSON.stringify(history.slice(-100)));count=Math.min(history.length,100)}localStorage.removeItem(prayerKey(STORAGE));}catch{U("local-status").textContent=t("storageError");}
-U("reader").hidden=true;U("complete").hidden=false;U("complete-title").textContent=t("completed");U("complete-text").textContent=t("doneText");U("complete-count").textContent=String(count);state=null;
+U("reader").hidden=true;U("complete").hidden=false;U("complete-title").textContent=t("completed");U("complete-text").textContent=t("doneText");updateHistoryCount(count);U("complete-local-status").textContent="";state=null;
 }
 async function readBible(m,placeholder){
 if(!state.readBible)return;
@@ -364,3 +371,30 @@ U("legacy-confirm").addEventListener("click",()=>{
  U("legacy-dialog").close();showLocalState();
 });
 refreshVoiceSelectors();
+
+// Borrado explícito y acotado al historial del perfil activo. Guardar []
+// conserva la decisión de empezar desde cero, incluso si existen datos antiguos
+// del modo local, sin tocar la oración pendiente ni otras claves.
+for(const id of ["clear-history","clear-history-complete"])U(id).addEventListener("click",()=>{
+ if(changeProfile()||!historyFor().length)return;
+ historyProfile=prayerProfile;historyOpener=U(id);
+ U("history-dialog").showModal();U("history-cancel").focus();
+});
+U("history-cancel").addEventListener("click",()=>U("history-dialog").close());
+U("history-dialog").addEventListener("close",()=>{
+ if(U("history-dialog").open)return;
+ const trigger=historyOpener;historyProfile=null;historyOpener=null;
+ if(trigger&&!trigger.disabled)trigger.focus();
+ else if(trigger)U(trigger.id==="clear-history-complete"?"complete-count":"historyCount").focus();
+});
+U("history-confirm").addEventListener("click",()=>{
+ if(changeProfile()||historyProfile!==prayerProfile)return U("history-dialog").close();
+ let message;
+ try{
+  localStorage.setItem(prayerKey(HISTORY),"[]");
+  if(rawValue(prayerKey(HISTORY))!=="[]")throw Error("No guardado");
+  message=t("historyCleared");
+ }catch{message=t("storageError")}
+ showLocalState();U("local-status").textContent=U("complete-local-status").textContent=message;
+ U("history-dialog").close();
+});

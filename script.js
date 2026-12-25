@@ -17061,14 +17061,14 @@ const RECURSOS_OFFLINE_APP_NUCLEO = [
     './estudio.js?v=24',
     './lumina.css?v=1',
     './style.min.css?v=14',
-    './script.js?v=52',
+    './script.js?v=53',
     './pwa-latest.js?v=1',
     './pwa-contact.js?v=3',
     './lecturas-liturgicas.json',
     './introducciones-biblicas.json',
     './rosario.html',
-    './rosario.css?v=5',
-    './rosario.js?v=5'
+    './rosario.css?v=6',
+    './rosario.js?v=6'
 ];
 const RECURSOS_OFFLINE_APP_COMPLEMENTARIOS = [
     './assets/vendor/fontawesome/css/lumina-icons.css?v=1',

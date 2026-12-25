@@ -32,7 +32,9 @@ html[data-lumina-theme=dark]{color-scheme:dark;--paper:#1b1e24;--ink:#f3e9d5;--s
 .rosary-help{margin:0 0 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:10px 16px;color:var(--ink)}
 .rosary-help summary{font-weight:700;cursor:pointer;padding:8px 0;color:var(--gold)}
 .rosary-help p{margin:.65rem 0;font-size:.9rem}
-#legacy-dialog{width:min(92vw,460px);max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);padding:24px}
-#legacy-dialog::backdrop{background:#0009}
-#legacy-dialog h2{margin-top:0;font-size:1.3rem}
+#legacy-dialog,#history-dialog{width:min(92vw,460px);max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);padding:24px}
+#legacy-dialog::backdrop,#history-dialog::backdrop{background:#0009}
+#legacy-dialog h2,#history-dialog h2{margin-top:0;font-size:1.3rem}
 #legacy-copy{margin-top:8px}#local-status:empty{display:none}
+
+.history-action{font-size:.85rem;min-height:44px;padding:7px 12px;margin-left:.4rem}#complete .history-action{margin-top:0}#complete-local-status:empty{display:none}
