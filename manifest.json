@@ -4,7 +4,7 @@
   "dir": "ltr",
   "name": "Lumina - La Tradición Iluminando la Palabra",
   "short_name": "Lumina",
-  "description": "Biblia católica con introducciones, Tradición, comparación de Evangelios en español, griego y latín, lecturas litúrgicas, Lectio Divina, notas y modo sin conexión.",
+  "description": "Biblia católica con Tradición, búsqueda de citas, introducciones, comparación de Evangelios en español, griego y latín, lecturas litúrgicas, Santo Rosario en español, inglés y latín, Lectio Divina, notas y modo sin conexión.",
   "categories": [
     "books",
     "education",
@@ -25,6 +25,21 @@
       "src": "./Favicon/ms-icon-310x310.png",
       "sizes": "310x310",
       "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Santo Rosario",
+      "short_name": "Rosario",
+      "description": "Contemplá los misterios y rezá a tu ritmo.",
+      "url": "./rosario.html",
+      "icons": [
+        {
+          "src": "./Favicon/android-icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

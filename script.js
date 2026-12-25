@@ -17061,11 +17061,14 @@ const RECURSOS_OFFLINE_APP_NUCLEO = [
     './estudio.js?v=24',
     './lumina.css?v=1',
     './style.min.css?v=14',
-    './script.js?v=51',
+    './script.js?v=52',
     './pwa-latest.js?v=1',
     './pwa-contact.js?v=3',
     './lecturas-liturgicas.json',
-    './introducciones-biblicas.json'
+    './introducciones-biblicas.json',
+    './rosario.html',
+    './rosario.css?v=5',
+    './rosario.js?v=5'
 ];
 const RECURSOS_OFFLINE_APP_COMPLEMENTARIOS = [
     './assets/vendor/fontawesome/css/lumina-icons.css?v=1',
@@ -17438,6 +17441,7 @@ async function obtenerDisponibilidadOfflineLumina() {
     const app = await obtenerEstadoShellOfflineLumina();
     const biblioteca = await obtenerEstadoBibliotecaOfflineLumina();
     const traducciones = await obtenerEstadoTraduccionesOfflineLumina();
+    const rosario = await obtenerEstadoRecursosOffline(['./Biblia_Catolica_Completa.json', './Catena_Aurea_Completa.json']);
 
     return {
         appLista: app.disponible,
@@ -17446,7 +17450,8 @@ async function obtenerDisponibilidadOfflineLumina() {
         listoParaOffline: app.disponible && biblioteca.disponible,
         traducciones,
         app,
-        biblioteca
+        biblioteca,
+        rosario: { oraciones: app.disponible, lecturas: rosario.disponibles, faltantes: rosario.faltantes }
     };
 }
 
@@ -17549,6 +17554,10 @@ function obtenerDetalleDiagnosticoCache(disponibilidad) {
     const faltantesApp = disponibilidad?.app?.faltantes || [];
     const faltantesBiblioteca = disponibilidad?.biblioteca?.faltantes || [];
     const faltantesComplementarios = disponibilidad?.app?.complementariosFaltantes || [];
+    const faltantesRosario = disponibilidad?.rosario?.faltantes || [];
+    if (faltantesRosario.length > 0 && disponibilidad?.biblioteca?.normalizadaDisponible) {
+        detalles.push(`lecturas del Rosario: ${formatearRecursosFaltantesCache(faltantesRosario)}`);
+    }
 
     if (faltantesApp.length > 0) {
         detalles.push(`app: ${formatearRecursosFaltantesCache(faltantesApp)}`);
@@ -18016,7 +18025,7 @@ async function compartirEnlaceLumina() {
     if (navigator.share) {
         navigator.share({
             title: 'Lumina - La Tradición Iluminando la Palabra',
-            text: 'Estoy leyendo la Palabra con los comentarios de los Padres de la Iglesia. ¡Te invito a descubrir Lumina!',
+            text: 'Te invito a descubrir Lumina: la Biblia acompañada por la Tradición, el Santo Rosario, la Lectio Divina y la Palabra de hoy.',
             url: 'https://nachomartinez1996.github.io/Lumina/'
         })
             .then(() => console.log('Gracias por compartir la Luz'))

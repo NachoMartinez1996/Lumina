@@ -90,10 +90,14 @@ if sw:
             '; worker='+str(sorted(worker-(shell | nucleo))))
     html = (ROOT/'index.html').read_text(encoding='utf-8-sig')
     referencias = set(re.findall(r'(?:src|href)="(?:\./)?([^"]+)"', html))
+    rosario = (ROOT/'rosario.html').read_text(encoding='utf-8-sig')
+    referencias_rosario = set(re.findall(r'(?:src|href)="(?:\./)?([^"]+)"', rosario))
+    require('./rosario.html' in worker, 'El Santo Rosario debe estar en los recursos esenciales')
     for ruta in worker:
         if re.search(r'\.(?:js|css)\?v=', ruta):
-            require(ruta.removeprefix('./') in referencias,
-                    'Referencia de portada desactualizada para la caché: '+ruta)
+            pagina = referencias_rosario if ruta.startswith('./rosario.') else referencias
+            require(ruta.removeprefix('./') in pagina,
+                    'Referencia HTML desactualizada para la caché: '+ruta)
 for w in warnings: print('AVISO:',w)
 for e in errors: print('ERROR:',e,file=sys.stderr)
 if errors: sys.exit(1)

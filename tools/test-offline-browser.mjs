@@ -337,6 +337,81 @@ try {
     assert.equal(await page.evaluate(()=>leerPersistencia(CLAVE_NOTAS,'{}').includes('Solo A')),true);
     assert.equal(await page.evaluate(()=>leerPersistencia(CLAVE_NOTAS,'{}').includes('Solo B')),false);
     console.log('Perfiles locales: vinculación exclusiva, bloqueo de B, cambio de base y conservación de A correctos.');
+    // Integración transversal del Santo Rosario, los recursos de la versión
+    // activa y una oración real desde la guía, en este contexto ficticio.
+    await page.waitForFunction(async()=>{const s=await obtenerDisponibilidadOfflineLumina();return s.rosario.oraciones&&s.rosario.lecturas});
+    const manifest=await page.evaluate(async()=>await (await fetch('./manifest.json')).json());
+    assert.ok(manifest.description.includes('Santo Rosario'));
+    assert.ok(manifest.shortcuts.some(s=>s.url==='./rosario.html'));
+    assert.ok((await page.locator('#modal-bienvenida').textContent()).includes('Santo Rosario'));
+    assert.ok((await page.locator('#lumina-seccion-sobre').textContent()).includes('Contemplar a Cristo con María'));
+    assert.ok((await page.locator('#lumina-seccion-ajustes').textContent()).includes('historial opcional del Santo Rosario'));
+    await context.setOffline(true);
+    const cacheCheck=await page.evaluate(async()=>{
+        const info=await obtenerCachesOfflineActivasLumina();
+        const cache=await caches.open(info.shell);
+        const url=new URL('./rosario.js?v=5',location.href).href;
+        const response=await cache.match(url);
+        if(!response)return false;
+        await cache.delete(url);
+        try{const estado=await obtenerDisponibilidadOfflineLumina();return !estado.appLista && !estado.rosario.oraciones && estado.app.faltantes.includes('./rosario.js?v=5')}
+        finally{await cache.put(url,response)}
+    });
+    assert.equal(cacheCheck,true,'Rosario debe formar parte de la caché esencial comprobada');
+    await page.evaluate(()=>abrirTutorialLumina());
+    await page.locator('#vista-tutorial').getByRole('button',{name:'Abrir Santo Rosario'}).click();
+    await page.waitForURL('**/rosario.html');
+    await page.locator('#begin').waitFor();
+    assert.equal(await page.evaluate(()=>navigator.onLine),false);
+    await page.locator('#group').selectOption('light');
+    await page.locator('#fatima').uncheck();
+    await page.locator('#prayer-mode').selectOption('together');
+    await page.locator('#intention').fill('Intención ficticia del perfil local');
+    await page.locator('#save-history').check();
+    await page.locator('#begin').click();
+    // Cruz, Credo, primer misterio y sus 12 oraciones, luego Caná.
+    for(let i=0;i<15;i++) await page.locator('#advance').click();
+    await page.locator('.mystery-name').filter({hasText:'Las bodas de Caná'}).waitFor();
+    await page.locator('.full-scripture').waitFor();
+    const lectura=await page.locator('.full-scripture p').textContent();
+    const biblia=JSON.parse(await (await import('node:fs/promises')).readFile('Biblia_Catolica_Completa.json','utf8'));
+    const cana=biblia.filter(v=>v.Libro==='EVANGELIO SEGUN SAN JUAN' && +v.Capitulo===2 && +v.Versiculo>=1 && +v.Versiculo<=11).map(v=>v.Versiculo+' '+v.Texto).join(' ');
+    assert.equal(lectura,cana,'La lectura no debe mezclar San Juan con sus cartas');
+    const paso=await page.locator('#counter').textContent();
+    await page.reload();await page.locator('#resume').click();
+    assert.equal(await page.locator('#counter').textContent(),paso);
+    await page.locator('.personal-intention').filter({hasText:'Intención ficticia del perfil local'}).waitFor();
+    const setProfile=async name=>{await page.evaluate(v=>{localStorage.setItem('lumina_perfil_activo_v1',v);window.dispatchEvent(new StorageEvent('storage',{key:'lumina_perfil_activo_v1'}))},name);await page.locator('#setup').waitFor()};
+    await setProfile('cuenta:rosario-prueba-a');
+    assert.equal(await page.locator('#resume').isVisible(),false);
+    assert.equal(await page.locator('#intention').inputValue(),'');
+    assert.equal(await page.locator('.personal-intention').count(),0);
+    await page.locator('#legacy-copy').click();
+    await page.locator('#legacy-cancel').click();
+    assert.equal(await page.locator('#resume').isVisible(),false);
+    await page.locator('#legacy-copy').click();
+    await page.locator('#legacy-confirm').click();
+    await page.locator('#resume').click();
+    assert.equal(await page.locator('#counter').textContent(),paso);
+    await setProfile('cuenta:rosario-prueba-b');
+    assert.equal(await page.locator('#resume').isVisible(),false);
+    await page.locator('#intention').fill('Intención ficticia de B');
+    await page.locator('#begin').click();
+    await setProfile('cuenta:rosario-prueba-a');
+    await page.locator('#resume').click();
+    assert.equal(await page.locator('#counter').textContent(),paso);
+    await page.locator('.personal-intention').filter({hasText:'Intención ficticia del perfil local'}).waitFor();
+    // Completar A y verificar que B y el modo local no pierdan su oración.
+    await page.evaluate(()=>{state.position=buildSteps().length-1;render()});
+    await page.locator('#advance').click();
+    assert.equal(await page.locator('#complete-count').textContent(),'1');
+    await setProfile('cuenta:rosario-prueba-b');
+    assert.equal(await page.locator('#historyCount').textContent(),'0');
+    assert.equal(await page.locator('#resume').isVisible(),true);
+    await setProfile('legado');
+    assert.equal(await page.locator('#resume').isVisible(),true);
+    assert.equal(await page.locator('#historyCount').textContent(),'0');
+    console.log('Santo Rosario: guía, manifest, recursos esenciales, Caná exacta, reanudación y separación de perfiles offline aprobados.');
     assert.deepEqual(errors,[],'Errores JavaScript durante la prueba');
     console.log('Navegador: instalación voluntaria, 17 fuentes, Biblia, Tradición, descarga de ocho JSON y reapertura offline con cuatro ediciones: OK.');
 } finally {
